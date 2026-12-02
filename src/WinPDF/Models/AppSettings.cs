@@ -117,13 +117,6 @@ public sealed class AppSettings
     public double TextSharpenAmount { get; set; } = 0.45;
 
     /// <summary>
-    /// Gets or sets the gamma curve applied to non-image text regions after sharpening.
-    /// Hidden setting configurable via <c>settings.json</c> (<c>textGamma</c>, range <c>0.5</c>–<c>2.5</c>, default <c>1.0</c>).
-    /// Values below <c>1.0</c> make text lighter; values above <c>1.0</c> make text darker.
-    /// </summary>
-    public double TextGamma { get; set; } = 1.0;
-
-    /// <summary>
     /// Gets or sets a value indicating whether each document's custom zoom level should be remembered and restored.
     /// </summary>
     [Obsolete("Use SaveDocumentViewSettings instead")]

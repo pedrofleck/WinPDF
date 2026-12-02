@@ -2122,7 +2122,7 @@ internal sealed unsafe partial class PdfiumEngine : IDisposable
             int rotate = PageCoordinateTransform.NormalizeRotation(request.Rotation) / 90;
             bool isInteractiveRender = (request.Flags & PdfRenderFlags.LcdText) != 0 && (request.Flags & PdfRenderFlags.Printing) == 0;
             double sharpenAmount = Math.Clamp(_settingsService?.Settings.TextSharpenAmount ?? DefaultTextSharpenAmount, 0.0, 2.0);
-            double textGamma = Math.Clamp(_settingsService?.Settings.TextGamma ?? DefaultTextGamma, 0.5, 2.5);
+            double textGamma = Math.Clamp(DefaultTextGamma, 0.5, 2.5);
 
             // Always use pure grayscale AA (strip FPDF_LCD_TEXT) to avoid RGB color fringing on small text.
             int renderFlags = (int)((request.Flags | PdfRenderFlags.LimitedImageCache) & ~PdfRenderFlags.LcdText);

@@ -172,7 +172,7 @@ priority channels. Every public `IPdfService` method enqueues a job and returns 
 ### 4.2 Hybrid Level 0 Base, Native-Resolution Detail Patch, and GPU Text/Search Highlights
 
 1. **Level 0 Base Bitmap (`ZoomFactor` ~ `1.0`, unrotated, or fast scroll preview):**
-   - Render the complete page in **a single rasterization call** at base resolution (1.0x) using `FPDFBitmap_BGRx` (`3`) grayscale AA (omitting `FPDF_LCD_TEXT` to avoid RGB color fringing) + image-masked post-render text enhancement (`ApplyImageMaskedTextEnhancement` in `PdfiumEngine.cs`: pure 3×3 unsharp mask `DefaultTextSharpenAmount = 0.45` + optional `DefaultTextGamma = 1.0`, both configurable via hidden `textSharpenAmount` / `textGamma` keys in `settings.json`, preserving `FPDF_PAGEOBJ_IMAGE` / Form XObject / Stamp regions untouched), uploaded with `CanvasAlphaMode.Ignore`.
+   - Render the complete page in **a single rasterization call** at base resolution (1.0x) using `FPDFBitmap_BGRx` (`3`) grayscale AA (omitting `FPDF_LCD_TEXT` to avoid RGB color fringing) + image-masked post-render text enhancement (`ApplyImageMaskedTextEnhancement` in `PdfiumEngine.cs`: pure 3×3 unsharp mask `DefaultTextSharpenAmount = 0.45`, also configurable via hidden `textSharpenAmount` in `settings.json`, plus code-only `DefaultTextGamma = 1.0` in `PdfiumEngine.cs`, preserving `FPDF_PAGEOBJ_IMAGE` / Form XObject / Stamp regions untouched), uploaded with `CanvasAlphaMode.Ignore`.
    - Displayed via `_baseCanvas` (`CanvasControl`) with `DpiScale = 1.0f` fixed forever.
    - Cached in `TileCache` (`TileKind.FullPage, ZoomStep: 0`). Guarantees no page is ever blank during fast scroll.
 2. **Scaled / Rotated Detail Patch (`|ZoomFactor - 1.0| > 0.01` or `RotationAngle != 0`):**
@@ -189,6 +189,12 @@ priority channels. Every public `IPdfService` method enqueues a job and returns 
      directly inside `OnBaseCanvasDraw` and `OnDetailCanvasDraw` (after Night Mode bitmap inversion, so highlight
      colors remain legible in both Light and Night Mode with zero extra `CanvasControl` surfaces).
    - Only pages whose selection or active search match changes call `InvalidateOverlays()`, preserving 0.0% idle CPU/GPU.
+
+#### Font Sharpness & Image Preservation Architecture (Empirical Summary)
+- **Why `FPDFBitmap_BGRx` (`3`) + `CanvasAlphaMode.Ignore`:** PDFium AGG silently ignores `FPDF_LCD_TEXT` on `FPDFBitmap_BGRA` (`4`). Even though we use grayscale AA, `BGRx` with opaque white fill (`0xFFFFFFFF`) guarantees alpha `255` on every pixel and avoids alpha-premultiplication overhead.
+- **Why Grayscale + Masked USM instead of ClearType or `2×` Supersampling:** `pdfium.dll` (`bblanchon.PDFium.Win32`, AGG/FreeType) does not read Windows ClearType (`cttune.exe`) settings and produces noticeable RGB color fringing on small fonts (`6–9 pt`). Pure PDFium grayscale and `2×` supersampling lack stem darkening at `< 100%` zoom. A 3×3 pure Unsharp Mask (`DefaultTextSharpenAmount = 0.45`, code-only `DefaultTextGamma = 1.0` in `PdfiumEngine.cs`) matches/exceeds Edge sharpness without darkening strokes or introducing color fringing.
+- **Why `< 100%` Native Detail & `ScrollContentPresenter` Alignment:** Rendering `< 100%` zooms natively via `NeedsDetailPatch` (`|zoom - 1.0| > 0.01`), disabling `UseLayoutRounding` on `_detailCanvas`, and matching WinUI 3 `ScrollContentPresenter`'s integer-pixel centering (`Math.Round(((sv.ViewportWidth - scaledContentW) / 2.0) * rasterScale)`) in `SnapDetailCanvasToPhysicalPixels` eliminated subpixel blur (`diffPx = 0`, `maxDiff = 0` at `100%`, `90%`, `75%`, `65%`).
+- **Image Contrast Protection:** The legacy global `ApplyContrastLut` was removed because it crushed 46 shadow levels and 19 highlight levels on photos. `ApplyImageMaskedTextEnhancement` collects `FPDF_PAGEOBJ_IMAGE`, nested `FPDF_PAGEOBJ_FORM` images, and `FPDF_ANNOT_STAMP`/image annotations via `FPDF_PageToDevice` (+2 px margin), skipping them completely (`maxDiff = 0` inside images).
 
 ### 4.3 Caches & Lazy Sidebar Loading
 

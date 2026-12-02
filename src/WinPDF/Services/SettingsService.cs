@@ -165,13 +165,6 @@ public sealed class SettingsService : ISettingsService
                     loaded.TextSharpenAmount = Math.Clamp(parsedTsa, 0.0, 2.0);
                 }
 
-                if (TryGetPropertyIgnoreCase(root, "textGamma", out JsonElement tgEl) &&
-                    tgEl.ValueKind == JsonValueKind.Number && tgEl.TryGetDouble(out double parsedTg) &&
-                    double.IsFinite(parsedTg))
-                {
-                    loaded.TextGamma = Math.Clamp(parsedTg, 0.5, 2.5);
-                }
-
                 if (TryGetPropertyIgnoreCase(root, "documentBookmarks", out JsonElement bookmarksEl) &&
                     bookmarksEl.ValueKind == JsonValueKind.Object)
                 {
@@ -405,7 +398,6 @@ public sealed class SettingsService : ISettingsService
                 writer.WriteBoolean("saveDocumentViewSettings", Settings.SaveDocumentViewSettings);
                 writer.WriteBoolean("rememberDocumentWindowBounds", Settings.RememberDocumentWindowBounds);
                 writer.WriteNumber("textSharpenAmount", Math.Round(Math.Clamp(Settings.TextSharpenAmount, 0.0, 2.0), 3));
-                writer.WriteNumber("textGamma", Math.Round(Math.Clamp(Settings.TextGamma, 0.5, 2.5), 3));
                 WriteDocumentBookmarksJson(writer, Settings.DocumentBookmarks);
                 WriteDocumentStatesJson(writer, Settings.DocumentStates);
                 WriteRecentFilesJson(writer, Settings.RecentFiles);
@@ -447,7 +439,6 @@ public sealed class SettingsService : ISettingsService
                     writer.WriteBoolean("saveDocumentViewSettings", Settings.SaveDocumentViewSettings);
                     writer.WriteBoolean("rememberDocumentWindowBounds", Settings.RememberDocumentWindowBounds);
                     writer.WriteNumber("textSharpenAmount", Math.Round(Math.Clamp(Settings.TextSharpenAmount, 0.0, 2.0), 3));
-                    writer.WriteNumber("textGamma", Math.Round(Math.Clamp(Settings.TextGamma, 0.5, 2.5), 3));
                     WriteDocumentBookmarksJson(writer, Settings.DocumentBookmarks);
                     WriteDocumentStatesJson(writer, Settings.DocumentStates);
                     WriteRecentFilesJson(writer, Settings.RecentFiles);
