@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Globalization;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -30,12 +31,14 @@ internal sealed unsafe partial class PdfiumEngine : IDisposable
     private readonly Dictionary<long, PdfiumDocumentHandle> _documents = new();
     private readonly Dictionary<long, Dictionary<string, nint>> _documentFonts = new();
     private readonly PdfiumPageCache _pageCache = new();
+    private readonly ISettingsService? _settingsService;
     private long _nextDocumentId;
     private bool _libraryInitialized;
 
     /// <summary>Initializes PDFium (<c>FPDF_InitLibraryWithConfig</c>). Must run on the PDFium thread.</summary>
-    internal PdfiumEngine()
+    internal PdfiumEngine(ISettingsService? settingsService = null)
     {
+        _settingsService = settingsService;
         FpdfLibraryConfig config = new() { Version = PdfiumConstants.LibraryConfigVersion };
         PdfiumNative.FPDF_InitLibraryWithConfig(&config);
         _libraryInitialized = true;
@@ -2107,7 +2110,7 @@ internal sealed unsafe partial class PdfiumEngine : IDisposable
         cancellationToken.ThrowIfCancellationRequested();
 
         // Zero-LOH: PDFium allocates the pixels natively; they are never copied into a managed array.
-        PdfiumBitmapHandle bitmap = PdfiumNative.FPDFBitmap_CreateEx(request.BitmapWidth, request.BitmapHeight, PdfiumConstants.BitmapBgra, null, 0);
+        PdfiumBitmapHandle bitmap = PdfiumNative.FPDFBitmap_CreateEx(request.BitmapWidth, request.BitmapHeight, PdfiumConstants.BitmapBgrx, null, 0);
         if (bitmap.IsInvalid)
         {
             bitmap.Dispose();
@@ -2116,10 +2119,19 @@ internal sealed unsafe partial class PdfiumEngine : IDisposable
 
         try
         {
+            int rotate = PageCoordinateTransform.NormalizeRotation(request.Rotation) / 90;
+            bool isInteractiveRender = (request.Flags & PdfRenderFlags.LcdText) != 0 && (request.Flags & PdfRenderFlags.Printing) == 0;
+            double sharpenAmount = Math.Clamp(_settingsService?.Settings.TextSharpenAmount ?? DefaultTextSharpenAmount, 0.0, 2.0);
+            double textGamma = Math.Clamp(_settingsService?.Settings.TextGamma ?? DefaultTextGamma, 0.5, 2.5);
+
+            // Always use pure grayscale AA (strip FPDF_LCD_TEXT) to avoid RGB color fringing on small text.
+            int renderFlags = (int)((request.Flags | PdfRenderFlags.LimitedImageCache) & ~PdfRenderFlags.LcdText);
+
+            void* scan0 = PdfiumNative.FPDFBitmap_GetBuffer(bitmap);
+            int stride = PdfiumNative.FPDFBitmap_GetStride(bitmap);
+
             PdfiumNative.FPDFBitmap_FillRect(bitmap, 0, 0, request.BitmapWidth, request.BitmapHeight, PdfiumConstants.OpaqueWhite);
 
-            int rotate = PageCoordinateTransform.NormalizeRotation(request.Rotation) / 90;
-            int renderFlags = (int)(request.Flags | PdfRenderFlags.LimitedImageCache);
             PdfiumNative.FPDF_RenderPageBitmap(
                 bitmap,
                 page,
@@ -2156,11 +2168,10 @@ internal sealed unsafe partial class PdfiumEngine : IDisposable
             // A render in progress cannot be interrupted; honor cancellation by discarding its result.
             cancellationToken.ThrowIfCancellationRequested();
 
-            void* scan0 = PdfiumNative.FPDFBitmap_GetBuffer(bitmap);
-            int stride = PdfiumNative.FPDFBitmap_GetStride(bitmap);
-
-            // Enhance text contrast and trim subpixel antialiasing blur in-place to match DirectWrite / ClearType.
-            ApplyContrastLut((byte*)scan0, request.BitmapHeight, stride, request.BitmapWidth);
+            if (isInteractiveRender && (sharpenAmount > 0.001 || Math.Abs(textGamma - 1.0) > 0.001))
+            {
+                ApplyImageMaskedTextEnhancement(page, request, rotate, (byte*)scan0, request.BitmapWidth, request.BitmapHeight, stride, sharpenAmount, textGamma);
+            }
 
             return new PdfBitmapLease(bitmap, request.BitmapWidth, request.BitmapHeight, stride, scan0, owner);
         }
@@ -2171,79 +2182,419 @@ internal sealed unsafe partial class PdfiumEngine : IDisposable
         }
     }
 
-    private static readonly byte[] s_contrastLut = InitializeContrastLut();
+    /// <summary>
+    /// Default unsharp-mask intensity for non-image text regions (<c>0.0</c> = off, <c>0.45</c> = crisp grayscale default, max <c>2.0</c>).
+    /// </summary>
+    internal const double DefaultTextSharpenAmount = 0.45;
 
-    // private static byte[] InitializeContrastLut()
-    // {
-    //     byte[] lut = new byte[256];
-    //     double thresh = 15.1; // Trim faint antialiasing halo (> 239.9 sRGB to pure white)
-    //     double gamma = 1.25;  // DirectWrite / ClearType gamma contrast enhancement
-    //     for (int i = 0; i < 256; i++)
-    //     {
-    //         double ink = 255.0 - i;
-    //         if (ink <= thresh)
-    //         {
-    //             lut[i] = 255;
-    //         }
-    //         else
-    //         {
-    //             double adj = (ink - thresh) / (255.0 - thresh);
-    //             lut[i] = (byte)Math.Clamp(Math.Round(255.0 - Math.Pow(adj, gamma) * 255.0), 0, 255);
-    //         }
-    //     }
+    /// <summary>
+    /// Default gamma curve for non-image text regions (<c>1.0</c> = neutral, &lt; <c>1.0</c> = lighter text, &gt; <c>1.0</c> = darker text, range <c>0.5</c>–<c>2.5</c>).
+    /// </summary>
+    internal const double DefaultTextGamma = 1.0;
 
-    //     return lut;
-    // }
-
-    private static byte[] InitializeContrastLut()
-{
-    byte[] lut = new byte[256];
-    
-    // 1. White Threshold: removes the white halo (> 239.9 sRGB to pure white)
-    double whiteThresh = 18; // default = 15.1
-    
-    // 2. Black Threshold: any pixel with brightness <= 45 (ink >= 210) becomes PURE BLACK (0)
-    double blackThresh = 210.0; // default = 210
-    
-    // 3. Transition curve between the edge and the core
-    double gamma = 1.10; // 1.25 = default, 1.10 = sharper
-    for (int i = 0; i < 256; i++)
+    private static void ApplyImageMaskedTextEnhancement(
+        PdfiumPageHandle page,
+        PdfRenderRequest request,
+        int rotate,
+        byte* scan0,
+        int width,
+        int height,
+        int stride,
+        double sharpenAmount,
+        double textGamma)
     {
-        double ink = 255.0 - i;
-        if (ink <= whiteThresh)
+        if (width <= 0 || height <= 0)
         {
-            lut[i] = 255; // pure white
+            return;
         }
-        else if (ink >= blackThresh)
-        {
-            lut[i] = 0;   // pure black
-        }
-        else
-        {
-            double adj = (ink - whiteThresh) / (blackThresh - whiteThresh);
-            lut[i] = (byte)Math.Clamp(Math.Round(255.0 - Math.Pow(adj, gamma) * 255.0), 0, 255);
-        }
-    }
-    return lut;
-}
 
-
-    private static void ApplyContrastLut(byte* scan0, int height, int stride, int width)
-    {
-        fixed (byte* lut = s_contrastLut)
+        List<(int Left, int Top, int Right, int Bottom)> rects = CollectProtectedImageRects(page, request, rotate, width, height);
+        for (int i = 0; i < rects.Count; i++)
         {
-            for (int y = 0; y < height; y++)
+            var r = rects[i];
+            if (r.Left <= 0 && r.Top <= 0 && r.Right >= width && r.Bottom >= height)
             {
-                byte* row = scan0 + (y * stride);
-                for (int x = 0; x < width; x++)
+                return;
+            }
+        }
+
+        bool hasUsm = sharpenAmount > 0.001 && width >= 3 && height >= 3;
+        bool hasGamma = Math.Abs(textGamma - 1.0) > 0.001;
+        if (!hasUsm && !hasGamma)
+        {
+            return;
+        }
+
+        byte* gammaLut = stackalloc byte[256];
+        if (hasGamma)
+        {
+            for (int i = 0; i < 256; i++)
+            {
+                gammaLut[i] = (byte)Math.Clamp((int)Math.Round(255.0 * Math.Pow(i / 255.0, textGamma)), 0, 255);
+            }
+        }
+
+        byte[]? rowMask = rects.Count > 0 ? ArrayPool<byte>.Shared.Rent(width) : null;
+        if (!hasUsm)
+        {
+            try
+            {
+                for (int y = 0; y < height; y++)
                 {
-                    int offset = x * 4;
-                    row[offset] = lut[row[offset]];         // B
-                    row[offset + 1] = lut[row[offset + 1]]; // G
-                    row[offset + 2] = lut[row[offset + 2]]; // R
-                    // row[offset + 3] is Alpha (255), preserved
+                    FillProtectedRowMask(rowMask, rects, y, width);
+                    byte* dstRow = scan0 + ((long)y * stride);
+                    for (int x = 0; x < width; x++)
+                    {
+                        if (rowMask is not null && rowMask[x] != 0)
+                        {
+                            continue;
+                        }
+
+                        int off = x * 4;
+                        if (*(uint*)(dstRow + off) == 0xFFFFFFFF)
+                        {
+                            continue;
+                        }
+
+                        dstRow[off]     = gammaLut[dstRow[off]];
+                        dstRow[off + 1] = gammaLut[dstRow[off + 1]];
+                        dstRow[off + 2] = gammaLut[dstRow[off + 2]];
+                    }
                 }
             }
+            finally
+            {
+                if (rowMask is not null)
+                {
+                    ArrayPool<byte>.Shared.Return(rowMask);
+                }
+            }
+
+            return;
+        }
+
+        byte[] prevRow = ArrayPool<byte>.Shared.Rent(stride);
+        byte[] currRow = ArrayPool<byte>.Shared.Rent(stride);
+        float factor = (float)(sharpenAmount / 6.0);
+
+        try
+        {
+            if (hasGamma)
+            {
+                ApplyGammaToRow(scan0, rowMask, rects, 0, width, gammaLut);
+            }
+
+            fixed (byte* pPrevInit = prevRow)
+            fixed (byte* pCurrInit = currRow)
+            {
+                Buffer.MemoryCopy(scan0, pPrevInit, stride, stride);
+                Buffer.MemoryCopy(scan0 + stride, pCurrInit, stride, stride);
+            }
+
+            byte[] rowA = prevRow;
+            byte[] rowB = currRow;
+
+            for (int y = 1; y < height - 1; y++)
+            {
+                FillProtectedRowMask(rowMask, rects, y, width);
+
+                byte* nextRow = scan0 + ((long)(y + 1) * stride);
+                byte* dstRow = scan0 + ((long)y * stride);
+
+                if (hasGamma)
+                {
+                    ApplyGammaToPixelIfUnprotected(dstRow, rowMask, 0, gammaLut);
+                    ApplyGammaToPixelIfUnprotected(dstRow, rowMask, width - 1, gammaLut);
+                }
+
+                fixed (byte* prevPtr = rowA)
+                fixed (byte* currPtr = rowB)
+                {
+                    for (int x = 1; x < width - 1; x++)
+                    {
+                        if (rowMask is not null && rowMask[x] != 0)
+                        {
+                            continue;
+                        }
+
+                        int off = x * 4;
+                        if (*(uint*)(currPtr + off) == 0xFFFFFFFF &&
+                            *(uint*)(currPtr + off - 4) == 0xFFFFFFFF &&
+                            *(uint*)(currPtr + off + 4) == 0xFFFFFFFF &&
+                            *(uint*)(prevPtr + off) == 0xFFFFFFFF &&
+                            *(uint*)(nextRow + off) == 0xFFFFFFFF)
+                        {
+                            continue;
+                        }
+
+                        for (int c = 0; c < 3; c++)
+                        {
+                            int center = currPtr[off + c];
+                            int lap = (center << 2)
+                                - currPtr[off - 4 + c]
+                                - currPtr[off + 4 + c]
+                                - prevPtr[off + c]
+                                - nextRow[off + c];
+                            int value = lap != 0
+                                ? Math.Clamp((int)MathF.Round(center + factor * lap), 0, 255)
+                                : center;
+                            if (hasGamma)
+                            {
+                                dstRow[off + c] = gammaLut[value];
+                            }
+                            else if (value != center)
+                            {
+                                dstRow[off + c] = (byte)value;
+                            }
+                        }
+                    }
+                }
+
+                // Rotate rows for y + 1: old currRow becomes prevRow, nextRow (unmodified) becomes currRow.
+                byte[] tmp = rowA;
+                rowA = rowB;
+                rowB = tmp;
+                if (y < height - 2)
+                {
+                    fixed (byte* pNewCurr = rowB)
+                    {
+                        Buffer.MemoryCopy(nextRow, pNewCurr, stride, stride);
+                    }
+                }
+            }
+
+            if (hasGamma)
+            {
+                ApplyGammaToRow(scan0 + ((long)(height - 1) * stride), rowMask, rects, height - 1, width, gammaLut);
+            }
+        }
+        finally
+        {
+            ArrayPool<byte>.Shared.Return(prevRow);
+            ArrayPool<byte>.Shared.Return(currRow);
+            if (rowMask is not null)
+            {
+                ArrayPool<byte>.Shared.Return(rowMask);
+            }
+        }
+    }
+
+    private static void FillProtectedRowMask(
+        byte[]? rowMask,
+        List<(int Left, int Top, int Right, int Bottom)> rects,
+        int y,
+        int width)
+    {
+        if (rowMask is null)
+        {
+            return;
+        }
+
+        Array.Clear(rowMask, 0, width);
+        for (int i = 0; i < rects.Count; i++)
+        {
+            var r = rects[i];
+            if (y >= r.Top && y < r.Bottom)
+            {
+                int x0 = Math.Max(0, r.Left);
+                int x1 = Math.Min(width, r.Right);
+                if (x1 > x0)
+                {
+                    Array.Fill(rowMask, (byte)1, x0, x1 - x0);
+                }
+            }
+        }
+    }
+
+    private static void ApplyGammaToRow(
+        byte* dstRow,
+        byte[]? rowMask,
+        List<(int Left, int Top, int Right, int Bottom)> rects,
+        int y,
+        int width,
+        byte* gammaLut)
+    {
+        FillProtectedRowMask(rowMask, rects, y, width);
+        for (int x = 0; x < width; x++)
+        {
+            ApplyGammaToPixelIfUnprotected(dstRow, rowMask, x, gammaLut);
+        }
+    }
+
+    private static void ApplyGammaToPixelIfUnprotected(byte* dstRow, byte[]? rowMask, int x, byte* gammaLut)
+    {
+        if (rowMask is not null && rowMask[x] != 0)
+        {
+            return;
+        }
+
+        int off = x * 4;
+        if (*(uint*)(dstRow + off) == 0xFFFFFFFF)
+        {
+            return;
+        }
+
+        dstRow[off]     = gammaLut[dstRow[off]];
+        dstRow[off + 1] = gammaLut[dstRow[off + 1]];
+        dstRow[off + 2] = gammaLut[dstRow[off + 2]];
+    }
+
+    private static List<(int Left, int Top, int Right, int Bottom)> CollectProtectedImageRects(
+        PdfiumPageHandle page,
+        PdfRenderRequest request,
+        int rotate,
+        int bitmapWidth,
+        int bitmapHeight)
+    {
+        List<(int Left, int Top, int Right, int Bottom)> rects = new();
+
+        int objCount = PdfiumNative.FPDFPage_CountObjects(page);
+        FsMatrix identity = new() { A = 1, D = 1 };
+        for (int i = 0; i < objCount; i++)
+        {
+            nint obj = PdfiumNative.FPDFPage_GetObject(page, i);
+            if (obj == nint.Zero)
+            {
+                continue;
+            }
+
+            int type = PdfiumNative.FPDFPageObj_GetType(obj);
+            if (type == 3) // FPDF_PAGEOBJ_IMAGE
+            {
+                if (PdfiumNative.FPDFPageObj_GetBounds(obj, out float l, out float b, out float r, out float t) != 0)
+                {
+                    AddProjectedPdfRect(page, request, rotate, bitmapWidth, bitmapHeight, l, b, r, t, rects);
+                }
+            }
+            else if (type == 5) // FPDF_PAGEOBJ_FORM
+            {
+                CollectImageObjectsFromForm(page, request, rotate, bitmapWidth, bitmapHeight, obj, identity, depth: 0, rects);
+            }
+        }
+
+        int annotCount = PdfiumNative.FPDFPage_GetAnnotCount(page);
+        for (int i = 0; i < annotCount; i++)
+        {
+            using PdfiumAnnotationHandle annot = PdfiumNative.FPDFPage_GetAnnot(page, i);
+            if (annot.IsInvalid)
+            {
+                continue;
+            }
+
+            bool protectAnnot = PdfiumNative.FPDFAnnot_GetSubtype(annot) == 13; // FPDF_ANNOT_STAMP
+            if (!protectAnnot)
+            {
+                int aObjCount = PdfiumNative.FPDFAnnot_GetObjectCount(annot);
+                for (int j = 0; j < aObjCount; j++)
+                {
+                    nint aObj = PdfiumNative.FPDFAnnot_GetObject(annot, j);
+                    if (aObj != nint.Zero && PdfiumNative.FPDFPageObj_GetType(aObj) == 3)
+                    {
+                        protectAnnot = true;
+                        break;
+                    }
+                }
+            }
+
+            if (protectAnnot)
+            {
+                FsRectF rect;
+                if (PdfiumNative.FPDFAnnot_GetRect(annot, &rect) != 0)
+                {
+                    AddProjectedPdfRect(page, request, rotate, bitmapWidth, bitmapHeight, rect.Left, rect.Bottom, rect.Right, rect.Top, rects);
+                }
+            }
+        }
+
+        return rects;
+    }
+
+    private static void CollectImageObjectsFromForm(
+        PdfiumPageHandle page,
+        PdfRenderRequest request,
+        int rotate,
+        int bitmapWidth,
+        int bitmapHeight,
+        nint formObj,
+        FsMatrix parentMatrix,
+        int depth,
+        List<(int Left, int Top, int Right, int Bottom)> rects)
+    {
+        if (depth >= 8)
+        {
+            return;
+        }
+
+        FsMatrix formMatrix = default;
+        if (PdfiumNative.FPDFPageObj_GetMatrix(formObj, &formMatrix) == 0)
+        {
+            formMatrix = new FsMatrix { A = 1, D = 1 };
+        }
+
+        FsMatrix combined = MultiplyMatrix(formMatrix, parentMatrix);
+        int count = PdfiumNative.FPDFFormObj_CountObjects(formObj);
+        for (int i = 0; i < count; i++)
+        {
+            nint child = PdfiumNative.FPDFFormObj_GetObject(formObj, (uint)i);
+            if (child == nint.Zero)
+            {
+                continue;
+            }
+
+            int type = PdfiumNative.FPDFPageObj_GetType(child);
+            if (type == 3)
+            {
+                if (PdfiumNative.FPDFPageObj_GetBounds(child, out float l, out float b, out float r, out float t) != 0)
+                {
+                    (double x0, double y0) = TransformPoint(combined, l, b);
+                    (double x1, double y1) = TransformPoint(combined, r, b);
+                    (double x2, double y2) = TransformPoint(combined, l, t);
+                    (double x3, double y3) = TransformPoint(combined, r, t);
+                    double minX = Math.Min(Math.Min(x0, x1), Math.Min(x2, x3));
+                    double maxX = Math.Max(Math.Max(x0, x1), Math.Max(x2, x3));
+                    double minY = Math.Min(Math.Min(y0, y1), Math.Min(y2, y3));
+                    double maxY = Math.Max(Math.Max(y0, y1), Math.Max(y2, y3));
+                    AddProjectedPdfRect(page, request, rotate, bitmapWidth, bitmapHeight, minX, minY, maxX, maxY, rects);
+                }
+            }
+            else if (type == 5)
+            {
+                CollectImageObjectsFromForm(page, request, rotate, bitmapWidth, bitmapHeight, child, combined, depth + 1, rects);
+            }
+        }
+    }
+
+    private static (double X, double Y) TransformPoint(FsMatrix m, double x, double y)
+        => (m.A * x + m.C * y + m.E, m.B * x + m.D * y + m.F);
+
+    private static void AddProjectedPdfRect(
+        PdfiumPageHandle page,
+        PdfRenderRequest request,
+        int rotate,
+        int bitmapWidth,
+        int bitmapHeight,
+        double left,
+        double bottom,
+        double right,
+        double top,
+        List<(int Left, int Top, int Right, int Bottom)> rects)
+    {
+        if (PdfiumNative.FPDF_PageToDevice(page, request.OffsetX, request.OffsetY, request.PageWidthPx, request.PageHeightPx, rotate, left, bottom, out int dx0, out int dy0) == 0 ||
+            PdfiumNative.FPDF_PageToDevice(page, request.OffsetX, request.OffsetY, request.PageWidthPx, request.PageHeightPx, rotate, right, bottom, out int dx1, out int dy1) == 0 ||
+            PdfiumNative.FPDF_PageToDevice(page, request.OffsetX, request.OffsetY, request.PageWidthPx, request.PageHeightPx, rotate, left, top, out int dx2, out int dy2) == 0 ||
+            PdfiumNative.FPDF_PageToDevice(page, request.OffsetX, request.OffsetY, request.PageWidthPx, request.PageHeightPx, rotate, right, top, out int dx3, out int dy3) == 0)
+        {
+            return;
+        }
+
+        const int margin = 2;
+        int minX = Math.Clamp(Math.Min(Math.Min(dx0, dx1), Math.Min(dx2, dx3)) - margin, 0, bitmapWidth);
+        int maxX = Math.Clamp(Math.Max(Math.Max(dx0, dx1), Math.Max(dx2, dx3)) + margin, 0, bitmapWidth);
+        int minY = Math.Clamp(Math.Min(Math.Min(dy0, dy1), Math.Min(dy2, dy3)) - margin, 0, bitmapHeight);
+        int maxY = Math.Clamp(Math.Max(Math.Max(dy0, dy1), Math.Max(dy2, dy3)) + margin, 0, bitmapHeight);
+        if (maxX > minX && maxY > minY)
+        {
+            rects.Add((minX, minY, maxX, maxY));
         }
     }
 

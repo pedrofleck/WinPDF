@@ -47,6 +47,16 @@ public sealed class PdfiumService : IPdfService, IPdfiumBitmapOwner
     private long _sequence;
     private volatile bool _disposed;
     private volatile Exception? _fatalError;
+    private readonly ISettingsService? _settingsService;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PdfiumService"/> class.
+    /// </summary>
+    /// <param name="settingsService">Optional settings service used to read text rendering preferences.</param>
+    public PdfiumService(ISettingsService? settingsService = null)
+    {
+        _settingsService = settingsService;
+    }
 
     /// <inheritdoc/>
     public Task<PdfDocumentInfo> OpenDocumentAsync(string filePath, string? password = null, CancellationToken cancellationToken = default)
@@ -737,7 +747,7 @@ public sealed class PdfiumService : IPdfService, IPdfiumBitmapOwner
         PdfiumEngine? engine = null;
         try
         {
-            engine = new PdfiumEngine();
+            engine = new PdfiumEngine(_settingsService);
         }
         catch (Exception ex)
         {

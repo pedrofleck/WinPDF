@@ -30,8 +30,10 @@ namespace WinPDF.Controls;
 /// </summary>
 public sealed partial class PdfPageCanvas : Grid
 {
-    private const double DetailZoomThreshold = 1.01;
+    private const double DetailZoomTolerance = 0.01;
     private const double MaxDetailPatchDimensionPx = 4096.0;
+
+    private bool NeedsDetailPatch(double zoom) => Math.Abs(zoom - 1.0) > DetailZoomTolerance || RotationAngle != 0;
     private const double DragStartThresholdDip = 3.0;
     private const double HoverMoveMinDeltaDip = 2.0;
     private const double DragMoveMinDeltaDip = 1.0;
@@ -479,6 +481,7 @@ public sealed partial class PdfPageCanvas : Grid
         _detailCanvas = new CanvasControl
         {
             UseSharedDevice = true,
+            UseLayoutRounding = false,
             ClearColor = Windows.UI.Color.FromArgb(0, 0, 0, 0),
             DpiScale = 1.0f,
             Width = 1.0,
@@ -564,7 +567,7 @@ public sealed partial class PdfPageCanvas : Grid
 
         var sv = FindAncestor<ScrollViewer>(this);
         double activeZoom = sv is not null && sv.ZoomFactor > 0.05 ? sv.ZoomFactor : EffectiveZoom;
-        if (activeZoom > DetailZoomThreshold)
+        if (NeedsDetailPatch(activeZoom))
         {
             UpdateViewport(activeZoom);
         }
@@ -698,7 +701,7 @@ public sealed partial class PdfPageCanvas : Grid
         _tileCache.RemovePage(EffectiveDocumentId, PageInfo.Index);
         EnsureBaseBitmapRenderStarted();
 
-        if (EffectiveZoom > DetailZoomThreshold)
+        if (NeedsDetailPatch(EffectiveZoom))
         {
             UpdateViewport(EffectiveZoom);
         }
@@ -761,7 +764,7 @@ public sealed partial class PdfPageCanvas : Grid
             canvas.ReleaseHighResPatch();
             canvas.UpdateDimensions();
             canvas._baseCanvas.Invalidate();
-            if (canvas.EffectiveZoom > DetailZoomThreshold)
+            if (canvas.NeedsDetailPatch(canvas.EffectiveZoom))
             {
                 canvas.UpdateViewport(canvas.EffectiveZoom);
             }
@@ -952,9 +955,9 @@ public sealed partial class PdfPageCanvas : Grid
         }
 
         double activeZoom = EffectiveZoom;
-        if (activeZoom > DetailZoomThreshold)
+        if (NeedsDetailPatch(activeZoom))
         {
-            double desiredPixelScale = Math.Max(1.0, activeZoom * rasterScale);
+            double desiredPixelScale = Math.Max(0.1, activeZoom * rasterScale);
 
             if (TryGetSlideFromBuffer(EffectiveDocumentId, pageInfo.Index, RotationAngle, desiredPixelScale, out CanvasBitmap? bufferedSlide) && bufferedSlide is not null)
             {
@@ -972,7 +975,7 @@ public sealed partial class PdfPageCanvas : Grid
                 _detailCanvas.Width = bufferedSlide.Bounds.Width;
                 _detailCanvas.Height = bufferedSlide.Bounds.Height;
 
-                float targetDpiScale = (float)Math.Max(1.0, desiredPixelScale / Math.Max(0.1, rasterScale));
+                float targetDpiScale = (float)Math.Clamp(desiredPixelScale / Math.Max(0.1, rasterScale), 0.1, 16.0);
                 if (Math.Abs(_detailCanvas.DpiScale - targetDpiScale) > 0.001f)
                 {
                     _detailCanvas.DpiScale = targetDpiScale;
@@ -1099,9 +1102,13 @@ public sealed partial class PdfPageCanvas : Grid
 
         Rect bmpBounds = detailBmp.Bounds;
         Rect destRect = new(0, 0, bmpBounds.Width, bmpBounds.Height);
+        double currentPixelScale = EffectiveZoom * (XamlRoot?.RasterizationScale ?? 1.0);
+        CanvasImageInterpolation detailInterpolation = Math.Abs(_renderedPixelScale - currentPixelScale) < 0.01
+            ? CanvasImageInterpolation.NearestNeighbor
+            : CanvasImageInterpolation.Linear;
         try
         {
-            DrawBitmapWithNightMode(ds, detailBmp, destRect, bmpBounds, CanvasImageInterpolation.Linear);
+            DrawBitmapWithNightMode(ds, detailBmp, destRect, bmpBounds, detailInterpolation);
         }
         catch (Exception ex) when (ex is ObjectDisposedException or COMException)
         {
@@ -1640,8 +1647,8 @@ public sealed partial class PdfPageCanvas : Grid
             ? new Rect(0, 0, pageW, pageH)
             : GetVisibleRectInPageDips(currentZoom);
 
-        // Case 1 — Page off-screen or unzoomed: release high-res patch immediately.
-        if (currentZoom <= DetailZoomThreshold || visibleDip.IsEmpty || visibleDip.Width <= 0 || visibleDip.Height <= 0)
+        // Case 1 — Page off-screen or unzoomed (and unrotated): release high-res/scaled patch immediately.
+        if (!NeedsDetailPatch(currentZoom) || visibleDip.IsEmpty || visibleDip.Width <= 0 || visibleDip.Height <= 0)
         {
             ReleaseHighResPatch();
             return;
@@ -1650,9 +1657,9 @@ public sealed partial class PdfPageCanvas : Grid
 
         (Rect candidatePatchDip, double targetPixelScale) = ComputePatchAndPixelScale(visibleDip, pageW, pageH, currentZoom, rasterScale);
 
-        // Case 2 — Page visible on screen and zoomed: check if current high-res patch already covers viewport at target resolution.
-        bool sameZoom = Math.Abs(_renderedZoom - currentZoom) < 0.02;
-        bool sameScale = Math.Abs(_renderedPixelScale - targetPixelScale) < 0.02;
+        // Case 2 — Page visible on screen and scaled/rotated: check if current patch already covers viewport at target resolution.
+        bool sameZoom = Math.Abs(_renderedZoom - currentZoom) < 0.002;
+        bool sameScale = Math.Abs(_renderedPixelScale - targetPixelScale) < 0.002;
         bool coversViewport = _detailBitmap is not null
             && !_detailRectDip.IsEmpty
             && _detailCanvas.Visibility == Visibility.Visible
@@ -1666,6 +1673,7 @@ public sealed partial class PdfPageCanvas : Grid
             _detailDebounceCts?.Cancel();
             _detailDebounceCts?.Dispose();
             _detailDebounceCts = null;
+            SnapDetailCanvasToPhysicalPixels(_detailRectDip, _renderedPixelScale, rasterScale);
             return;
         }
 
@@ -1711,6 +1719,62 @@ public sealed partial class PdfPageCanvas : Grid
         }, ct);
     }
 
+    private void SnapDetailCanvasToPhysicalPixels(Rect exactPatchDip, double pixelScale, double rasterScale)
+    {
+        double transX = exactPatchDip.X;
+        double transY = exactPatchDip.Y;
+
+        if (IsLoaded && !IsSwipePreview && pixelScale > 0.05 && rasterScale > 0.05)
+        {
+            try
+            {
+                ScrollViewer? sv = _cachedScrollViewer ??= FindAncestor<ScrollViewer>(this);
+                if (sv is not null && sv.Content is FrameworkElement contentFe && sv.ViewportWidth > 0 && sv.ViewportHeight > 0)
+                {
+                    double renderedZoom = pixelScale / rasterScale;
+                    double zoom = Math.Abs(sv.ZoomFactor - renderedZoom) < 0.01 ? sv.ZoomFactor : renderedZoom;
+                    Point svOriginDip = sv.TransformToVisual(null).TransformPoint(new Point(0, 0));
+                    Point inContentDip = TransformToVisual(contentFe).TransformPoint(new Point(exactPatchDip.X, exactPatchDip.Y));
+
+                    double contentW = contentFe.ActualWidth;
+                    double contentH = contentFe.ActualHeight;
+                    double scaledContentW = contentW * zoom;
+                    double scaledContentH = contentH * zoom;
+
+                    double presenterOffsetPxX = (contentFe.HorizontalAlignment == HorizontalAlignment.Center && scaledContentW < sv.ViewportWidth)
+                        ? Math.Round(((sv.ViewportWidth - scaledContentW) / 2.0) * rasterScale)
+                        : -sv.HorizontalOffset * rasterScale;
+
+                    double presenterOffsetPxY = (contentFe.VerticalAlignment == VerticalAlignment.Center && scaledContentH < sv.ViewportHeight)
+                        ? Math.Round(((sv.ViewportHeight - scaledContentH) / 2.0) * rasterScale)
+                        : -sv.VerticalOffset * rasterScale;
+
+                    double actualWinPxX = svOriginDip.X * rasterScale + presenterOffsetPxX + inContentDip.X * zoom * rasterScale;
+                    double actualWinPxY = svOriginDip.Y * rasterScale + presenterOffsetPxY + inContentDip.Y * zoom * rasterScale;
+
+                    double deltaPxX = Math.Round(actualWinPxX) - actualWinPxX;
+                    double deltaPxY = Math.Round(actualWinPxY) - actualWinPxY;
+                    transX += deltaPxX / pixelScale;
+                    transY += deltaPxY / pixelScale;
+                }
+                else
+                {
+                    Point winDip = TransformToVisual(null).TransformPoint(new Point(exactPatchDip.X, exactPatchDip.Y));
+                    double winPxX = winDip.X * rasterScale;
+                    double winPxY = winDip.Y * rasterScale;
+                    transX += (Math.Round(winPxX) - winPxX) / pixelScale;
+                    transY += (Math.Round(winPxY) - winPxY) / pixelScale;
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        _detailTranslate.X = transX;
+        _detailTranslate.Y = transY;
+    }
+
     private static (Rect PatchDip, double PixelScale) ComputePatchAndPixelScale(
         Rect visibleDip,
         double pageW,
@@ -1718,7 +1782,7 @@ public sealed partial class PdfPageCanvas : Grid
         double currentZoom,
         double rasterScale)
     {
-        double desiredPixelScale = Math.Max(1.0, currentZoom * rasterScale);
+        double desiredPixelScale = Math.Max(0.1, currentZoom * rasterScale);
 
         // Bound the patch in DIPs so that the prefetch margin does not force pixelScale below native resolution on 4K displays.
         double maxAllowedPatchW = Math.Max(visibleDip.Width, MaxDetailPatchDimensionPx / desiredPixelScale);
@@ -1854,7 +1918,7 @@ public sealed partial class PdfPageCanvas : Grid
                         _isBaseRenderInFlight = false;
                     }
 
-                    if (EffectiveZoom > DetailZoomThreshold)
+                    if (NeedsDetailPatch(EffectiveZoom))
                     {
                         UpdateViewport(EffectiveZoom);
                     }
@@ -1951,7 +2015,7 @@ public sealed partial class PdfPageCanvas : Grid
                 _level0Bitmap = newBitmap;
                 _baseCanvas.Invalidate();
 
-                if (EffectiveZoom > DetailZoomThreshold)
+                if (NeedsDetailPatch(EffectiveZoom))
                 {
                     UpdateViewport(EffectiveZoom);
                 }
@@ -2066,7 +2130,7 @@ public sealed partial class PdfPageCanvas : Grid
                 }
 
                 double activeRasterScale = XamlRoot?.RasterizationScale ?? rasterScale;
-                float targetDpiScale = (float)Math.Max(1.0, pixelScale / Math.Max(0.1, activeRasterScale));
+                float targetDpiScale = (float)Math.Clamp(pixelScale / Math.Max(0.1, activeRasterScale), 0.1, 16.0);
                 float targetDpi = (float)(96.0 * activeRasterScale * targetDpiScale);
 
                 CanvasBitmap? newBitmap = CreateCanvasBitmapFromLease(resourceCreator, lease, targetDpi);
@@ -2082,10 +2146,7 @@ public sealed partial class PdfPageCanvas : Grid
                 _renderedPixelScale = pixelScale;
 
                 Rect patchBmpBounds = newBitmap.Bounds;
-                double snapTransX = Math.Round(exactPatchDip.X * activeRasterScale) / activeRasterScale;
-                double snapTransY = Math.Round(exactPatchDip.Y * activeRasterScale) / activeRasterScale;
-                _detailTranslate.X = snapTransX;
-                _detailTranslate.Y = snapTransY;
+                SnapDetailCanvasToPhysicalPixels(exactPatchDip, pixelScale, activeRasterScale);
                 _detailCanvas.Width = patchBmpBounds.Width;
                 _detailCanvas.Height = patchBmpBounds.Height;
 
@@ -2197,7 +2258,7 @@ public sealed partial class PdfPageCanvas : Grid
 
         // If ChangeView was just invoked to zoom in, the visual transform may still reflect the previous zoom factor.
         double actualTransformZoom = pageInSv.Width / pageW;
-        if (targetZoom > DetailZoomThreshold && actualTransformZoom > 0.05 && Math.Abs(actualTransformZoom - targetZoom) > 0.05 && targetZoom > actualTransformZoom)
+        if (targetZoom > 1.0 + DetailZoomTolerance && actualTransformZoom > 0.05 && Math.Abs(actualTransformZoom - targetZoom) > 0.05 && targetZoom > actualTransformZoom)
         {
             double scaleRatio = actualTransformZoom / targetZoom;
             double effVw = vw * scaleRatio;
@@ -2424,7 +2485,7 @@ public sealed partial class PdfPageCanvas : Grid
                             }
                         }
 
-                        float targetDpiScale = (float)Math.Max(1.0, pixelScale / Math.Max(0.1, activeRasterScale));
+                        float targetDpiScale = (float)Math.Clamp(pixelScale / Math.Max(0.1, activeRasterScale), 0.1, 16.0);
                         float targetDpi = (float)(96.0 * activeRasterScale * targetDpiScale);
 
                         CanvasBitmap? prefetchedBitmap = CreateCanvasBitmapFromLease(resourceCreator, lease, targetDpi);
@@ -2692,7 +2753,8 @@ public sealed partial class PdfPageCanvas : Grid
                 lease.Width,
                 lease.Height,
                 DirectXPixelFormat.B8G8R8A8UIntNormalized,
-                dpi);
+                dpi,
+                CanvasAlphaMode.Ignore);
         }
         catch (Exception ex) when (ex is ObjectDisposedException or COMException)
         {

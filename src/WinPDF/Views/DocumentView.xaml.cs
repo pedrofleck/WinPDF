@@ -1634,7 +1634,7 @@ public sealed partial class DocumentView : Page
         {
             DispatcherQueue.TryEnqueue(() => ExecuteFitVertical(GetAvailableDocumentWidthDip(e.NewSize.Width), e.NewSize.Height, force: true));
         }
-        else if (ViewModel?.CurrentDocument is { ZoomFactor: > 1.01 })
+        else if (ViewModel?.CurrentDocument is { } currentDoc && (Math.Abs(currentDoc.ZoomFactor - 1.0) > 0.01 || currentDoc.Rotation != 0))
         {
             ScheduleViewportUpdate();
         }

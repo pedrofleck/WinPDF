@@ -169,20 +169,20 @@ priority channels. Every public `IPdfService` method enqueues a job and returns 
 - When stationary on screen, `Invalidate()` is **never** called. This allows the CPU to enter Deep
   C-States (C8/C10) and the display panel to activate Panel Self-Refresh (PSR).
 
-### 4.2 Hybrid Level 0 Base, Single Viewport Patch, and GPU Text/Search Highlights
+### 4.2 Hybrid Level 0 Base, Native-Resolution Detail Patch, and GPU Text/Search Highlights
 
-1. **Level 0 Base Bitmap (`ZoomFactor <= 1.01` or background preview):**
-   - Render the complete page in **a single rasterization call** at base resolution (1.0x).
+1. **Level 0 Base Bitmap (`ZoomFactor` ~ `1.0`, unrotated, or fast scroll preview):**
+   - Render the complete page in **a single rasterization call** at base resolution (1.0x) using `FPDFBitmap_BGRx` (`3`) grayscale AA (omitting `FPDF_LCD_TEXT` to avoid RGB color fringing) + image-masked post-render text enhancement (`ApplyImageMaskedTextEnhancement` in `PdfiumEngine.cs`: pure 3×3 unsharp mask `DefaultTextSharpenAmount = 0.45` + optional `DefaultTextGamma = 1.0`, both configurable via hidden `textSharpenAmount` / `textGamma` keys in `settings.json`, preserving `FPDF_PAGEOBJ_IMAGE` / Form XObject / Stamp regions untouched), uploaded with `CanvasAlphaMode.Ignore`.
    - Displayed via `_baseCanvas` (`CanvasControl`) with `DpiScale = 1.0f` fixed forever.
    - Cached in `TileCache` (`TileKind.FullPage, ZoomStep: 0`). Guarantees no page is ever blank during fast scroll.
-2. **High Zoom / Magnification (`ZoomFactor > 1.01`):**
-   - Displayed via `_detailCanvas` (`CanvasControl`), positioned over the visible viewport via `_detailTranslate`.
+2. **Scaled / Rotated Detail Patch (`|ZoomFactor - 1.0| > 0.01` or `RotationAngle != 0`):**
+   - Displayed via `_detailCanvas` (`CanvasControl` with `UseLayoutRounding = false`), aligned to window physical pixels via `SnapDetailCanvasToPhysicalPixels` (`_detailTranslate`) for both `< 100%` and `> 100%` zoom so DirectComposition never bilinearly resamples stationary text.
    - On gesture completion (85 ms debounce):
      - Compute visible page intersection `GetVisibleRectInPageDips()`.
-     - Expand with 20% prefetch margin.
+     - Expand with prefetch margin (when zoomed in).
      - Render in **a single high-priority PDFium call** (`RenderAsync`), capped at 4096 px.
-     - Upload `CanvasBitmap` and position `_detailCanvas`.
-   - Off-screen pages immediately collapse `_detailCanvas` and release high-res VRAM via `ReleaseHighResPatch()`.
+     - Upload `CanvasBitmap` (`CanvasAlphaMode.Ignore`) and position `_detailCanvas` (using `NearestNeighbor` when 1:1 with physical pixels).
+   - Off-screen pages immediately collapse `_detailCanvas` and release VRAM via `ReleaseHighResPatch()`.
 3. **GPU Vector Highlights (`DrawTextOverlays` in `PdfPageCanvas`):**
    - Search match highlights (translucent yellow for page matches, translucent orange + border for active match)
      and interactive text selection (translucent blue with rounded corners) are rendered as Win2D vector primitives

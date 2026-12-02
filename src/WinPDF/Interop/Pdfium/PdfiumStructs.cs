@@ -10,6 +10,9 @@ internal static class PdfiumConstants
     /// <summary>Name of the native library resolved next to the executable.</summary>
     internal const string LibraryName = "pdfium";
 
+    /// <summary><c>FPDFBitmap_BGRx</c>: 4 bytes per pixel, byte order B, G, R, unused (0xFF); required for PDFium AGG to enable <c>FPDF_LCD_TEXT</c>.</summary>
+    internal const int BitmapBgrx = 3;
+
     /// <summary><c>FPDFBitmap_BGRA</c>: 4 bytes per pixel, byte order B, G, R, A (straight alpha).</summary>
     internal const int BitmapBgra = 4;
 

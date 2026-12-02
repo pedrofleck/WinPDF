@@ -144,6 +144,7 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
   - Área do ícone e título `"WinPDF"` na barra de título integrada (`MainWindow.xaml.cs`) integrada à região nativa de arraste e duplo clique para maximizar/restaurar (`SetTitleBar(AppTitleBar)` + `InputNonClientPointerSource` passthrough apenas nos botões).
   - Caixa de destaque dos resultados de busca (`PdfPageCanvas.DrawTextOverlays`) ampliada proporcionalmente em torno do texto encontrado.
   - Suporte a reabertura manual da barra lateral em tela dividida (`SidebarManualMinWindowDip = 718.0`, `MinSidebarWidth = 218.0` em `MainWindow.xaml.cs`): a barra lateral continua fechando automaticamente abaixo de `950 DIPs`, mas permanece disponível para abertura manual até `718 DIPs` (mantendo no mínimo `500 DIPs` para a área do documento) e encolhe automaticamente os botões da barra inferior (`ShellViewModel.IsDocumentAreaNarrow`) quando a área útil do documento fica abaixo de `720 DIPs`.
+  - **Nitidez de fontes e preservação de contraste em imagens (`PdfiumEngine.cs`, `PdfPageCanvas.cs`):** renderização nativa em `< 100%` de zoom com alinhamento exato de pixel do `ScrollContentPresenter` (`SnapDetailCanvasToPhysicalPixels`), remoção da antiga `ApplyContrastLut` global e aplicação de nitidez em escala de cinza (`FPDFBitmap_BGRx` sem `FPDF_LCD_TEXT`) via *Unsharp Mask* 3×3 (`textSharpenAmount = 0.45`) + curva gama opcional (`textGamma = 1.0`, configuráveis no código e em `settings.json`) mascaradas para preservar fotos, carimbos e imagens inseridas com `0` alterações.
 
 ---
 
