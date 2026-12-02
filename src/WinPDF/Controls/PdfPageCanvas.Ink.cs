@@ -28,6 +28,7 @@ public sealed partial class PdfPageCanvas
     private float _wetInkBaseWidthPt = 2.0f;
     private PdfAnnotationColor _wetInkColor = PdfAnnotationColor.Blue;
     private readonly List<PendingWetInkStroke> _pendingWetInkStrokes = new(4);
+    private readonly List<(int Token, long TargetGeneration)> _pendingInkTokensAwaitingRefresh = new(4);
     private int _nextPendingInkToken;
 
     private bool _hasPenHoverCursor;
@@ -193,7 +194,20 @@ public sealed partial class PdfPageCanvas
     /// <param name="pendingToken">Token returned by <see cref="CompleteExternalInkStrokeToPending"/>.</param>
     public void ReleasePendingInkStroke(int pendingToken)
     {
-        if (pendingToken <= 0 || _pendingWetInkStrokes.Count == 0)
+        if (pendingToken <= 0)
+        {
+            return;
+        }
+
+        for (int i = _pendingInkTokensAwaitingRefresh.Count - 1; i >= 0; i--)
+        {
+            if (_pendingInkTokensAwaitingRefresh[i].Token == pendingToken)
+            {
+                _pendingInkTokensAwaitingRefresh.RemoveAt(i);
+            }
+        }
+
+        if (_pendingWetInkStrokes.Count == 0)
         {
             return;
         }
@@ -205,6 +219,52 @@ public sealed partial class PdfPageCanvas
                 _pendingWetInkStrokes.RemoveAt(i);
                 InvalidateOverlays();
                 return;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Releases a pending committed wet-ink preview once the in-flight page bitmap refresh
+    /// for the current content generation has been uploaded and invalidated onto the screen.
+    /// </summary>
+    /// <param name="pendingToken">Token returned by <see cref="CompleteExternalInkStrokeToPending"/>.</param>
+    public void ReleasePendingInkStrokeAfterRefresh(int pendingToken)
+    {
+        if (pendingToken <= 0)
+        {
+            return;
+        }
+
+        if (_completedContentRefreshGeneration >= _contentRefreshGeneration)
+        {
+            ReleasePendingInkStroke(pendingToken);
+            return;
+        }
+
+        _pendingInkTokensAwaitingRefresh.Add((pendingToken, _contentRefreshGeneration));
+    }
+
+    private void FlushPendingInkStrokesForRefresh(long completedGeneration)
+    {
+        if (_pendingInkTokensAwaitingRefresh.Count == 0)
+        {
+            return;
+        }
+
+        for (int i = _pendingInkTokensAwaitingRefresh.Count - 1; i >= 0; i--)
+        {
+            (int token, long targetGeneration) = _pendingInkTokensAwaitingRefresh[i];
+            if (targetGeneration <= completedGeneration)
+            {
+                _pendingInkTokensAwaitingRefresh.RemoveAt(i);
+                for (int j = _pendingWetInkStrokes.Count - 1; j >= 0; j--)
+                {
+                    if (_pendingWetInkStrokes[j].Token == token)
+                    {
+                        _pendingWetInkStrokes.RemoveAt(j);
+                        break;
+                    }
+                }
             }
         }
     }

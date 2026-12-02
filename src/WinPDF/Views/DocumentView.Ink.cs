@@ -1017,8 +1017,13 @@ public sealed partial class DocumentView
         try
         {
             _ = await doc.AddInkAsync(pageIndex, strokes, color, widthPt);
-            // Keep the Win2D wet-ink preview visible briefly while PDFium uploads the refreshed page bitmap.
-            await Task.Delay(95);
+            for (int i = 0; i < pendingTokens.Count; i++)
+            {
+                canvas.ReleasePendingInkStrokeAfterRefresh(pendingTokens[i]);
+            }
+
+            // Safety fallback in case the page scrolled off-screen or unloaded before the refresh finished.
+            await Task.Delay(1500);
         }
         catch
         {

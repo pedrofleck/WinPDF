@@ -177,7 +177,7 @@ priority channels. Every public `IPdfService` method enqueues a job and returns 
    - Cached in `TileCache` (`TileKind.FullPage, ZoomStep: 0`). Guarantees no page is ever blank during fast scroll.
 2. **Scaled / Rotated Detail Patch (`|ZoomFactor - 1.0| > 0.01` or `RotationAngle != 0`):**
    - Displayed via `_detailCanvas` (`CanvasControl` with `UseLayoutRounding = false`), aligned to window physical pixels via `SnapDetailCanvasToPhysicalPixels` (`_detailTranslate`) for both `< 100%` and `> 100%` zoom so DirectComposition never bilinearly resamples stationary text.
-   - On gesture completion (85 ms debounce):
+   - On gesture completion (85 ms debounce) or a motionless pause while holding the scrollbar thumb (`400 ms` `IntermediateScrollSettleInterval` without releasing pointer capture):
      - Compute visible page intersection `GetVisibleRectInPageDips()`.
      - Expand with prefetch margin (when zoomed in).
      - Render in **a single high-priority PDFium call** (`RenderAsync`), capped at 4096 px.

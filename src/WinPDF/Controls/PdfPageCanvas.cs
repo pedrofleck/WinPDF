@@ -203,6 +203,10 @@ public sealed partial class PdfPageCanvas : Grid
     private bool _isBaseRenderInFlight;
     private long _inFlightBaseDocId;
     private int _inFlightBasePageIndex = -1;
+    private bool _isDetailPatchStale;
+    private bool _isDetailRenderInFlight;
+    private long _contentRefreshGeneration;
+    private long _completedContentRefreshGeneration;
 
     // Interactive text selection & link hit-testing state (zero idle overhead)
     private InputSystemCursorShape _currentCursorShape = InputSystemCursorShape.Arrow;
@@ -586,6 +590,8 @@ public sealed partial class PdfPageCanvas : Grid
         }
         CancelInFlightRenders();
         ReleaseHighResPatch();
+        _pendingInkTokensAwaitingRefresh.Clear();
+        _pendingWetInkStrokes.Clear();
         UnsubscribeFromDocument();
         ReleaseBitmaps();
     }
@@ -692,21 +698,44 @@ public sealed partial class PdfPageCanvas : Grid
             return;
         }
 
+        _contentRefreshGeneration++;
+        _isDetailPatchStale = true;
+
         _baseCts?.Cancel();
         _baseCts?.Dispose();
         _baseCts = null;
         _isBaseRenderInFlight = false;
 
-        ReleaseHighResPatch();
+        _detailDebounceCts?.Cancel();
+        _detailDebounceCts?.Dispose();
+        _detailDebounceCts = null;
+
+        _detailCts?.Cancel();
+        _detailCts?.Dispose();
+        _detailCts = null;
+        _isDetailPatchStale = false;
+        _isDetailRenderInFlight = false;
+        _isDetailRenderInFlight = false;
+
         _tileCache.RemovePage(EffectiveDocumentId, PageInfo.Index);
-        EnsureBaseBitmapRenderStarted();
 
         if (NeedsDetailPatch(EffectiveZoom))
         {
-            UpdateViewport(EffectiveZoom);
+            // Keep the existing high-res detail bitmap visible until the refreshed detail patch swaps in atomically,
+            // and queue the visible detail patch ahead of Level 0 so annotation commits never flicker low-res.
+            UpdateViewportCore(EffectiveZoom, forceRefresh: true);
+            EnsureBaseBitmapRenderStarted();
+        }
+        else
+        {
+            ReleaseHighResPatch();
+            EnsureBaseBitmapRenderStarted();
         }
 
-        _baseCanvas.Invalidate();
+        if (_detailCanvas.Visibility != Visibility.Visible)
+        {
+            _baseCanvas.Invalidate();
+        }
     }
 
     /// <summary>
@@ -1581,6 +1610,8 @@ public sealed partial class PdfPageCanvas : Grid
         _detailCts?.Cancel();
         _detailCts?.Dispose();
         _detailCts = null;
+        _isDetailPatchStale = false;
+        _isDetailRenderInFlight = false;
 
         if (_detailBitmap is not null || _detailCanvas.Visibility == Visibility.Visible)
         {
@@ -1616,7 +1647,9 @@ public sealed partial class PdfPageCanvas : Grid
     /// Level 0 bitmap is always retained while loaded.
     /// </summary>
     /// <param name="currentZoom">The current zoom factor.</param>
-    public void UpdateViewport(double currentZoom)
+    public void UpdateViewport(double currentZoom) => UpdateViewportCore(currentZoom, forceRefresh: false);
+
+    private void UpdateViewportCore(double currentZoom, bool forceRefresh)
     {
         if (PageInfo is null || EffectiveDocumentId <= 0 || _isUnloaded)
         {
@@ -1650,6 +1683,7 @@ public sealed partial class PdfPageCanvas : Grid
         // Case 1 — Page off-screen or unzoomed (and unrotated): release high-res/scaled patch immediately.
         if (!NeedsDetailPatch(currentZoom) || visibleDip.IsEmpty || visibleDip.Width <= 0 || visibleDip.Height <= 0)
         {
+            _isDetailPatchStale = false;
             ReleaseHighResPatch();
             return;
         }
@@ -1668,7 +1702,7 @@ public sealed partial class PdfPageCanvas : Grid
             && (_detailRectDip.X + _detailRectDip.Width) >= (visibleDip.X + visibleDip.Width - 0.5)
             && (_detailRectDip.Y + _detailRectDip.Height) >= (visibleDip.Y + visibleDip.Height - 0.5);
 
-        if (sameZoom && sameScale && coversViewport)
+        if (!forceRefresh && !_isDetailPatchStale && sameZoom && sameScale && coversViewport)
         {
             _detailDebounceCts?.Cancel();
             _detailDebounceCts?.Dispose();
@@ -1677,8 +1711,17 @@ public sealed partial class PdfPageCanvas : Grid
             return;
         }
 
-        bool shouldDebounce = _detailBitmap is not null && _detailCanvas.Visibility == Visibility.Visible;
-        ScheduleDetailPatch(candidatePatchDip, targetPixelScale, currentZoom, rasterScale, shouldDebounce);
+        bool shouldDebounce = !forceRefresh && !_isDetailPatchStale && _detailBitmap is not null && _detailCanvas.Visibility == Visibility.Visible;
+        if (!shouldDebounce)
+        {
+            _detailDebounceCts?.Cancel();
+            _detailDebounceCts?.Dispose();
+            _detailDebounceCts = null;
+            _ = RenderDetailPatchAsync(candidatePatchDip, targetPixelScale, currentZoom, rasterScale);
+            return;
+        }
+
+        ScheduleDetailPatch(candidatePatchDip, targetPixelScale, currentZoom, rasterScale, debounce: true);
     }
 
     private void ScheduleDetailPatch(Rect candidatePatchDip, double targetPixelScale, double currentZoom, double rasterScale, bool debounce = true)
@@ -1877,6 +1920,7 @@ public sealed partial class PdfPageCanvas : Grid
 
         int targetPageIndex = pageInfo.Index;
         long targetDocId = EffectiveDocumentId;
+        long renderGeneration = _contentRefreshGeneration;
 
         double rasterizationScale = XamlRoot?.RasterizationScale ?? 1.0;
         int scalePercent = (int)Math.Round(rasterizationScale * 100);
@@ -2013,9 +2057,15 @@ public sealed partial class PdfPageCanvas : Grid
                 _level0Entry?.Release();
                 _level0Entry = cacheEntry;
                 _level0Bitmap = newBitmap;
+                if (!NeedsDetailPatch(EffectiveZoom))
+                {
+                    _completedContentRefreshGeneration = Math.Max(_completedContentRefreshGeneration, renderGeneration);
+                    FlushPendingInkStrokesForRefresh(_completedContentRefreshGeneration);
+                }
+
                 _baseCanvas.Invalidate();
 
-                if (NeedsDetailPatch(EffectiveZoom))
+                if (NeedsDetailPatch(EffectiveZoom) && !_isDetailRenderInFlight)
                 {
                     UpdateViewport(EffectiveZoom);
                 }
@@ -2042,11 +2092,14 @@ public sealed partial class PdfPageCanvas : Grid
 
         _detailCts?.Cancel();
         _detailCts?.Dispose();
-        _detailCts = new CancellationTokenSource();
-        CancellationToken ct = _detailCts.Token;
+        var cts = new CancellationTokenSource();
+        _detailCts = cts;
+        _isDetailRenderInFlight = true;
+        CancellationToken ct = cts.Token;
 
         int targetPageIndex = pageInfo.Index;
         long targetDocId = EffectiveDocumentId;
+        long renderGeneration = _contentRefreshGeneration;
         int targetRotation = RotationAngle;
 
         bool swap = (targetRotation % 180 != 0);
@@ -2090,16 +2143,37 @@ public sealed partial class PdfPageCanvas : Grid
         }
         catch (OperationCanceledException)
         {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                if (ReferenceEquals(_detailCts, cts))
+                {
+                    _isDetailRenderInFlight = false;
+                }
+            });
             return;
         }
         catch (Exception ex)
         {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                if (ReferenceEquals(_detailCts, cts))
+                {
+                    _isDetailRenderInFlight = false;
+                }
+            });
             Debug.WriteLine($"Detail patch render failed: {ex.Message}");
             return;
         }
 
         if (ct.IsCancellationRequested || _isUnloaded)
         {
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                if (ReferenceEquals(_detailCts, cts))
+                {
+                    _isDetailRenderInFlight = false;
+                }
+            });
             lease.Dispose();
             return;
         }
@@ -2108,6 +2182,11 @@ public sealed partial class PdfPageCanvas : Grid
         {
             try
             {
+                if (ReferenceEquals(_detailCts, cts))
+                {
+                    _isDetailRenderInFlight = false;
+                }
+
                 if (ct.IsCancellationRequested || _isUnloaded || !IsLoaded ||
                     PageInfo?.Index != targetPageIndex || EffectiveDocumentId != targetDocId || RotationAngle != targetRotation)
                 {
@@ -2154,6 +2233,14 @@ public sealed partial class PdfPageCanvas : Grid
                 {
                     _detailCanvas.DpiScale = targetDpiScale;
                 }
+
+                if (renderGeneration >= _contentRefreshGeneration)
+                {
+                    _isDetailPatchStale = false;
+                }
+
+                _completedContentRefreshGeneration = Math.Max(_completedContentRefreshGeneration, renderGeneration);
+                FlushPendingInkStrokesForRefresh(_completedContentRefreshGeneration);
 
                 _detailCanvas.Opacity = 1.0;
                 _detailCanvas.Visibility = Visibility.Visible;
@@ -2328,6 +2415,8 @@ public sealed partial class PdfPageCanvas : Grid
         _detailCts?.Cancel();
         _detailCts?.Dispose();
         _detailCts = null;
+        _isDetailPatchStale = false;
+        _isDetailRenderInFlight = false;
     }
 
     private void PrefetchAdjacentPages(

@@ -1430,7 +1430,7 @@ public sealed partial class ShellViewModel : ObservableObject
                 options,
                 cancellationToken);
 
-            CurrentDocument.HasUnsavedChanges = false;
+            CurrentDocument.MarkAsSaved();
             _autoSaveTimer?.Stop();
             CurrentDocument.RefreshFileInfo();
             UpdateTitle();
@@ -1514,7 +1514,7 @@ public sealed partial class ShellViewModel : ObservableObject
 
             if (ReferenceEquals(CurrentDocument, doc))
             {
-                doc.HasUnsavedChanges = false;
+                doc.MarkAsSaved();
                 doc.RefreshFileInfo();
                 UpdateTitle();
                 UpdateFormattedStrings();
@@ -1572,7 +1572,7 @@ public sealed partial class ShellViewModel : ObservableObject
 
             CurrentDocument.FilePath = targetPath;
             CurrentDocument.FileName = System.IO.Path.GetFileName(targetPath);
-            CurrentDocument.HasUnsavedChanges = false;
+            CurrentDocument.MarkAsSaved();
             _autoSaveTimer?.Stop();
             CurrentDocument.RefreshFileInfo();
             UpdateTitle();

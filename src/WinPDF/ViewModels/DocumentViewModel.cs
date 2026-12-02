@@ -1068,6 +1068,16 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
 
     private readonly List<AnnotationUndoEntry> _annotationUndoStack = new();
     private const int MaxAnnotationUndoDepth = 40;
+    private int _savedUndoDepth;
+
+    /// <summary>
+    /// Marks the current document state as cleanly saved to disk so undoing back to this exact point clears <see cref="HasUnsavedChanges"/>.
+    /// </summary>
+    public void MarkAsSaved()
+    {
+        _savedUndoDepth = _annotationUndoStack.Count;
+        HasUnsavedChanges = false;
+    }
 
     /// <summary>
     /// Gets or sets the preferred RGBA color used when creating new highlights, comments, or text boxes.
@@ -1762,6 +1772,10 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
             {
                 PushUndoEntry(new UndoReplacedInkEntry(pageIndex, annotIndex, beforeStrokes, gestureSessionId));
             }
+            else if (_savedUndoDepth == _annotationUndoStack.Count)
+            {
+                _savedUndoDepth = -1;
+            }
         }
 
         HasUnsavedChanges = true;
@@ -2009,6 +2023,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
         _annotationUndoStack.RemoveAt(_annotationUndoStack.Count - 1);
         CanUndoAnnotation = _annotationUndoStack.Count > 0;
 
+        bool undone = false;
         switch (entry)
         {
             case UndoCreatedAnnotationsEntry created:
@@ -2021,7 +2036,8 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
                     }
                 }
 
-                return true;
+                undone = true;
+                break;
 
             case UndoUpdatedAnnotationEntry updated:
                 if (updated.Location.IsValid)
@@ -2035,7 +2051,8 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
                         recordUndo: false);
                 }
 
-                return true;
+                undone = true;
+                break;
 
             case UndoMovedAnnotationEntry moved:
                 if (moved.Location.IsValid)
@@ -2048,7 +2065,8 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
                         recordUndo: false);
                 }
 
-                return true;
+                undone = true;
+                break;
 
             case UndoResizedAnnotationEntry resized:
                 if (resized.Location.IsValid)
@@ -2060,7 +2078,8 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
                         recordUndo: false);
                 }
 
-                return true;
+                undone = true;
+                break;
 
             case UndoReplacedInkEntry replacedInk:
                 if (replacedInk.Location.IsValid)
@@ -2072,16 +2091,13 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
                         recordUndo: false);
                 }
 
-                return true;
+                undone = true;
+                break;
 
             case UndoRotationEntry rotationEntry:
                 Rotation = rotationEntry.PreviousRotation;
-                if (!rotationEntry.PreviousHasUnsavedChanges && _annotationUndoStack.Count == 0)
-                {
-                    HasUnsavedChanges = false;
-                }
-
-                return true;
+                undone = true;
+                break;
 
             case UndoDeletedAnnotationEntry deleted:
                 PdfAnnotationInfo snapshot = deleted.Snapshot;
@@ -2147,19 +2163,36 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
                     RemapRestoredAnnotationIndex(snapshot.PageIndex, snapshot.AnnotIndex, restored.AnnotIndex);
                 }
 
-                return restored is not null;
+                undone = restored is not null;
+                break;
 
             default:
                 return false;
         }
+
+        if (undone && !_isDisposed)
+        {
+            HasUnsavedChanges = _savedUndoDepth < 0 || _annotationUndoStack.Count != _savedUndoDepth;
+        }
+
+        return undone;
     }
 
     private void PushUndoEntry(AnnotationUndoEntry entry)
     {
+        if (_savedUndoDepth > _annotationUndoStack.Count)
+        {
+            _savedUndoDepth = -1;
+        }
+
         _annotationUndoStack.Add(entry);
         if (_annotationUndoStack.Count > MaxAnnotationUndoDepth)
         {
             _annotationUndoStack.RemoveAt(0);
+            if (_savedUndoDepth >= 0)
+            {
+                _savedUndoDepth--;
+            }
         }
 
         CanUndoAnnotation = _annotationUndoStack.Count > 0;

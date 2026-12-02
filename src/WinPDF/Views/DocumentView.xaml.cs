@@ -33,10 +33,13 @@ public sealed partial class DocumentView : Page
 {
 
 
+    private static readonly TimeSpan ViewportDebounceInterval = TimeSpan.FromMilliseconds(85);
+    private static readonly TimeSpan IntermediateScrollSettleInterval = TimeSpan.FromMilliseconds(400);
+
     private readonly HashSet<PdfPageCanvas> _activeCanvases = new();
     private readonly DispatcherTimer _presentationHideTimer = new() { Interval = TimeSpan.FromSeconds(3) };
     private readonly DispatcherTimer _topNotificationTimer = new() { Interval = TimeSpan.FromSeconds(5) };
-    private readonly DispatcherTimer _viewportDebounceTimer = new() { Interval = TimeSpan.FromMilliseconds(85) };
+    private readonly DispatcherTimer _viewportDebounceTimer = new() { Interval = ViewportDebounceInterval };
     private readonly DispatcherTimer _searchDebounceTimer = new() { Interval = TimeSpan.FromMilliseconds(160) };
     private readonly IPdfService _pdfService;
     private readonly IWindowContext _windowContext;
@@ -1600,6 +1603,18 @@ public sealed partial class DocumentView : Page
 
             ScheduleViewportUpdate();
         }
+        else if (!_isApplyingZoom &&
+                 !_isApplyingFitZoom &&
+                 !_isSmoothZoomRenderingSubscribed &&
+                 !_isManipulatingSlideSwipe &&
+                 !_isDraggingTouchScrollScrubber &&
+                 !_isDraggingAnnotationMoveHandle &&
+                 !_isDraggingAnnotationResizeHandle)
+        {
+            // While holding the scrollbar thumb (or during continuous intermediate scrolling),
+            // settle and render high-res detail patches if the user pauses motionless for 400 ms.
+            ScheduleViewportUpdate(IntermediateScrollSettleInterval);
+        }
     }
 
     private void OnScrollViewerSizeChanged(object sender, SizeChangedEventArgs e)
@@ -1640,9 +1655,10 @@ public sealed partial class DocumentView : Page
         }
     }
 
-    private void ScheduleViewportUpdate()
+    private void ScheduleViewportUpdate(TimeSpan? delay = null)
     {
         _viewportDebounceTimer.Stop();
+        _viewportDebounceTimer.Interval = delay ?? ViewportDebounceInterval;
         _viewportDebounceTimer.Start();
     }
 
@@ -1671,6 +1687,11 @@ public sealed partial class DocumentView : Page
             {
                 _isUpdatingZoomFromScrollViewer = false;
             }
+        }
+
+        if (!_isApplyingFitZoom && !_isApplyingZoom)
+        {
+            UpdatePageProgressFromScroll();
         }
 
         UpdateViewportPages(activeZoom);
