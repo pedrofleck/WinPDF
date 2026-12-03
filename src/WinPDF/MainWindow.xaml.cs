@@ -2709,14 +2709,47 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Executes a coordinated Fade-Out -> State &amp; Presenter Change Behind Opaque Curtain -> Fade-In transition.
+    /// Executes a coordinated Fade-Out -> State &amp; Presenter Change Behind Opaque Curtain -> Spatial Fluent 2 Fade-In transition.
     /// Ensures that no UI layout changes, sidebar movements, or presenter swaps happen until the curtain is 100% opaque.
     /// </summary>
     /// <param name="stateChangeAction">Action to perform while the screen is 100% covered by the opaque curtain.</param>
-    /// <param name="isDarkBackground">Whether to use pure black (presentation) or solid theme background.</param>
+    /// <param name="isDarkCurtain">Whether to use pure black for the transition curtain (presentation enter/exit) or solid theme background.</param>
+    /// <param name="targetIsPresentation">Whether the destination state is dark Presentation mode.</param>
+    /// <param name="isEnteringFullScreen">True when entering FullScreen/Presentation; false when restoring normal window.</param>
     /// <param name="onCompleted">Optional callback invoked after the fade-in completes.</param>
-    private void RunFadeTransition(Action stateChangeAction, bool isDarkBackground, Action? onCompleted = null)
+    private void RunFadeTransition(
+        Action stateChangeAction,
+        bool isDarkCurtain,
+        bool targetIsPresentation,
+        bool isEnteringFullScreen,
+        Action? onCompleted = null)
     {
+        void ResetTransitionVisualState()
+        {
+            if (AppTitleBar is not null)
+            {
+                AppTitleBar.Opacity = 1.0;
+            }
+            if (MainSplitView is not null)
+            {
+                MainSplitView.Opacity = 1.0;
+            }
+            if (SettingsContentFrame is not null)
+            {
+                SettingsContentFrame.Opacity = 1.0;
+            }
+            if (MainSplitViewTransform is not null)
+            {
+                MainSplitViewTransform.ScaleX = 1.0;
+                MainSplitViewTransform.ScaleY = 1.0;
+            }
+            if (TransitionFadeOverlay is not null)
+            {
+                TransitionFadeOverlay.Opacity = 0.0;
+                TransitionFadeOverlay.Visibility = Visibility.Collapsed;
+            }
+        }
+
         if (_activeFadeStoryboard != null)
         {
             try
@@ -2727,6 +2760,7 @@ public sealed partial class MainWindow : Window
             {
             }
             _activeFadeStoryboard = null;
+            ResetTransitionVisualState();
             var prevCallback = _activeFadeOnCompleted;
             _activeFadeOnCompleted = null;
             prevCallback?.Invoke();
@@ -2739,93 +2773,184 @@ public sealed partial class MainWindow : Window
             return;
         }
 
+        // For regular FullScreen (F11), fade the XAML content over DWM's native MicaBackdrop instead of
+        // an opaque TransitionFadeOverlay so HWND expansion never reveals an old-size opaque rectangle.
+        bool useOpaqueCurtain = isDarkCurtain;
         Brush solidThemeBrush = GetSolidThemeBackgroundBrush();
 
-        // Keep RootGrid opaque throughout the presenter transition so DWM/Mica rebinding never exposes the desktop
-        RootGrid.Background = isDarkBackground
-            ? new SolidColorBrush(Microsoft.UI.Colors.Black)
-            : solidThemeBrush;
+        var fadeOutStoryboard = new Storyboard();
 
-        TransitionFadeOverlay.Background = isDarkBackground
-            ? new SolidColorBrush(Microsoft.UI.Colors.Black)
-            : solidThemeBrush;
-
-        TransitionFadeOverlay.Opacity = 0.0;
-        TransitionFadeOverlay.Visibility = Visibility.Visible;
-
-        // Phase 1: Fade Out the current scene (overlay Opacity 0.0 -> 1.0, 110ms) BEFORE any state mutation
-        var fadeOutSceneAnim = new DoubleAnimation
+        void AddOpacityAnim(DependencyObject target, double from, double to, int ms, EasingMode easingMode)
         {
-            From = 0.0,
-            To = 1.0,
-            Duration = new Duration(TimeSpan.FromMilliseconds(110)),
-            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }
-        };
-        Storyboard.SetTarget(fadeOutSceneAnim, TransitionFadeOverlay);
-        Storyboard.SetTargetProperty(fadeOutSceneAnim, "Opacity");
+            var anim = new DoubleAnimation
+            {
+                From = from,
+                To = to,
+                Duration = new Duration(TimeSpan.FromMilliseconds(ms)),
+                EasingFunction = new CubicEase { EasingMode = easingMode }
+            };
+            Storyboard.SetTarget(anim, target);
+            Storyboard.SetTargetProperty(anim, "Opacity");
+            fadeOutStoryboard.Children.Add(anim);
+        }
 
-        var fadeInStoryboard = new Storyboard();
-        fadeInStoryboard.Children.Add(fadeOutSceneAnim);
-
-        fadeInStoryboard.Completed += async (_, _) =>
+        if (useOpaqueCurtain)
         {
-            // Lock Opacity at 1.0 so the screen remains 100% covered during presenter and layout mutations
-            TransitionFadeOverlay.Opacity = 1.0;
+            TransitionFadeOverlay.Background = new SolidColorBrush(Microsoft.UI.Colors.Black);
+            TransitionFadeOverlay.Opacity = 0.0;
+            TransitionFadeOverlay.Visibility = Visibility.Visible;
+            AddOpacityAnim(TransitionFadeOverlay, 0.0, 1.0, 75, EasingMode.EaseIn);
+        }
+        else
+        {
+            RootGrid.Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+            TransitionFadeOverlay.Visibility = Visibility.Collapsed;
+            if (AppTitleBar is not null)
+            {
+                AddOpacityAnim(AppTitleBar, AppTitleBar.Opacity, 0.0, 45, EasingMode.EaseIn);
+            }
+            if (MainSplitView is not null)
+            {
+                AddOpacityAnim(MainSplitView, MainSplitView.Opacity, 0.0, 45, EasingMode.EaseIn);
+            }
+            if (SettingsContentFrame is not null && SettingsContentFrame.Visibility == Visibility.Visible)
+            {
+                AddOpacityAnim(SettingsContentFrame, SettingsContentFrame.Opacity, 0.0, 45, EasingMode.EaseIn);
+            }
+        }
 
-            // Keep RootGrid opaque with the target scene's base background so exiting presentation/fullscreen never flashes transparent
-            RootGrid.Background = GetSolidThemeBackgroundBrush();
+        fadeOutStoryboard.Completed += async (_, _) =>
+        {
+            if (useOpaqueCurtain)
+            {
+                TransitionFadeOverlay.Opacity = 1.0;
+            }
+            else
+            {
+                if (AppTitleBar is not null)
+                {
+                    AppTitleBar.Opacity = 0.0;
+                }
+                if (MainSplitView is not null)
+                {
+                    MainSplitView.Opacity = 0.0;
+                }
+                if (SettingsContentFrame is not null && SettingsContentFrame.Visibility == Visibility.Visible)
+                {
+                    SettingsContentFrame.Opacity = 0.0;
+                }
+            }
 
+            if (_hwnd == IntPtr.Zero)
+            {
+                _hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+            }
+
+            SetDwmTransitionsEnabled(false);
             try
             {
-                // Phase 2: Execute ViewModel, Sidebar, DocumentView, and AppWindow presenter changes behind the 100% solid curtain
-                stateChangeAction();
+                if (useOpaqueCurtain)
+                {
+                    RootGrid.Background = targetIsPresentation
+                        ? new SolidColorBrush(Microsoft.UI.Colors.Black)
+                        : solidThemeBrush;
+                }
+
+                try
+                {
+                    // Phase 2: Execute presenter, titlebar, ViewModel, Sidebar, and DocumentView changes.
+                    stateChangeAction();
+                    RootGrid.UpdateLayout();
+                    if (useOpaqueCurtain)
+                    {
+                        TransitionFadeOverlay.UpdateLayout();
+                    }
+                    try { _ = DwmFlush(); } catch { }
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"[MainWindow] Fade transition state change error: {ex}");
+                }
+
+                // Phase 3: Allow ScrollViewer/swapchain to settle (~32 ms for F11 resize, ~105 ms for F5 mode swap).
+                await Task.Delay(useOpaqueCurtain ? 105 : 32);
                 RootGrid.UpdateLayout();
-                TransitionFadeOverlay.UpdateLayout();
                 try { _ = DwmFlush(); } catch { }
+
+                // Restore target RootGrid background BEFORE lifting the curtain / fading content back in.
+                RootGrid.Background = targetIsPresentation
+                    ? new SolidColorBrush(Microsoft.UI.Colors.Black)
+                    : new SolidColorBrush(Microsoft.UI.Colors.Transparent);
             }
-            catch (Exception ex)
+            finally
             {
-                System.Diagnostics.Debug.WriteLine($"[MainWindow] Fade transition state change error: {ex}");
+                SetDwmTransitionsEnabled(true);
             }
 
-            // Phase 3: Allow DirectComposition and PdfPageCanvas swapchain to settle at the new dimensions behind the curtain
-            await Task.Delay(45);
-            RootGrid.UpdateLayout();
-            try { _ = DwmFlush(); } catch { }
+            // Phase 4: Spatial Fluent 2 reveal (EaseOut opacity + subtle depth scale).
+            var fadeInStoryboard = new Storyboard();
+            int revealMs = useOpaqueCurtain ? 185 : 160;
 
-            // Phase 4: Fade In the new scene (overlay Opacity 1.0 -> 0.0, 160ms)
-            var fadeInSceneAnim = new DoubleAnimation
+            void AddRevealAnim(DependencyObject target, string property, double from, double to)
             {
-                From = 1.0,
-                To = 0.0,
-                Duration = new Duration(TimeSpan.FromMilliseconds(160)),
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            };
-            Storyboard.SetTarget(fadeInSceneAnim, TransitionFadeOverlay);
-            Storyboard.SetTargetProperty(fadeInSceneAnim, "Opacity");
+                var anim = new DoubleAnimation
+                {
+                    From = from,
+                    To = to,
+                    Duration = new Duration(TimeSpan.FromMilliseconds(revealMs)),
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                };
+                Storyboard.SetTarget(anim, target);
+                Storyboard.SetTargetProperty(anim, property);
+                fadeInStoryboard.Children.Add(anim);
+            }
 
-            var fadeOutStoryboard = new Storyboard();
-            fadeOutStoryboard.Children.Add(fadeInSceneAnim);
-
-            fadeOutStoryboard.Completed += (_, _) =>
+            if (useOpaqueCurtain)
             {
-                TransitionFadeOverlay.Opacity = 0.0;
-                TransitionFadeOverlay.Visibility = Visibility.Collapsed;
-                RootGrid.Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+                AddRevealAnim(TransitionFadeOverlay, "Opacity", 1.0, 0.0);
+            }
+            else
+            {
+                if (AppTitleBar is not null)
+                {
+                    AddRevealAnim(AppTitleBar, "Opacity", 0.0, 1.0);
+                }
+                if (MainSplitView is not null)
+                {
+                    AddRevealAnim(MainSplitView, "Opacity", 0.0, 1.0);
+                }
+                if (SettingsContentFrame is not null && SettingsContentFrame.Visibility == Visibility.Visible)
+                {
+                    AddRevealAnim(SettingsContentFrame, "Opacity", 0.0, 1.0);
+                }
+            }
+
+            if (MainSplitViewTransform is not null)
+            {
+                double startScale = isEnteringFullScreen ? 0.986 : 1.012;
+                MainSplitViewTransform.ScaleX = startScale;
+                MainSplitViewTransform.ScaleY = startScale;
+                AddRevealAnim(MainSplitViewTransform, "ScaleX", startScale, 1.0);
+                AddRevealAnim(MainSplitViewTransform, "ScaleY", startScale, 1.0);
+            }
+
+            fadeInStoryboard.Completed += (_, _) =>
+            {
+                ResetTransitionVisualState();
                 _activeFadeStoryboard = null;
                 var callback = _activeFadeOnCompleted;
                 _activeFadeOnCompleted = null;
                 callback?.Invoke();
             };
 
-            _activeFadeStoryboard = fadeOutStoryboard;
+            _activeFadeStoryboard = fadeInStoryboard;
             _activeFadeOnCompleted = onCompleted;
-            fadeOutStoryboard.Begin();
+            fadeInStoryboard.Begin();
         };
 
-        _activeFadeStoryboard = fadeInStoryboard;
+        _activeFadeStoryboard = fadeOutStoryboard;
         _activeFadeOnCompleted = onCompleted;
-        fadeInStoryboard.Begin();
+        fadeOutStoryboard.Begin();
     }
 
     private void RestoreSidebarAfterFullScreenIfNeeded()
@@ -2857,6 +2982,7 @@ public sealed partial class MainWindow : Window
         }
 
         bool isDark = isPresentationTransition || _isPresentationFullScreen || ViewModel.IsPresentationMode;
+        bool targetIsPresentation = targetFullScreen && isPresentationTransition;
         _isFullScreenTransitionRunning = true;
 
         RunFadeTransition(() =>
@@ -2873,8 +2999,6 @@ public sealed partial class MainWindow : Window
                 {
                     _hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
                 }
-
-                SetDwmTransitionsEnabled(false);
 
                 if (targetFullScreen)
                 {
@@ -2911,9 +3035,6 @@ public sealed partial class MainWindow : Window
                         }
                     }
 
-                    // Apply ViewModel state (PresentationMode, Sidebar, ViewMode, FullScreen) while curtain is 100% opaque
-                    applyViewModelState();
-
                     // Lock WM_WINDOWPOSCHANGING to the monitor outer bounds when entering FullScreen from Maximized
                     // so Windows App SDK never shrinks the HWND to Restored bounds before expanding to FullScreen.
                     if (_wasMaximizedBeforeFullScreen)
@@ -2932,6 +3053,8 @@ public sealed partial class MainWindow : Window
                         }
                     }
 
+                    // Switch presenter and detach titlebar sink BEFORE applying ViewModel state so DocumentView
+                    // computes FitVertical / viewport layout once at the final FullScreen dimensions.
                     try
                     {
                         AppWindow.SetPresenter(AppWindowPresenterKind.FullScreen);
@@ -2941,22 +3064,30 @@ public sealed partial class MainWindow : Window
                         _isLockingWindowPos = false;
                     }
 
-                    // Detach the custom titlebar non-client input sink while in Full Screen / Presentation
-                    // so top-bar controls (ExitFullScreenBtn / ExitPresentationTopZone) receive all pointer input.
                     SetTitleBar(null);
                     if (ExtendsContentIntoTitleBar)
                     {
                         ExtendsContentIntoTitleBar = false;
                     }
 
+                    applyViewModelState();
+
                     UpdateTitleBarInsets();
                     UpdateTitleBarNonClientRegions();
                 }
                 else
                 {
+                    // Re-enable custom titlebar BEFORE restoring Default presenter so Windows never flashes
+                    // a classic Win32 caption bar during presenter swap.
+                    if (!ExtendsContentIntoTitleBar)
+                    {
+                        ExtendsContentIntoTitleBar = true;
+                    }
+                    SetTitleBar(AppTitleBar);
+
                     // Exiting FullScreen / Presentation:
-                    // 1. Restore presenter first while locking WM_WINDOWPOSCHANGING if returning to Maximized,
-                    //    preventing the intermediate shrink to Restored bounds that exposed the desktop.
+                    // Restore presenter while locking WM_WINDOWPOSCHANGING if returning to Maximized,
+                    // preventing the intermediate shrink to Restored bounds that exposed the desktop.
                     bool restoreMaximized = _wasMaximizedBeforeFullScreen;
                     _wasMaximizedBeforeFullScreen = false;
 
@@ -3014,7 +3145,7 @@ public sealed partial class MainWindow : Window
                         UpdateTitleBarTheme();
                     }
 
-                    // 2. Apply ViewModel state (exiting PresentationMode, restoring ViewMode, Zoom, and Sidebar) behind the curtain
+                    // Apply ViewModel state (exiting PresentationMode, restoring ViewMode, Zoom, and Sidebar) behind the curtain
                     applyViewModelState();
                     RestoreSidebarAfterFullScreenIfNeeded();
                     _isPresentationFullScreen = false;
@@ -3026,7 +3157,6 @@ public sealed partial class MainWindow : Window
             finally
             {
                 _suppressSidebarAnimation = false;
-                SetDwmTransitionsEnabled(true);
             }
 
             UpdateSidebarLayout(animate: false);
@@ -3038,7 +3168,7 @@ public sealed partial class MainWindow : Window
                     ViewModel.HasDocument && ViewModel.IsSidebarOpen && ViewModel.IsSidebarAllowed,
                     _effectiveSidebarWidth);
             }
-        }, isDarkBackground: isDark, onCompleted: () =>
+        }, isDarkCurtain: isDark, targetIsPresentation: targetIsPresentation, isEnteringFullScreen: targetFullScreen, onCompleted: () =>
         {
             _isFullScreenTransitionRunning = false;
             DispatcherQueue.TryEnqueue(() =>
