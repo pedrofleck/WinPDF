@@ -438,6 +438,7 @@ public sealed partial class MainWindow : Window
         SetTitleBar(AppTitleBar);
         AppTitleBar.SizeChanged += (_, _) => UpdateTitleBarNonClientRegions();
         OpenFileBtn.SizeChanged += (_, _) => UpdateTitleBarNonClientRegions();
+        ExitFullScreenBtn.SizeChanged += (_, _) => UpdateTitleBarNonClientRegions();
         TitleBarUndoClipContainer.SizeChanged += (_, e) =>
         {
             if (TitleBarUndoClip is not null)
@@ -2456,7 +2457,7 @@ public sealed partial class MainWindow : Window
         try
         {
             var nonClientInput = InputNonClientPointerSource.GetForWindowId(AppWindow.Id);
-            if (AppTitleBar.Visibility != Visibility.Visible || ViewModel.IsPresentationMode)
+            if (!ExtendsContentIntoTitleBar || ViewModel.IsFullScreen || ViewModel.IsPresentationMode || AppTitleBar.Visibility != Visibility.Visible)
             {
                 nonClientInput.ClearRegionRects(NonClientRegionKind.Passthrough);
                 return;
@@ -2940,6 +2941,14 @@ public sealed partial class MainWindow : Window
                         _isLockingWindowPos = false;
                     }
 
+                    // Detach the custom titlebar non-client input sink while in Full Screen / Presentation
+                    // so top-bar controls (ExitFullScreenBtn / ExitPresentationTopZone) receive all pointer input.
+                    SetTitleBar(null);
+                    if (ExtendsContentIntoTitleBar)
+                    {
+                        ExtendsContentIntoTitleBar = false;
+                    }
+
                     UpdateTitleBarInsets();
                     UpdateTitleBarNonClientRegions();
                 }
@@ -3032,6 +3041,11 @@ public sealed partial class MainWindow : Window
         }, isDarkBackground: isDark, onCompleted: () =>
         {
             _isFullScreenTransitionRunning = false;
+            DispatcherQueue.TryEnqueue(() =>
+            {
+                UpdateTitleBarInsets();
+                UpdateTitleBarNonClientRegions();
+            });
         });
     }
 

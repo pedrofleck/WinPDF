@@ -2002,7 +2002,7 @@
                     x:Name="FullScreenInfoBarContainer"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Top"
-                    Margin="0,24,0,0"
+                    Margin="0,52,0,0"
                     Canvas.ZIndex="100"
                     Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}"
                     BackgroundSizing="InnerBorderEdge"
@@ -2035,12 +2035,13 @@
                     </InfoBar>
                 </Border>
 
-                <!-- 80 DIPs top clickable zone to exit presentation with subtle hover button -->
+                <!-- 44 DIPs top clickable zone to exit presentation with subtle hover button -->
                 <Grid
                     x:Name="ExitPresentationTopZone"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Top"
-                    Height="80"
+                    Height="44"
+                    Canvas.ZIndex="105"
                     Background="Transparent"
                     Translation="0,0,33"
                     PointerEntered="OnExitPresentationZonePointerEntered"
