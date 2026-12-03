@@ -17,6 +17,8 @@ namespace WinPDF.Views.Sidebar;
 public sealed partial class ThumbnailsTabPage : Page
 {
     private const double TwoColumnThresholdDip = 300.0;
+    private const double BaseMaxSpringVelocityDipPerSec = 8000.0;
+    private const double ReferenceVelocityPageCount = 30.0;
 
     private readonly DispatcherTimer _userScrollDebounceTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
     private DocumentViewModel? _observedDocument;
@@ -447,14 +449,21 @@ public sealed partial class ThumbnailsTabPage : Page
             return;
         }
 
-        // Underdamped spring with subtle bounce (~4.6% overshoot) when catching up from distance (~410ms duration);
-        // critically damped when continuously following during normal document reading.
+        int pageCount = Math.Max(1, _observedDocument?.PageCount ?? ViewModel.CurrentDocument?.PageCount ?? (int)ReferenceVelocityPageCount);
+        double velocityScale = pageCount >= ReferenceVelocityPageCount
+            ? (pageCount / ReferenceVelocityPageCount)
+            : (0.65 + (0.35 * (pageCount / ReferenceVelocityPageCount)));
+
+        // Balanced micro-bounce (~2.5% overshoot at 30 pages, tapering smoothly toward 0.86 damping on very large documents
+        // so high-speed jumps keep a tactile bounce without overshooting multiple thumbnail rows); critically damped during normal reading.
+        double catchUpZeta = Math.Min(0.86, 0.76 + (0.03 * Math.Log2(Math.Max(1.0, velocityScale))));
         double omega = _isCatchingUp ? 13.8 : 19.0;
-        double zeta = _isCatchingUp ? 0.70 : 1.0;
+        double zeta = _isCatchingUp ? catchUpZeta : 1.0;
 
         double accel = (omega * omega * diff) - (2.0 * zeta * omega * _springVelocity);
         _springVelocity += accel * dt;
-        _springVelocity = Math.Clamp(_springVelocity, -8000.0, 8000.0);
+        double maxVelocity = BaseMaxSpringVelocityDipPerSec * velocityScale;
+        _springVelocity = Math.Clamp(_springVelocity, -maxVelocity, maxVelocity);
 
         double nextY = curY + (_springVelocity * dt);
 
@@ -467,6 +476,12 @@ public sealed partial class ThumbnailsTabPage : Page
         double maxScroll = Math.Max(ThumbnailsScrollViewer.ScrollableHeight,
             totalH > 0 ? (totalH + 16.0 - ThumbnailsScrollViewer.ViewportHeight) : 0.0);
         double clampedY = maxScroll > 0 ? Math.Clamp(nextY, 0.0, maxScroll) : Math.Max(0.0, nextY);
+        if (Math.Abs(clampedY - nextY) > 0.01 &&
+            ((clampedY <= 0.0 && _targetThumbScrollY <= 0.5) ||
+             (maxScroll > 0 && clampedY >= maxScroll && _targetThumbScrollY >= maxScroll - 0.5)))
+        {
+            _springVelocity = 0.0;
+        }
 
         _lastProgrammaticScrollY = clampedY;
 
