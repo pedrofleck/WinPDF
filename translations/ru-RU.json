@@ -1846,6 +1846,22 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "Отдельно сохранять и восстанавливать размер окна и состояние развёрнутости для каждого PDF"
+    },
+    "Settings_Advanced_BetaFeedbackLink.Content": {
+      "en": "Report issue or confirm Beta translation (GitHub)",
+      "value": "Сообщить об ошибке или подтвердить бета-перевод (GitHub)"
+    },
+    "Dialog_BetaLanguage_Title": {
+      "en": "Beta translation",
+      "value": "Бета-перевод"
+    },
+    "Dialog_BetaLanguage_Content": {
+      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
+      "value": "Язык «{0}» переведён с помощью ИИ и сейчас находится в бета-версии. Пожалуйста, сообщите о любых ошибках перевода или подтвердите на GitHub, что всё работает хорошо!"
+    },
+    "Dialog_BetaLanguage_ReportButton": {
+      "en": "Send feedback (GitHub)",
+      "value": "Отправить отзыв (GitHub)"
     }
   }
 }

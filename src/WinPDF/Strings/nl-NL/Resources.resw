@@ -244,6 +244,10 @@
   <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Bèta</value></data>
   <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>AI-vertalingen inschakelen (Bèta)</value></data>
   <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>Toon experimentele door AI vertaalde talen in de taallijst ter controle</value></data>
+  <data name="Settings_Advanced_BetaFeedbackLink.Content" xml:space="preserve"><value>Probleem melden of Bètavertaling bevestigen (GitHub)</value></data>
+  <data name="Dialog_BetaLanguage_Title" xml:space="preserve"><value>Bètavertaling</value></data>
+  <data name="Dialog_BetaLanguage_Content" xml:space="preserve"><value>‘{0}’ is vertaald met AI en bevindt zich momenteel in Bèta. Meld eventuele vertaalfouten of laat op GitHub weten of alles goed werkt!</value></data>
+  <data name="Dialog_BetaLanguage_ReportButton" xml:space="preserve"><value>Feedback sturen (GitHub)</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Herstart de app om de nieuwe taal volledig toe te passen</value></data>
   <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>Vorige sessie is onverwacht gesloten</value></data>
   <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Er is een anoniem foutenlogboek opgeslagen. Open Instellingen → Geavanceerd om het te bekijken of te exporteren.</value></data>

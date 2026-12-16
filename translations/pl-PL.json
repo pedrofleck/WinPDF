@@ -1846,6 +1846,22 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "Osobno zapisuj i przywracaj rozmiar oraz stan maksymalizacji okna dla każdego pliku PDF"
+    },
+    "Settings_Advanced_BetaFeedbackLink.Content": {
+      "en": "Report issue or confirm Beta translation (GitHub)",
+      "value": "Zgłoś problem lub potwierdź tłumaczenie Beta (GitHub)"
+    },
+    "Dialog_BetaLanguage_Title": {
+      "en": "Beta translation",
+      "value": "Tłumaczenie Beta"
+    },
+    "Dialog_BetaLanguage_Content": {
+      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
+      "value": "Język „{0}” został przetłumaczony przez AI i jest obecnie w fazie Beta. Zgłoś wszelkie błędy tłumaczenia lub daj znać na GitHubie, jeśli wszystko działa dobrze!"
+    },
+    "Dialog_BetaLanguage_ReportButton": {
+      "en": "Send feedback (GitHub)",
+      "value": "Wyślij opinię (GitHub)"
     }
   }
 }

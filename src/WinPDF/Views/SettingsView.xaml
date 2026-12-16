@@ -489,6 +489,15 @@
                                         Style="{StaticResource CaptionTextBlockStyle}"
                                         TextWrapping="Wrap"
                                         Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.IsLanguageRestartNoticeVisible), Mode=OneWay}" />
+                                    <StackPanel
+                                        Orientation="Horizontal"
+                                        Spacing="8"
+                                        Margin="0,6,0,0"
+                                        Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.IsSelectedLanguageBeta), Mode=OneWay}">
+                                        <Button
+                                            x:Uid="Settings_Advanced_BetaFeedbackLink"
+                                            Command="{x:Bind ViewModel.ReportBetaTranslationFeedbackCommand}" />
+                                    </StackPanel>
                                 </StackPanel>
                                 <ComboBox
                                     x:Name="LanguageComboBox"

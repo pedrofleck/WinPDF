@@ -1846,6 +1846,22 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "각 PDF의 창 크기와 최대화 상태를 별도로 저장하고 복원"
+    },
+    "Settings_Advanced_BetaFeedbackLink.Content": {
+      "en": "Report issue or confirm Beta translation (GitHub)",
+      "value": "문제 신고 또는 Beta 번역 확인 (GitHub)"
+    },
+    "Dialog_BetaLanguage_Title": {
+      "en": "Beta translation",
+      "value": "Beta 번역"
+    },
+    "Dialog_BetaLanguage_Content": {
+      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
+      "value": "“{0}”은(는) AI로 번역되었으며 현재 Beta 단계입니다. 번역 오류가 있으면 신고하거나 모든 것이 잘 작동하면 GitHub에서 알려주세요!"
+    },
+    "Dialog_BetaLanguage_ReportButton": {
+      "en": "Send feedback (GitHub)",
+      "value": "피드백 보내기 (GitHub)"
     }
   }
 }

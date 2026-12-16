@@ -244,6 +244,10 @@
   <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
   <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>Włącz tłumaczenia AI (Beta)</value></data>
   <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>Pokaż na liście eksperymentalne języki przetłumaczone przez AI do weryfikacji</value></data>
+  <data name="Settings_Advanced_BetaFeedbackLink.Content" xml:space="preserve"><value>Zgłoś problem lub potwierdź tłumaczenie Beta (GitHub)</value></data>
+  <data name="Dialog_BetaLanguage_Title" xml:space="preserve"><value>Tłumaczenie Beta</value></data>
+  <data name="Dialog_BetaLanguage_Content" xml:space="preserve"><value>Język „{0}” został przetłumaczony przez AI i jest obecnie w fazie Beta. Zgłoś wszelkie błędy tłumaczenia lub daj znać na GitHubie, jeśli wszystko działa dobrze!</value></data>
+  <data name="Dialog_BetaLanguage_ReportButton" xml:space="preserve"><value>Wyślij opinię (GitHub)</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Uruchom ponownie aplikację, aby w pełni zastosować nowy język</value></data>
   <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>Poprzednia sesja została nieoczekiwanie zamknięta</value></data>
   <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Zapisano anonimowy dziennik błędów. Otwórz Ustawienia → Zaawansowane, aby go przejrzeć lub wyeksportować.</value></data>

@@ -305,6 +305,7 @@ public sealed partial class SettingsView : Page
 
         if (item.Tag is string code)
         {
+            bool changed = !string.Equals(ViewModel.SelectedLanguage, code, StringComparison.OrdinalIgnoreCase);
             _isUpdatingLanguageCombo = true;
             try
             {
@@ -314,6 +315,44 @@ public sealed partial class SettingsView : Page
             {
                 _isUpdatingLanguageCombo = false;
             }
+
+            if (ViewModel.IsPreReleaseBuild && changed && AppLanguageCatalog.IsBeta(code))
+            {
+                _ = ShowBetaLanguageFeedbackDialogAsync(code);
+            }
+        }
+    }
+
+    private async Task ShowBetaLanguageFeedbackDialogAsync(string languageCode)
+    {
+        if (XamlRoot is null)
+        {
+            return;
+        }
+
+        string nativeName = ViewModel.GetSelectedLanguageDisplayName() ?? languageCode;
+        var bodyText = new TextBlock
+        {
+            Text = ResourceStrings.Format(ResourceKeys.DialogBetaLanguageContent, nativeName),
+            TextWrapping = TextWrapping.Wrap
+        };
+
+        var dialog = new ContentDialog
+        {
+            XamlRoot = XamlRoot,
+            RequestedTheme = ActualTheme,
+            Title = ResourceStrings.Get(ResourceKeys.DialogBetaLanguageTitle),
+            Content = bodyText,
+            CloseButtonText = ResourceStrings.Get(ResourceKeys.DialogOk),
+            DefaultButton = ContentDialogButton.Close
+        };
+
+        try
+        {
+            _ = await dialog.ShowAsync();
+        }
+        catch
+        {
         }
     }
 

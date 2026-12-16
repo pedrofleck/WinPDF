@@ -244,6 +244,10 @@
   <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Бета</value></data>
   <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>Включить переводы ИИ (Бета)</value></data>
   <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>Показывать экспериментальные переводы ИИ в списке языков для проверки</value></data>
+  <data name="Settings_Advanced_BetaFeedbackLink.Content" xml:space="preserve"><value>Сообщить об ошибке или подтвердить бета-перевод (GitHub)</value></data>
+  <data name="Dialog_BetaLanguage_Title" xml:space="preserve"><value>Бета-перевод</value></data>
+  <data name="Dialog_BetaLanguage_Content" xml:space="preserve"><value>Язык «{0}» переведён с помощью ИИ и сейчас находится в бета-версии. Пожалуйста, сообщите о любых ошибках перевода или подтвердите на GitHub, что всё работает хорошо!</value></data>
+  <data name="Dialog_BetaLanguage_ReportButton" xml:space="preserve"><value>Отправить отзыв (GitHub)</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Перезапустите приложение, чтобы полностью применить новый язык</value></data>
   <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>Предыдущий сеанс завершился неожиданно</value></data>
   <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Сохранён анонимный журнал ошибок. Откройте «Настройки → Дополнительно», чтобы просмотреть или экспортировать его.</value></data>

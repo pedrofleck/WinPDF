@@ -244,6 +244,10 @@
   <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
   <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>启用 AI 翻译 (Beta)</value></data>
   <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>在语言列表中显示实验性的 AI 翻译语言以供社区审阅</value></data>
+  <data name="Settings_Advanced_BetaFeedbackLink.Content" xml:space="preserve"><value>报告问题或确认 Beta 翻译 (GitHub)</value></data>
+  <data name="Dialog_BetaLanguage_Title" xml:space="preserve"><value>Beta 翻译</value></data>
+  <data name="Dialog_BetaLanguage_Content" xml:space="preserve"><value>“{0}”由 AI 翻译，目前处于 Beta 测试阶段。如有任何翻译问题请向我们反馈，若一切正常也欢迎在 GitHub 上确认！</value></data>
+  <data name="Dialog_BetaLanguage_ReportButton" xml:space="preserve"><value>发送反馈 (GitHub)</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>重启应用以完全应用新语言</value></data>
   <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>上次会话意外关闭</value></data>
   <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>已保存匿名错误日志。打开“设置 → 高级”以访问或导出该日志。</value></data>

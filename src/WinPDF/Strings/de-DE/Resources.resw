@@ -244,6 +244,10 @@
   <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
   <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>KI-Übersetzungen aktivieren (Beta)</value></data>
   <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>Experimentelle KI-übersetzte Sprachen zur Überprüfung in der Sprachliste anzeigen</value></data>
+  <data name="Settings_Advanced_BetaFeedbackLink.Content" xml:space="preserve"><value>Problem melden oder Beta-Übersetzung bestätigen (GitHub)</value></data>
+  <data name="Dialog_BetaLanguage_Title" xml:space="preserve"><value>Beta-Übersetzung</value></data>
+  <data name="Dialog_BetaLanguage_Content" xml:space="preserve"><value>„{0}“ wurde mit KI übersetzt und befindet sich derzeit in der Beta-Phase. Bitte melden Sie Übersetzungsfehler oder bestätigen Sie auf GitHub, wenn alles gut funktioniert!</value></data>
+  <data name="Dialog_BetaLanguage_ReportButton" xml:space="preserve"><value>Feedback senden (GitHub)</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>App neu starten, um die neue Sprache vollständig anzuwenden</value></data>
   <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>Vorherige Sitzung unerwartet beendet</value></data>
   <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Ein anonymes Fehlerprotokoll wurde gespeichert. Öffnen Sie Einstellungen → Erweitert, um darauf zuzugreifen oder es zu exportieren.</value></data>

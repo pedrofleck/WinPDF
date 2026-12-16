@@ -244,6 +244,10 @@
   <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
   <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>AI 번역 사용 (Beta)</value></data>
   <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>검토를 위해 언어 목록에 실험적인 AI 번역 언어 표시</value></data>
+  <data name="Settings_Advanced_BetaFeedbackLink.Content" xml:space="preserve"><value>문제 신고 또는 Beta 번역 확인 (GitHub)</value></data>
+  <data name="Dialog_BetaLanguage_Title" xml:space="preserve"><value>Beta 번역</value></data>
+  <data name="Dialog_BetaLanguage_Content" xml:space="preserve"><value>“{0}”은(는) AI로 번역되었으며 현재 Beta 단계입니다. 번역 오류가 있으면 신고하거나 모든 것이 잘 작동하면 GitHub에서 알려주세요!</value></data>
+  <data name="Dialog_BetaLanguage_ReportButton" xml:space="preserve"><value>피드백 보내기 (GitHub)</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>새 언어를 완전히 적용하려면 앱을 다시 시작하세요</value></data>
   <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>이전 세션이 예기치 않게 종료되었습니다</value></data>
   <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>익명 오류 로그가 저장되었습니다. 확인하거나 내보내려면 설정 → 고급을 여세요.</value></data>

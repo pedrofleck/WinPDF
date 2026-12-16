@@ -1846,6 +1846,22 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "Her PDF için pencere boyutunu ve ekranı kaplama durumunu ayrı ayrı kaydet ve geri yükle"
+    },
+    "Settings_Advanced_BetaFeedbackLink.Content": {
+      "en": "Report issue or confirm Beta translation (GitHub)",
+      "value": "Sorun bildirin veya Beta çevirisini onaylayın (GitHub)"
+    },
+    "Dialog_BetaLanguage_Title": {
+      "en": "Beta translation",
+      "value": "Beta çevirisi"
+    },
+    "Dialog_BetaLanguage_Content": {
+      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
+      "value": "“{0}” yapay zeka ile çevrildi ve şu anda Beta aşamasında. Lütfen çeviri sorunlarını bildirin veya her şey düzgün çalışıyorsa GitHub üzerinden bize bildirin!"
+    },
+    "Dialog_BetaLanguage_ReportButton": {
+      "en": "Send feedback (GitHub)",
+      "value": "Geri bildirim gönder (GitHub)"
     }
   }
 }

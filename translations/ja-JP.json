@@ -1846,6 +1846,22 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "PDF ごとにウィンドウ サイズと最大化状態を個別に保存・復元します"
+    },
+    "Settings_Advanced_BetaFeedbackLink.Content": {
+      "en": "Report issue or confirm Beta translation (GitHub)",
+      "value": "問題を報告または Beta 翻訳を確認 (GitHub)"
+    },
+    "Dialog_BetaLanguage_Title": {
+      "en": "Beta translation",
+      "value": "Beta 翻訳"
+    },
+    "Dialog_BetaLanguage_Content": {
+      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
+      "value": "「{0}」は AI によって翻訳されており、現在 Beta 版です。翻訳の問題があれば報告するか、問題なく動作している場合は GitHub でお知らせください！"
+    },
+    "Dialog_BetaLanguage_ReportButton": {
+      "en": "Send feedback (GitHub)",
+      "value": "フィードバックを送信 (GitHub)"
     }
   }
 }

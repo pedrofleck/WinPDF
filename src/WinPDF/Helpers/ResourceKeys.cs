@@ -211,6 +211,15 @@ public static class ResourceKeys
     /// <summary>Short badge label appended to experimental AI-translated languages.</summary>
     public const string SettingsAdvancedBetaBadge = "Settings_Advanced_BetaBadge";
 
+    /// <summary>Title of the Beta translation feedback dialog.</summary>
+    public const string DialogBetaLanguageTitle = "Dialog_BetaLanguage_Title";
+
+    /// <summary>Body text of the Beta translation feedback dialog. {0} = language display name.</summary>
+    public const string DialogBetaLanguageContent = "Dialog_BetaLanguage_Content";
+
+    /// <summary>Primary button text on the Beta translation feedback dialog to open a GitHub issue.</summary>
+    public const string DialogBetaLanguageReportButton = "Dialog_BetaLanguage_ReportButton";
+
     /// <summary>InfoBar title when a sanitized bug report has been exported.</summary>
     public const string StatusBugReportExportedTitle = "Status_BugReportExported_Title";
 

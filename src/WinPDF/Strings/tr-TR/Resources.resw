@@ -244,6 +244,10 @@
   <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
   <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>Yapay zeka çevirilerini etkinleştir (Beta)</value></data>
   <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>İnceleme için dil listesinde yapay zeka ile çevrilmiş deneysel dilleri göster</value></data>
+  <data name="Settings_Advanced_BetaFeedbackLink.Content" xml:space="preserve"><value>Sorun bildirin veya Beta çevirisini onaylayın (GitHub)</value></data>
+  <data name="Dialog_BetaLanguage_Title" xml:space="preserve"><value>Beta çevirisi</value></data>
+  <data name="Dialog_BetaLanguage_Content" xml:space="preserve"><value>“{0}” yapay zeka ile çevrildi ve şu anda Beta aşamasında. Lütfen çeviri sorunlarını bildirin veya her şey düzgün çalışıyorsa GitHub üzerinden bize bildirin!</value></data>
+  <data name="Dialog_BetaLanguage_ReportButton" xml:space="preserve"><value>Geri bildirim gönder (GitHub)</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Yeni dili tam olarak uygulamak için uygulamayı yeniden başlatın</value></data>
   <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>Önceki oturum beklenmedik şekilde kapandı</value></data>
   <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Anonim bir hata günlüğü kaydedildi. Erişmek veya dışa aktarmak için Ayarlar → Gelişmiş bölümünü açın.</value></data>

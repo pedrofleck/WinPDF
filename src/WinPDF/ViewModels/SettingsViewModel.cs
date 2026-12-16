@@ -279,6 +279,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         }
 
         OnPropertyChanged(nameof(IsLanguageRestartNoticeVisible));
+        OnPropertyChanged(nameof(IsSelectedLanguageBeta));
     }
 
     /// <summary>
@@ -286,6 +287,28 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// </summary>
     public bool IsLanguageRestartNoticeVisible =>
         !string.Equals(_initialLanguage, SelectedLanguage, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Gets a value indicating whether the currently selected display language is a Beta translation
+    /// on an Alpha/Beta pre-release build.
+    /// </summary>
+    public bool IsSelectedLanguageBeta => IsPreReleaseBuild && AppLanguageCatalog.IsBeta(SelectedLanguage);
+
+    /// <summary>
+    /// Returns the native display name for the currently selected language, or <see langword="null"/> if System default.
+    /// </summary>
+    public string? GetSelectedLanguageDisplayName()
+    {
+        for (int i = 0; i < AppLanguageCatalog.All.Count; i++)
+        {
+            if (string.Equals(AppLanguageCatalog.All[i].Code, SelectedLanguage, StringComparison.OrdinalIgnoreCase))
+            {
+                return AppLanguageCatalog.All[i].NativeName;
+            }
+        }
+
+        return null;
+    }
 
     /// <summary>
     /// Gets a value indicating whether a touch digitizer is present on this device.
@@ -588,6 +611,37 @@ public sealed partial class SettingsViewModel : ObservableObject
         catch (Exception ex)
         {
             _diagnosticLogService.LogWarning("SettingsViewModel", "Failed to open GitHub issue URL", ex);
+        }
+    }
+
+    /// <summary>
+    /// Opens a pre-populated GitHub issue page for reporting issues or confirming a Beta translation works well.
+    /// </summary>
+    [RelayCommand]
+    public async Task ReportBetaTranslationFeedbackAsync()
+    {
+        try
+        {
+            string code = string.IsNullOrWhiteSpace(SelectedLanguage) ? "unknown" : SelectedLanguage;
+            string name = GetSelectedLanguageDisplayName() ?? code;
+            string title = Uri.EscapeDataString($"[Translation] {name} ({code})");
+            string body = Uri.EscapeDataString(
+                $"### Translation Feedback\n" +
+                $"- **Language:** {name} (`{code}`)\n" +
+                $"- **WinPDF version:** {AppVersion}\n" +
+                $"- **Translation file:** `translations/{code}.json`\n\n" +
+                $"### Status (check one)\n" +
+                $"- [ ] Looks good — ready to promote from Beta\n" +
+                $"- [ ] Found translation issues (describe below)\n\n" +
+                $"### Details / Suggested corrections\n" +
+                $"<!-- Tell us what looks great or which strings need fixing. -->\n");
+
+            Uri issueUri = new($"https://github.com/pedrofleck/WinPDF/issues/new?labels=translation&title={title}&body={body}");
+            _ = await Windows.System.Launcher.LaunchUriAsync(issueUri);
+        }
+        catch (Exception ex)
+        {
+            _diagnosticLogService.LogWarning("SettingsViewModel", "Failed to open Beta translation feedback URL", ex);
         }
     }
 }

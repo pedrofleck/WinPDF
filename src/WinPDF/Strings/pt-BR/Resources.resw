@@ -244,6 +244,10 @@
   <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
   <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>Ativar traduções por IA (Beta)</value></data>
   <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>Exibir idiomas traduzidos por IA em fase de testes na lista de idiomas para validação</value></data>
+  <data name="Settings_Advanced_BetaFeedbackLink.Content" xml:space="preserve"><value>Reportar problema ou confirmar tradução Beta (GitHub)</value></data>
+  <data name="Dialog_BetaLanguage_Title" xml:space="preserve"><value>Tradução em Beta</value></data>
+  <data name="Dialog_BetaLanguage_Content" xml:space="preserve"><value>“{0}” foi traduzido por IA e está em fase Beta. Por favor, reporte qualquer problema de tradução ou confirme no GitHub se tudo está funcionando bem!</value></data>
+  <data name="Dialog_BetaLanguage_ReportButton" xml:space="preserve"><value>Enviar feedback (GitHub)</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Reinicie o aplicativo para aplicar o novo idioma</value></data>
   <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>A sessão anterior foi encerrada inesperadamente</value></data>
   <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Um log de erro anônimo foi salvo. Abra Configurações → Avançado para acessá-lo ou exportá-lo.</value></data>

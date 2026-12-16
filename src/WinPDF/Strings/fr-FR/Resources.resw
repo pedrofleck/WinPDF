@@ -244,6 +244,10 @@
   <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Bêta</value></data>
   <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>Activer les traductions par IA (Bêta)</value></data>
   <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>Afficher les langues expérimentales traduites par IA dans la liste pour relecture communautaire</value></data>
+  <data name="Settings_Advanced_BetaFeedbackLink.Content" xml:space="preserve"><value>Signaler un problème ou confirmer la traduction Bêta (GitHub)</value></data>
+  <data name="Dialog_BetaLanguage_Title" xml:space="preserve"><value>Traduction en Bêta</value></data>
+  <data name="Dialog_BetaLanguage_Content" xml:space="preserve"><value>« {0} » a été traduit par IA et est actuellement en Bêta. Merci de signaler tout problème de traduction ou de confirmer sur GitHub que tout fonctionne bien !</value></data>
+  <data name="Dialog_BetaLanguage_ReportButton" xml:space="preserve"><value>Envoyer un avis (GitHub)</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Redémarrez l’application pour appliquer pleinement la nouvelle langue</value></data>
   <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>La session précédente s’est fermée de façon inattendue</value></data>
   <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Un journal d’erreurs anonyme a été enregistré. Ouvrez Paramètres → Avancé pour y accéder ou l’exporter.</value></data>
