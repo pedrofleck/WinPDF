@@ -423,9 +423,19 @@ public sealed partial class PdfPageCanvas : Grid
         get
         {
             var scrollViewer = _cachedScrollViewer ??= FindAncestor<ScrollViewer>(this);
-            if (scrollViewer is not null && scrollViewer.ZoomFactor > 0.05 && Math.Abs(scrollViewer.ZoomFactor - 1.0) > 0.001)
+            if (scrollViewer is not null && scrollViewer.ViewportWidth > 0 && scrollViewer.ZoomFactor > 0.05)
             {
-                return scrollViewer.ZoomFactor;
+                if (Math.Abs(scrollViewer.ZoomFactor - 1.0) > 0.001)
+                {
+                    return scrollViewer.ZoomFactor;
+                }
+
+                if (Math.Abs(scrollViewer.ZoomFactor - 1.0) <= DetailZoomTolerance &&
+                    _observedDocument is { } obsDoc &&
+                    Math.Abs(obsDoc.ZoomFactor - 1.0) <= DetailZoomTolerance)
+                {
+                    return scrollViewer.ZoomFactor;
+                }
             }
 
             if (ZoomFactor > 0.05 && Math.Abs(ZoomFactor - 1.0) > 0.001)
@@ -893,9 +903,18 @@ public sealed partial class PdfPageCanvas : Grid
         {
             _tileCache.HandleDeviceLost();
             ClearSlideBuffer();
-            _level0Bitmap?.Dispose();
+            _level0Entry?.Release();
+            _level0Entry = null;
             _level0Bitmap = null;
             ReleaseHighResPatch();
+        }
+        else if (args.Reason == CanvasCreateResourcesReason.DpiChanged)
+        {
+            _level0Entry?.Release();
+            _level0Entry = null;
+            _level0Bitmap = null;
+            ReleaseHighResPatch();
+            UpdateDimensions();
         }
 
         if (_level0Bitmap is null)
@@ -1079,6 +1098,14 @@ public sealed partial class PdfPageCanvas : Grid
                     double origH = swap ? w : h;
                     Rect bmpBounds = baseBmp.Bounds;
                     double scale = XamlRoot?.RasterizationScale ?? 1.0;
+                    if (TryGetRasterizationScale(out double liveScale) &&
+                        Math.Abs(baseBmp.Dpi - (96.0 * liveScale)) > 1.0 &&
+                        !_isBaseRenderInFlight &&
+                        !_isUnloaded &&
+                        IsLoaded)
+                    {
+                        DispatcherQueue.TryEnqueue(EnsureBaseBitmapRenderStarted);
+                    }
                     double destX = Math.Round(((w - bmpBounds.Width) / 2.0) * scale) / scale;
                     double destY = Math.Round(((h - bmpBounds.Height) / 2.0) * scale) / scale;
                     Rect baseDest = new(destX, destY, bmpBounds.Width, bmpBounds.Height);
@@ -1116,6 +1143,16 @@ public sealed partial class PdfPageCanvas : Grid
     {
         if (_detailBitmap is not { } detailBmp || _detailRectDip.IsEmpty || _detailRectDip.Width <= 0 || _detailRectDip.Height <= 0)
         {
+            return;
+        }
+
+        if (!IsSwipePreview &&
+            RotationAngle == 0 &&
+            _renderedZoom < 1.0 - DetailZoomTolerance &&
+            (_cachedScrollViewer ??= FindAncestor<ScrollViewer>(this)) is { ViewportWidth: > 0 } drawSv &&
+            Math.Abs(drawSv.ZoomFactor - 1.0) <= DetailZoomTolerance)
+        {
+            DispatcherQueue.TryEnqueue(ReleaseHighResPatch);
             return;
         }
 
@@ -2266,12 +2303,15 @@ public sealed partial class PdfPageCanvas : Grid
                     return;
                 }
 
-                if (_cachedScrollViewer is { ViewportWidth: > 0 } sv &&
+                if ((_cachedScrollViewer ??= FindAncestor<ScrollViewer>(this)) is { ViewportWidth: > 0 } sv &&
                     Math.Abs(sv.ZoomFactor - 1.0) <= DetailZoomTolerance &&
-                    Math.Abs(ZoomFactor - 1.0) <= DetailZoomTolerance &&
-                    currentZoom < 1.0 - DetailZoomTolerance)
+                    RotationAngle == 0 &&
+                    currentZoom < 1.0 - DetailZoomTolerance &&
+                    (Math.Abs(ZoomFactor - 1.0) <= DetailZoomTolerance ||
+                     (_observedDocument is { } obs && Math.Abs(obs.ZoomFactor - 1.0) <= DetailZoomTolerance)))
                 {
                     lease.Dispose();
+                    SetValue(ZoomFactorProperty, (double)sv.ZoomFactor);
                     ReleaseHighResPatch();
                     return;
                 }

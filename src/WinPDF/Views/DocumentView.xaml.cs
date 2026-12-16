@@ -1988,7 +1988,10 @@ public sealed partial class DocumentView : Page
             DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
             {
                 SyncPagedScrollViewerModes();
-                UpdateViewportPages(newZoom);
+                double liveZoom = ContinuousScrollViewer.ZoomFactor > 0.05
+                    ? ContinuousScrollViewer.ZoomFactor
+                    : (ViewModel.CurrentDocument?.ZoomFactor ?? newZoom);
+                UpdateViewportPages(liveZoom);
             });
             ScheduleViewportUpdate();
         }
@@ -2061,7 +2064,7 @@ public sealed partial class DocumentView : Page
                 }
             }
 
-            if (!isPres && ((!viewportW.HasValue && rawWidth <= 1.0) || (!viewportH.HasValue && vHeight <= 1.0)))
+            if (!isPres && ((!viewportW.HasValue && rawWidth < 200.0) || (!viewportH.HasValue && vHeight < 150.0)))
             {
                 _pendingFitVerticalOnLayout = true;
                 _pendingFitHorizontalOnLayout = false;
@@ -2212,7 +2215,7 @@ public sealed partial class DocumentView : Page
                 }
             }
 
-            if (!isPres && !viewportW.HasValue && rawWidth <= 1.0)
+            if (!isPres && !viewportW.HasValue && rawWidth < 200.0)
             {
                 _pendingFitHorizontalOnLayout = true;
                 _pendingFitVerticalOnLayout = false;
@@ -5939,7 +5942,14 @@ public sealed partial class DocumentView : Page
 
     private void OnStatusBarZoomSliderValueChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
     {
-        if (_isUpdatingSliderFromZoom || ViewModel.CurrentDocument is null)
+        if (_isUpdatingSliderFromZoom ||
+            ViewModel.CurrentDocument is null ||
+            !IsLoaded ||
+            StatusBarZoomSlider is null ||
+            !StatusBarZoomSlider.IsLoaded ||
+            _isApplyingFitZoom ||
+            _isApplyingZoom ||
+            e.OldValue <= 0.0)
         {
             return;
         }

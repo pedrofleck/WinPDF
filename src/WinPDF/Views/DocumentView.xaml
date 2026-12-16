@@ -2988,6 +2988,7 @@
                             Width="88"
                             Minimum="25"
                             Maximum="500"
+                            Value="100"
                             StepFrequency="5"
                             VerticalAlignment="Center"
                             IsTabStop="False"
