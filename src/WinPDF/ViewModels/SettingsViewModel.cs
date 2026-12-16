@@ -216,6 +216,52 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     public partial string SelectedLanguage { get; set; } = string.Empty;
 
+    /// <summary>
+    /// Gets or sets a value indicating whether experimental AI-translated (Beta) languages
+    /// are shown in the language selector (only active on Alpha/Beta builds).
+    /// </summary>
+    [ObservableProperty]
+    public partial bool EnableAiBetaTranslations { get; set; }
+
+    partial void OnEnableAiBetaTranslationsChanged(bool value)
+    {
+        if (_isInitializing)
+        {
+            return;
+        }
+
+        _settingsService.Update(s => s.EnableAiBetaTranslations = value);
+        if (!value && AppLanguageCatalog.IsBeta(SelectedLanguage))
+        {
+            SelectedLanguage = string.Empty;
+        }
+
+        OnPropertyChanged(nameof(AvailableLanguages));
+    }
+
+    /// <summary>
+    /// Gets the list of languages currently available for selection based on <see cref="IsPreReleaseBuild"/>
+    /// and <see cref="EnableAiBetaTranslations"/>.
+    /// </summary>
+    public IReadOnlyList<AppLanguageInfo> AvailableLanguages
+    {
+        get
+        {
+            bool includeBeta = IsPreReleaseBuild && EnableAiBetaTranslations;
+            List<AppLanguageInfo> list = new(AppLanguageCatalog.All.Count);
+            for (int i = 0; i < AppLanguageCatalog.All.Count; i++)
+            {
+                AppLanguageInfo lang = AppLanguageCatalog.All[i];
+                if (includeBeta || !lang.IsBeta)
+                {
+                    list.Add(lang);
+                }
+            }
+
+            return list;
+        }
+    }
+
     partial void OnSelectedLanguageChanged(string value)
     {
         if (_isInitializing)
@@ -232,31 +278,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         {
         }
 
-        OnPropertyChanged(nameof(LanguageIndex));
         OnPropertyChanged(nameof(IsLanguageRestartNoticeVisible));
-    }
-
-    /// <summary>
-    /// Gets or sets the language ComboBox selected index.
-    /// 0 = System Default, 2 = English, 3 = Português (Brasil). Index 1 is the non-selectable separator.
-    /// </summary>
-    public int LanguageIndex
-    {
-        get => SelectedLanguage switch
-        {
-            "en-US" => 2,
-            "pt-BR" => 3,
-            _ => 0
-        };
-        set
-        {
-            SelectedLanguage = value switch
-            {
-                2 => "en-US",
-                3 => "pt-BR",
-                _ => string.Empty
-            };
-        }
     }
 
     /// <summary>
@@ -423,7 +445,10 @@ public sealed partial class SettingsViewModel : ObservableObject
         RememberDocumentPage = _settingsService.Settings.RememberDocumentPage;
         SaveDocumentViewSettings = _settingsService.Settings.SaveDocumentViewSettings;
         RememberDocumentWindowBounds = _settingsService.Settings.RememberDocumentWindowBounds;
-        SelectedLanguage = _settingsService.Settings.AppLanguage ?? string.Empty;
+        EnableAiBetaTranslations = _settingsService.Settings.EnableAiBetaTranslations;
+        string savedLang = _settingsService.Settings.AppLanguage ?? string.Empty;
+        bool allowBeta = IsPreReleaseBuild && EnableAiBetaTranslations;
+        SelectedLanguage = AppLanguageCatalog.IsSupported(savedLang, allowBeta) ? savedLang : string.Empty;
         _initialLanguage = SelectedLanguage;
         _isInitializing = false;
 

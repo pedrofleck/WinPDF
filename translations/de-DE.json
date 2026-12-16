@@ -1,0 +1,1851 @@
+{
+  "_meta": {
+    "language": "de-DE",
+    "nativeName": "Deutsch",
+    "status": "beta",
+    "source": "ai-translated",
+    "note": "Edit only the 'value' fields. Keep placeholders like {0} intact."
+  },
+  "strings": {
+    "AppDisplayName": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "AppDescription": {
+      "en": "A modern, lightweight PDF reader and annotator for Windows.",
+      "value": "Ein moderner, schlanker PDF-Betrachter und -Annotator für Windows."
+    },
+    "AppTitleBarText.Text": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "Window_TitleFormat": {
+      "en": "{0} – WinPDF",
+      "value": "{0} – WinPDF"
+    },
+    "Window_TitleModifiedFormat": {
+      "en": "• {0} – WinPDF",
+      "value": "• {0} – WinPDF"
+    },
+    "EmptyStateTitle.Text": {
+      "en": "Open a document",
+      "value": "Dokument öffnen"
+    },
+    "EmptyStateSubtitle.Text": {
+      "en": "Drag a PDF file here or use the Open button to get started.",
+      "value": "Ziehen Sie eine PDF-Datei hierher oder klicken Sie auf Öffnen."
+    },
+    "EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file",
+      "value": "Datei öffnen"
+    },
+    "EmptyStateOpenButtonText.Text": {
+      "en": "Open file…",
+      "value": "Datei öffnen…"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Sidebar",
+      "value": "Seitenleiste"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle sidebar (F9)",
+      "value": "Seitenleiste ein-/ausblenden (F9)"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open",
+      "value": "Öffnen"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "PDF-Datei öffnen (Strg+O)"
+    },
+    "OpenFileButtonText.Text": {
+      "en": "Open file",
+      "value": "Datei öffnen"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Search",
+      "value": "Suchen"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Find in document (Ctrl+F)",
+      "value": "Im Dokument suchen (Strg+F)"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotation tools",
+      "value": "Anmerkungswerkzeuge"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle annotation toolbar",
+      "value": "Anmerkungsleiste ein-/ausblenden"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Document options",
+      "value": "Dokumentoptionen"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document options",
+      "value": "Dokumentoptionen"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Settings",
+      "value": "Einstellungen"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Settings",
+      "value": "Einstellungen"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Back to document",
+      "value": "Zurück zum Dokument"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Back to document",
+      "value": "Zurück zum Dokument"
+    },
+    "SettingsBackNavButton.Text": {
+      "en": "Back to document",
+      "value": "Zurück zum Dokument"
+    },
+    "SettingsTitleText.Text": {
+      "en": "WinPDF – Settings",
+      "value": "WinPDF – Einstellungen"
+    },
+    "Menu_Print.Text": {
+      "en": "Print…",
+      "value": "Drucken…"
+    },
+    "Menu_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "Vollbild"
+    },
+    "Menu_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "Als Diashow präsentieren"
+    },
+    "Menu_OpenCopy.Text": {
+      "en": "Open a copy",
+      "value": "Kopie öffnen"
+    },
+    "Menu_OpenWith.Text": {
+      "en": "Open with…",
+      "value": "Öffnen mit…"
+    },
+    "Menu_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "Speichern unter…"
+    },
+    "Menu_Continuous.Text": {
+      "en": "Continuous",
+      "value": "Fortlaufend"
+    },
+    "Menu_DualPage.Text": {
+      "en": "Dual page",
+      "value": "Doppelseite"
+    },
+    "Menu_OddPagesLeft.Text": {
+      "en": "Odd pages on left",
+      "value": "Ungerade Seiten links"
+    },
+    "Menu_Rtl.Text": {
+      "en": "Right-to-left document",
+      "value": "Dokument von rechts nach links"
+    },
+    "Menu_Rotate.Text": {
+      "en": "Rotate",
+      "value": "Drehen"
+    },
+    "Menu_NightMode.Text": {
+      "en": "Night mode",
+      "value": "Nachtmodus"
+    },
+    "Menu_DocumentProperties.Text": {
+      "en": "Document properties",
+      "value": "Dokumenteigenschaften"
+    },
+    "FilePicker_PdfFileType": {
+      "en": "PDF document",
+      "value": "PDF-Dokument"
+    },
+    "FilePicker_TextFileType": {
+      "en": "Text document",
+      "value": "Textdokument"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pages",
+      "value": "Seiten"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Page thumbnails",
+      "value": "Seitenminiaturen"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Outline",
+      "value": "Gliederung"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document outline",
+      "value": "Dokumentgliederung"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotations",
+      "value": "Anmerkungen"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Annotations and comments",
+      "value": "Anmerkungen und Kommentare"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Bookmarks",
+      "value": "Lesezeichen"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Bookmarked pages",
+      "value": "Mit Lesezeichen versehene Seiten"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Attachments",
+      "value": "Anhänge"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Embedded attachments",
+      "value": "Eingebettete Anhänge"
+    },
+    "OutlineEmptyText.Text": {
+      "en": "This document has no outline.",
+      "value": "Dieses Dokument hat keine Gliederung."
+    },
+    "AnnotationsEmptyText.Text": {
+      "en": "This document has no annotations.",
+      "value": "Dieses Dokument enthält keine Anmerkungen."
+    },
+    "BookmarksEmptyText.Text": {
+      "en": "No bookmarked pages yet.",
+      "value": "Noch keine Seiten mit Lesezeichen."
+    },
+    "AttachmentsEmptyText.Text": {
+      "en": "This document has no embedded attachments.",
+      "value": "Dieses Dokument enthält keine eingebetteten Anhänge."
+    },
+    "BookmarkCurrentPageButton.Text": {
+      "en": "Bookmark this page",
+      "value": "Lesezeichen für diese Seite setzen"
+    },
+    "BookmarkRemoveButton.Text": {
+      "en": "Remove bookmark",
+      "value": "Lesezeichen entfernen"
+    },
+    "PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Current page",
+      "value": "Aktuelle Seite"
+    },
+    "Page_CountFormat": {
+      "en": "of {0}",
+      "value": "von {0}"
+    },
+    "Bookmark_PageFormat": {
+      "en": "Page {0}",
+      "value": "Seite {0}"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom in",
+      "value": "Vergrößern"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom in (Ctrl++)",
+      "value": "Vergrößern (Strg++)"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom out",
+      "value": "Verkleinern"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom out (Ctrl+-)",
+      "value": "Verkleinern (Strg+-)"
+    },
+    "ZoomFitWidthButton.Text": {
+      "en": "Fit width",
+      "value": "An Breite anpassen"
+    },
+    "ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit page width to window",
+      "value": "Seitenbreite an Fenster anpassen"
+    },
+    "ZoomFitPageButton.Text": {
+      "en": "Fit page",
+      "value": "An Seite anpassen"
+    },
+    "ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit whole page to window",
+      "value": "Ganze Seite an Fenster anpassen"
+    },
+    "ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom level",
+      "value": "Zoomstufe"
+    },
+    "Zoom_PercentFormat": {
+      "en": "{0}%",
+      "value": "{0}%"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pen",
+      "value": "Stift"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Freehand drawing (P)",
+      "value": "Freihandzeichnen (P)"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Highlighter",
+      "value": "Textmarker"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Highlight an area (H)",
+      "value": "Bereich hervorheben (H)"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "Radierer"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Erase annotations (E)",
+      "value": "Anmerkungen löschen (E)"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Note",
+      "value": "Notiz"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Add a text note (N)",
+      "value": "Textnotiz hinzufügen (N)"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Draw with touch",
+      "value": "Mit Berührung zeichnen"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "When off, fingers pan and zoom while only the pen draws",
+      "value": "Wenn aus, verschieben und zoomen Finger, während nur der Stift zeichnet"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Color",
+      "value": "Farbe"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stroke color",
+      "value": "Strichfarbe"
+    },
+    "StrokeThicknessSlider.Header": {
+      "en": "Thickness",
+      "value": "Stärke"
+    },
+    "Note_Placeholder": {
+      "en": "Write a note…",
+      "value": "Notiz schreiben…"
+    },
+    "Note_Delete": {
+      "en": "Delete note",
+      "value": "Notiz löschen"
+    },
+    "SettingsDialog_Title": {
+      "en": "Settings",
+      "value": "Einstellungen"
+    },
+    "Settings_Page_Title.Text": {
+      "en": "Settings",
+      "value": "Einstellungen"
+    },
+    "Settings_Theme_Header.Text": {
+      "en": "App theme",
+      "value": "App-Design"
+    },
+    "Settings_Theme_System.Content": {
+      "en": "Use system setting",
+      "value": "Systemeinstellung verwenden"
+    },
+    "Settings_Theme_Light.Content": {
+      "en": "Light",
+      "value": "Hell"
+    },
+    "Settings_Theme_Dark.Content": {
+      "en": "Dark",
+      "value": "Dunkel"
+    },
+    "Settings_Theme_Description.Text": {
+      "en": "Select which app theme to display",
+      "value": "App-Design auswählen"
+    },
+    "Settings_Nav_PreferencesHeader.Text": {
+      "en": "PREFERENCES",
+      "value": "EINSTELLUNGEN"
+    },
+    "Settings_Nav_Appearance.Text": {
+      "en": "Appearance",
+      "value": "Darstellung"
+    },
+    "Settings_Nav_Viewing.Text": {
+      "en": "Viewing",
+      "value": "Ansicht"
+    },
+    "Settings_Nav_Annotations.Text": {
+      "en": "Annotations",
+      "value": "Anmerkungen"
+    },
+    "Settings_Nav_About.Text": {
+      "en": "About",
+      "value": "Über"
+    },
+    "Settings_Viewing_ModeHeader.Text": {
+      "en": "Default viewing mode",
+      "value": "Standard-Ansichtsmodus"
+    },
+    "Settings_Viewing_ModeDescription.Text": {
+      "en": "Choose how PDF pages are presented when opening",
+      "value": "Darstellung von PDF-Seiten beim Öffnen wählen"
+    },
+    "Settings_Viewing_ModeContinuous.Content": {
+      "en": "Continuous",
+      "value": "Fortlaufend"
+    },
+    "Settings_Viewing_ModePaged.Content": {
+      "en": "Paged / Slides",
+      "value": "Einzelseiten / Folien"
+    },
+    "Settings_Viewing_ZoomHeader.Text": {
+      "en": "Default zoom level",
+      "value": "Standard-Zoomstufe"
+    },
+    "Settings_Viewing_ZoomDescription.Text": {
+      "en": "Set the initial zoom level when loading a new document",
+      "value": "Anfänglichen Zoom beim Öffnen eines Dokuments festlegen"
+    },
+    "Settings_Viewing_ZoomDefault.Content": {
+      "en": "100% (Actual size)",
+      "value": "100 % (Tatsächliche Größe)"
+    },
+    "Settings_Viewing_ZoomFitWidth.Content": {
+      "en": "Fit to width",
+      "value": "An Breite anpassen"
+    },
+    "Settings_Viewing_ZoomFitPage.Content": {
+      "en": "Fit to page",
+      "value": "An Seite anpassen"
+    },
+    "Settings_Annotations_TouchHeader.Text": {
+      "en": "Touch drawing",
+      "value": "Toucheingabe zum Zeichnen"
+    },
+    "Settings_Annotations_TouchDescription.Text": {
+      "en": "When disabled, fingers pan and zoom while pen draws.",
+      "value": "Wenn deaktiviert, verschieben und zoomen Finger, während der Stift zeichnet."
+    },
+    "Settings_About_AppHeader.Text": {
+      "en": "WinPDF Reader & Annotator",
+      "value": "WinPDF Reader & Annotator"
+    },
+    "Settings_About_Description.Text": {
+      "en": "A modern, lightweight native PDF reader and annotator for Windows 11.",
+      "value": "Ein nativer, moderner und schlanker PDF-Betrachter für Windows 11."
+    },
+    "Settings_About_Copyright.Text": {
+      "en": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.",
+      "value": "© 2026 Pedro H. F. Fleck (Fluentify). Alle Rechte vorbehalten."
+    },
+    "Settings_About_LicenseLink.Content": {
+      "en": "GNU General Public License v3.0 (GPLv3)",
+      "value": "GNU General Public License v3.0 (GPLv3)"
+    },
+    "Settings_About_ThirdPartyLink.Content": {
+      "en": "Third-party software acknowledgments",
+      "value": "Hinweise zu Drittanbietersoftware"
+    },
+    "Dialog_License_Title": {
+      "en": "License Terms (GNU GPLv3)",
+      "value": "Lizenzbedingungen (GNU GPLv3)"
+    },
+    "Dialog_ThirdParty_Title": {
+      "en": "Third-party software acknowledgments",
+      "value": "Hinweise zu Drittanbietersoftware"
+    },
+    "Dialog_CloseButton": {
+      "en": "Close",
+      "value": "Schließen"
+    },
+    "DocProps_Title": {
+      "en": "Properties",
+      "value": "Eigenschaften"
+    },
+    "DocProps_FileName": {
+      "en": "File name:",
+      "value": "Dateiname:"
+    },
+    "DocProps_FilePath": {
+      "en": "Location:",
+      "value": "Speicherort:"
+    },
+    "DocProps_FileSize": {
+      "en": "File size:",
+      "value": "Dateigröße:"
+    },
+    "DocProps_PageCount": {
+      "en": "Page count:",
+      "value": "Seitenzahl:"
+    },
+    "DocProps_PageSize": {
+      "en": "Page dimensions:",
+      "value": "Seitenabmessungen:"
+    },
+    "AboutMenuItem.Text": {
+      "en": "About WinPDF",
+      "value": "Über WinPDF"
+    },
+    "Dialog_Ok": {
+      "en": "OK",
+      "value": "OK"
+    },
+    "Dialog_Cancel": {
+      "en": "Cancel",
+      "value": "Abbrechen"
+    },
+    "Dialog_Close": {
+      "en": "Close",
+      "value": "Schließen"
+    },
+    "Dialog_UnsavedChanges_Title": {
+      "en": "Save changes to “{0}”?",
+      "value": "Änderungen an „{0}“ speichern?"
+    },
+    "Dialog_UnsavedChanges_Content": {
+      "en": "Your annotations will be lost if you don't save them.",
+      "value": "Ihre Anmerkungen gehen verloren, wenn Sie sie nicht speichern."
+    },
+    "Dialog_UnsavedChanges_Save": {
+      "en": "Save",
+      "value": "Speichern"
+    },
+    "Dialog_UnsavedChanges_DontSave": {
+      "en": "Don't save",
+      "value": "Nicht speichern"
+    },
+    "Dialog_OpenError_Title": {
+      "en": "Unable to open document",
+      "value": "Dokument konnte nicht geöffnet werden"
+    },
+    "Dialog_OpenError_Content": {
+      "en": "“{0}” could not be opened. {1}",
+      "value": "„{0}“ konnte nicht geöffnet werden. {1}"
+    },
+    "Dialog_SaveError_Title": {
+      "en": "Unable to save document",
+      "value": "Dokument konnte nicht gespeichert werden"
+    },
+    "Dialog_SaveError_Content": {
+      "en": "“{0}” could not be saved. {1}",
+      "value": "„{0}“ konnte nicht gespeichert werden. {1}"
+    },
+    "Dialog_Password_Title": {
+      "en": "Password required",
+      "value": "Passwort erforderlich"
+    },
+    "Dialog_Password_Content": {
+      "en": "“{0}” is password protected. Enter the password to open it.",
+      "value": "„{0}“ ist passwortgeschützt. Geben Sie das Passwort zum Öffnen ein."
+    },
+    "Dialog_Password_Placeholder": {
+      "en": "Password",
+      "value": "Passwort"
+    },
+    "Dialog_Password_Unlock": {
+      "en": "Unlock",
+      "value": "Entsperren"
+    },
+    "Error_InvalidPassword": {
+      "en": "The password is incorrect.",
+      "value": "Das Passwort ist falsch."
+    },
+    "Error_FileNotFound": {
+      "en": "The file was not found or cannot be read.",
+      "value": "Die Datei wurde nicht gefunden oder kann nicht gelesen werden."
+    },
+    "Error_InvalidFormat": {
+      "en": "The file is not a valid PDF document or is damaged.",
+      "value": "Die Datei ist kein gültiges PDF-Dokument oder beschädigt."
+    },
+    "Error_UnsupportedSecurity": {
+      "en": "The document uses an unsupported security handler.",
+      "value": "Das Dokument verwendet ein nicht unterstütztes Sicherheitsverfahren."
+    },
+    "Error_Page": {
+      "en": "A page could not be loaded.",
+      "value": "Eine Seite konnte nicht geladen werden."
+    },
+    "Error_WriteFailed": {
+      "en": "The file could not be written. Check that it is not read-only or open in another app.",
+      "value": "Die Datei konnte nicht geschrieben werden. Prüfen Sie, ob sie schreibgeschützt oder anderweitig geöffnet ist."
+    },
+    "Error_Unknown": {
+      "en": "An unknown error occurred.",
+      "value": "Ein unbekannter Fehler ist aufgetreten."
+    },
+    "Status_Loading": {
+      "en": "Loading document…",
+      "value": "Dokument wird geladen…"
+    },
+    "Status_Saving": {
+      "en": "Saving…",
+      "value": "Wird gespeichert…"
+    },
+    "Status_Saved": {
+      "en": "Saved",
+      "value": "Gespeichert"
+    },
+    "OpenFile_DragCaption": {
+      "en": "Open PDF",
+      "value": "PDF öffnen"
+    },
+    "StatusBar_PagePrefix": {
+      "en": "Page",
+      "value": "Seite"
+    },
+    "StatusBar_PageBoxToolTip": {
+      "en": "Current page",
+      "value": "Aktuelle Seite"
+    },
+    "StatusBar_FormatToolTip": {
+      "en": "Document format",
+      "value": "Dokumentformat"
+    },
+    "StatusBar_PropertiesToolTip": {
+      "en": "Document properties (Alt+Enter)",
+      "value": "Dokumenteigenschaften (Alt+Eingabe)"
+    },
+    "StatusBar_DoublePageToolTip": {
+      "en": "Two pages",
+      "value": "Zwei Seiten"
+    },
+    "StatusBar_ContinuousToolTip": {
+      "en": "Continuous scrolling",
+      "value": "Fortlaufendes Scrollen"
+    },
+    "StatusBar_FitVerticalToolTip": {
+      "en": "Fit to page",
+      "value": "An Seite anpassen"
+    },
+    "StatusBar_FitHorizontalToolTip": {
+      "en": "Fit to width",
+      "value": "An Breite anpassen"
+    },
+    "StatusBar_ZoomPresetToolTip": {
+      "en": "Zoom level",
+      "value": "Zoomstufe"
+    },
+    "StatusBar_ZoomOutToolTip": {
+      "en": "Zoom out",
+      "value": "Verkleinern"
+    },
+    "StatusBar_ZoomSliderToolTip": {
+      "en": "Zoom slider",
+      "value": "Zoom-Regler"
+    },
+    "StatusBar_ZoomInToolTip": {
+      "en": "Zoom in",
+      "value": "Vergrößern"
+    },
+    "StatusBar_SlideshowToolTip": {
+      "en": "Slide show (F5)",
+      "value": "Diashow (F5)"
+    },
+    "StatusBar_FullScreenToolTip": {
+      "en": "Full screen (F11)",
+      "value": "Vollbild (F11)"
+    },
+    "Presentation_ExitButton": {
+      "en": "Exit presentation (Esc)",
+      "value": "Präsentation beenden (Esc)"
+    },
+    "FullScreenInfoBar.Title": {
+      "en": "Full screen",
+      "value": "Vollbild"
+    },
+    "FullScreenInfoBar.Message": {
+      "en": "Press Esc to exit full screen",
+      "value": "Drücken Sie Esc, um den Vollbildmodus zu beenden"
+    },
+    "AnnotationNotImplementedInfoBar.Title": {
+      "en": "Annotations",
+      "value": "Anmerkungen"
+    },
+    "AnnotationNotImplementedInfoBar.Message": {
+      "en": "This feature has not been implemented yet.",
+      "value": "Diese Funktion ist noch nicht implementiert."
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Exit full screen",
+      "value": "Vollbild beenden"
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Exit full screen (F11)",
+      "value": "Vollbild beenden (F11)"
+    },
+    "Menu_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "Dokument schließen"
+    },
+    "Context_Copy.Text": {
+      "en": "Copy",
+      "value": "Kopieren"
+    },
+    "Context_PrevPage.Text": {
+      "en": "Previous page",
+      "value": "Vorherige Seite"
+    },
+    "Context_NextPage.Text": {
+      "en": "Next page",
+      "value": "Nächste Seite"
+    },
+    "Context_FitPage.Text": {
+      "en": "Fit to page",
+      "value": "An Seite anpassen"
+    },
+    "Context_FitWidth.Text": {
+      "en": "Fit to width",
+      "value": "An Breite anpassen"
+    },
+    "Context_RotateClockwise.Text": {
+      "en": "Rotate clockwise",
+      "value": "Im Uhrzeigersinn drehen"
+    },
+    "Context_RotateCounterClockwise.Text": {
+      "en": "Rotate counterclockwise",
+      "value": "Gegen den Uhrzeigersinn drehen"
+    },
+    "Context_NightMode.Text": {
+      "en": "Night mode",
+      "value": "Nachtmodus"
+    },
+    "Context_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "Als Diashow präsentieren"
+    },
+    "Context_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "Vollbild"
+    },
+    "Context_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "Speichern unter…"
+    },
+    "Context_Print.Text": {
+      "en": "Print…",
+      "value": "Drucken…"
+    },
+    "Context_Properties.Text": {
+      "en": "Document properties",
+      "value": "Dokumenteigenschaften"
+    },
+    "Context_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "Dokument schließen"
+    },
+    "SearchBox.PlaceholderText": {
+      "en": "Find in document…",
+      "value": "Im Dokument suchen…"
+    },
+    "SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Find in document",
+      "value": "Im Dokument suchen"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Previous match",
+      "value": "Vorheriger Treffer"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Previous match (Shift+F3)",
+      "value": "Vorheriger Treffer (Umschalt+F3)"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Next match",
+      "value": "Nächster Treffer"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Next match (F3)",
+      "value": "Nächster Treffer (F3)"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Match case",
+      "value": "Groß-/Kleinschreibung beachten"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Match case",
+      "value": "Groß-/Kleinschreibung beachten"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close search",
+      "value": "Suche schließen"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close search (Esc)",
+      "value": "Suche schließen (Esc)"
+    },
+    "Search_MatchCountFormat": {
+      "en": "{0} of {1}",
+      "value": "{0} von {1}"
+    },
+    "Dialog_OpenExternalLink_Title": {
+      "en": "Open external link?",
+      "value": "Externen Link öffnen?"
+    },
+    "Dialog_OpenExternalLink_Content": {
+      "en": "Do you want to open the following link in your web browser?\n\n{0}",
+      "value": "Möchten Sie den folgenden Link in Ihrem Webbrowser öffnen?\n\n{0}"
+    },
+    "Dialog_OpenExternalLink_Confirm": {
+      "en": "Open link",
+      "value": "Link öffnen"
+    },
+    "Dialog_SendEmail_Title": {
+      "en": "Send email?",
+      "value": "E-Mail senden?"
+    },
+    "Dialog_SendEmail_Content": {
+      "en": "Do you want to send an email to the following address?\n\n{0}",
+      "value": "Möchten Sie eine E-Mail an folgende Adresse senden?\n\n{0}"
+    },
+    "Dialog_SendEmail_Confirm": {
+      "en": "Send email",
+      "value": "E-Mail senden"
+    },
+    "Dialog_CallPhone_Title": {
+      "en": "Place a call?",
+      "value": "Anruf tätigen?"
+    },
+    "Dialog_CallPhone_Content": {
+      "en": "Do you want to call the following number using your default app?\n\n{0}",
+      "value": "Möchten Sie folgende Nummer mit Ihrer Standard-App anrufen?\n\n{0}"
+    },
+    "Dialog_CallPhone_Confirm": {
+      "en": "Call",
+      "value": "Anrufen"
+    },
+    "Dialog_SendSms_Title": {
+      "en": "Send message?",
+      "value": "Nachricht senden?"
+    },
+    "Dialog_SendSms_Content": {
+      "en": "Do you want to send a message to the following number?\n\n{0}",
+      "value": "Möchten Sie eine Nachricht an folgende Nummer senden?\n\n{0}"
+    },
+    "Dialog_SendSms_Confirm": {
+      "en": "Send message",
+      "value": "Nachricht senden"
+    },
+    "Dialog_OpenLocation_Title": {
+      "en": "Open location?",
+      "value": "Ort öffnen?"
+    },
+    "Dialog_OpenLocation_Content": {
+      "en": "Do you want to open the following location in your maps app?\n\n{0}",
+      "value": "Möchten Sie folgenden Ort in Ihrer Karten-App öffnen?\n\n{0}"
+    },
+    "Dialog_OpenLocation_Confirm": {
+      "en": "Open map",
+      "value": "Karte öffnen"
+    },
+    "Dialog_OpenFtp_Title": {
+      "en": "Open FTP address?",
+      "value": "FTP-Adresse öffnen?"
+    },
+    "Dialog_OpenFtp_Content": {
+      "en": "Do you want to open the following FTP address in your default app?\n\n{0}",
+      "value": "Möchten Sie folgende FTP-Adresse in Ihrer Standard-App öffnen?\n\n{0}"
+    },
+    "Dialog_OpenFtp_Confirm": {
+      "en": "Open FTP",
+      "value": "FTP öffnen"
+    },
+    "Dialog_OpenExternalApp_Title": {
+      "en": "Open external app?",
+      "value": "Externe App öffnen?"
+    },
+    "Dialog_OpenExternalApp_Content": {
+      "en": "Do you want to open the following link in an external app?\n\n{0}",
+      "value": "Möchten Sie folgenden Link in einer externen App öffnen?\n\n{0}"
+    },
+    "Dialog_OpenExternalApp_Confirm": {
+      "en": "Open app",
+      "value": "App öffnen"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Rename bookmark",
+      "value": "Lesezeichen umbenennen"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Rename bookmark",
+      "value": "Lesezeichen umbenennen"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Remove bookmark",
+      "value": "Lesezeichen entfernen"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Remove bookmark",
+      "value": "Lesezeichen entfernen"
+    },
+    "Settings_Viewing_ReopenHeader.Text": {
+      "en": "Reopen last document on startup",
+      "value": "Letztes Dokument beim Start erneut öffnen"
+    },
+    "Settings_Viewing_ReopenDescription.Text": {
+      "en": "Automatically restore the last opened PDF file when launching the application",
+      "value": "Zuletzt geöffnete PDF-Datei beim Start automatisch wiederherstellen"
+    },
+    "Settings_Viewing_RememberPageHeader.Text": {
+      "en": "Remember last page",
+      "value": "Letzte Seite merken"
+    },
+    "Settings_Viewing_RememberPageDescription.Text": {
+      "en": "Resume reading on the last viewed page when reopening a document",
+      "value": "Beim erneuten Öffnen an der zuletzt gelesenen Seite fortfahren"
+    },
+    "Settings_Viewing_SaveViewHeader.Text": {
+      "en": "Save view settings per document",
+      "value": "Ansichtseinstellungen pro Dokument speichern"
+    },
+    "Settings_Viewing_SaveViewDescription.Text": {
+      "en": "Preserve and restore each document's zoom level and view mode (continuous or paged)",
+      "value": "Zoomstufe und Ansichtsmodus (fortlaufend/paginiert) für jedes Dokument merken"
+    },
+    "Settings_Nav_Advanced.Text": {
+      "en": "Advanced",
+      "value": "Erweitert"
+    },
+    "Settings_Advanced_LanguageHeader.Text": {
+      "en": "Language",
+      "value": "Sprache"
+    },
+    "Settings_Advanced_LanguageDescription.Text": {
+      "en": "Choose the display language for the application",
+      "value": "Anzeigesprache der Anwendung wählen"
+    },
+    "Settings_Advanced_LanguageSystem.Content": {
+      "en": "System default",
+      "value": "Systemstandard"
+    },
+    "Settings_Advanced_LanguageSystem_Label": {
+      "en": "System default",
+      "value": "Systemstandard"
+    },
+    "Settings_Advanced_BetaBadge": {
+      "en": "Beta",
+      "value": "Beta"
+    },
+    "Settings_Advanced_AiTranslationsHeader.Text": {
+      "en": "Enable AI translations (Beta)",
+      "value": "KI-Übersetzungen aktivieren (Beta)"
+    },
+    "Settings_Advanced_AiTranslationsDescription.Text": {
+      "en": "Show experimental AI-translated languages in the language list for community review",
+      "value": "Experimentelle KI-übersetzte Sprachen zur Überprüfung in der Sprachliste anzeigen"
+    },
+    "Settings_Advanced_LanguageRestartNotice.Text": {
+      "en": "Restart the app to fully apply the new language",
+      "value": "App neu starten, um die neue Sprache vollständig anzuwenden"
+    },
+    "PreviousCrashInfoBar_Title": {
+      "en": "Previous session closed unexpectedly",
+      "value": "Vorherige Sitzung unerwartet beendet"
+    },
+    "PreviousCrashInfoBar_Message": {
+      "en": "An anonymous error log was saved. Open Settings → Advanced to access or export it.",
+      "value": "Ein anonymes Fehlerprotokoll wurde gespeichert. Öffnen Sie Einstellungen → Erweitert, um darauf zuzugreifen oder es zu exportieren."
+    },
+    "Settings_Advanced_LogsHeader.Text": {
+      "en": "Diagnostic logs",
+      "value": "Diagnoseprotokolle"
+    },
+    "Settings_Advanced_LogsDescription.Text": {
+      "en": "Error and crash logs are stored locally without file names, paths, or personal data. Attach them when reporting bugs.",
+      "value": "Fehler- und Absturzprotokolle werden lokal ohne Dateinamen, Pfade oder persönliche Daten gespeichert. Hängen Sie sie Fehlerberichten an."
+    },
+    "Settings_Advanced_LogsSizeFormat": {
+      "en": "Current log size: {0}",
+      "value": "Aktuelle Protokollgröße: {0}"
+    },
+    "Settings_Advanced_OpenLogsButton.Content": {
+      "en": "Open logs folder",
+      "value": "Protokollordner öffnen"
+    },
+    "Settings_Advanced_ExportReportButton.Content": {
+      "en": "Export report…",
+      "value": "Bericht exportieren…"
+    },
+    "Settings_Advanced_ReportBugButton.Content": {
+      "en": "Report bug (GitHub)",
+      "value": "Fehler melden (GitHub)"
+    },
+    "Settings_Advanced_ClearLogsButton.Content": {
+      "en": "Clear logs",
+      "value": "Protokolle löschen"
+    },
+    "Status_BugReportExported_Title": {
+      "en": "Bug report exported",
+      "value": "Fehlerbericht exportiert"
+    },
+    "Status_BugReportExported_Message": {
+      "en": "Saved without file names or personal data.",
+      "value": "Ohne Dateinamen oder persönliche Daten gespeichert."
+    },
+    "Status_LogsCleared_Title": {
+      "en": "Logs cleared",
+      "value": "Protokolle gelöscht"
+    },
+    "Status_LogsCleared_Message": {
+      "en": "Diagnostic logs have been reset.",
+      "value": "Diagnoseprotokolle wurden zurückgesetzt."
+    },
+    "MissingLastDocInfoBar_Title": {
+      "en": "Document not found",
+      "value": "Dokument nicht gefunden"
+    },
+    "MissingLastDocInfoBar_MessageFormat": {
+      "en": "Could not reopen “{0}” because the file was moved or deleted.",
+      "value": "„{0}“ konnte nicht erneut geöffnet werden, da die Datei verschoben oder gelöscht wurde."
+    },
+    "Properties_Title.Text": {
+      "en": "Information",
+      "value": "Informationen"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close information (Esc)",
+      "value": "Informationen schließen (Esc)"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "Schließen"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Copy full file path to clipboard",
+      "value": "Vollständigen Pfad in die Zwischenablage kopieren"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Copy path",
+      "value": "Pfad kopieren"
+    },
+    "Properties_CopyPathLabel.Text": {
+      "en": "Copy Path",
+      "value": "Pfad kopieren"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open containing folder in File Explorer",
+      "value": "Übergeordneten Ordner im Explorer öffnen"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file location",
+      "value": "Dateispeicherort öffnen"
+    },
+    "Properties_OpenFileLocationLabel.Text": {
+      "en": "Open file location",
+      "value": "Dateispeicherort öffnen"
+    },
+    "Properties_FileNameHeading.Text": {
+      "en": "File name",
+      "value": "Dateiname"
+    },
+    "Properties_DateTimeHeading.Text": {
+      "en": "Date modified",
+      "value": "Änderungsdatum"
+    },
+    "Properties_SizeHeading.Text": {
+      "en": "File size",
+      "value": "Dateigröße"
+    },
+    "Properties_PageSizeHeading.Text": {
+      "en": "Page dimensions",
+      "value": "Seitenabmessungen"
+    },
+    "Properties_PageCountHeading.Text": {
+      "en": "Pages",
+      "value": "Seiten"
+    },
+    "Properties_PagesCountLabel.Text": {
+      "en": "pages",
+      "value": "Seiten"
+    },
+    "Properties_FolderLocationHeading.Text": {
+      "en": "File location",
+      "value": "Dateispeicherort"
+    },
+    "Properties_AdditionalInfoHeading.Text": {
+      "en": "Additional information",
+      "value": "Zusätzliche Informationen"
+    },
+    "Properties_PdfVersionLabel.Text": {
+      "en": "PDF version",
+      "value": "PDF-Version"
+    },
+    "Properties_DocTitleLabel.Text": {
+      "en": "Title",
+      "value": "Titel"
+    },
+    "Properties_DocAuthorLabel.Text": {
+      "en": "Author",
+      "value": "Autor"
+    },
+    "Properties_DocSubjectLabel.Text": {
+      "en": "Subject",
+      "value": "Thema"
+    },
+    "Properties_DocKeywordsLabel.Text": {
+      "en": "Keywords",
+      "value": "Schlüsselwörter"
+    },
+    "Properties_DocCreatorLabel.Text": {
+      "en": "Creation application",
+      "value": "Erstellungsprogramm"
+    },
+    "Properties_DocProducerLabel.Text": {
+      "en": "PDF producer",
+      "value": "PDF-Erzeuger"
+    },
+    "Menu_Save.Text": {
+      "en": "Save",
+      "value": "Speichern"
+    },
+    "Context_Save.Text": {
+      "en": "Save",
+      "value": "Speichern"
+    },
+    "Context_Highlight.Text": {
+      "en": "Highlight",
+      "value": "Hervorheben"
+    },
+    "Context_HighlightWithComment.Text": {
+      "en": "Add comment to selection…",
+      "value": "Kommentar zur Auswahl hinzufügen…"
+    },
+    "Context_MarkupSubMenu.Text": {
+      "en": "Text markup",
+      "value": "Textmarkierung"
+    },
+    "Context_Underline.Text": {
+      "en": "Underline",
+      "value": "Unterstreichen"
+    },
+    "Context_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "Durchstreichen"
+    },
+    "Context_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "Wellenlinie"
+    },
+    "Context_AddComment.Text": {
+      "en": "Add comment note…",
+      "value": "Kommentarnotiz hinzufügen…"
+    },
+    "Context_AddTextBox.Text": {
+      "en": "Add comment…",
+      "value": "Kommentar hinzufügen…"
+    },
+    "Context_EditAnnotation.Text": {
+      "en": "Edit comment…",
+      "value": "Kommentar bearbeiten…"
+    },
+    "Context_DeleteAnnotation.Text": {
+      "en": "Delete annotation",
+      "value": "Anmerkung löschen"
+    },
+    "Context_InspectSignature.Text": {
+      "en": "View digital signature details",
+      "value": "Details zur digitalen Signatur anzeigen"
+    },
+    "TouchSelection_Copy_ToolTip": {
+      "en": "Copy",
+      "value": "Kopieren"
+    },
+    "TouchSelection_Highlight_ToolTip": {
+      "en": "Highlight",
+      "value": "Hervorheben"
+    },
+    "TouchSelection_Comment_ToolTip": {
+      "en": "Highlight with comment",
+      "value": "Mit Kommentar hervorheben"
+    },
+    "TouchSelection_Underline.Text": {
+      "en": "Underline",
+      "value": "Unterstreichen"
+    },
+    "TouchSelection_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "Durchstreichen"
+    },
+    "TouchSelection_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "Wellenlinie"
+    },
+    "Annot_Save": {
+      "en": "Save",
+      "value": "Speichern"
+    },
+    "Annot_Delete": {
+      "en": "Delete",
+      "value": "Löschen"
+    },
+    "Annot_Close": {
+      "en": "Close",
+      "value": "Schließen"
+    },
+    "Annot_CommentPlaceholder": {
+      "en": "Write a comment…",
+      "value": "Kommentar schreiben…"
+    },
+    "Annot_TextBoxPlaceholder": {
+      "en": "Enter text…",
+      "value": "Text eingeben…"
+    },
+    "Color_Yellow": {
+      "en": "Yellow",
+      "value": "Gelb"
+    },
+    "Color_Green": {
+      "en": "Green",
+      "value": "Grün"
+    },
+    "Color_Blue": {
+      "en": "Blue",
+      "value": "Blau"
+    },
+    "Color_Pink": {
+      "en": "Pink",
+      "value": "Rosa"
+    },
+    "Color_Orange": {
+      "en": "Orange",
+      "value": "Orange"
+    },
+    "Color_Red": {
+      "en": "Red",
+      "value": "Rot"
+    },
+    "Color_Black": {
+      "en": "Black",
+      "value": "Schwarz"
+    },
+    "Annot_Subtype_Highlight": {
+      "en": "Highlight",
+      "value": "Hervorhebung"
+    },
+    "Annot_Subtype_Underline": {
+      "en": "Underline",
+      "value": "Unterstreichung"
+    },
+    "Annot_Subtype_Squiggly": {
+      "en": "Squiggly",
+      "value": "Wellenlinie"
+    },
+    "Annot_Subtype_StrikeOut": {
+      "en": "Strikethrough",
+      "value": "Durchgestrichen"
+    },
+    "Annot_Subtype_Text": {
+      "en": "Comment",
+      "value": "Kommentar"
+    },
+    "Annot_Subtype_FreeText": {
+      "en": "Text Box",
+      "value": "Textfeld"
+    },
+    "Annot_Subtype_Ink": {
+      "en": "Drawing (Ink)",
+      "value": "Zeichnung (Tinte)"
+    },
+    "Annot_Subtype_Square": {
+      "en": "Rectangle",
+      "value": "Rechteck"
+    },
+    "Annot_Subtype_Circle": {
+      "en": "Circle",
+      "value": "Kreis"
+    },
+    "Annot_Subtype_Line": {
+      "en": "Line",
+      "value": "Linie"
+    },
+    "Annot_Subtype_Polygon": {
+      "en": "Polygon",
+      "value": "Polygon"
+    },
+    "Annot_Subtype_PolyLine": {
+      "en": "Polyline",
+      "value": "Polylinie"
+    },
+    "Annot_Subtype_Stamp": {
+      "en": "Stamp",
+      "value": "Stempel"
+    },
+    "Annot_Subtype_Caret": {
+      "en": "Insertion",
+      "value": "Einfügung"
+    },
+    "Annot_Subtype_FileAttachment": {
+      "en": "Attachment",
+      "value": "Anhang"
+    },
+    "Annot_Subtype_Redact": {
+      "en": "Redaction",
+      "value": "Schwärzung"
+    },
+    "Annot_Subtype_Signature": {
+      "en": "Digital Signature",
+      "value": "Digitale Signatur"
+    },
+    "Annot_Subtype_Other": {
+      "en": "Annotation",
+      "value": "Anmerkung"
+    },
+    "Annotations_FilterCommentsCheckBox.Content": {
+      "en": "Only with comments",
+      "value": "Nur mit Kommentaren"
+    },
+    "Annotations_FilterEmptyText.Text": {
+      "en": "No annotations with comments.",
+      "value": "Keine Anmerkungen mit Kommentaren."
+    },
+    "Annotations_SignaturesHeader.Text": {
+      "en": "Digital Signatures",
+      "value": "Digitale Signaturen"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Delete annotation",
+      "value": "Anmerkung löschen"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Delete annotation",
+      "value": "Anmerkung löschen"
+    },
+    "Sig_Banner_SingleFormat": {
+      "en": "Digitally signed by {0}",
+      "value": "Digital signiert von {0}"
+    },
+    "Sig_Banner_MultiFormat": {
+      "en": "Digitally signed ({0} signatures) — {1}",
+      "value": "Digital signiert ({0} Signaturen) — {1}"
+    },
+    "Sig_Banner_ViewButton": {
+      "en": "View signatures",
+      "value": "Signaturen anzeigen"
+    },
+    "Sig_Dialog_Title": {
+      "en": "Digital Signatures",
+      "value": "Digitale Signaturen"
+    },
+    "Sig_Dialog_Signer": {
+      "en": "Signer",
+      "value": "Unterzeichner"
+    },
+    "Sig_Dialog_Issuer": {
+      "en": "Issuer (CA)",
+      "value": "Aussteller (CA)"
+    },
+    "Sig_Dialog_Time": {
+      "en": "Signed on",
+      "value": "Signiert am"
+    },
+    "Sig_Dialog_Reason": {
+      "en": "Reason",
+      "value": "Grund"
+    },
+    "Sig_Dialog_Format": {
+      "en": "Signature format",
+      "value": "Signaturformat"
+    },
+    "Sig_Dialog_Coverage": {
+      "en": "Document coverage",
+      "value": "Dokumentabdeckung"
+    },
+    "Sig_Dialog_CoverageWhole": {
+      "en": "Covers the entire document",
+      "value": "Deckt das gesamte Dokument ab"
+    },
+    "Sig_Dialog_CoverageModified": {
+      "en": "Incremental updates appended after signing",
+      "value": "Inkrementelle Aktualisierungen nach Signatur angefügt"
+    },
+    "Sig_Dialog_Permission": {
+      "en": "Modification policy",
+      "value": "Änderungsrichtlinie"
+    },
+    "Sig_Dialog_CertValidity": {
+      "en": "Certificate validity",
+      "value": "Zertifikatsgültigkeit"
+    },
+    "Sig_Dialog_Thumbprint": {
+      "en": "Thumbprint (SHA-256)",
+      "value": "Fingerabdruck (SHA-256)"
+    },
+    "Sig_Status_Valid": {
+      "en": "Valid digital signature",
+      "value": "Gültige digitale Signatur"
+    },
+    "Sig_Status_ValidUntrustedRoot": {
+      "en": "Valid signature (integrity verified)",
+      "value": "Gültige Signatur (Integrität bestätigt)"
+    },
+    "Sig_Status_ModifiedAfterSigning": {
+      "en": "Document modified after signing",
+      "value": "Dokument nach Signierung geändert"
+    },
+    "Sig_Status_Invalid": {
+      "en": "Invalid signature (content altered)",
+      "value": "Ungültige Signatur (Inhalt verändert)"
+    },
+    "Sig_Status_Unknown": {
+      "en": "Unknown / unsupported signature",
+      "value": "Unbekannte / nicht unterstützte Signatur"
+    },
+    "Sig_DocMdp_NoChanges": {
+      "en": "No changes allowed",
+      "value": "Keine Änderungen zulässig"
+    },
+    "Sig_DocMdp_FormFillAndSign": {
+      "en": "Form fill and signing allowed",
+      "value": "Formularausfüllung und Signieren zulässig"
+    },
+    "Sig_DocMdp_AnnotationsAllowed": {
+      "en": "Annotations, form fill and signing allowed",
+      "value": "Anmerkungen, Formulare und Signieren zulässig"
+    },
+    "Sig_DocMdp_Unspecified": {
+      "en": "Standard",
+      "value": "Standard"
+    },
+    "StatusBar_SignedLabel": {
+      "en": "Digitally signed",
+      "value": "Digital signiert"
+    },
+    "Annot_AddComment_ToolTip": {
+      "en": "Add comment",
+      "value": "Kommentar hinzufügen"
+    },
+    "Annot_Color_ToolTip": {
+      "en": "Change color",
+      "value": "Farbe ändern"
+    },
+    "Annot_Copy_ToolTip": {
+      "en": "Copy annotation",
+      "value": "Anmerkung kopieren"
+    },
+    "Annot_Cut_ToolTip": {
+      "en": "Cut annotation",
+      "value": "Anmerkung ausschneiden"
+    },
+    "Context_CopyAnnotation.Text": {
+      "en": "Copy annotation",
+      "value": "Anmerkung kopieren"
+    },
+    "Context_CutAnnotation.Text": {
+      "en": "Cut annotation",
+      "value": "Anmerkung ausschneiden"
+    },
+    "Context_PasteAnnotation.Text": {
+      "en": "Paste annotation",
+      "value": "Anmerkung einfügen"
+    },
+    "TouchEmpty_Paste_Label": {
+      "en": "Paste",
+      "value": "Einfügen"
+    },
+    "Sig_Detail_Valid": {
+      "en": "The cryptographic signature is valid, the document has not been altered, and the certificate chain is trusted by Windows.",
+      "value": "Die kryptografische Signatur ist gültig, das Dokument wurde nicht verändert und die Zertifikatskette ist unter Windows vertrauenswürdig."
+    },
+    "Sig_Detail_ValidUntrustedRoot": {
+      "en": "The cryptographic signature and document integrity are valid. Note: the issuer's root CA is not installed in the default Windows certificate store.",
+      "value": "Die kryptografische Signatur und Dokumentintegrität sind gültig. Hinweis: Die Stamm-CA des Ausstellers ist nicht im Windows-Standardzertifikatspeicher installiert."
+    },
+    "Sig_Detail_ModifiedAfterSigning": {
+      "en": "The signature is intact over its signed revision, but data or annotations were appended afterwards.",
+      "value": "Die Signatur der signierten Revision ist intakt, aber danach wurden Daten oder Anmerkungen hinzugefügt."
+    },
+    "Sig_Detail_Invalid": {
+      "en": "The cryptographic signature verification failed or the signed byte range was altered.",
+      "value": "Die kryptografische Signaturprüfung ist fehlgeschlagen oder der signierte Bytebereich wurde verändert."
+    },
+    "Sig_Detail_Unknown": {
+      "en": "The embedded signature format could not be verified offline.",
+      "value": "Das eingebettete Signaturformat konnte offline nicht überprüft werden."
+    },
+    "Annot_Undo_ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "Rückgängig (Strg+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "Rückgängig (Strg+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Undo",
+      "value": "Rückgängig"
+    },
+    "Context_UndoAnnotation.Text": {
+      "en": "Undo",
+      "value": "Rückgängig"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Redo (Ctrl+Y)",
+      "value": "Wiederholen (Strg+Y)"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Redo",
+      "value": "Wiederholen"
+    },
+    "Context_RedoAnnotation.Text": {
+      "en": "Redo",
+      "value": "Wiederholen"
+    },
+    "Toolbar_Color_ToolTip": {
+      "en": "Default annotation color",
+      "value": "Standardfarbe für Anmerkungen"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Insert",
+      "value": "Einfügen"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Insert",
+      "value": "Einfügen"
+    },
+    "InsertMenu_Comment.Text": {
+      "en": "Add comment",
+      "value": "Kommentar hinzufügen"
+    },
+    "InsertMenu_Text.Text": {
+      "en": "Add text",
+      "value": "Text hinzufügen"
+    },
+    "InsertMenu_Image.Text": {
+      "en": "Insert image",
+      "value": "Bild einfügen"
+    },
+    "InsertMenu_Signature.Text": {
+      "en": "Insert signature",
+      "value": "Signatur einfügen"
+    },
+    "Insert_CommentHint": {
+      "en": "Click on the page to add a comment",
+      "value": "Auf die Seite klicken, um einen Kommentar hinzuzufügen"
+    },
+    "Insert_ImageHint": {
+      "en": "Click on the page to position the image",
+      "value": "Auf die Seite klicken, um das Bild zu platzieren"
+    },
+    "Insert_ImageTooLarge": {
+      "en": "The selected image exceeds the 20 MB maximum file size limit.",
+      "value": "Das ausgewählte Bild überschreitet das Maximum von 20 MB."
+    },
+    "Insert_TextHint": {
+      "en": "Click on the page to add text",
+      "value": "Auf die Seite klicken, um Text hinzuzufügen"
+    },
+    "Annot_EditText_ToolTip": {
+      "en": "Edit text",
+      "value": "Text bearbeiten"
+    },
+    "TextBar_Size_ToolTip": {
+      "en": "Font size",
+      "value": "Schriftgröße"
+    },
+    "TextBar_Bold_ToolTip": {
+      "en": "Bold (Ctrl+B)",
+      "value": "Fett (Strg+B)"
+    },
+    "TextBar_Italic_ToolTip": {
+      "en": "Italic (Ctrl+I)",
+      "value": "Kursiv (Strg+I)"
+    },
+    "TextBar_Underline_ToolTip": {
+      "en": "Underline (Ctrl+U)",
+      "value": "Unterstrichen (Strg+U)"
+    },
+    "TextBar_Color_ToolTip": {
+      "en": "Text color",
+      "value": "Textfarbe"
+    },
+    "TextBar_Delete_ToolTip": {
+      "en": "Discard / Delete",
+      "value": "Verwerfen / Löschen"
+    },
+    "TextBar_Confirm_ToolTip": {
+      "en": "Confirm (Ctrl+Enter)",
+      "value": "Bestätigen (Strg+Eingabe)"
+    },
+    "Annot_Subtype_Arrow": {
+      "en": "Arrow",
+      "value": "Pfeil"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Line thickness",
+      "value": "Linienstärke"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Line thickness",
+      "value": "Linienstärke"
+    },
+    "ToolbarThicknessHeader.Text": {
+      "en": "Line thickness",
+      "value": "Linienstärke"
+    },
+    "ToolbarThickness_PtFormat": {
+      "en": "{0:0.#} pt",
+      "value": "{0:0.#} pt"
+    },
+    "ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Shapes",
+      "value": "Formen"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose shape",
+      "value": "Form wählen"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose shape",
+      "value": "Form wählen"
+    },
+    "Tool_Shape_FormatToolTip": {
+      "en": "Insert {0} (Hold Shift to snap)",
+      "value": "{0} einfügen (Umschalt halten zum Einrasten)"
+    },
+    "ShapeLineMenuItem.Text": {
+      "en": "Line",
+      "value": "Linie"
+    },
+    "ShapeArrowMenuItem.Text": {
+      "en": "Arrow",
+      "value": "Pfeil"
+    },
+    "ShapeRectangleMenuItem.Text": {
+      "en": "Rectangle",
+      "value": "Rechteck"
+    },
+    "ShapeEllipseMenuItem.Text": {
+      "en": "Ellipse",
+      "value": "Ellipse"
+    },
+    "ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "Radierer"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose eraser mode",
+      "value": "Radierermodus wählen"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose eraser mode",
+      "value": "Radierermodus wählen"
+    },
+    "EraserModeStrokeMenuItem.Text": {
+      "en": "Object eraser",
+      "value": "Objektradierer"
+    },
+    "EraserModePointMenuItem.Text": {
+      "en": "Partial eraser",
+      "value": "Teilradierer"
+    },
+    "Tool_Eraser_StrokeToolTip": {
+      "en": "Object eraser",
+      "value": "Objektradierer"
+    },
+    "Tool_Eraser_PointToolTip": {
+      "en": "Partial eraser",
+      "value": "Teilradierer"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stylus draws directly in reading mode",
+      "value": "Eingabestift zeichnet direkt im Lesemodus"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Stylus as pen",
+      "value": "Eingabestift als Stift"
+    },
+    "Settings_Annotations_StrokeTimeoutHeader.Text": {
+      "en": "Pen stroke grouping time",
+      "value": "Gruppierungszeit für Stiftstriche"
+    },
+    "Settings_Annotations_StrokeTimeoutDescription.Text": {
+      "en": "Combine consecutive pen strokes made within this interval into a single ink annotation.",
+      "value": "Aufeinanderfolgende Striche innerhalb dieses Intervalls zu einer Tintenanmerkung verbinden."
+    },
+    "Settings_Annotations_StrokeTimeout_Off.Content": {
+      "en": "Off (separate strokes)",
+      "value": "Aus (getrennte Striche)"
+    },
+    "Settings_Annotations_StrokeTimeout_05s.Content": {
+      "en": "0.5 seconds",
+      "value": "0,5 Sekunden"
+    },
+    "Settings_Annotations_StrokeTimeout_10s.Content": {
+      "en": "1 second",
+      "value": "1 Sekunde"
+    },
+    "Settings_Annotations_StrokeTimeout_15s.Content": {
+      "en": "1.5 seconds",
+      "value": "1,5 Sekunden"
+    },
+    "Settings_Annotations_StrokeTimeout_20s.Content": {
+      "en": "2 seconds",
+      "value": "2 Sekunden"
+    },
+    "Settings_Annotations_StrokeTimeout_30s.Content": {
+      "en": "3 seconds",
+      "value": "3 Sekunden"
+    },
+    "Settings_Annotations_AutoSaveHeader.Text": {
+      "en": "Auto-save edits",
+      "value": "Änderungen automatisch speichern"
+    },
+    "Settings_Annotations_AutoSaveDescription.Text": {
+      "en": "Automatically save annotation and rotation changes to the open PDF file.",
+      "value": "Anmerkungen und Drehungen automatisch in der geöffneten PDF-Datei speichern."
+    },
+    "Settings_Annotations_AutoSaveIntervalHeader.Text": {
+      "en": "Auto-save interval",
+      "value": "Intervall für automatisches Speichern"
+    },
+    "Settings_Annotations_AutoSaveInterval_5s.Content": {
+      "en": "5 seconds",
+      "value": "5 Sekunden"
+    },
+    "Settings_Annotations_AutoSaveInterval_15s.Content": {
+      "en": "15 seconds",
+      "value": "15 Sekunden"
+    },
+    "Settings_Annotations_AutoSaveInterval_30s.Content": {
+      "en": "30 seconds",
+      "value": "30 Sekunden"
+    },
+    "Settings_Annotations_AutoSaveInterval_1m.Content": {
+      "en": "1 minute",
+      "value": "1 Minute"
+    },
+    "Settings_Annotations_AutoSaveInterval_2m.Content": {
+      "en": "2 minutes",
+      "value": "2 Minuten"
+    },
+    "Settings_Annotations_AutoSaveInterval_5m.Content": {
+      "en": "5 minutes",
+      "value": "5 Minuten"
+    },
+    "Insert_SignatureHint": {
+      "en": "Click or tap anywhere on the page to place the signature",
+      "value": "Klicken oder tippen Sie auf die Seite, um die Signatur zu platzieren"
+    },
+    "SignatureDialog_Title": {
+      "en": "Signatures",
+      "value": "Signaturen"
+    },
+    "SignatureDialog_DrawButton": {
+      "en": "Draw signature",
+      "value": "Signatur zeichnen"
+    },
+    "SignatureDialog_AddImageButton": {
+      "en": "Add image",
+      "value": "Bild hinzufügen"
+    },
+    "SignatureDialog_CloseButton": {
+      "en": "Close",
+      "value": "Schließen"
+    },
+    "SignatureDialog_EmptyText": {
+      "en": "No saved signatures yet. Draw a signature or add an image below.",
+      "value": "Noch keine gespeicherten Signaturen. Zeichnen Sie eine Signatur oder fügen Sie unten ein Bild hinzu."
+    },
+    "SignatureDialog_LimitReached": {
+      "en": "Maximum of {0} signatures reached. Delete one to add another.",
+      "value": "Maximum von {0} Signaturen erreicht. Löschen Sie eine, um eine weitere hinzuzufügen."
+    },
+    "SignatureDialog_CountFormat": {
+      "en": "{0} / {1}",
+      "value": "{0} / {1}"
+    },
+    "SignatureDialog_SelectHint": {
+      "en": "Click a signature to place it on the document",
+      "value": "Auf eine Signatur klicken, um sie im Dokument zu platzieren"
+    },
+    "SignatureDialog_DeleteToolTip": {
+      "en": "Delete signature",
+      "value": "Signatur löschen"
+    },
+    "SignatureDialog_DeleteConfirmText": {
+      "en": "Delete this signature?",
+      "value": "Diese Signatur löschen?"
+    },
+    "SignatureDialog_DeleteConfirmButton": {
+      "en": "Delete",
+      "value": "Löschen"
+    },
+    "SignatureDialog_CancelButton": {
+      "en": "Cancel",
+      "value": "Abbrechen"
+    },
+    "SignatureDialog_OpaqueWarningTitle": {
+      "en": "No transparent background detected",
+      "value": "Kein transparenter Hintergrund erkannt"
+    },
+    "SignatureDialog_OpaqueWarningMessage": {
+      "en": "This image does not have a transparent background. You can still add it, but it may cover part of the document behind it.",
+      "value": "Dieses Bild hat keinen transparenten Hintergrund. Sie können es dennoch hinzufügen, es könnte jedoch Teile des Dokuments verdecken."
+    },
+    "SignatureDialog_AddAnywayButton": {
+      "en": "Add anyway",
+      "value": "Trotzdem hinzufügen"
+    },
+    "SignatureDialog_DrawHint": {
+      "en": "Draw your signature on the line below",
+      "value": "Zeichnen Sie Ihre Signatur auf der Linie unten"
+    },
+    "SignatureDialog_ClearButton": {
+      "en": "Clear",
+      "value": "Löschen"
+    },
+    "SignatureDialog_BackButton": {
+      "en": "Back",
+      "value": "Zurück"
+    },
+    "SignatureDialog_SaveButton": {
+      "en": "Save signature",
+      "value": "Signatur speichern"
+    },
+    "SignatureDialog_ColorBlack": {
+      "en": "Black ink",
+      "value": "Schwarze Tinte"
+    },
+    "SignatureDialog_ColorBlue": {
+      "en": "Blue ink",
+      "value": "Blaue Tinte"
+    },
+    "SignatureDialog_ColorRed": {
+      "en": "Red ink",
+      "value": "Rote Tinte"
+    },
+    "SignatureDialog_OpaqueBadgeToolTip": {
+      "en": "No transparent background — this signature may cover part of the document behind it.",
+      "value": "Kein transparenter Hintergrund — diese Signatur könnte Teile des Dokuments verdecken."
+    },
+    "JumpList_RecentCategory": {
+      "en": "Recent",
+      "value": "Zuletzt verwendet"
+    },
+    "JumpList_NewWindowTask": {
+      "en": "New window",
+      "value": "Neues Fenster"
+    },
+    "Settings_Viewing_RememberWindowSizeHeader.Text": {
+      "en": "Remember window size per document",
+      "value": "Fenstergröße pro Dokument merken"
+    },
+    "Settings_Viewing_RememberWindowSizeDescription.Text": {
+      "en": "Save and restore the window size and maximized state separately for each PDF",
+      "value": "Fenstergröße und maximierten Zustand für jedes PDF separat speichern und wiederherstellen"
+    }
+  }
+}

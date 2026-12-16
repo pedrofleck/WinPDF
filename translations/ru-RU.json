@@ -1,0 +1,1851 @@
+{
+  "_meta": {
+    "language": "ru-RU",
+    "nativeName": "Русский",
+    "status": "beta",
+    "source": "ai-translated",
+    "note": "Edit only the 'value' fields. Keep placeholders like {0} intact."
+  },
+  "strings": {
+    "AppDisplayName": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "AppDescription": {
+      "en": "A modern, lightweight PDF reader and annotator for Windows.",
+      "value": "Современный и лёгкий просмотрщик и редактор аннотаций PDF для Windows."
+    },
+    "AppTitleBarText.Text": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "Window_TitleFormat": {
+      "en": "{0} – WinPDF",
+      "value": "{0} – WinPDF"
+    },
+    "Window_TitleModifiedFormat": {
+      "en": "• {0} – WinPDF",
+      "value": "• {0} – WinPDF"
+    },
+    "EmptyStateTitle.Text": {
+      "en": "Open a document",
+      "value": "Открыть документ"
+    },
+    "EmptyStateSubtitle.Text": {
+      "en": "Drag a PDF file here or use the Open button to get started.",
+      "value": "Перетащите PDF-файл сюда или нажмите кнопку «Открыть»."
+    },
+    "EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file",
+      "value": "Открыть файл"
+    },
+    "EmptyStateOpenButtonText.Text": {
+      "en": "Open file…",
+      "value": "Открыть файл…"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Sidebar",
+      "value": "Боковая панель"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle sidebar (F9)",
+      "value": "Показать или скрыть боковую панель (F9)"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open",
+      "value": "Открыть"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "Открыть PDF-файл (Ctrl+O)"
+    },
+    "OpenFileButtonText.Text": {
+      "en": "Open file",
+      "value": "Открыть файл"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Search",
+      "value": "Поиск"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Find in document (Ctrl+F)",
+      "value": "Найти в документе (Ctrl+F)"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotation tools",
+      "value": "Инструменты аннотаций"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle annotation toolbar",
+      "value": "Показать или скрыть панель аннотаций"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Document options",
+      "value": "Параметры документа"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document options",
+      "value": "Параметры документа"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Settings",
+      "value": "Настройки"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Settings",
+      "value": "Настройки"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Back to document",
+      "value": "Вернуться к документу"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Back to document",
+      "value": "Вернуться к документу"
+    },
+    "SettingsBackNavButton.Text": {
+      "en": "Back to document",
+      "value": "Вернуться к документу"
+    },
+    "SettingsTitleText.Text": {
+      "en": "WinPDF – Settings",
+      "value": "WinPDF – Настройки"
+    },
+    "Menu_Print.Text": {
+      "en": "Print…",
+      "value": "Печать…"
+    },
+    "Menu_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "Полный экран"
+    },
+    "Menu_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "Показ слайдов"
+    },
+    "Menu_OpenCopy.Text": {
+      "en": "Open a copy",
+      "value": "Открыть копию"
+    },
+    "Menu_OpenWith.Text": {
+      "en": "Open with…",
+      "value": "Открыть с помощью…"
+    },
+    "Menu_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "Сохранить как…"
+    },
+    "Menu_Continuous.Text": {
+      "en": "Continuous",
+      "value": "Непрерывный"
+    },
+    "Menu_DualPage.Text": {
+      "en": "Dual page",
+      "value": "Две страницы"
+    },
+    "Menu_OddPagesLeft.Text": {
+      "en": "Odd pages on left",
+      "value": "Нечётные страницы слева"
+    },
+    "Menu_Rtl.Text": {
+      "en": "Right-to-left document",
+      "value": "Документ справа налево"
+    },
+    "Menu_Rotate.Text": {
+      "en": "Rotate",
+      "value": "Повернуть"
+    },
+    "Menu_NightMode.Text": {
+      "en": "Night mode",
+      "value": "Ночной режим"
+    },
+    "Menu_DocumentProperties.Text": {
+      "en": "Document properties",
+      "value": "Свойства документа"
+    },
+    "FilePicker_PdfFileType": {
+      "en": "PDF document",
+      "value": "Документ PDF"
+    },
+    "FilePicker_TextFileType": {
+      "en": "Text document",
+      "value": "Текстовый документ"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pages",
+      "value": "Страницы"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Page thumbnails",
+      "value": "Миниатюры страниц"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Outline",
+      "value": "Содержание"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document outline",
+      "value": "Содержание документа"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotations",
+      "value": "Аннотации"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Annotations and comments",
+      "value": "Аннотации и комментарии"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Bookmarks",
+      "value": "Закладки"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Bookmarked pages",
+      "value": "Страницы с закладками"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Attachments",
+      "value": "Вложения"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Embedded attachments",
+      "value": "Встроенные вложения"
+    },
+    "OutlineEmptyText.Text": {
+      "en": "This document has no outline.",
+      "value": "В этом документе нет содержания."
+    },
+    "AnnotationsEmptyText.Text": {
+      "en": "This document has no annotations.",
+      "value": "В этом документе нет аннотаций."
+    },
+    "BookmarksEmptyText.Text": {
+      "en": "No bookmarked pages yet.",
+      "value": "Пока нет страниц с закладками."
+    },
+    "AttachmentsEmptyText.Text": {
+      "en": "This document has no embedded attachments.",
+      "value": "В этом документе нет встроенных вложений."
+    },
+    "BookmarkCurrentPageButton.Text": {
+      "en": "Bookmark this page",
+      "value": "Добавить закладку на эту страницу"
+    },
+    "BookmarkRemoveButton.Text": {
+      "en": "Remove bookmark",
+      "value": "Удалить закладку"
+    },
+    "PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Current page",
+      "value": "Текущая страница"
+    },
+    "Page_CountFormat": {
+      "en": "of {0}",
+      "value": "из {0}"
+    },
+    "Bookmark_PageFormat": {
+      "en": "Page {0}",
+      "value": "Стр. {0}"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom in",
+      "value": "Увеличить"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom in (Ctrl++)",
+      "value": "Увеличить (Ctrl++)"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom out",
+      "value": "Уменьшить"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom out (Ctrl+-)",
+      "value": "Уменьшить (Ctrl+-)"
+    },
+    "ZoomFitWidthButton.Text": {
+      "en": "Fit width",
+      "value": "По ширине"
+    },
+    "ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit page width to window",
+      "value": "Подогнать ширину страницы к окну"
+    },
+    "ZoomFitPageButton.Text": {
+      "en": "Fit page",
+      "value": "По размеру страницы"
+    },
+    "ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit whole page to window",
+      "value": "Подогнать всю страницу к окну"
+    },
+    "ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom level",
+      "value": "Масштаб"
+    },
+    "Zoom_PercentFormat": {
+      "en": "{0}%",
+      "value": "{0}%"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pen",
+      "value": "Перо"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Freehand drawing (P)",
+      "value": "Свободное рисование (P)"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Highlighter",
+      "value": "Маркер"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Highlight an area (H)",
+      "value": "Выделить область (H)"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "Ластик"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Erase annotations (E)",
+      "value": "Стереть аннотации (E)"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Note",
+      "value": "Заметка"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Add a text note (N)",
+      "value": "Добавить текстовую заметку (N)"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Draw with touch",
+      "value": "Рисовать касанием"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "When off, fingers pan and zoom while only the pen draws",
+      "value": "Если выключено, пальцы прокручивают и масштабируют, а рисует только перо"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Color",
+      "value": "Цвет"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stroke color",
+      "value": "Цвет линии"
+    },
+    "StrokeThicknessSlider.Header": {
+      "en": "Thickness",
+      "value": "Толщина"
+    },
+    "Note_Placeholder": {
+      "en": "Write a note…",
+      "value": "Напишите заметку…"
+    },
+    "Note_Delete": {
+      "en": "Delete note",
+      "value": "Удалить заметку"
+    },
+    "SettingsDialog_Title": {
+      "en": "Settings",
+      "value": "Настройки"
+    },
+    "Settings_Page_Title.Text": {
+      "en": "Settings",
+      "value": "Настройки"
+    },
+    "Settings_Theme_Header.Text": {
+      "en": "App theme",
+      "value": "Тема приложения"
+    },
+    "Settings_Theme_System.Content": {
+      "en": "Use system setting",
+      "value": "Использовать системную"
+    },
+    "Settings_Theme_Light.Content": {
+      "en": "Light",
+      "value": "Светлая"
+    },
+    "Settings_Theme_Dark.Content": {
+      "en": "Dark",
+      "value": "Тёмная"
+    },
+    "Settings_Theme_Description.Text": {
+      "en": "Select which app theme to display",
+      "value": "Выберите тему оформления приложения"
+    },
+    "Settings_Nav_PreferencesHeader.Text": {
+      "en": "PREFERENCES",
+      "value": "ПАРАМЕТРЫ"
+    },
+    "Settings_Nav_Appearance.Text": {
+      "en": "Appearance",
+      "value": "Внешний вид"
+    },
+    "Settings_Nav_Viewing.Text": {
+      "en": "Viewing",
+      "value": "Просмотр"
+    },
+    "Settings_Nav_Annotations.Text": {
+      "en": "Annotations",
+      "value": "Аннотации"
+    },
+    "Settings_Nav_About.Text": {
+      "en": "About",
+      "value": "О программе"
+    },
+    "Settings_Viewing_ModeHeader.Text": {
+      "en": "Default viewing mode",
+      "value": "Режим просмотра по умолчанию"
+    },
+    "Settings_Viewing_ModeDescription.Text": {
+      "en": "Choose how PDF pages are presented when opening",
+      "value": "Выберите способ отображения страниц PDF при открытии"
+    },
+    "Settings_Viewing_ModeContinuous.Content": {
+      "en": "Continuous",
+      "value": "Непрерывный"
+    },
+    "Settings_Viewing_ModePaged.Content": {
+      "en": "Paged / Slides",
+      "value": "Постраничный / Слайды"
+    },
+    "Settings_Viewing_ZoomHeader.Text": {
+      "en": "Default zoom level",
+      "value": "Масштаб по умолчанию"
+    },
+    "Settings_Viewing_ZoomDescription.Text": {
+      "en": "Set the initial zoom level when loading a new document",
+      "value": "Начальный масштаб при открытии нового документа"
+    },
+    "Settings_Viewing_ZoomDefault.Content": {
+      "en": "100% (Actual size)",
+      "value": "100% (Реальный размер)"
+    },
+    "Settings_Viewing_ZoomFitWidth.Content": {
+      "en": "Fit to width",
+      "value": "По ширине"
+    },
+    "Settings_Viewing_ZoomFitPage.Content": {
+      "en": "Fit to page",
+      "value": "По размеру страницы"
+    },
+    "Settings_Annotations_TouchHeader.Text": {
+      "en": "Touch drawing",
+      "value": "Рисование касанием"
+    },
+    "Settings_Annotations_TouchDescription.Text": {
+      "en": "When disabled, fingers pan and zoom while pen draws.",
+      "value": "Когда выключено, пальцы прокручивают и масштабируют, а перо рисует."
+    },
+    "Settings_About_AppHeader.Text": {
+      "en": "WinPDF Reader & Annotator",
+      "value": "WinPDF Reader & Annotator"
+    },
+    "Settings_About_Description.Text": {
+      "en": "A modern, lightweight native PDF reader and annotator for Windows 11.",
+      "value": "Нативный, современный и лёгкий просмотрщик PDF для Windows 11."
+    },
+    "Settings_About_Copyright.Text": {
+      "en": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.",
+      "value": "© 2026 Pedro H. F. Fleck (Fluentify). Все права защищены."
+    },
+    "Settings_About_LicenseLink.Content": {
+      "en": "GNU General Public License v3.0 (GPLv3)",
+      "value": "GNU General Public License v3.0 (GPLv3)"
+    },
+    "Settings_About_ThirdPartyLink.Content": {
+      "en": "Third-party software acknowledgments",
+      "value": "Сведения о стороннем ПО"
+    },
+    "Dialog_License_Title": {
+      "en": "License Terms (GNU GPLv3)",
+      "value": "Условия лицензии (GNU GPLv3)"
+    },
+    "Dialog_ThirdParty_Title": {
+      "en": "Third-party software acknowledgments",
+      "value": "Сведения о стороннем ПО"
+    },
+    "Dialog_CloseButton": {
+      "en": "Close",
+      "value": "Закрыть"
+    },
+    "DocProps_Title": {
+      "en": "Properties",
+      "value": "Свойства"
+    },
+    "DocProps_FileName": {
+      "en": "File name:",
+      "value": "Имя файла:"
+    },
+    "DocProps_FilePath": {
+      "en": "Location:",
+      "value": "Расположение:"
+    },
+    "DocProps_FileSize": {
+      "en": "File size:",
+      "value": "Размер файла:"
+    },
+    "DocProps_PageCount": {
+      "en": "Page count:",
+      "value": "Количество страниц:"
+    },
+    "DocProps_PageSize": {
+      "en": "Page dimensions:",
+      "value": "Размер страницы:"
+    },
+    "AboutMenuItem.Text": {
+      "en": "About WinPDF",
+      "value": "О программе WinPDF"
+    },
+    "Dialog_Ok": {
+      "en": "OK",
+      "value": "ОК"
+    },
+    "Dialog_Cancel": {
+      "en": "Cancel",
+      "value": "Отмена"
+    },
+    "Dialog_Close": {
+      "en": "Close",
+      "value": "Закрыть"
+    },
+    "Dialog_UnsavedChanges_Title": {
+      "en": "Save changes to “{0}”?",
+      "value": "Сохранить изменения в «{0}»?"
+    },
+    "Dialog_UnsavedChanges_Content": {
+      "en": "Your annotations will be lost if you don't save them.",
+      "value": "Ваши аннотации будут потеряны, если их не сохранить."
+    },
+    "Dialog_UnsavedChanges_Save": {
+      "en": "Save",
+      "value": "Сохранить"
+    },
+    "Dialog_UnsavedChanges_DontSave": {
+      "en": "Don't save",
+      "value": "Не сохранять"
+    },
+    "Dialog_OpenError_Title": {
+      "en": "Unable to open document",
+      "value": "Не удалось открыть документ"
+    },
+    "Dialog_OpenError_Content": {
+      "en": "“{0}” could not be opened. {1}",
+      "value": "Не удалось открыть «{0}». {1}"
+    },
+    "Dialog_SaveError_Title": {
+      "en": "Unable to save document",
+      "value": "Не удалось сохранить документ"
+    },
+    "Dialog_SaveError_Content": {
+      "en": "“{0}” could not be saved. {1}",
+      "value": "Не удалось сохранить «{0}». {1}"
+    },
+    "Dialog_Password_Title": {
+      "en": "Password required",
+      "value": "Требуется пароль"
+    },
+    "Dialog_Password_Content": {
+      "en": "“{0}” is password protected. Enter the password to open it.",
+      "value": "Файл «{0}» защищён паролем. Введите пароль для открытия."
+    },
+    "Dialog_Password_Placeholder": {
+      "en": "Password",
+      "value": "Пароль"
+    },
+    "Dialog_Password_Unlock": {
+      "en": "Unlock",
+      "value": "Разблокировать"
+    },
+    "Error_InvalidPassword": {
+      "en": "The password is incorrect.",
+      "value": "Неверный пароль."
+    },
+    "Error_FileNotFound": {
+      "en": "The file was not found or cannot be read.",
+      "value": "Файл не найден или недоступен для чтения."
+    },
+    "Error_InvalidFormat": {
+      "en": "The file is not a valid PDF document or is damaged.",
+      "value": "Файл не является допустимым PDF или повреждён."
+    },
+    "Error_UnsupportedSecurity": {
+      "en": "The document uses an unsupported security handler.",
+      "value": "В документе используется неподдерживаемый метод защиты."
+    },
+    "Error_Page": {
+      "en": "A page could not be loaded.",
+      "value": "Не удалось загрузить страницу."
+    },
+    "Error_WriteFailed": {
+      "en": "The file could not be written. Check that it is not read-only or open in another app.",
+      "value": "Не удалось записать файл. Убедитесь, что он не доступен только для чтения и не открыт в другой программе."
+    },
+    "Error_Unknown": {
+      "en": "An unknown error occurred.",
+      "value": "Произошла неизвестная ошибка."
+    },
+    "Status_Loading": {
+      "en": "Loading document…",
+      "value": "Загрузка документа…"
+    },
+    "Status_Saving": {
+      "en": "Saving…",
+      "value": "Сохранение…"
+    },
+    "Status_Saved": {
+      "en": "Saved",
+      "value": "Сохранено"
+    },
+    "OpenFile_DragCaption": {
+      "en": "Open PDF",
+      "value": "Открыть PDF"
+    },
+    "StatusBar_PagePrefix": {
+      "en": "Page",
+      "value": "Стр."
+    },
+    "StatusBar_PageBoxToolTip": {
+      "en": "Current page",
+      "value": "Текущая страница"
+    },
+    "StatusBar_FormatToolTip": {
+      "en": "Document format",
+      "value": "Формат документа"
+    },
+    "StatusBar_PropertiesToolTip": {
+      "en": "Document properties (Alt+Enter)",
+      "value": "Свойства документа (Alt+Enter)"
+    },
+    "StatusBar_DoublePageToolTip": {
+      "en": "Two pages",
+      "value": "Две страницы"
+    },
+    "StatusBar_ContinuousToolTip": {
+      "en": "Continuous scrolling",
+      "value": "Непрерывная прокрутка"
+    },
+    "StatusBar_FitVerticalToolTip": {
+      "en": "Fit to page",
+      "value": "По размеру страницы"
+    },
+    "StatusBar_FitHorizontalToolTip": {
+      "en": "Fit to width",
+      "value": "По ширине"
+    },
+    "StatusBar_ZoomPresetToolTip": {
+      "en": "Zoom level",
+      "value": "Масштаб"
+    },
+    "StatusBar_ZoomOutToolTip": {
+      "en": "Zoom out",
+      "value": "Уменьшить"
+    },
+    "StatusBar_ZoomSliderToolTip": {
+      "en": "Zoom slider",
+      "value": "Ползунок масштаба"
+    },
+    "StatusBar_ZoomInToolTip": {
+      "en": "Zoom in",
+      "value": "Увеличить"
+    },
+    "StatusBar_SlideshowToolTip": {
+      "en": "Slide show (F5)",
+      "value": "Слайд-шоу (F5)"
+    },
+    "StatusBar_FullScreenToolTip": {
+      "en": "Full screen (F11)",
+      "value": "Полный экран (F11)"
+    },
+    "Presentation_ExitButton": {
+      "en": "Exit presentation (Esc)",
+      "value": "Выйти из показа (Esc)"
+    },
+    "FullScreenInfoBar.Title": {
+      "en": "Full screen",
+      "value": "Полный экран"
+    },
+    "FullScreenInfoBar.Message": {
+      "en": "Press Esc to exit full screen",
+      "value": "Нажмите Esc, чтобы выйти из полноэкранного режима"
+    },
+    "AnnotationNotImplementedInfoBar.Title": {
+      "en": "Annotations",
+      "value": "Аннотации"
+    },
+    "AnnotationNotImplementedInfoBar.Message": {
+      "en": "This feature has not been implemented yet.",
+      "value": "Эта функция ещё не реализована."
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Exit full screen",
+      "value": "Выйти из полного экрана"
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Exit full screen (F11)",
+      "value": "Выйти из полного экрана (F11)"
+    },
+    "Menu_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "Закрыть документ"
+    },
+    "Context_Copy.Text": {
+      "en": "Copy",
+      "value": "Копировать"
+    },
+    "Context_PrevPage.Text": {
+      "en": "Previous page",
+      "value": "Предыдущая страница"
+    },
+    "Context_NextPage.Text": {
+      "en": "Next page",
+      "value": "Следующая страница"
+    },
+    "Context_FitPage.Text": {
+      "en": "Fit to page",
+      "value": "По размеру страницы"
+    },
+    "Context_FitWidth.Text": {
+      "en": "Fit to width",
+      "value": "По ширине"
+    },
+    "Context_RotateClockwise.Text": {
+      "en": "Rotate clockwise",
+      "value": "Повернуть по часовой стрелке"
+    },
+    "Context_RotateCounterClockwise.Text": {
+      "en": "Rotate counterclockwise",
+      "value": "Повернуть против часовой стрелки"
+    },
+    "Context_NightMode.Text": {
+      "en": "Night mode",
+      "value": "Ночной режим"
+    },
+    "Context_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "Показ слайдов"
+    },
+    "Context_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "Полный экран"
+    },
+    "Context_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "Сохранить как…"
+    },
+    "Context_Print.Text": {
+      "en": "Print…",
+      "value": "Печать…"
+    },
+    "Context_Properties.Text": {
+      "en": "Document properties",
+      "value": "Свойства документа"
+    },
+    "Context_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "Закрыть документ"
+    },
+    "SearchBox.PlaceholderText": {
+      "en": "Find in document…",
+      "value": "Найти в документе…"
+    },
+    "SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Find in document",
+      "value": "Найти в документе"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Previous match",
+      "value": "Предыдущее совпадение"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Previous match (Shift+F3)",
+      "value": "Предыдущее совпадение (Shift+F3)"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Next match",
+      "value": "Следующее совпадение"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Next match (F3)",
+      "value": "Следующее совпадение (F3)"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Match case",
+      "value": "Учитывать регистр"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Match case",
+      "value": "Учитывать регистр"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close search",
+      "value": "Закрыть поиск"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close search (Esc)",
+      "value": "Закрыть поиск (Esc)"
+    },
+    "Search_MatchCountFormat": {
+      "en": "{0} of {1}",
+      "value": "{0} из {1}"
+    },
+    "Dialog_OpenExternalLink_Title": {
+      "en": "Open external link?",
+      "value": "Открыть внешнюю ссылку?"
+    },
+    "Dialog_OpenExternalLink_Content": {
+      "en": "Do you want to open the following link in your web browser?\n\n{0}",
+      "value": "Открыть следующую ссылку в веб-браузере?\n\n{0}"
+    },
+    "Dialog_OpenExternalLink_Confirm": {
+      "en": "Open link",
+      "value": "Открыть ссылку"
+    },
+    "Dialog_SendEmail_Title": {
+      "en": "Send email?",
+      "value": "Отправить письмо?"
+    },
+    "Dialog_SendEmail_Content": {
+      "en": "Do you want to send an email to the following address?\n\n{0}",
+      "value": "Отправить электронное письмо на следующий адрес?\n\n{0}"
+    },
+    "Dialog_SendEmail_Confirm": {
+      "en": "Send email",
+      "value": "Отправить письмо"
+    },
+    "Dialog_CallPhone_Title": {
+      "en": "Place a call?",
+      "value": "Позвонить?"
+    },
+    "Dialog_CallPhone_Content": {
+      "en": "Do you want to call the following number using your default app?\n\n{0}",
+      "value": "Позвонить на следующий номер с помощью приложения по умолчанию?\n\n{0}"
+    },
+    "Dialog_CallPhone_Confirm": {
+      "en": "Call",
+      "value": "Позвонить"
+    },
+    "Dialog_SendSms_Title": {
+      "en": "Send message?",
+      "value": "Отправить сообщение?"
+    },
+    "Dialog_SendSms_Content": {
+      "en": "Do you want to send a message to the following number?\n\n{0}",
+      "value": "Отправить сообщение на следующий номер?\n\n{0}"
+    },
+    "Dialog_SendSms_Confirm": {
+      "en": "Send message",
+      "value": "Отправить сообщение"
+    },
+    "Dialog_OpenLocation_Title": {
+      "en": "Open location?",
+      "value": "Открыть местоположение?"
+    },
+    "Dialog_OpenLocation_Content": {
+      "en": "Do you want to open the following location in your maps app?\n\n{0}",
+      "value": "Открыть следующее местоположение в приложении карт?\n\n{0}"
+    },
+    "Dialog_OpenLocation_Confirm": {
+      "en": "Open map",
+      "value": "Открыть карту"
+    },
+    "Dialog_OpenFtp_Title": {
+      "en": "Open FTP address?",
+      "value": "Открыть FTP-адрес?"
+    },
+    "Dialog_OpenFtp_Content": {
+      "en": "Do you want to open the following FTP address in your default app?\n\n{0}",
+      "value": "Открыть следующий FTP-адрес в приложении по умолчанию?\n\n{0}"
+    },
+    "Dialog_OpenFtp_Confirm": {
+      "en": "Open FTP",
+      "value": "Открыть FTP"
+    },
+    "Dialog_OpenExternalApp_Title": {
+      "en": "Open external app?",
+      "value": "Открыть внешнее приложение?"
+    },
+    "Dialog_OpenExternalApp_Content": {
+      "en": "Do you want to open the following link in an external app?\n\n{0}",
+      "value": "Открыть следующую ссылку во внешнем приложении?\n\n{0}"
+    },
+    "Dialog_OpenExternalApp_Confirm": {
+      "en": "Open app",
+      "value": "Открыть приложение"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Rename bookmark",
+      "value": "Переименовать закладку"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Rename bookmark",
+      "value": "Переименовать закладку"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Remove bookmark",
+      "value": "Удалить закладку"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Remove bookmark",
+      "value": "Удалить закладку"
+    },
+    "Settings_Viewing_ReopenHeader.Text": {
+      "en": "Reopen last document on startup",
+      "value": "Открывать последний документ при запуске"
+    },
+    "Settings_Viewing_ReopenDescription.Text": {
+      "en": "Automatically restore the last opened PDF file when launching the application",
+      "value": "Автоматически восстанавливать последний открытый PDF-файл при запуске приложения"
+    },
+    "Settings_Viewing_RememberPageHeader.Text": {
+      "en": "Remember last page",
+      "value": "Запоминать последнюю страницу"
+    },
+    "Settings_Viewing_RememberPageDescription.Text": {
+      "en": "Resume reading on the last viewed page when reopening a document",
+      "value": "Продолжать чтение с последней просмотренной страницы при повторном открытии"
+    },
+    "Settings_Viewing_SaveViewHeader.Text": {
+      "en": "Save view settings per document",
+      "value": "Сохранять параметры вида для документа"
+    },
+    "Settings_Viewing_SaveViewDescription.Text": {
+      "en": "Preserve and restore each document's zoom level and view mode (continuous or paged)",
+      "value": "Сохранять и восстанавливать масштаб и режим просмотра (непрерывный/постраничный) для каждого документа"
+    },
+    "Settings_Nav_Advanced.Text": {
+      "en": "Advanced",
+      "value": "Дополнительно"
+    },
+    "Settings_Advanced_LanguageHeader.Text": {
+      "en": "Language",
+      "value": "Язык"
+    },
+    "Settings_Advanced_LanguageDescription.Text": {
+      "en": "Choose the display language for the application",
+      "value": "Выберите язык интерфейса приложения"
+    },
+    "Settings_Advanced_LanguageSystem.Content": {
+      "en": "System default",
+      "value": "Системный по умолчанию"
+    },
+    "Settings_Advanced_LanguageSystem_Label": {
+      "en": "System default",
+      "value": "Системный по умолчанию"
+    },
+    "Settings_Advanced_BetaBadge": {
+      "en": "Beta",
+      "value": "Бета"
+    },
+    "Settings_Advanced_AiTranslationsHeader.Text": {
+      "en": "Enable AI translations (Beta)",
+      "value": "Включить переводы ИИ (Бета)"
+    },
+    "Settings_Advanced_AiTranslationsDescription.Text": {
+      "en": "Show experimental AI-translated languages in the language list for community review",
+      "value": "Показывать экспериментальные переводы ИИ в списке языков для проверки"
+    },
+    "Settings_Advanced_LanguageRestartNotice.Text": {
+      "en": "Restart the app to fully apply the new language",
+      "value": "Перезапустите приложение, чтобы полностью применить новый язык"
+    },
+    "PreviousCrashInfoBar_Title": {
+      "en": "Previous session closed unexpectedly",
+      "value": "Предыдущий сеанс завершился неожиданно"
+    },
+    "PreviousCrashInfoBar_Message": {
+      "en": "An anonymous error log was saved. Open Settings → Advanced to access or export it.",
+      "value": "Сохранён анонимный журнал ошибок. Откройте «Настройки → Дополнительно», чтобы просмотреть или экспортировать его."
+    },
+    "Settings_Advanced_LogsHeader.Text": {
+      "en": "Diagnostic logs",
+      "value": "Журналы диагностики"
+    },
+    "Settings_Advanced_LogsDescription.Text": {
+      "en": "Error and crash logs are stored locally without file names, paths, or personal data. Attach them when reporting bugs.",
+      "value": "Журналы ошибок и сбоев сохраняются локально без имён файлов, путей и личных данных. Прикладывайте их при сообщении об ошибках."
+    },
+    "Settings_Advanced_LogsSizeFormat": {
+      "en": "Current log size: {0}",
+      "value": "Текущий размер журналов: {0}"
+    },
+    "Settings_Advanced_OpenLogsButton.Content": {
+      "en": "Open logs folder",
+      "value": "Открыть папку журналов"
+    },
+    "Settings_Advanced_ExportReportButton.Content": {
+      "en": "Export report…",
+      "value": "Экспорт отчёта…"
+    },
+    "Settings_Advanced_ReportBugButton.Content": {
+      "en": "Report bug (GitHub)",
+      "value": "Сообщить об ошибке (GitHub)"
+    },
+    "Settings_Advanced_ClearLogsButton.Content": {
+      "en": "Clear logs",
+      "value": "Очистить журналы"
+    },
+    "Status_BugReportExported_Title": {
+      "en": "Bug report exported",
+      "value": "Отчёт об ошибке экспортирован"
+    },
+    "Status_BugReportExported_Message": {
+      "en": "Saved without file names or personal data.",
+      "value": "Сохранён без имён файлов и личных данных."
+    },
+    "Status_LogsCleared_Title": {
+      "en": "Logs cleared",
+      "value": "Журналы очищены"
+    },
+    "Status_LogsCleared_Message": {
+      "en": "Diagnostic logs have been reset.",
+      "value": "Журналы диагностики сброшены."
+    },
+    "MissingLastDocInfoBar_Title": {
+      "en": "Document not found",
+      "value": "Документ не найден"
+    },
+    "MissingLastDocInfoBar_MessageFormat": {
+      "en": "Could not reopen “{0}” because the file was moved or deleted.",
+      "value": "Не удалось повторно открыть «{0}», так как файл был перемещён или удалён."
+    },
+    "Properties_Title.Text": {
+      "en": "Information",
+      "value": "Сведения"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close information (Esc)",
+      "value": "Закрыть сведения (Esc)"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "Закрыть"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Copy full file path to clipboard",
+      "value": "Скопировать полный путь в буфер обмена"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Copy path",
+      "value": "Копировать путь"
+    },
+    "Properties_CopyPathLabel.Text": {
+      "en": "Copy Path",
+      "value": "Копировать путь"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open containing folder in File Explorer",
+      "value": "Открыть папку с файлом в Проводнике"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file location",
+      "value": "Открыть расположение файла"
+    },
+    "Properties_OpenFileLocationLabel.Text": {
+      "en": "Open file location",
+      "value": "Открыть расположение файла"
+    },
+    "Properties_FileNameHeading.Text": {
+      "en": "File name",
+      "value": "Имя файла"
+    },
+    "Properties_DateTimeHeading.Text": {
+      "en": "Date modified",
+      "value": "Дата изменения"
+    },
+    "Properties_SizeHeading.Text": {
+      "en": "File size",
+      "value": "Размер файла"
+    },
+    "Properties_PageSizeHeading.Text": {
+      "en": "Page dimensions",
+      "value": "Размер страницы"
+    },
+    "Properties_PageCountHeading.Text": {
+      "en": "Pages",
+      "value": "Страницы"
+    },
+    "Properties_PagesCountLabel.Text": {
+      "en": "pages",
+      "value": "стр."
+    },
+    "Properties_FolderLocationHeading.Text": {
+      "en": "File location",
+      "value": "Расположение файла"
+    },
+    "Properties_AdditionalInfoHeading.Text": {
+      "en": "Additional information",
+      "value": "Дополнительные сведения"
+    },
+    "Properties_PdfVersionLabel.Text": {
+      "en": "PDF version",
+      "value": "Версия PDF"
+    },
+    "Properties_DocTitleLabel.Text": {
+      "en": "Title",
+      "value": "Название"
+    },
+    "Properties_DocAuthorLabel.Text": {
+      "en": "Author",
+      "value": "Автор"
+    },
+    "Properties_DocSubjectLabel.Text": {
+      "en": "Subject",
+      "value": "Тема"
+    },
+    "Properties_DocKeywordsLabel.Text": {
+      "en": "Keywords",
+      "value": "Ключевые слова"
+    },
+    "Properties_DocCreatorLabel.Text": {
+      "en": "Creation application",
+      "value": "Приложение создания"
+    },
+    "Properties_DocProducerLabel.Text": {
+      "en": "PDF producer",
+      "value": "Генератор PDF"
+    },
+    "Menu_Save.Text": {
+      "en": "Save",
+      "value": "Сохранить"
+    },
+    "Context_Save.Text": {
+      "en": "Save",
+      "value": "Сохранить"
+    },
+    "Context_Highlight.Text": {
+      "en": "Highlight",
+      "value": "Выделить цветом"
+    },
+    "Context_HighlightWithComment.Text": {
+      "en": "Add comment to selection…",
+      "value": "Добавить комментарий к выделению…"
+    },
+    "Context_MarkupSubMenu.Text": {
+      "en": "Text markup",
+      "value": "Разметка текста"
+    },
+    "Context_Underline.Text": {
+      "en": "Underline",
+      "value": "Подчёркивание"
+    },
+    "Context_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "Зачёркивание"
+    },
+    "Context_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "Волнистое подчёркивание"
+    },
+    "Context_AddComment.Text": {
+      "en": "Add comment note…",
+      "value": "Добавить заметку…"
+    },
+    "Context_AddTextBox.Text": {
+      "en": "Add comment…",
+      "value": "Добавить комментарий…"
+    },
+    "Context_EditAnnotation.Text": {
+      "en": "Edit comment…",
+      "value": "Изменить комментарий…"
+    },
+    "Context_DeleteAnnotation.Text": {
+      "en": "Delete annotation",
+      "value": "Удалить аннотацию"
+    },
+    "Context_InspectSignature.Text": {
+      "en": "View digital signature details",
+      "value": "Сведения о цифровой подписи"
+    },
+    "TouchSelection_Copy_ToolTip": {
+      "en": "Copy",
+      "value": "Копировать"
+    },
+    "TouchSelection_Highlight_ToolTip": {
+      "en": "Highlight",
+      "value": "Выделить цветом"
+    },
+    "TouchSelection_Comment_ToolTip": {
+      "en": "Highlight with comment",
+      "value": "Выделить с комментарием"
+    },
+    "TouchSelection_Underline.Text": {
+      "en": "Underline",
+      "value": "Подчёркивание"
+    },
+    "TouchSelection_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "Зачёркивание"
+    },
+    "TouchSelection_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "Волнистое подчёркивание"
+    },
+    "Annot_Save": {
+      "en": "Save",
+      "value": "Сохранить"
+    },
+    "Annot_Delete": {
+      "en": "Delete",
+      "value": "Удалить"
+    },
+    "Annot_Close": {
+      "en": "Close",
+      "value": "Закрыть"
+    },
+    "Annot_CommentPlaceholder": {
+      "en": "Write a comment…",
+      "value": "Напишите комментарий…"
+    },
+    "Annot_TextBoxPlaceholder": {
+      "en": "Enter text…",
+      "value": "Введите текст…"
+    },
+    "Color_Yellow": {
+      "en": "Yellow",
+      "value": "Жёлтый"
+    },
+    "Color_Green": {
+      "en": "Green",
+      "value": "Зелёный"
+    },
+    "Color_Blue": {
+      "en": "Blue",
+      "value": "Синий"
+    },
+    "Color_Pink": {
+      "en": "Pink",
+      "value": "Розовый"
+    },
+    "Color_Orange": {
+      "en": "Orange",
+      "value": "Оранжевый"
+    },
+    "Color_Red": {
+      "en": "Red",
+      "value": "Красный"
+    },
+    "Color_Black": {
+      "en": "Black",
+      "value": "Чёрный"
+    },
+    "Annot_Subtype_Highlight": {
+      "en": "Highlight",
+      "value": "Выделение"
+    },
+    "Annot_Subtype_Underline": {
+      "en": "Underline",
+      "value": "Подчёркивание"
+    },
+    "Annot_Subtype_Squiggly": {
+      "en": "Squiggly",
+      "value": "Волнистая линия"
+    },
+    "Annot_Subtype_StrikeOut": {
+      "en": "Strikethrough",
+      "value": "Зачёркивание"
+    },
+    "Annot_Subtype_Text": {
+      "en": "Comment",
+      "value": "Комментарий"
+    },
+    "Annot_Subtype_FreeText": {
+      "en": "Text Box",
+      "value": "Текстовое поле"
+    },
+    "Annot_Subtype_Ink": {
+      "en": "Drawing (Ink)",
+      "value": "Рисунок (Чернила)"
+    },
+    "Annot_Subtype_Square": {
+      "en": "Rectangle",
+      "value": "Прямоугольник"
+    },
+    "Annot_Subtype_Circle": {
+      "en": "Circle",
+      "value": "Круг"
+    },
+    "Annot_Subtype_Line": {
+      "en": "Line",
+      "value": "Линия"
+    },
+    "Annot_Subtype_Polygon": {
+      "en": "Polygon",
+      "value": "Многоугольник"
+    },
+    "Annot_Subtype_PolyLine": {
+      "en": "Polyline",
+      "value": "Ломаная"
+    },
+    "Annot_Subtype_Stamp": {
+      "en": "Stamp",
+      "value": "Штамп"
+    },
+    "Annot_Subtype_Caret": {
+      "en": "Insertion",
+      "value": "Вставка"
+    },
+    "Annot_Subtype_FileAttachment": {
+      "en": "Attachment",
+      "value": "Вложение"
+    },
+    "Annot_Subtype_Redact": {
+      "en": "Redaction",
+      "value": "Редактирование (скрытие)"
+    },
+    "Annot_Subtype_Signature": {
+      "en": "Digital Signature",
+      "value": "Цифровая подпись"
+    },
+    "Annot_Subtype_Other": {
+      "en": "Annotation",
+      "value": "Аннотация"
+    },
+    "Annotations_FilterCommentsCheckBox.Content": {
+      "en": "Only with comments",
+      "value": "Только с комментариями"
+    },
+    "Annotations_FilterEmptyText.Text": {
+      "en": "No annotations with comments.",
+      "value": "Нет аннотаций с комментариями."
+    },
+    "Annotations_SignaturesHeader.Text": {
+      "en": "Digital Signatures",
+      "value": "Цифровые подписи"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Delete annotation",
+      "value": "Удалить аннотацию"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Delete annotation",
+      "value": "Удалить аннотацию"
+    },
+    "Sig_Banner_SingleFormat": {
+      "en": "Digitally signed by {0}",
+      "value": "Цифровая подпись: {0}"
+    },
+    "Sig_Banner_MultiFormat": {
+      "en": "Digitally signed ({0} signatures) — {1}",
+      "value": "Цифровая подпись ({0} подп.) — {1}"
+    },
+    "Sig_Banner_ViewButton": {
+      "en": "View signatures",
+      "value": "Показать подписи"
+    },
+    "Sig_Dialog_Title": {
+      "en": "Digital Signatures",
+      "value": "Цифровые подписи"
+    },
+    "Sig_Dialog_Signer": {
+      "en": "Signer",
+      "value": "Подписант"
+    },
+    "Sig_Dialog_Issuer": {
+      "en": "Issuer (CA)",
+      "value": "Издатель (УЦ)"
+    },
+    "Sig_Dialog_Time": {
+      "en": "Signed on",
+      "value": "Дата подписи"
+    },
+    "Sig_Dialog_Reason": {
+      "en": "Reason",
+      "value": "Причина"
+    },
+    "Sig_Dialog_Format": {
+      "en": "Signature format",
+      "value": "Формат подписи"
+    },
+    "Sig_Dialog_Coverage": {
+      "en": "Document coverage",
+      "value": "Область действия"
+    },
+    "Sig_Dialog_CoverageWhole": {
+      "en": "Covers the entire document",
+      "value": "Охватывает весь документ"
+    },
+    "Sig_Dialog_CoverageModified": {
+      "en": "Incremental updates appended after signing",
+      "value": "Добавлены инкрементные обновления после подписания"
+    },
+    "Sig_Dialog_Permission": {
+      "en": "Modification policy",
+      "value": "Политика изменений"
+    },
+    "Sig_Dialog_CertValidity": {
+      "en": "Certificate validity",
+      "value": "Действительность сертификата"
+    },
+    "Sig_Dialog_Thumbprint": {
+      "en": "Thumbprint (SHA-256)",
+      "value": "Отпечаток (SHA-256)"
+    },
+    "Sig_Status_Valid": {
+      "en": "Valid digital signature",
+      "value": "Действительная цифровая подпись"
+    },
+    "Sig_Status_ValidUntrustedRoot": {
+      "en": "Valid signature (integrity verified)",
+      "value": "Подпись действительна (целостность подтверждена)"
+    },
+    "Sig_Status_ModifiedAfterSigning": {
+      "en": "Document modified after signing",
+      "value": "Документ изменён после подписания"
+    },
+    "Sig_Status_Invalid": {
+      "en": "Invalid signature (content altered)",
+      "value": "Недействительная подпись (содержимое изменено)"
+    },
+    "Sig_Status_Unknown": {
+      "en": "Unknown / unsupported signature",
+      "value": "Неизвестная / неподдерживаемая подпись"
+    },
+    "Sig_DocMdp_NoChanges": {
+      "en": "No changes allowed",
+      "value": "Изменения запрещены"
+    },
+    "Sig_DocMdp_FormFillAndSign": {
+      "en": "Form fill and signing allowed",
+      "value": "Разрешено заполнение форм и подписание"
+    },
+    "Sig_DocMdp_AnnotationsAllowed": {
+      "en": "Annotations, form fill and signing allowed",
+      "value": "Разрешены аннотации, формы и подписание"
+    },
+    "Sig_DocMdp_Unspecified": {
+      "en": "Standard",
+      "value": "Стандарт"
+    },
+    "StatusBar_SignedLabel": {
+      "en": "Digitally signed",
+      "value": "С цифровой подписью"
+    },
+    "Annot_AddComment_ToolTip": {
+      "en": "Add comment",
+      "value": "Добавить комментарий"
+    },
+    "Annot_Color_ToolTip": {
+      "en": "Change color",
+      "value": "Изменить цвет"
+    },
+    "Annot_Copy_ToolTip": {
+      "en": "Copy annotation",
+      "value": "Копировать аннотацию"
+    },
+    "Annot_Cut_ToolTip": {
+      "en": "Cut annotation",
+      "value": "Вырезать аннотацию"
+    },
+    "Context_CopyAnnotation.Text": {
+      "en": "Copy annotation",
+      "value": "Копировать аннотацию"
+    },
+    "Context_CutAnnotation.Text": {
+      "en": "Cut annotation",
+      "value": "Вырезать аннотацию"
+    },
+    "Context_PasteAnnotation.Text": {
+      "en": "Paste annotation",
+      "value": "Вставить аннотацию"
+    },
+    "TouchEmpty_Paste_Label": {
+      "en": "Paste",
+      "value": "Вставить"
+    },
+    "Sig_Detail_Valid": {
+      "en": "The cryptographic signature is valid, the document has not been altered, and the certificate chain is trusted by Windows.",
+      "value": "Криптографическая подпись действительна, документ не изменён, а цепочка сертификатов доверена Windows."
+    },
+    "Sig_Detail_ValidUntrustedRoot": {
+      "en": "The cryptographic signature and document integrity are valid. Note: the issuer's root CA is not installed in the default Windows certificate store.",
+      "value": "Криптографическая подпись и целостность документа действительны. Примечание: корневой УЦ издателя не установлен в стандартном хранилище сертификатов Windows."
+    },
+    "Sig_Detail_ModifiedAfterSigning": {
+      "en": "The signature is intact over its signed revision, but data or annotations were appended afterwards.",
+      "value": "Подпись не нарушена для подписанной редакции, но позже были добавлены данные или аннотации."
+    },
+    "Sig_Detail_Invalid": {
+      "en": "The cryptographic signature verification failed or the signed byte range was altered.",
+      "value": "Проверка криптографической подписи не удалась или подписанный диапазон байтов был изменён."
+    },
+    "Sig_Detail_Unknown": {
+      "en": "The embedded signature format could not be verified offline.",
+      "value": "Не удалось проверить встроенный формат подписи в автономном режиме."
+    },
+    "Annot_Undo_ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "Отменить (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "Отменить (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Undo",
+      "value": "Отменить"
+    },
+    "Context_UndoAnnotation.Text": {
+      "en": "Undo",
+      "value": "Отменить"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Redo (Ctrl+Y)",
+      "value": "Повторить (Ctrl+Y)"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Redo",
+      "value": "Повторить"
+    },
+    "Context_RedoAnnotation.Text": {
+      "en": "Redo",
+      "value": "Повторить"
+    },
+    "Toolbar_Color_ToolTip": {
+      "en": "Default annotation color",
+      "value": "Цвет аннотаций по умолчанию"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Insert",
+      "value": "Вставить"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Insert",
+      "value": "Вставить"
+    },
+    "InsertMenu_Comment.Text": {
+      "en": "Add comment",
+      "value": "Добавить комментарий"
+    },
+    "InsertMenu_Text.Text": {
+      "en": "Add text",
+      "value": "Добавить текст"
+    },
+    "InsertMenu_Image.Text": {
+      "en": "Insert image",
+      "value": "Вставить изображение"
+    },
+    "InsertMenu_Signature.Text": {
+      "en": "Insert signature",
+      "value": "Вставить подпись"
+    },
+    "Insert_CommentHint": {
+      "en": "Click on the page to add a comment",
+      "value": "Нажмите на страницу, чтобы добавить комментарий"
+    },
+    "Insert_ImageHint": {
+      "en": "Click on the page to position the image",
+      "value": "Нажмите на страницу, чтобы разместить изображение"
+    },
+    "Insert_ImageTooLarge": {
+      "en": "The selected image exceeds the 20 MB maximum file size limit.",
+      "value": "Выбранное изображение превышает максимальный размер 20 МБ."
+    },
+    "Insert_TextHint": {
+      "en": "Click on the page to add text",
+      "value": "Нажмите на страницу, чтобы добавить текст"
+    },
+    "Annot_EditText_ToolTip": {
+      "en": "Edit text",
+      "value": "Изменить текст"
+    },
+    "TextBar_Size_ToolTip": {
+      "en": "Font size",
+      "value": "Размер шрифта"
+    },
+    "TextBar_Bold_ToolTip": {
+      "en": "Bold (Ctrl+B)",
+      "value": "Полужирный (Ctrl+B)"
+    },
+    "TextBar_Italic_ToolTip": {
+      "en": "Italic (Ctrl+I)",
+      "value": "Курсив (Ctrl+I)"
+    },
+    "TextBar_Underline_ToolTip": {
+      "en": "Underline (Ctrl+U)",
+      "value": "Подчёркнутый (Ctrl+U)"
+    },
+    "TextBar_Color_ToolTip": {
+      "en": "Text color",
+      "value": "Цвет текста"
+    },
+    "TextBar_Delete_ToolTip": {
+      "en": "Discard / Delete",
+      "value": "Отменить / Удалить"
+    },
+    "TextBar_Confirm_ToolTip": {
+      "en": "Confirm (Ctrl+Enter)",
+      "value": "Подтвердить (Ctrl+Enter)"
+    },
+    "Annot_Subtype_Arrow": {
+      "en": "Arrow",
+      "value": "Стрелка"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Line thickness",
+      "value": "Толщина линии"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Line thickness",
+      "value": "Толщина линии"
+    },
+    "ToolbarThicknessHeader.Text": {
+      "en": "Line thickness",
+      "value": "Толщина линии"
+    },
+    "ToolbarThickness_PtFormat": {
+      "en": "{0:0.#} pt",
+      "value": "{0:0.#} пт"
+    },
+    "ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Shapes",
+      "value": "Фигуры"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose shape",
+      "value": "Выбрать фигуру"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose shape",
+      "value": "Выбрать фигуру"
+    },
+    "Tool_Shape_FormatToolTip": {
+      "en": "Insert {0} (Hold Shift to snap)",
+      "value": "Вставить {0} (удерживайте Shift для привязки)"
+    },
+    "ShapeLineMenuItem.Text": {
+      "en": "Line",
+      "value": "Линия"
+    },
+    "ShapeArrowMenuItem.Text": {
+      "en": "Arrow",
+      "value": "Стрелка"
+    },
+    "ShapeRectangleMenuItem.Text": {
+      "en": "Rectangle",
+      "value": "Прямоугольник"
+    },
+    "ShapeEllipseMenuItem.Text": {
+      "en": "Ellipse",
+      "value": "Эллипс"
+    },
+    "ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "Ластик"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose eraser mode",
+      "value": "Выбрать режим ластика"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose eraser mode",
+      "value": "Выбрать режим ластика"
+    },
+    "EraserModeStrokeMenuItem.Text": {
+      "en": "Object eraser",
+      "value": "Ластик объектов"
+    },
+    "EraserModePointMenuItem.Text": {
+      "en": "Partial eraser",
+      "value": "Частичный ластик"
+    },
+    "Tool_Eraser_StrokeToolTip": {
+      "en": "Object eraser",
+      "value": "Ластик объектов"
+    },
+    "Tool_Eraser_PointToolTip": {
+      "en": "Partial eraser",
+      "value": "Частичный ластик"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stylus draws directly in reading mode",
+      "value": "Стилус рисует сразу в режиме чтения"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Stylus as pen",
+      "value": "Стилус как перо"
+    },
+    "Settings_Annotations_StrokeTimeoutHeader.Text": {
+      "en": "Pen stroke grouping time",
+      "value": "Время группировки штрихов"
+    },
+    "Settings_Annotations_StrokeTimeoutDescription.Text": {
+      "en": "Combine consecutive pen strokes made within this interval into a single ink annotation.",
+      "value": "Объединять последовательные штрихи в пределах этого интервала в одну рукописную аннотацию."
+    },
+    "Settings_Annotations_StrokeTimeout_Off.Content": {
+      "en": "Off (separate strokes)",
+      "value": "Выкл. (отдельные штрихи)"
+    },
+    "Settings_Annotations_StrokeTimeout_05s.Content": {
+      "en": "0.5 seconds",
+      "value": "0,5 секунды"
+    },
+    "Settings_Annotations_StrokeTimeout_10s.Content": {
+      "en": "1 second",
+      "value": "1 секунда"
+    },
+    "Settings_Annotations_StrokeTimeout_15s.Content": {
+      "en": "1.5 seconds",
+      "value": "1,5 секунды"
+    },
+    "Settings_Annotations_StrokeTimeout_20s.Content": {
+      "en": "2 seconds",
+      "value": "2 секунды"
+    },
+    "Settings_Annotations_StrokeTimeout_30s.Content": {
+      "en": "3 seconds",
+      "value": "3 секунды"
+    },
+    "Settings_Annotations_AutoSaveHeader.Text": {
+      "en": "Auto-save edits",
+      "value": "Автосохранение изменений"
+    },
+    "Settings_Annotations_AutoSaveDescription.Text": {
+      "en": "Automatically save annotation and rotation changes to the open PDF file.",
+      "value": "Автоматически сохранять аннотации и повороты в открытый PDF-файл."
+    },
+    "Settings_Annotations_AutoSaveIntervalHeader.Text": {
+      "en": "Auto-save interval",
+      "value": "Интервал автосохранения"
+    },
+    "Settings_Annotations_AutoSaveInterval_5s.Content": {
+      "en": "5 seconds",
+      "value": "5 секунд"
+    },
+    "Settings_Annotations_AutoSaveInterval_15s.Content": {
+      "en": "15 seconds",
+      "value": "15 секунд"
+    },
+    "Settings_Annotations_AutoSaveInterval_30s.Content": {
+      "en": "30 seconds",
+      "value": "30 секунд"
+    },
+    "Settings_Annotations_AutoSaveInterval_1m.Content": {
+      "en": "1 minute",
+      "value": "1 минута"
+    },
+    "Settings_Annotations_AutoSaveInterval_2m.Content": {
+      "en": "2 minutes",
+      "value": "2 минуты"
+    },
+    "Settings_Annotations_AutoSaveInterval_5m.Content": {
+      "en": "5 minutes",
+      "value": "5 минут"
+    },
+    "Insert_SignatureHint": {
+      "en": "Click or tap anywhere on the page to place the signature",
+      "value": "Нажмите или коснитесь любого места страницы, чтобы разместить подпись"
+    },
+    "SignatureDialog_Title": {
+      "en": "Signatures",
+      "value": "Подписи"
+    },
+    "SignatureDialog_DrawButton": {
+      "en": "Draw signature",
+      "value": "Нарисовать подпись"
+    },
+    "SignatureDialog_AddImageButton": {
+      "en": "Add image",
+      "value": "Добавить изображение"
+    },
+    "SignatureDialog_CloseButton": {
+      "en": "Close",
+      "value": "Закрыть"
+    },
+    "SignatureDialog_EmptyText": {
+      "en": "No saved signatures yet. Draw a signature or add an image below.",
+      "value": "Нет сохранённых подписей. Нарисуйте подпись или добавьте изображение ниже."
+    },
+    "SignatureDialog_LimitReached": {
+      "en": "Maximum of {0} signatures reached. Delete one to add another.",
+      "value": "Достигнут предел в {0} подписей. Удалите одну, чтобы добавить новую."
+    },
+    "SignatureDialog_CountFormat": {
+      "en": "{0} / {1}",
+      "value": "{0} / {1}"
+    },
+    "SignatureDialog_SelectHint": {
+      "en": "Click a signature to place it on the document",
+      "value": "Нажмите на подпись, чтобы разместить её в документе"
+    },
+    "SignatureDialog_DeleteToolTip": {
+      "en": "Delete signature",
+      "value": "Удалить подпись"
+    },
+    "SignatureDialog_DeleteConfirmText": {
+      "en": "Delete this signature?",
+      "value": "Удалить эту подпись?"
+    },
+    "SignatureDialog_DeleteConfirmButton": {
+      "en": "Delete",
+      "value": "Удалить"
+    },
+    "SignatureDialog_CancelButton": {
+      "en": "Cancel",
+      "value": "Отмена"
+    },
+    "SignatureDialog_OpaqueWarningTitle": {
+      "en": "No transparent background detected",
+      "value": "Прозрачный фон не обнаружен"
+    },
+    "SignatureDialog_OpaqueWarningMessage": {
+      "en": "This image does not have a transparent background. You can still add it, but it may cover part of the document behind it.",
+      "value": "У этого изображения нет прозрачного фона. Вы всё равно можете добавить его, но оно может перекрывать часть документа."
+    },
+    "SignatureDialog_AddAnywayButton": {
+      "en": "Add anyway",
+      "value": "Всё равно добавить"
+    },
+    "SignatureDialog_DrawHint": {
+      "en": "Draw your signature on the line below",
+      "value": "Нарисуйте подпись на линии ниже"
+    },
+    "SignatureDialog_ClearButton": {
+      "en": "Clear",
+      "value": "Очистить"
+    },
+    "SignatureDialog_BackButton": {
+      "en": "Back",
+      "value": "Назад"
+    },
+    "SignatureDialog_SaveButton": {
+      "en": "Save signature",
+      "value": "Сохранить подпись"
+    },
+    "SignatureDialog_ColorBlack": {
+      "en": "Black ink",
+      "value": "Чёрные чернила"
+    },
+    "SignatureDialog_ColorBlue": {
+      "en": "Blue ink",
+      "value": "Синие чернила"
+    },
+    "SignatureDialog_ColorRed": {
+      "en": "Red ink",
+      "value": "Красные чернила"
+    },
+    "SignatureDialog_OpaqueBadgeToolTip": {
+      "en": "No transparent background — this signature may cover part of the document behind it.",
+      "value": "Нет прозрачного фона — эта подпись может перекрывать часть документа."
+    },
+    "JumpList_RecentCategory": {
+      "en": "Recent",
+      "value": "Недавние"
+    },
+    "JumpList_NewWindowTask": {
+      "en": "New window",
+      "value": "Новое окно"
+    },
+    "Settings_Viewing_RememberWindowSizeHeader.Text": {
+      "en": "Remember window size per document",
+      "value": "Запоминать размер окна для документа"
+    },
+    "Settings_Viewing_RememberWindowSizeDescription.Text": {
+      "en": "Save and restore the window size and maximized state separately for each PDF",
+      "value": "Отдельно сохранять и восстанавливать размер окна и состояние развёрнутости для каждого PDF"
+    }
+  }
+}

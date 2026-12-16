@@ -1,0 +1,1851 @@
+{
+  "_meta": {
+    "language": "ko-KR",
+    "nativeName": "한국어",
+    "status": "beta",
+    "source": "ai-translated",
+    "note": "Edit only the 'value' fields. Keep placeholders like {0} intact."
+  },
+  "strings": {
+    "AppDisplayName": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "AppDescription": {
+      "en": "A modern, lightweight PDF reader and annotator for Windows.",
+      "value": "Windows용 현대적이고 가벼운 PDF 리더 및 주석 도구입니다."
+    },
+    "AppTitleBarText.Text": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "Window_TitleFormat": {
+      "en": "{0} – WinPDF",
+      "value": "{0} – WinPDF"
+    },
+    "Window_TitleModifiedFormat": {
+      "en": "• {0} – WinPDF",
+      "value": "• {0} – WinPDF"
+    },
+    "EmptyStateTitle.Text": {
+      "en": "Open a document",
+      "value": "문서 열기"
+    },
+    "EmptyStateSubtitle.Text": {
+      "en": "Drag a PDF file here or use the Open button to get started.",
+      "value": "PDF 파일을 여기로 끌어다 놓거나 열기 버튼을 눌러 시작하세요."
+    },
+    "EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file",
+      "value": "파일 열기"
+    },
+    "EmptyStateOpenButtonText.Text": {
+      "en": "Open file…",
+      "value": "파일 열기…"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Sidebar",
+      "value": "사이드바"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle sidebar (F9)",
+      "value": "사이드바 토글 (F9)"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open",
+      "value": "열기"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "PDF 파일 열기 (Ctrl+O)"
+    },
+    "OpenFileButtonText.Text": {
+      "en": "Open file",
+      "value": "파일 열기"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Search",
+      "value": "검색"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Find in document (Ctrl+F)",
+      "value": "문서에서 찾기 (Ctrl+F)"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotation tools",
+      "value": "주석 도구"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle annotation toolbar",
+      "value": "주석 도구 모음 토글"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Document options",
+      "value": "문서 옵션"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document options",
+      "value": "문서 옵션"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Settings",
+      "value": "설정"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Settings",
+      "value": "설정"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Back to document",
+      "value": "문서로 돌아가기"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Back to document",
+      "value": "문서로 돌아가기"
+    },
+    "SettingsBackNavButton.Text": {
+      "en": "Back to document",
+      "value": "문서로 돌아가기"
+    },
+    "SettingsTitleText.Text": {
+      "en": "WinPDF – Settings",
+      "value": "WinPDF – 설정"
+    },
+    "Menu_Print.Text": {
+      "en": "Print…",
+      "value": "인쇄…"
+    },
+    "Menu_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "전체 화면"
+    },
+    "Menu_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "슬라이드 쇼로 발표"
+    },
+    "Menu_OpenCopy.Text": {
+      "en": "Open a copy",
+      "value": "사본 열기"
+    },
+    "Menu_OpenWith.Text": {
+      "en": "Open with…",
+      "value": "연결 프로그램…"
+    },
+    "Menu_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "다른 이름으로 저장…"
+    },
+    "Menu_Continuous.Text": {
+      "en": "Continuous",
+      "value": "연속 보기"
+    },
+    "Menu_DualPage.Text": {
+      "en": "Dual page",
+      "value": "두 페이지 보기"
+    },
+    "Menu_OddPagesLeft.Text": {
+      "en": "Odd pages on left",
+      "value": "홀수 페이지를 왼쪽에"
+    },
+    "Menu_Rtl.Text": {
+      "en": "Right-to-left document",
+      "value": "오른쪽에서 왼쪽 문서"
+    },
+    "Menu_Rotate.Text": {
+      "en": "Rotate",
+      "value": "회전"
+    },
+    "Menu_NightMode.Text": {
+      "en": "Night mode",
+      "value": "야간 모드"
+    },
+    "Menu_DocumentProperties.Text": {
+      "en": "Document properties",
+      "value": "문서 속성"
+    },
+    "FilePicker_PdfFileType": {
+      "en": "PDF document",
+      "value": "PDF 문서"
+    },
+    "FilePicker_TextFileType": {
+      "en": "Text document",
+      "value": "텍스트 문서"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pages",
+      "value": "페이지"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Page thumbnails",
+      "value": "페이지 축소판"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Outline",
+      "value": "목차"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document outline",
+      "value": "문서 목차"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotations",
+      "value": "주석"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Annotations and comments",
+      "value": "주석 및 메모"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Bookmarks",
+      "value": "책갈피"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Bookmarked pages",
+      "value": "책갈피된 페이지"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Attachments",
+      "value": "첨부 파일"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Embedded attachments",
+      "value": "포함된 첨부 파일"
+    },
+    "OutlineEmptyText.Text": {
+      "en": "This document has no outline.",
+      "value": "이 문서에는 목차가 없습니다."
+    },
+    "AnnotationsEmptyText.Text": {
+      "en": "This document has no annotations.",
+      "value": "이 문서에는 주석이 없습니다."
+    },
+    "BookmarksEmptyText.Text": {
+      "en": "No bookmarked pages yet.",
+      "value": "아직 책갈피된 페이지가 없습니다."
+    },
+    "AttachmentsEmptyText.Text": {
+      "en": "This document has no embedded attachments.",
+      "value": "이 문서에는 포함된 첨부 파일이 없습니다."
+    },
+    "BookmarkCurrentPageButton.Text": {
+      "en": "Bookmark this page",
+      "value": "이 페이지에 책갈피 추가"
+    },
+    "BookmarkRemoveButton.Text": {
+      "en": "Remove bookmark",
+      "value": "책갈피 제거"
+    },
+    "PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Current page",
+      "value": "현재 페이지"
+    },
+    "Page_CountFormat": {
+      "en": "of {0}",
+      "value": "/ {0}"
+    },
+    "Bookmark_PageFormat": {
+      "en": "Page {0}",
+      "value": "{0}페이지"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom in",
+      "value": "확대"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom in (Ctrl++)",
+      "value": "확대 (Ctrl++)"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom out",
+      "value": "축소"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom out (Ctrl+-)",
+      "value": "축소 (Ctrl+-)"
+    },
+    "ZoomFitWidthButton.Text": {
+      "en": "Fit width",
+      "value": "너비에 맞추기"
+    },
+    "ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit page width to window",
+      "value": "페이지 너비를 창에 맞추기"
+    },
+    "ZoomFitPageButton.Text": {
+      "en": "Fit page",
+      "value": "페이지에 맞추기"
+    },
+    "ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit whole page to window",
+      "value": "전체 페이지를 창에 맞추기"
+    },
+    "ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom level",
+      "value": "확대/축소 수준"
+    },
+    "Zoom_PercentFormat": {
+      "en": "{0}%",
+      "value": "{0}%"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pen",
+      "value": "펜"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Freehand drawing (P)",
+      "value": "자유 그리기 (P)"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Highlighter",
+      "value": "형광펜"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Highlight an area (H)",
+      "value": "영역 강조 (H)"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "지우개"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Erase annotations (E)",
+      "value": "주석 지우기 (E)"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Note",
+      "value": "메모"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Add a text note (N)",
+      "value": "텍스트 메모 추가 (N)"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Draw with touch",
+      "value": "터치로 그리기"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "When off, fingers pan and zoom while only the pen draws",
+      "value": "끄면 손가락으로 이동 및 확대/축소하고 펜으로만 그립니다"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Color",
+      "value": "색상"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stroke color",
+      "value": "선 색상"
+    },
+    "StrokeThicknessSlider.Header": {
+      "en": "Thickness",
+      "value": "두께"
+    },
+    "Note_Placeholder": {
+      "en": "Write a note…",
+      "value": "메모 작성…"
+    },
+    "Note_Delete": {
+      "en": "Delete note",
+      "value": "메모 삭제"
+    },
+    "SettingsDialog_Title": {
+      "en": "Settings",
+      "value": "설정"
+    },
+    "Settings_Page_Title.Text": {
+      "en": "Settings",
+      "value": "설정"
+    },
+    "Settings_Theme_Header.Text": {
+      "en": "App theme",
+      "value": "앱 테마"
+    },
+    "Settings_Theme_System.Content": {
+      "en": "Use system setting",
+      "value": "시스템 설정 사용"
+    },
+    "Settings_Theme_Light.Content": {
+      "en": "Light",
+      "value": "밝게"
+    },
+    "Settings_Theme_Dark.Content": {
+      "en": "Dark",
+      "value": "어둡게"
+    },
+    "Settings_Theme_Description.Text": {
+      "en": "Select which app theme to display",
+      "value": "표시할 앱 테마 선택"
+    },
+    "Settings_Nav_PreferencesHeader.Text": {
+      "en": "PREFERENCES",
+      "value": "기본 설정"
+    },
+    "Settings_Nav_Appearance.Text": {
+      "en": "Appearance",
+      "value": "모양"
+    },
+    "Settings_Nav_Viewing.Text": {
+      "en": "Viewing",
+      "value": "보기"
+    },
+    "Settings_Nav_Annotations.Text": {
+      "en": "Annotations",
+      "value": "주석"
+    },
+    "Settings_Nav_About.Text": {
+      "en": "About",
+      "value": "정보"
+    },
+    "Settings_Viewing_ModeHeader.Text": {
+      "en": "Default viewing mode",
+      "value": "기본 보기 모드"
+    },
+    "Settings_Viewing_ModeDescription.Text": {
+      "en": "Choose how PDF pages are presented when opening",
+      "value": "문서를 열 때 PDF 페이지를 표시할 방식 선택"
+    },
+    "Settings_Viewing_ModeContinuous.Content": {
+      "en": "Continuous",
+      "value": "연속 보기"
+    },
+    "Settings_Viewing_ModePaged.Content": {
+      "en": "Paged / Slides",
+      "value": "페이지 단위 / 슬라이드"
+    },
+    "Settings_Viewing_ZoomHeader.Text": {
+      "en": "Default zoom level",
+      "value": "기본 확대/축소 수준"
+    },
+    "Settings_Viewing_ZoomDescription.Text": {
+      "en": "Set the initial zoom level when loading a new document",
+      "value": "새 문서를 불러올 때 초기 확대/축소 수준 설정"
+    },
+    "Settings_Viewing_ZoomDefault.Content": {
+      "en": "100% (Actual size)",
+      "value": "100% (실제 크기)"
+    },
+    "Settings_Viewing_ZoomFitWidth.Content": {
+      "en": "Fit to width",
+      "value": "너비에 맞추기"
+    },
+    "Settings_Viewing_ZoomFitPage.Content": {
+      "en": "Fit to page",
+      "value": "페이지에 맞추기"
+    },
+    "Settings_Annotations_TouchHeader.Text": {
+      "en": "Touch drawing",
+      "value": "터치 그리기"
+    },
+    "Settings_Annotations_TouchDescription.Text": {
+      "en": "When disabled, fingers pan and zoom while pen draws.",
+      "value": "비활성화하면 손가락으로 이동 및 확대/축소하고 펜으로 그립니다."
+    },
+    "Settings_About_AppHeader.Text": {
+      "en": "WinPDF Reader & Annotator",
+      "value": "WinPDF Reader & Annotator"
+    },
+    "Settings_About_Description.Text": {
+      "en": "A modern, lightweight native PDF reader and annotator for Windows 11.",
+      "value": "Windows 11용 네이티브, 현대적이고 가벼운 PDF 리더 및 주석 도구입니다."
+    },
+    "Settings_About_Copyright.Text": {
+      "en": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.",
+      "value": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved."
+    },
+    "Settings_About_LicenseLink.Content": {
+      "en": "GNU General Public License v3.0 (GPLv3)",
+      "value": "GNU 일반 공중 사용 허가서 v3.0 (GPLv3)"
+    },
+    "Settings_About_ThirdPartyLink.Content": {
+      "en": "Third-party software acknowledgments",
+      "value": "타사 소프트웨어 고지"
+    },
+    "Dialog_License_Title": {
+      "en": "License Terms (GNU GPLv3)",
+      "value": "라이선스 약관 (GNU GPLv3)"
+    },
+    "Dialog_ThirdParty_Title": {
+      "en": "Third-party software acknowledgments",
+      "value": "타사 소프트웨어 고지"
+    },
+    "Dialog_CloseButton": {
+      "en": "Close",
+      "value": "닫기"
+    },
+    "DocProps_Title": {
+      "en": "Properties",
+      "value": "속성"
+    },
+    "DocProps_FileName": {
+      "en": "File name:",
+      "value": "파일 이름:"
+    },
+    "DocProps_FilePath": {
+      "en": "Location:",
+      "value": "위치:"
+    },
+    "DocProps_FileSize": {
+      "en": "File size:",
+      "value": "파일 크기:"
+    },
+    "DocProps_PageCount": {
+      "en": "Page count:",
+      "value": "페이지 수:"
+    },
+    "DocProps_PageSize": {
+      "en": "Page dimensions:",
+      "value": "페이지 크기:"
+    },
+    "AboutMenuItem.Text": {
+      "en": "About WinPDF",
+      "value": "WinPDF 정보"
+    },
+    "Dialog_Ok": {
+      "en": "OK",
+      "value": "확인"
+    },
+    "Dialog_Cancel": {
+      "en": "Cancel",
+      "value": "취소"
+    },
+    "Dialog_Close": {
+      "en": "Close",
+      "value": "닫기"
+    },
+    "Dialog_UnsavedChanges_Title": {
+      "en": "Save changes to “{0}”?",
+      "value": "“{0}”의 변경 사항을 저장하시겠습니까?"
+    },
+    "Dialog_UnsavedChanges_Content": {
+      "en": "Your annotations will be lost if you don't save them.",
+      "value": "저장하지 않으면 주석이 손실됩니다."
+    },
+    "Dialog_UnsavedChanges_Save": {
+      "en": "Save",
+      "value": "저장"
+    },
+    "Dialog_UnsavedChanges_DontSave": {
+      "en": "Don't save",
+      "value": "저장 안 함"
+    },
+    "Dialog_OpenError_Title": {
+      "en": "Unable to open document",
+      "value": "문서를 열 수 없음"
+    },
+    "Dialog_OpenError_Content": {
+      "en": "“{0}” could not be opened. {1}",
+      "value": "“{0}”을(를) 열 수 없습니다. {1}"
+    },
+    "Dialog_SaveError_Title": {
+      "en": "Unable to save document",
+      "value": "문서를 저장할 수 없음"
+    },
+    "Dialog_SaveError_Content": {
+      "en": "“{0}” could not be saved. {1}",
+      "value": "“{0}”을(를) 저장할 수 없습니다. {1}"
+    },
+    "Dialog_Password_Title": {
+      "en": "Password required",
+      "value": "암호 필요"
+    },
+    "Dialog_Password_Content": {
+      "en": "“{0}” is password protected. Enter the password to open it.",
+      "value": "“{0}”은(는) 암호로 보호되어 있습니다. 열려면 암호를 입력하세요."
+    },
+    "Dialog_Password_Placeholder": {
+      "en": "Password",
+      "value": "암호"
+    },
+    "Dialog_Password_Unlock": {
+      "en": "Unlock",
+      "value": "잠금 해제"
+    },
+    "Error_InvalidPassword": {
+      "en": "The password is incorrect.",
+      "value": "암호가 올바르지 않습니다."
+    },
+    "Error_FileNotFound": {
+      "en": "The file was not found or cannot be read.",
+      "value": "파일을 찾을 수 없거나 읽을 수 없습니다."
+    },
+    "Error_InvalidFormat": {
+      "en": "The file is not a valid PDF document or is damaged.",
+      "value": "올바른 PDF 문서가 아니거나 손상되었습니다."
+    },
+    "Error_UnsupportedSecurity": {
+      "en": "The document uses an unsupported security handler.",
+      "value": "지원되지 않는 보안 처리기를 사용하는 문서입니다."
+    },
+    "Error_Page": {
+      "en": "A page could not be loaded.",
+      "value": "페이지를 불러올 수 없습니다."
+    },
+    "Error_WriteFailed": {
+      "en": "The file could not be written. Check that it is not read-only or open in another app.",
+      "value": "파일에 쓸 수 없습니다. 읽기 전용이 아니거나 다른 앱에서 열려 있지 않은지 확인하세요."
+    },
+    "Error_Unknown": {
+      "en": "An unknown error occurred.",
+      "value": "알 수 없는 오류가 발생했습니다."
+    },
+    "Status_Loading": {
+      "en": "Loading document…",
+      "value": "문서 불러오는 중…"
+    },
+    "Status_Saving": {
+      "en": "Saving…",
+      "value": "저장 중…"
+    },
+    "Status_Saved": {
+      "en": "Saved",
+      "value": "저장됨"
+    },
+    "OpenFile_DragCaption": {
+      "en": "Open PDF",
+      "value": "PDF 열기"
+    },
+    "StatusBar_PagePrefix": {
+      "en": "Page",
+      "value": "페이지"
+    },
+    "StatusBar_PageBoxToolTip": {
+      "en": "Current page",
+      "value": "현재 페이지"
+    },
+    "StatusBar_FormatToolTip": {
+      "en": "Document format",
+      "value": "문서 형식"
+    },
+    "StatusBar_PropertiesToolTip": {
+      "en": "Document properties (Alt+Enter)",
+      "value": "문서 속성 (Alt+Enter)"
+    },
+    "StatusBar_DoublePageToolTip": {
+      "en": "Two pages",
+      "value": "두 페이지"
+    },
+    "StatusBar_ContinuousToolTip": {
+      "en": "Continuous scrolling",
+      "value": "연속 스크롤"
+    },
+    "StatusBar_FitVerticalToolTip": {
+      "en": "Fit to page",
+      "value": "페이지에 맞추기"
+    },
+    "StatusBar_FitHorizontalToolTip": {
+      "en": "Fit to width",
+      "value": "너비에 맞추기"
+    },
+    "StatusBar_ZoomPresetToolTip": {
+      "en": "Zoom level",
+      "value": "확대/축소 수준"
+    },
+    "StatusBar_ZoomOutToolTip": {
+      "en": "Zoom out",
+      "value": "축소"
+    },
+    "StatusBar_ZoomSliderToolTip": {
+      "en": "Zoom slider",
+      "value": "확대/축소 슬라이더"
+    },
+    "StatusBar_ZoomInToolTip": {
+      "en": "Zoom in",
+      "value": "확대"
+    },
+    "StatusBar_SlideshowToolTip": {
+      "en": "Slide show (F5)",
+      "value": "슬라이드 쇼 (F5)"
+    },
+    "StatusBar_FullScreenToolTip": {
+      "en": "Full screen (F11)",
+      "value": "전체 화면 (F11)"
+    },
+    "Presentation_ExitButton": {
+      "en": "Exit presentation (Esc)",
+      "value": "발표 종료 (Esc)"
+    },
+    "FullScreenInfoBar.Title": {
+      "en": "Full screen",
+      "value": "전체 화면"
+    },
+    "FullScreenInfoBar.Message": {
+      "en": "Press Esc to exit full screen",
+      "value": "전체 화면을 종료하려면 Esc 키를 누르세요"
+    },
+    "AnnotationNotImplementedInfoBar.Title": {
+      "en": "Annotations",
+      "value": "주석"
+    },
+    "AnnotationNotImplementedInfoBar.Message": {
+      "en": "This feature has not been implemented yet.",
+      "value": "이 기능은 아직 구현되지 않았습니다."
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Exit full screen",
+      "value": "전체 화면 종료"
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Exit full screen (F11)",
+      "value": "전체 화면 종료 (F11)"
+    },
+    "Menu_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "문서 닫기"
+    },
+    "Context_Copy.Text": {
+      "en": "Copy",
+      "value": "복사"
+    },
+    "Context_PrevPage.Text": {
+      "en": "Previous page",
+      "value": "이전 페이지"
+    },
+    "Context_NextPage.Text": {
+      "en": "Next page",
+      "value": "다음 페이지"
+    },
+    "Context_FitPage.Text": {
+      "en": "Fit to page",
+      "value": "페이지에 맞추기"
+    },
+    "Context_FitWidth.Text": {
+      "en": "Fit to width",
+      "value": "너비에 맞추기"
+    },
+    "Context_RotateClockwise.Text": {
+      "en": "Rotate clockwise",
+      "value": "시계 방향으로 회전"
+    },
+    "Context_RotateCounterClockwise.Text": {
+      "en": "Rotate counterclockwise",
+      "value": "반시계 방향으로 회전"
+    },
+    "Context_NightMode.Text": {
+      "en": "Night mode",
+      "value": "야간 모드"
+    },
+    "Context_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "슬라이드 쇼로 발표"
+    },
+    "Context_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "전체 화면"
+    },
+    "Context_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "다른 이름으로 저장…"
+    },
+    "Context_Print.Text": {
+      "en": "Print…",
+      "value": "인쇄…"
+    },
+    "Context_Properties.Text": {
+      "en": "Document properties",
+      "value": "문서 속성"
+    },
+    "Context_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "문서 닫기"
+    },
+    "SearchBox.PlaceholderText": {
+      "en": "Find in document…",
+      "value": "문서에서 찾기…"
+    },
+    "SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Find in document",
+      "value": "문서에서 찾기"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Previous match",
+      "value": "이전 일치"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Previous match (Shift+F3)",
+      "value": "이전 일치 (Shift+F3)"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Next match",
+      "value": "다음 일치"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Next match (F3)",
+      "value": "다음 일치 (F3)"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Match case",
+      "value": "대소문자 구분"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Match case",
+      "value": "대소문자 구분"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close search",
+      "value": "검색 닫기"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close search (Esc)",
+      "value": "검색 닫기 (Esc)"
+    },
+    "Search_MatchCountFormat": {
+      "en": "{0} of {1}",
+      "value": "{0} / {1}"
+    },
+    "Dialog_OpenExternalLink_Title": {
+      "en": "Open external link?",
+      "value": "외부 링크를 여시겠습니까?"
+    },
+    "Dialog_OpenExternalLink_Content": {
+      "en": "Do you want to open the following link in your web browser?\n\n{0}",
+      "value": "웹 브라우저에서 다음 링크를 여시겠습니까?\n\n{0}"
+    },
+    "Dialog_OpenExternalLink_Confirm": {
+      "en": "Open link",
+      "value": "링크 열기"
+    },
+    "Dialog_SendEmail_Title": {
+      "en": "Send email?",
+      "value": "이메일을 보내시겠습니까?"
+    },
+    "Dialog_SendEmail_Content": {
+      "en": "Do you want to send an email to the following address?\n\n{0}",
+      "value": "다음 주소로 이메일을 보내시겠습니까?\n\n{0}"
+    },
+    "Dialog_SendEmail_Confirm": {
+      "en": "Send email",
+      "value": "이메일 보내기"
+    },
+    "Dialog_CallPhone_Title": {
+      "en": "Place a call?",
+      "value": "전화를 거시겠습니까?"
+    },
+    "Dialog_CallPhone_Content": {
+      "en": "Do you want to call the following number using your default app?\n\n{0}",
+      "value": "기본 앱을 사용하여 다음 번호로 전화를 거시겠습니까?\n\n{0}"
+    },
+    "Dialog_CallPhone_Confirm": {
+      "en": "Call",
+      "value": "전화 걸기"
+    },
+    "Dialog_SendSms_Title": {
+      "en": "Send message?",
+      "value": "메시지를 보내시겠습니까?"
+    },
+    "Dialog_SendSms_Content": {
+      "en": "Do you want to send a message to the following number?\n\n{0}",
+      "value": "다음 번호로 메시지를 보내시겠습니까?\n\n{0}"
+    },
+    "Dialog_SendSms_Confirm": {
+      "en": "Send message",
+      "value": "메시지 보내기"
+    },
+    "Dialog_OpenLocation_Title": {
+      "en": "Open location?",
+      "value": "위치를 여시겠습니까?"
+    },
+    "Dialog_OpenLocation_Content": {
+      "en": "Do you want to open the following location in your maps app?\n\n{0}",
+      "value": "지도 앱에서 다음 위치를 여시겠습니까?\n\n{0}"
+    },
+    "Dialog_OpenLocation_Confirm": {
+      "en": "Open map",
+      "value": "지도 열기"
+    },
+    "Dialog_OpenFtp_Title": {
+      "en": "Open FTP address?",
+      "value": "FTP 주소를 여시겠습니까?"
+    },
+    "Dialog_OpenFtp_Content": {
+      "en": "Do you want to open the following FTP address in your default app?\n\n{0}",
+      "value": "기본 앱에서 다음 FTP 주소를 여시겠습니까?\n\n{0}"
+    },
+    "Dialog_OpenFtp_Confirm": {
+      "en": "Open FTP",
+      "value": "FTP 열기"
+    },
+    "Dialog_OpenExternalApp_Title": {
+      "en": "Open external app?",
+      "value": "외부 앱을 여시겠습니까?"
+    },
+    "Dialog_OpenExternalApp_Content": {
+      "en": "Do you want to open the following link in an external app?\n\n{0}",
+      "value": "외부 앱에서 다음 링크를 여시겠습니까?\n\n{0}"
+    },
+    "Dialog_OpenExternalApp_Confirm": {
+      "en": "Open app",
+      "value": "앱 열기"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Rename bookmark",
+      "value": "책갈피 이름 바꾸기"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Rename bookmark",
+      "value": "책갈피 이름 바꾸기"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Remove bookmark",
+      "value": "책갈피 제거"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Remove bookmark",
+      "value": "책갈피 제거"
+    },
+    "Settings_Viewing_ReopenHeader.Text": {
+      "en": "Reopen last document on startup",
+      "value": "시작 시 마지막 문서 다시 열기"
+    },
+    "Settings_Viewing_ReopenDescription.Text": {
+      "en": "Automatically restore the last opened PDF file when launching the application",
+      "value": "앱을 시작할 때 마지막으로 연 PDF 파일을 자동으로 복원"
+    },
+    "Settings_Viewing_RememberPageHeader.Text": {
+      "en": "Remember last page",
+      "value": "마지막 페이지 기억"
+    },
+    "Settings_Viewing_RememberPageDescription.Text": {
+      "en": "Resume reading on the last viewed page when reopening a document",
+      "value": "문서를 다시 열 때 마지막으로 본 페이지부터 계속 읽기"
+    },
+    "Settings_Viewing_SaveViewHeader.Text": {
+      "en": "Save view settings per document",
+      "value": "문서별 보기 설정 저장"
+    },
+    "Settings_Viewing_SaveViewDescription.Text": {
+      "en": "Preserve and restore each document's zoom level and view mode (continuous or paged)",
+      "value": "각 문서의 확대/축소 수준과 보기 모드(연속 또는 페이지 단위)를 유지하고 복원"
+    },
+    "Settings_Nav_Advanced.Text": {
+      "en": "Advanced",
+      "value": "고급"
+    },
+    "Settings_Advanced_LanguageHeader.Text": {
+      "en": "Language",
+      "value": "언어"
+    },
+    "Settings_Advanced_LanguageDescription.Text": {
+      "en": "Choose the display language for the application",
+      "value": "앱의 표시 언어 선택"
+    },
+    "Settings_Advanced_LanguageSystem.Content": {
+      "en": "System default",
+      "value": "시스템 기본값"
+    },
+    "Settings_Advanced_LanguageSystem_Label": {
+      "en": "System default",
+      "value": "시스템 기본값"
+    },
+    "Settings_Advanced_BetaBadge": {
+      "en": "Beta",
+      "value": "Beta"
+    },
+    "Settings_Advanced_AiTranslationsHeader.Text": {
+      "en": "Enable AI translations (Beta)",
+      "value": "AI 번역 사용 (Beta)"
+    },
+    "Settings_Advanced_AiTranslationsDescription.Text": {
+      "en": "Show experimental AI-translated languages in the language list for community review",
+      "value": "검토를 위해 언어 목록에 실험적인 AI 번역 언어 표시"
+    },
+    "Settings_Advanced_LanguageRestartNotice.Text": {
+      "en": "Restart the app to fully apply the new language",
+      "value": "새 언어를 완전히 적용하려면 앱을 다시 시작하세요"
+    },
+    "PreviousCrashInfoBar_Title": {
+      "en": "Previous session closed unexpectedly",
+      "value": "이전 세션이 예기치 않게 종료되었습니다"
+    },
+    "PreviousCrashInfoBar_Message": {
+      "en": "An anonymous error log was saved. Open Settings → Advanced to access or export it.",
+      "value": "익명 오류 로그가 저장되었습니다. 확인하거나 내보내려면 설정 → 고급을 여세요."
+    },
+    "Settings_Advanced_LogsHeader.Text": {
+      "en": "Diagnostic logs",
+      "value": "진단 로그"
+    },
+    "Settings_Advanced_LogsDescription.Text": {
+      "en": "Error and crash logs are stored locally without file names, paths, or personal data. Attach them when reporting bugs.",
+      "value": "오류 및 충돌 로그는 파일 이름, 경로 또는 개인 데이터 없이 로컬에 저장됩니다. 버그를 신고할 때 첨부해 주세요."
+    },
+    "Settings_Advanced_LogsSizeFormat": {
+      "en": "Current log size: {0}",
+      "value": "현재 로그 크기: {0}"
+    },
+    "Settings_Advanced_OpenLogsButton.Content": {
+      "en": "Open logs folder",
+      "value": "로그 폴더 열기"
+    },
+    "Settings_Advanced_ExportReportButton.Content": {
+      "en": "Export report…",
+      "value": "보고서 내보내기…"
+    },
+    "Settings_Advanced_ReportBugButton.Content": {
+      "en": "Report bug (GitHub)",
+      "value": "버그 신고 (GitHub)"
+    },
+    "Settings_Advanced_ClearLogsButton.Content": {
+      "en": "Clear logs",
+      "value": "로그 지우기"
+    },
+    "Status_BugReportExported_Title": {
+      "en": "Bug report exported",
+      "value": "버그 보고서 내보내기 완료"
+    },
+    "Status_BugReportExported_Message": {
+      "en": "Saved without file names or personal data.",
+      "value": "파일 이름이나 개인 데이터 없이 저장되었습니다."
+    },
+    "Status_LogsCleared_Title": {
+      "en": "Logs cleared",
+      "value": "로그 지워짐"
+    },
+    "Status_LogsCleared_Message": {
+      "en": "Diagnostic logs have been reset.",
+      "value": "진단 로그가 초기화되었습니다."
+    },
+    "MissingLastDocInfoBar_Title": {
+      "en": "Document not found",
+      "value": "문서를 찾을 수 없음"
+    },
+    "MissingLastDocInfoBar_MessageFormat": {
+      "en": "Could not reopen “{0}” because the file was moved or deleted.",
+      "value": "파일이 이동되었거나 삭제되어 “{0}”을(를) 다시 열 수 없습니다."
+    },
+    "Properties_Title.Text": {
+      "en": "Information",
+      "value": "정보"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close information (Esc)",
+      "value": "정보 닫기 (Esc)"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "닫기"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Copy full file path to clipboard",
+      "value": "전체 파일 경로를 클립보드에 복사"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Copy path",
+      "value": "경로 복사"
+    },
+    "Properties_CopyPathLabel.Text": {
+      "en": "Copy Path",
+      "value": "경로 복사"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open containing folder in File Explorer",
+      "value": "파일 탐색기에서 상위 폴더 열기"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file location",
+      "value": "파일 위치 열기"
+    },
+    "Properties_OpenFileLocationLabel.Text": {
+      "en": "Open file location",
+      "value": "파일 위치 열기"
+    },
+    "Properties_FileNameHeading.Text": {
+      "en": "File name",
+      "value": "파일 이름"
+    },
+    "Properties_DateTimeHeading.Text": {
+      "en": "Date modified",
+      "value": "수정한 날짜"
+    },
+    "Properties_SizeHeading.Text": {
+      "en": "File size",
+      "value": "파일 크기"
+    },
+    "Properties_PageSizeHeading.Text": {
+      "en": "Page dimensions",
+      "value": "페이지 크기"
+    },
+    "Properties_PageCountHeading.Text": {
+      "en": "Pages",
+      "value": "페이지"
+    },
+    "Properties_PagesCountLabel.Text": {
+      "en": "pages",
+      "value": "페이지"
+    },
+    "Properties_FolderLocationHeading.Text": {
+      "en": "File location",
+      "value": "파일 위치"
+    },
+    "Properties_AdditionalInfoHeading.Text": {
+      "en": "Additional information",
+      "value": "추가 정보"
+    },
+    "Properties_PdfVersionLabel.Text": {
+      "en": "PDF version",
+      "value": "PDF 버전"
+    },
+    "Properties_DocTitleLabel.Text": {
+      "en": "Title",
+      "value": "제목"
+    },
+    "Properties_DocAuthorLabel.Text": {
+      "en": "Author",
+      "value": "작성자"
+    },
+    "Properties_DocSubjectLabel.Text": {
+      "en": "Subject",
+      "value": "주제"
+    },
+    "Properties_DocKeywordsLabel.Text": {
+      "en": "Keywords",
+      "value": "키워드"
+    },
+    "Properties_DocCreatorLabel.Text": {
+      "en": "Creation application",
+      "value": "만든 프로그램"
+    },
+    "Properties_DocProducerLabel.Text": {
+      "en": "PDF producer",
+      "value": "PDF 변환기"
+    },
+    "Menu_Save.Text": {
+      "en": "Save",
+      "value": "저장"
+    },
+    "Context_Save.Text": {
+      "en": "Save",
+      "value": "저장"
+    },
+    "Context_Highlight.Text": {
+      "en": "Highlight",
+      "value": "강조"
+    },
+    "Context_HighlightWithComment.Text": {
+      "en": "Add comment to selection…",
+      "value": "선택 영역에 댓글 추가…"
+    },
+    "Context_MarkupSubMenu.Text": {
+      "en": "Text markup",
+      "value": "텍스트 표시"
+    },
+    "Context_Underline.Text": {
+      "en": "Underline",
+      "value": "밑줄"
+    },
+    "Context_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "취소선"
+    },
+    "Context_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "물결 밑줄"
+    },
+    "Context_AddComment.Text": {
+      "en": "Add comment note…",
+      "value": "댓글 메모 추가…"
+    },
+    "Context_AddTextBox.Text": {
+      "en": "Add comment…",
+      "value": "댓글 추가…"
+    },
+    "Context_EditAnnotation.Text": {
+      "en": "Edit comment…",
+      "value": "댓글 편집…"
+    },
+    "Context_DeleteAnnotation.Text": {
+      "en": "Delete annotation",
+      "value": "주석 삭제"
+    },
+    "Context_InspectSignature.Text": {
+      "en": "View digital signature details",
+      "value": "디지털 서명 세부 정보 보기"
+    },
+    "TouchSelection_Copy_ToolTip": {
+      "en": "Copy",
+      "value": "복사"
+    },
+    "TouchSelection_Highlight_ToolTip": {
+      "en": "Highlight",
+      "value": "강조"
+    },
+    "TouchSelection_Comment_ToolTip": {
+      "en": "Highlight with comment",
+      "value": "댓글과 함께 강조"
+    },
+    "TouchSelection_Underline.Text": {
+      "en": "Underline",
+      "value": "밑줄"
+    },
+    "TouchSelection_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "취소선"
+    },
+    "TouchSelection_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "물결 밑줄"
+    },
+    "Annot_Save": {
+      "en": "Save",
+      "value": "저장"
+    },
+    "Annot_Delete": {
+      "en": "Delete",
+      "value": "삭제"
+    },
+    "Annot_Close": {
+      "en": "Close",
+      "value": "닫기"
+    },
+    "Annot_CommentPlaceholder": {
+      "en": "Write a comment…",
+      "value": "댓글 작성…"
+    },
+    "Annot_TextBoxPlaceholder": {
+      "en": "Enter text…",
+      "value": "텍스트 입력…"
+    },
+    "Color_Yellow": {
+      "en": "Yellow",
+      "value": "노란색"
+    },
+    "Color_Green": {
+      "en": "Green",
+      "value": "녹색"
+    },
+    "Color_Blue": {
+      "en": "Blue",
+      "value": "파란색"
+    },
+    "Color_Pink": {
+      "en": "Pink",
+      "value": "분홍색"
+    },
+    "Color_Orange": {
+      "en": "Orange",
+      "value": "주황색"
+    },
+    "Color_Red": {
+      "en": "Red",
+      "value": "빨간색"
+    },
+    "Color_Black": {
+      "en": "Black",
+      "value": "검은색"
+    },
+    "Annot_Subtype_Highlight": {
+      "en": "Highlight",
+      "value": "강조"
+    },
+    "Annot_Subtype_Underline": {
+      "en": "Underline",
+      "value": "밑줄"
+    },
+    "Annot_Subtype_Squiggly": {
+      "en": "Squiggly",
+      "value": "물결선"
+    },
+    "Annot_Subtype_StrikeOut": {
+      "en": "Strikethrough",
+      "value": "취소선"
+    },
+    "Annot_Subtype_Text": {
+      "en": "Comment",
+      "value": "댓글"
+    },
+    "Annot_Subtype_FreeText": {
+      "en": "Text Box",
+      "value": "텍스트 상자"
+    },
+    "Annot_Subtype_Ink": {
+      "en": "Drawing (Ink)",
+      "value": "그리기 (잉크)"
+    },
+    "Annot_Subtype_Square": {
+      "en": "Rectangle",
+      "value": "사각형"
+    },
+    "Annot_Subtype_Circle": {
+      "en": "Circle",
+      "value": "원"
+    },
+    "Annot_Subtype_Line": {
+      "en": "Line",
+      "value": "선"
+    },
+    "Annot_Subtype_Polygon": {
+      "en": "Polygon",
+      "value": "다각형"
+    },
+    "Annot_Subtype_PolyLine": {
+      "en": "Polyline",
+      "value": "다중선"
+    },
+    "Annot_Subtype_Stamp": {
+      "en": "Stamp",
+      "value": "스탬프"
+    },
+    "Annot_Subtype_Caret": {
+      "en": "Insertion",
+      "value": "삽입"
+    },
+    "Annot_Subtype_FileAttachment": {
+      "en": "Attachment",
+      "value": "첨부 파일"
+    },
+    "Annot_Subtype_Redact": {
+      "en": "Redaction",
+      "value": "교정(가리기)"
+    },
+    "Annot_Subtype_Signature": {
+      "en": "Digital Signature",
+      "value": "디지털 서명"
+    },
+    "Annot_Subtype_Other": {
+      "en": "Annotation",
+      "value": "주석"
+    },
+    "Annotations_FilterCommentsCheckBox.Content": {
+      "en": "Only with comments",
+      "value": "댓글이 있는 항목만"
+    },
+    "Annotations_FilterEmptyText.Text": {
+      "en": "No annotations with comments.",
+      "value": "댓글이 있는 주석이 없습니다."
+    },
+    "Annotations_SignaturesHeader.Text": {
+      "en": "Digital Signatures",
+      "value": "디지털 서명"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Delete annotation",
+      "value": "주석 삭제"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Delete annotation",
+      "value": "주석 삭제"
+    },
+    "Sig_Banner_SingleFormat": {
+      "en": "Digitally signed by {0}",
+      "value": "{0}에 의해 디지털 서명됨"
+    },
+    "Sig_Banner_MultiFormat": {
+      "en": "Digitally signed ({0} signatures) — {1}",
+      "value": "디지털 서명됨 ({0}개 서명) — {1}"
+    },
+    "Sig_Banner_ViewButton": {
+      "en": "View signatures",
+      "value": "서명 보기"
+    },
+    "Sig_Dialog_Title": {
+      "en": "Digital Signatures",
+      "value": "디지털 서명"
+    },
+    "Sig_Dialog_Signer": {
+      "en": "Signer",
+      "value": "서명자"
+    },
+    "Sig_Dialog_Issuer": {
+      "en": "Issuer (CA)",
+      "value": "발급자 (CA)"
+    },
+    "Sig_Dialog_Time": {
+      "en": "Signed on",
+      "value": "서명 일시"
+    },
+    "Sig_Dialog_Reason": {
+      "en": "Reason",
+      "value": "이유"
+    },
+    "Sig_Dialog_Format": {
+      "en": "Signature format",
+      "value": "서명 형식"
+    },
+    "Sig_Dialog_Coverage": {
+      "en": "Document coverage",
+      "value": "문서 범위"
+    },
+    "Sig_Dialog_CoverageWhole": {
+      "en": "Covers the entire document",
+      "value": "전체 문서 포함"
+    },
+    "Sig_Dialog_CoverageModified": {
+      "en": "Incremental updates appended after signing",
+      "value": "서명 후 증분 업데이트 추가됨"
+    },
+    "Sig_Dialog_Permission": {
+      "en": "Modification policy",
+      "value": "수정 정책"
+    },
+    "Sig_Dialog_CertValidity": {
+      "en": "Certificate validity",
+      "value": "인증서 유효성"
+    },
+    "Sig_Dialog_Thumbprint": {
+      "en": "Thumbprint (SHA-256)",
+      "value": "지문 (SHA-256)"
+    },
+    "Sig_Status_Valid": {
+      "en": "Valid digital signature",
+      "value": "유효한 디지털 서명"
+    },
+    "Sig_Status_ValidUntrustedRoot": {
+      "en": "Valid signature (integrity verified)",
+      "value": "유효한 서명 (무결성 확인됨)"
+    },
+    "Sig_Status_ModifiedAfterSigning": {
+      "en": "Document modified after signing",
+      "value": "서명 후 문서 수정됨"
+    },
+    "Sig_Status_Invalid": {
+      "en": "Invalid signature (content altered)",
+      "value": "잘못된 서명 (내용 변경됨)"
+    },
+    "Sig_Status_Unknown": {
+      "en": "Unknown / unsupported signature",
+      "value": "알 수 없거나 지원되지 않는 서명"
+    },
+    "Sig_DocMdp_NoChanges": {
+      "en": "No changes allowed",
+      "value": "변경 허용 안 함"
+    },
+    "Sig_DocMdp_FormFillAndSign": {
+      "en": "Form fill and signing allowed",
+      "value": "양식 작성 및 서명 허용"
+    },
+    "Sig_DocMdp_AnnotationsAllowed": {
+      "en": "Annotations, form fill and signing allowed",
+      "value": "주석, 양식 작성 및 서명 허용"
+    },
+    "Sig_DocMdp_Unspecified": {
+      "en": "Standard",
+      "value": "표준"
+    },
+    "StatusBar_SignedLabel": {
+      "en": "Digitally signed",
+      "value": "디지털 서명됨"
+    },
+    "Annot_AddComment_ToolTip": {
+      "en": "Add comment",
+      "value": "댓글 추가"
+    },
+    "Annot_Color_ToolTip": {
+      "en": "Change color",
+      "value": "색상 변경"
+    },
+    "Annot_Copy_ToolTip": {
+      "en": "Copy annotation",
+      "value": "주석 복사"
+    },
+    "Annot_Cut_ToolTip": {
+      "en": "Cut annotation",
+      "value": "주석 잘라내기"
+    },
+    "Context_CopyAnnotation.Text": {
+      "en": "Copy annotation",
+      "value": "주석 복사"
+    },
+    "Context_CutAnnotation.Text": {
+      "en": "Cut annotation",
+      "value": "주석 잘라내기"
+    },
+    "Context_PasteAnnotation.Text": {
+      "en": "Paste annotation",
+      "value": "주석 붙여넣기"
+    },
+    "TouchEmpty_Paste_Label": {
+      "en": "Paste",
+      "value": "붙여넣기"
+    },
+    "Sig_Detail_Valid": {
+      "en": "The cryptographic signature is valid, the document has not been altered, and the certificate chain is trusted by Windows.",
+      "value": "암호화 서명이 유효하고 문서가 변경되지 않았으며 Windows에서 인증서 체인을 신뢰합니다."
+    },
+    "Sig_Detail_ValidUntrustedRoot": {
+      "en": "The cryptographic signature and document integrity are valid. Note: the issuer's root CA is not installed in the default Windows certificate store.",
+      "value": "암호화 서명과 문서 무결성이 유효합니다. 참고: 발급자의 루트 CA가 기본 Windows 인증서 저장소에 설치되어 있지 않습니다."
+    },
+    "Sig_Detail_ModifiedAfterSigning": {
+      "en": "The signature is intact over its signed revision, but data or annotations were appended afterwards.",
+      "value": "서명된 버전에서는 서명이 손상되지 않았으나 이후 데이터나 주석이 추가되었습니다."
+    },
+    "Sig_Detail_Invalid": {
+      "en": "The cryptographic signature verification failed or the signed byte range was altered.",
+      "value": "암호화 서명 확인에 실패했거나 서명된 바이트 범위가 변경되었습니다."
+    },
+    "Sig_Detail_Unknown": {
+      "en": "The embedded signature format could not be verified offline.",
+      "value": "포함된 서명 형식을 오프라인에서 확인할 수 없습니다."
+    },
+    "Annot_Undo_ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "실행 취소 (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "실행 취소 (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Undo",
+      "value": "실행 취소"
+    },
+    "Context_UndoAnnotation.Text": {
+      "en": "Undo",
+      "value": "실행 취소"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Redo (Ctrl+Y)",
+      "value": "다시 실행 (Ctrl+Y)"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Redo",
+      "value": "다시 실행"
+    },
+    "Context_RedoAnnotation.Text": {
+      "en": "Redo",
+      "value": "다시 실행"
+    },
+    "Toolbar_Color_ToolTip": {
+      "en": "Default annotation color",
+      "value": "기본 주석 색상"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Insert",
+      "value": "삽입"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Insert",
+      "value": "삽입"
+    },
+    "InsertMenu_Comment.Text": {
+      "en": "Add comment",
+      "value": "댓글 추가"
+    },
+    "InsertMenu_Text.Text": {
+      "en": "Add text",
+      "value": "텍스트 추가"
+    },
+    "InsertMenu_Image.Text": {
+      "en": "Insert image",
+      "value": "이미지 삽입"
+    },
+    "InsertMenu_Signature.Text": {
+      "en": "Insert signature",
+      "value": "서명 삽입"
+    },
+    "Insert_CommentHint": {
+      "en": "Click on the page to add a comment",
+      "value": "페이지를 클릭하여 댓글 추가"
+    },
+    "Insert_ImageHint": {
+      "en": "Click on the page to position the image",
+      "value": "페이지를 클릭하여 이미지 배치"
+    },
+    "Insert_ImageTooLarge": {
+      "en": "The selected image exceeds the 20 MB maximum file size limit.",
+      "value": "선택한 이미지가 최대 파일 크기 제한(20 MB)을 초과합니다."
+    },
+    "Insert_TextHint": {
+      "en": "Click on the page to add text",
+      "value": "페이지를 클릭하여 텍스트 추가"
+    },
+    "Annot_EditText_ToolTip": {
+      "en": "Edit text",
+      "value": "텍스트 편집"
+    },
+    "TextBar_Size_ToolTip": {
+      "en": "Font size",
+      "value": "글꼴 크기"
+    },
+    "TextBar_Bold_ToolTip": {
+      "en": "Bold (Ctrl+B)",
+      "value": "굵게 (Ctrl+B)"
+    },
+    "TextBar_Italic_ToolTip": {
+      "en": "Italic (Ctrl+I)",
+      "value": "기울임꼴 (Ctrl+I)"
+    },
+    "TextBar_Underline_ToolTip": {
+      "en": "Underline (Ctrl+U)",
+      "value": "밑줄 (Ctrl+U)"
+    },
+    "TextBar_Color_ToolTip": {
+      "en": "Text color",
+      "value": "텍스트 색상"
+    },
+    "TextBar_Delete_ToolTip": {
+      "en": "Discard / Delete",
+      "value": "취소 / 삭제"
+    },
+    "TextBar_Confirm_ToolTip": {
+      "en": "Confirm (Ctrl+Enter)",
+      "value": "확인 (Ctrl+Enter)"
+    },
+    "Annot_Subtype_Arrow": {
+      "en": "Arrow",
+      "value": "화살표"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Line thickness",
+      "value": "선 두께"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Line thickness",
+      "value": "선 두께"
+    },
+    "ToolbarThicknessHeader.Text": {
+      "en": "Line thickness",
+      "value": "선 두께"
+    },
+    "ToolbarThickness_PtFormat": {
+      "en": "{0:0.#} pt",
+      "value": "{0:0.#} pt"
+    },
+    "ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Shapes",
+      "value": "도형"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose shape",
+      "value": "도형 선택"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose shape",
+      "value": "도형 선택"
+    },
+    "Tool_Shape_FormatToolTip": {
+      "en": "Insert {0} (Hold Shift to snap)",
+      "value": "{0} 삽입 (Shift 키를 누른 채 맞추기)"
+    },
+    "ShapeLineMenuItem.Text": {
+      "en": "Line",
+      "value": "선"
+    },
+    "ShapeArrowMenuItem.Text": {
+      "en": "Arrow",
+      "value": "화살표"
+    },
+    "ShapeRectangleMenuItem.Text": {
+      "en": "Rectangle",
+      "value": "사각형"
+    },
+    "ShapeEllipseMenuItem.Text": {
+      "en": "Ellipse",
+      "value": "타원"
+    },
+    "ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "지우개"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose eraser mode",
+      "value": "지우개 모드 선택"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose eraser mode",
+      "value": "지우개 모드 선택"
+    },
+    "EraserModeStrokeMenuItem.Text": {
+      "en": "Object eraser",
+      "value": "개체 지우개"
+    },
+    "EraserModePointMenuItem.Text": {
+      "en": "Partial eraser",
+      "value": "부분 지우개"
+    },
+    "Tool_Eraser_StrokeToolTip": {
+      "en": "Object eraser",
+      "value": "개체 지우개"
+    },
+    "Tool_Eraser_PointToolTip": {
+      "en": "Partial eraser",
+      "value": "부분 지우개"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stylus draws directly in reading mode",
+      "value": "읽기 모드에서 스타일러스로 바로 그리기"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Stylus as pen",
+      "value": "스타일러스를 펜으로 사용"
+    },
+    "Settings_Annotations_StrokeTimeoutHeader.Text": {
+      "en": "Pen stroke grouping time",
+      "value": "펜 획 그룹화 시간"
+    },
+    "Settings_Annotations_StrokeTimeoutDescription.Text": {
+      "en": "Combine consecutive pen strokes made within this interval into a single ink annotation.",
+      "value": "이 간격 내에 그린 연속 획을 하나의 잉크 주석으로 결합합니다."
+    },
+    "Settings_Annotations_StrokeTimeout_Off.Content": {
+      "en": "Off (separate strokes)",
+      "value": "끄기 (별도 획)"
+    },
+    "Settings_Annotations_StrokeTimeout_05s.Content": {
+      "en": "0.5 seconds",
+      "value": "0.5초"
+    },
+    "Settings_Annotations_StrokeTimeout_10s.Content": {
+      "en": "1 second",
+      "value": "1초"
+    },
+    "Settings_Annotations_StrokeTimeout_15s.Content": {
+      "en": "1.5 seconds",
+      "value": "1.5초"
+    },
+    "Settings_Annotations_StrokeTimeout_20s.Content": {
+      "en": "2 seconds",
+      "value": "2초"
+    },
+    "Settings_Annotations_StrokeTimeout_30s.Content": {
+      "en": "3 seconds",
+      "value": "3초"
+    },
+    "Settings_Annotations_AutoSaveHeader.Text": {
+      "en": "Auto-save edits",
+      "value": "편집 내용 자동 저장"
+    },
+    "Settings_Annotations_AutoSaveDescription.Text": {
+      "en": "Automatically save annotation and rotation changes to the open PDF file.",
+      "value": "주석 및 회전 변경 사항을 열려 있는 PDF 파일에 자동으로 저장합니다."
+    },
+    "Settings_Annotations_AutoSaveIntervalHeader.Text": {
+      "en": "Auto-save interval",
+      "value": "자동 저장 간격"
+    },
+    "Settings_Annotations_AutoSaveInterval_5s.Content": {
+      "en": "5 seconds",
+      "value": "5초"
+    },
+    "Settings_Annotations_AutoSaveInterval_15s.Content": {
+      "en": "15 seconds",
+      "value": "15초"
+    },
+    "Settings_Annotations_AutoSaveInterval_30s.Content": {
+      "en": "30 seconds",
+      "value": "30초"
+    },
+    "Settings_Annotations_AutoSaveInterval_1m.Content": {
+      "en": "1 minute",
+      "value": "1분"
+    },
+    "Settings_Annotations_AutoSaveInterval_2m.Content": {
+      "en": "2 minutes",
+      "value": "2분"
+    },
+    "Settings_Annotations_AutoSaveInterval_5m.Content": {
+      "en": "5 minutes",
+      "value": "5분"
+    },
+    "Insert_SignatureHint": {
+      "en": "Click or tap anywhere on the page to place the signature",
+      "value": "서명을 배치할 페이지의 아무 곳이나 클릭하거나 탭하세요"
+    },
+    "SignatureDialog_Title": {
+      "en": "Signatures",
+      "value": "서명"
+    },
+    "SignatureDialog_DrawButton": {
+      "en": "Draw signature",
+      "value": "서명 그리기"
+    },
+    "SignatureDialog_AddImageButton": {
+      "en": "Add image",
+      "value": "이미지 추가"
+    },
+    "SignatureDialog_CloseButton": {
+      "en": "Close",
+      "value": "닫기"
+    },
+    "SignatureDialog_EmptyText": {
+      "en": "No saved signatures yet. Draw a signature or add an image below.",
+      "value": "저장된 서명이 없습니다. 아래에서 서명을 그리거나 이미지를 추가하세요."
+    },
+    "SignatureDialog_LimitReached": {
+      "en": "Maximum of {0} signatures reached. Delete one to add another.",
+      "value": "최대 {0}개 서명 한도에 도달했습니다. 다른 서명을 추가하려면 하나를 삭제하세요."
+    },
+    "SignatureDialog_CountFormat": {
+      "en": "{0} / {1}",
+      "value": "{0} / {1}"
+    },
+    "SignatureDialog_SelectHint": {
+      "en": "Click a signature to place it on the document",
+      "value": "서명을 클릭하여 문서에 배치"
+    },
+    "SignatureDialog_DeleteToolTip": {
+      "en": "Delete signature",
+      "value": "서명 삭제"
+    },
+    "SignatureDialog_DeleteConfirmText": {
+      "en": "Delete this signature?",
+      "value": "이 서명을 삭제하시겠습니까?"
+    },
+    "SignatureDialog_DeleteConfirmButton": {
+      "en": "Delete",
+      "value": "삭제"
+    },
+    "SignatureDialog_CancelButton": {
+      "en": "Cancel",
+      "value": "취소"
+    },
+    "SignatureDialog_OpaqueWarningTitle": {
+      "en": "No transparent background detected",
+      "value": "투명한 배경이 감지되지 않음"
+    },
+    "SignatureDialog_OpaqueWarningMessage": {
+      "en": "This image does not have a transparent background. You can still add it, but it may cover part of the document behind it.",
+      "value": "이 이미지에는 투명한 배경이 없습니다. 추가할 수는 있지만 뒤에 있는 문서의 일부를 가릴 수 있습니다."
+    },
+    "SignatureDialog_AddAnywayButton": {
+      "en": "Add anyway",
+      "value": "계속 추가"
+    },
+    "SignatureDialog_DrawHint": {
+      "en": "Draw your signature on the line below",
+      "value": "아래 선 위에 서명을 그리세요"
+    },
+    "SignatureDialog_ClearButton": {
+      "en": "Clear",
+      "value": "지우기"
+    },
+    "SignatureDialog_BackButton": {
+      "en": "Back",
+      "value": "뒤로"
+    },
+    "SignatureDialog_SaveButton": {
+      "en": "Save signature",
+      "value": "서명 저장"
+    },
+    "SignatureDialog_ColorBlack": {
+      "en": "Black ink",
+      "value": "검은색 잉크"
+    },
+    "SignatureDialog_ColorBlue": {
+      "en": "Blue ink",
+      "value": "파란색 잉크"
+    },
+    "SignatureDialog_ColorRed": {
+      "en": "Red ink",
+      "value": "빨간색 잉크"
+    },
+    "SignatureDialog_OpaqueBadgeToolTip": {
+      "en": "No transparent background — this signature may cover part of the document behind it.",
+      "value": "투명한 배경 없음 — 이 서명은 뒤에 있는 문서의 일부를 가릴 수 있습니다."
+    },
+    "JumpList_RecentCategory": {
+      "en": "Recent",
+      "value": "최근 항목"
+    },
+    "JumpList_NewWindowTask": {
+      "en": "New window",
+      "value": "새 창"
+    },
+    "Settings_Viewing_RememberWindowSizeHeader.Text": {
+      "en": "Remember window size per document",
+      "value": "문서별 창 크기 기억"
+    },
+    "Settings_Viewing_RememberWindowSizeDescription.Text": {
+      "en": "Save and restore the window size and maximized state separately for each PDF",
+      "value": "각 PDF의 창 크기와 최대화 상태를 별도로 저장하고 복원"
+    }
+  }
+}

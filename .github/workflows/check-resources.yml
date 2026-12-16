@@ -1,0 +1,26 @@
+name: Check Resources
+
+on:
+  pull_request:
+    paths:
+      - 'src/WinPDF/Strings/**'
+      - 'translations/**'
+      - 'tools/Check-Resources.ps1'
+      - 'tools/Sync-Translations.ps1'
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/WinPDF/Strings/**'
+      - 'translations/**'
+
+jobs:
+  check-resources:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check resource key parity, placeholders, and JSON/RESW sync
+        shell: pwsh
+        run: ./tools/Check-Resources.ps1

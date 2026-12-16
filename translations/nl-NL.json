@@ -1,0 +1,1851 @@
+{
+  "_meta": {
+    "language": "nl-NL",
+    "nativeName": "Nederlands",
+    "status": "beta",
+    "source": "ai-translated",
+    "note": "Edit only the 'value' fields. Keep placeholders like {0} intact."
+  },
+  "strings": {
+    "AppDisplayName": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "AppDescription": {
+      "en": "A modern, lightweight PDF reader and annotator for Windows.",
+      "value": "Een moderne, lichte PDF-lezer en -annotator voor Windows."
+    },
+    "AppTitleBarText.Text": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "Window_TitleFormat": {
+      "en": "{0} – WinPDF",
+      "value": "{0} – WinPDF"
+    },
+    "Window_TitleModifiedFormat": {
+      "en": "• {0} – WinPDF",
+      "value": "• {0} – WinPDF"
+    },
+    "EmptyStateTitle.Text": {
+      "en": "Open a document",
+      "value": "Document openen"
+    },
+    "EmptyStateSubtitle.Text": {
+      "en": "Drag a PDF file here or use the Open button to get started.",
+      "value": "Sleep een PDF-bestand hierheen of gebruik de knop Openen om te beginnen."
+    },
+    "EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file",
+      "value": "Bestand openen"
+    },
+    "EmptyStateOpenButtonText.Text": {
+      "en": "Open file…",
+      "value": "Bestand openen…"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Sidebar",
+      "value": "Zijbalk"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle sidebar (F9)",
+      "value": "Zijbalk tonen/verbergen (F9)"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open",
+      "value": "Openen"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "Een PDF-bestand openen (Ctrl+O)"
+    },
+    "OpenFileButtonText.Text": {
+      "en": "Open file",
+      "value": "Bestand openen"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Search",
+      "value": "Zoeken"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Find in document (Ctrl+F)",
+      "value": "Zoeken in document (Ctrl+F)"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotation tools",
+      "value": "Annotatiehulpmiddelen"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle annotation toolbar",
+      "value": "Annotatiewerkbalk tonen/verbergen"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Document options",
+      "value": "Documentopties"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document options",
+      "value": "Documentopties"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Settings",
+      "value": "Instellingen"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Settings",
+      "value": "Instellingen"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Back to document",
+      "value": "Terug naar document"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Back to document",
+      "value": "Terug naar document"
+    },
+    "SettingsBackNavButton.Text": {
+      "en": "Back to document",
+      "value": "Terug naar document"
+    },
+    "SettingsTitleText.Text": {
+      "en": "WinPDF – Settings",
+      "value": "WinPDF – Instellingen"
+    },
+    "Menu_Print.Text": {
+      "en": "Print…",
+      "value": "Afdrukken…"
+    },
+    "Menu_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "Volledig scherm"
+    },
+    "Menu_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "Presenteren als dia’s"
+    },
+    "Menu_OpenCopy.Text": {
+      "en": "Open a copy",
+      "value": "Kopie openen"
+    },
+    "Menu_OpenWith.Text": {
+      "en": "Open with…",
+      "value": "Openen met…"
+    },
+    "Menu_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "Opslaan als…"
+    },
+    "Menu_Continuous.Text": {
+      "en": "Continuous",
+      "value": "Doorlopend"
+    },
+    "Menu_DualPage.Text": {
+      "en": "Dual page",
+      "value": "Dubbele pagina"
+    },
+    "Menu_OddPagesLeft.Text": {
+      "en": "Odd pages on left",
+      "value": "Oneven pagina’s links"
+    },
+    "Menu_Rtl.Text": {
+      "en": "Right-to-left document",
+      "value": "Document van rechts naar links"
+    },
+    "Menu_Rotate.Text": {
+      "en": "Rotate",
+      "value": "Draaien"
+    },
+    "Menu_NightMode.Text": {
+      "en": "Night mode",
+      "value": "Nachtmodus"
+    },
+    "Menu_DocumentProperties.Text": {
+      "en": "Document properties",
+      "value": "Documenteigenschappen"
+    },
+    "FilePicker_PdfFileType": {
+      "en": "PDF document",
+      "value": "PDF-document"
+    },
+    "FilePicker_TextFileType": {
+      "en": "Text document",
+      "value": "Tekstdocument"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pages",
+      "value": "Pagina’s"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Page thumbnails",
+      "value": "Paginaminiaturen"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Outline",
+      "value": "Inhoudsopgave"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document outline",
+      "value": "Documentoverzicht"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotations",
+      "value": "Annotaties"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Annotations and comments",
+      "value": "Annotaties en opmerkingen"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Bookmarks",
+      "value": "Bladwijzers"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Bookmarked pages",
+      "value": "Pagina’s met bladwijzer"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Attachments",
+      "value": "Bijlagen"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Embedded attachments",
+      "value": "Ingesloten bijlagen"
+    },
+    "OutlineEmptyText.Text": {
+      "en": "This document has no outline.",
+      "value": "Dit document heeft geen inhoudsopgave."
+    },
+    "AnnotationsEmptyText.Text": {
+      "en": "This document has no annotations.",
+      "value": "Dit document heeft geen annotaties."
+    },
+    "BookmarksEmptyText.Text": {
+      "en": "No bookmarked pages yet.",
+      "value": "Nog geen pagina’s met bladwijzer."
+    },
+    "AttachmentsEmptyText.Text": {
+      "en": "This document has no embedded attachments.",
+      "value": "Dit document heeft geen ingesloten bijlagen."
+    },
+    "BookmarkCurrentPageButton.Text": {
+      "en": "Bookmark this page",
+      "value": "Bladwijzer toevoegen aan deze pagina"
+    },
+    "BookmarkRemoveButton.Text": {
+      "en": "Remove bookmark",
+      "value": "Bladwijzer verwijderen"
+    },
+    "PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Current page",
+      "value": "Huidige pagina"
+    },
+    "Page_CountFormat": {
+      "en": "of {0}",
+      "value": "van {0}"
+    },
+    "Bookmark_PageFormat": {
+      "en": "Page {0}",
+      "value": "Pagina {0}"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom in",
+      "value": "Inzoomen"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom in (Ctrl++)",
+      "value": "Inzoomen (Ctrl++)"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom out",
+      "value": "Uitzoomen"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom out (Ctrl+-)",
+      "value": "Uitzoomen (Ctrl+-)"
+    },
+    "ZoomFitWidthButton.Text": {
+      "en": "Fit width",
+      "value": "Aan breedte aanpassen"
+    },
+    "ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit page width to window",
+      "value": "Paginabreedte aan venster aanpassen"
+    },
+    "ZoomFitPageButton.Text": {
+      "en": "Fit page",
+      "value": "Aan pagina aanpassen"
+    },
+    "ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit whole page to window",
+      "value": "Hele pagina aan venster aanpassen"
+    },
+    "ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom level",
+      "value": "Zoomniveau"
+    },
+    "Zoom_PercentFormat": {
+      "en": "{0}%",
+      "value": "{0}%"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pen",
+      "value": "Pen"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Freehand drawing (P)",
+      "value": "Vrij tekenen (P)"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Highlighter",
+      "value": "Markeerstift"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Highlight an area (H)",
+      "value": "Gebied markeren (H)"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "Gum"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Erase annotations (E)",
+      "value": "Annotaties wissen (E)"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Note",
+      "value": "Notitie"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Add a text note (N)",
+      "value": "Tekstnotitie toevoegen (N)"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Draw with touch",
+      "value": "Tekenen met aanraking"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "When off, fingers pan and zoom while only the pen draws",
+      "value": "Indien uit, pannen en zoomen vingers terwijl alleen de pen tekent"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Color",
+      "value": "Kleur"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stroke color",
+      "value": "Lijnkleur"
+    },
+    "StrokeThicknessSlider.Header": {
+      "en": "Thickness",
+      "value": "Dikte"
+    },
+    "Note_Placeholder": {
+      "en": "Write a note…",
+      "value": "Schrijf een notitie…"
+    },
+    "Note_Delete": {
+      "en": "Delete note",
+      "value": "Notitie verwijderen"
+    },
+    "SettingsDialog_Title": {
+      "en": "Settings",
+      "value": "Instellingen"
+    },
+    "Settings_Page_Title.Text": {
+      "en": "Settings",
+      "value": "Instellingen"
+    },
+    "Settings_Theme_Header.Text": {
+      "en": "App theme",
+      "value": "App-thema"
+    },
+    "Settings_Theme_System.Content": {
+      "en": "Use system setting",
+      "value": "Systeeminstelling gebruiken"
+    },
+    "Settings_Theme_Light.Content": {
+      "en": "Light",
+      "value": "Licht"
+    },
+    "Settings_Theme_Dark.Content": {
+      "en": "Dark",
+      "value": "Donker"
+    },
+    "Settings_Theme_Description.Text": {
+      "en": "Select which app theme to display",
+      "value": "Kies het thema voor de app"
+    },
+    "Settings_Nav_PreferencesHeader.Text": {
+      "en": "PREFERENCES",
+      "value": "VOORKEUREN"
+    },
+    "Settings_Nav_Appearance.Text": {
+      "en": "Appearance",
+      "value": "Uiterlijk"
+    },
+    "Settings_Nav_Viewing.Text": {
+      "en": "Viewing",
+      "value": "Weergave"
+    },
+    "Settings_Nav_Annotations.Text": {
+      "en": "Annotations",
+      "value": "Annotaties"
+    },
+    "Settings_Nav_About.Text": {
+      "en": "About",
+      "value": "Over"
+    },
+    "Settings_Viewing_ModeHeader.Text": {
+      "en": "Default viewing mode",
+      "value": "Standaard weergavemodus"
+    },
+    "Settings_Viewing_ModeDescription.Text": {
+      "en": "Choose how PDF pages are presented when opening",
+      "value": "Kies hoe PDF-pagina’s bij openen worden weergegeven"
+    },
+    "Settings_Viewing_ModeContinuous.Content": {
+      "en": "Continuous",
+      "value": "Doorlopend"
+    },
+    "Settings_Viewing_ModePaged.Content": {
+      "en": "Paged / Slides",
+      "value": "Gepagineerd / Dia’s"
+    },
+    "Settings_Viewing_ZoomHeader.Text": {
+      "en": "Default zoom level",
+      "value": "Standaard zoomniveau"
+    },
+    "Settings_Viewing_ZoomDescription.Text": {
+      "en": "Set the initial zoom level when loading a new document",
+      "value": "Stel het initiële zoomniveau bij het openen van een document in"
+    },
+    "Settings_Viewing_ZoomDefault.Content": {
+      "en": "100% (Actual size)",
+      "value": "100% (Werkelijke grootte)"
+    },
+    "Settings_Viewing_ZoomFitWidth.Content": {
+      "en": "Fit to width",
+      "value": "Aan breedte aanpassen"
+    },
+    "Settings_Viewing_ZoomFitPage.Content": {
+      "en": "Fit to page",
+      "value": "Aan pagina aanpassen"
+    },
+    "Settings_Annotations_TouchHeader.Text": {
+      "en": "Touch drawing",
+      "value": "Tekenen met aanraking"
+    },
+    "Settings_Annotations_TouchDescription.Text": {
+      "en": "When disabled, fingers pan and zoom while pen draws.",
+      "value": "Indien uitgeschakeld, pannen en zoomen vingers terwijl de pen tekent."
+    },
+    "Settings_About_AppHeader.Text": {
+      "en": "WinPDF Reader & Annotator",
+      "value": "WinPDF Reader & Annotator"
+    },
+    "Settings_About_Description.Text": {
+      "en": "A modern, lightweight native PDF reader and annotator for Windows 11.",
+      "value": "Een native, moderne en lichte PDF-lezer voor Windows 11."
+    },
+    "Settings_About_Copyright.Text": {
+      "en": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.",
+      "value": "© 2026 Pedro H. F. Fleck (Fluentify). Alle rechten voorbehouden."
+    },
+    "Settings_About_LicenseLink.Content": {
+      "en": "GNU General Public License v3.0 (GPLv3)",
+      "value": "GNU General Public License v3.0 (GPLv3)"
+    },
+    "Settings_About_ThirdPartyLink.Content": {
+      "en": "Third-party software acknowledgments",
+      "value": "Vermeldingen van software van derden"
+    },
+    "Dialog_License_Title": {
+      "en": "License Terms (GNU GPLv3)",
+      "value": "Licentievoorwaarden (GNU GPLv3)"
+    },
+    "Dialog_ThirdParty_Title": {
+      "en": "Third-party software acknowledgments",
+      "value": "Vermeldingen van software van derden"
+    },
+    "Dialog_CloseButton": {
+      "en": "Close",
+      "value": "Sluiten"
+    },
+    "DocProps_Title": {
+      "en": "Properties",
+      "value": "Eigenschappen"
+    },
+    "DocProps_FileName": {
+      "en": "File name:",
+      "value": "Bestandsnaam:"
+    },
+    "DocProps_FilePath": {
+      "en": "Location:",
+      "value": "Locatie:"
+    },
+    "DocProps_FileSize": {
+      "en": "File size:",
+      "value": "Bestandsgrootte:"
+    },
+    "DocProps_PageCount": {
+      "en": "Page count:",
+      "value": "Aantal pagina’s:"
+    },
+    "DocProps_PageSize": {
+      "en": "Page dimensions:",
+      "value": "Pagina-afmetingen:"
+    },
+    "AboutMenuItem.Text": {
+      "en": "About WinPDF",
+      "value": "Over WinPDF"
+    },
+    "Dialog_Ok": {
+      "en": "OK",
+      "value": "OK"
+    },
+    "Dialog_Cancel": {
+      "en": "Cancel",
+      "value": "Annuleren"
+    },
+    "Dialog_Close": {
+      "en": "Close",
+      "value": "Sluiten"
+    },
+    "Dialog_UnsavedChanges_Title": {
+      "en": "Save changes to “{0}”?",
+      "value": "Wijzigingen in ‘{0}’ opslaan?"
+    },
+    "Dialog_UnsavedChanges_Content": {
+      "en": "Your annotations will be lost if you don't save them.",
+      "value": "Je annotaties gaan verloren als je ze niet opslaat."
+    },
+    "Dialog_UnsavedChanges_Save": {
+      "en": "Save",
+      "value": "Opslaan"
+    },
+    "Dialog_UnsavedChanges_DontSave": {
+      "en": "Don't save",
+      "value": "Niet opslaan"
+    },
+    "Dialog_OpenError_Title": {
+      "en": "Unable to open document",
+      "value": "Kan document niet openen"
+    },
+    "Dialog_OpenError_Content": {
+      "en": "“{0}” could not be opened. {1}",
+      "value": "Kan ‘{0}’ niet openen. {1}"
+    },
+    "Dialog_SaveError_Title": {
+      "en": "Unable to save document",
+      "value": "Kan document niet opslaan"
+    },
+    "Dialog_SaveError_Content": {
+      "en": "“{0}” could not be saved. {1}",
+      "value": "Kan ‘{0}’ niet opslaan. {1}"
+    },
+    "Dialog_Password_Title": {
+      "en": "Password required",
+      "value": "Wachtwoord vereist"
+    },
+    "Dialog_Password_Content": {
+      "en": "“{0}” is password protected. Enter the password to open it.",
+      "value": "‘{0}’ is met een wachtwoord beveiligd. Voer het wachtwoord in om te openen."
+    },
+    "Dialog_Password_Placeholder": {
+      "en": "Password",
+      "value": "Wachtwoord"
+    },
+    "Dialog_Password_Unlock": {
+      "en": "Unlock",
+      "value": "Ontgrendelen"
+    },
+    "Error_InvalidPassword": {
+      "en": "The password is incorrect.",
+      "value": "Het wachtwoord is onjuist."
+    },
+    "Error_FileNotFound": {
+      "en": "The file was not found or cannot be read.",
+      "value": "Het bestand is niet gevonden of kan niet worden gelezen."
+    },
+    "Error_InvalidFormat": {
+      "en": "The file is not a valid PDF document or is damaged.",
+      "value": "Het bestand is geen geldig PDF-document of is beschadigd."
+    },
+    "Error_UnsupportedSecurity": {
+      "en": "The document uses an unsupported security handler.",
+      "value": "Het document gebruikt een niet-ondersteunde beveiligingsmethode."
+    },
+    "Error_Page": {
+      "en": "A page could not be loaded.",
+      "value": "Een pagina kon niet worden geladen."
+    },
+    "Error_WriteFailed": {
+      "en": "The file could not be written. Check that it is not read-only or open in another app.",
+      "value": "Het bestand kon niet worden geschreven. Controleer of het niet alleen-lezen of elders geopend is."
+    },
+    "Error_Unknown": {
+      "en": "An unknown error occurred.",
+      "value": "Er is een onbekende fout opgetreden."
+    },
+    "Status_Loading": {
+      "en": "Loading document…",
+      "value": "Document laden…"
+    },
+    "Status_Saving": {
+      "en": "Saving…",
+      "value": "Opslaan…"
+    },
+    "Status_Saved": {
+      "en": "Saved",
+      "value": "Opgeslagen"
+    },
+    "OpenFile_DragCaption": {
+      "en": "Open PDF",
+      "value": "PDF openen"
+    },
+    "StatusBar_PagePrefix": {
+      "en": "Page",
+      "value": "Pagina"
+    },
+    "StatusBar_PageBoxToolTip": {
+      "en": "Current page",
+      "value": "Huidige pagina"
+    },
+    "StatusBar_FormatToolTip": {
+      "en": "Document format",
+      "value": "Documentindeling"
+    },
+    "StatusBar_PropertiesToolTip": {
+      "en": "Document properties (Alt+Enter)",
+      "value": "Documenteigenschappen (Alt+Enter)"
+    },
+    "StatusBar_DoublePageToolTip": {
+      "en": "Two pages",
+      "value": "Twee pagina’s"
+    },
+    "StatusBar_ContinuousToolTip": {
+      "en": "Continuous scrolling",
+      "value": "Doorlopend scrollen"
+    },
+    "StatusBar_FitVerticalToolTip": {
+      "en": "Fit to page",
+      "value": "Aan pagina aanpassen"
+    },
+    "StatusBar_FitHorizontalToolTip": {
+      "en": "Fit to width",
+      "value": "Aan breedte aanpassen"
+    },
+    "StatusBar_ZoomPresetToolTip": {
+      "en": "Zoom level",
+      "value": "Zoomniveau"
+    },
+    "StatusBar_ZoomOutToolTip": {
+      "en": "Zoom out",
+      "value": "Uitzoomen"
+    },
+    "StatusBar_ZoomSliderToolTip": {
+      "en": "Zoom slider",
+      "value": "Zoomschuifregelaar"
+    },
+    "StatusBar_ZoomInToolTip": {
+      "en": "Zoom in",
+      "value": "Inzoomen"
+    },
+    "StatusBar_SlideshowToolTip": {
+      "en": "Slide show (F5)",
+      "value": "Diavoorstelling (F5)"
+    },
+    "StatusBar_FullScreenToolTip": {
+      "en": "Full screen (F11)",
+      "value": "Volledig scherm (F11)"
+    },
+    "Presentation_ExitButton": {
+      "en": "Exit presentation (Esc)",
+      "value": "Presentatie sluiten (Esc)"
+    },
+    "FullScreenInfoBar.Title": {
+      "en": "Full screen",
+      "value": "Volledig scherm"
+    },
+    "FullScreenInfoBar.Message": {
+      "en": "Press Esc to exit full screen",
+      "value": "Druk op Esc om volledig scherm te verlaten"
+    },
+    "AnnotationNotImplementedInfoBar.Title": {
+      "en": "Annotations",
+      "value": "Annotaties"
+    },
+    "AnnotationNotImplementedInfoBar.Message": {
+      "en": "This feature has not been implemented yet.",
+      "value": "Deze functie is nog niet geïmplementeerd."
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Exit full screen",
+      "value": "Volledig scherm sluiten"
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Exit full screen (F11)",
+      "value": "Volledig scherm sluiten (F11)"
+    },
+    "Menu_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "Document sluiten"
+    },
+    "Context_Copy.Text": {
+      "en": "Copy",
+      "value": "Kopiëren"
+    },
+    "Context_PrevPage.Text": {
+      "en": "Previous page",
+      "value": "Vorige pagina"
+    },
+    "Context_NextPage.Text": {
+      "en": "Next page",
+      "value": "Volgende pagina"
+    },
+    "Context_FitPage.Text": {
+      "en": "Fit to page",
+      "value": "Aan pagina aanpassen"
+    },
+    "Context_FitWidth.Text": {
+      "en": "Fit to width",
+      "value": "Aan breedte aanpassen"
+    },
+    "Context_RotateClockwise.Text": {
+      "en": "Rotate clockwise",
+      "value": "Rechtsom draaien"
+    },
+    "Context_RotateCounterClockwise.Text": {
+      "en": "Rotate counterclockwise",
+      "value": "Linksom draaien"
+    },
+    "Context_NightMode.Text": {
+      "en": "Night mode",
+      "value": "Nachtmodus"
+    },
+    "Context_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "Presenteren als dia’s"
+    },
+    "Context_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "Volledig scherm"
+    },
+    "Context_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "Opslaan als…"
+    },
+    "Context_Print.Text": {
+      "en": "Print…",
+      "value": "Afdrukken…"
+    },
+    "Context_Properties.Text": {
+      "en": "Document properties",
+      "value": "Documenteigenschappen"
+    },
+    "Context_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "Document sluiten"
+    },
+    "SearchBox.PlaceholderText": {
+      "en": "Find in document…",
+      "value": "Zoeken in document…"
+    },
+    "SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Find in document",
+      "value": "Zoeken in document"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Previous match",
+      "value": "Vorige overeenkomst"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Previous match (Shift+F3)",
+      "value": "Vorige overeenkomst (Shift+F3)"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Next match",
+      "value": "Volgende overeenkomst"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Next match (F3)",
+      "value": "Volgende overeenkomst (F3)"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Match case",
+      "value": "Hoofdlettergevoelig"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Match case",
+      "value": "Hoofdlettergevoelig"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close search",
+      "value": "Zoeken sluiten"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close search (Esc)",
+      "value": "Zoeken sluiten (Esc)"
+    },
+    "Search_MatchCountFormat": {
+      "en": "{0} of {1}",
+      "value": "{0} van {1}"
+    },
+    "Dialog_OpenExternalLink_Title": {
+      "en": "Open external link?",
+      "value": "Externe koppeling openen?"
+    },
+    "Dialog_OpenExternalLink_Content": {
+      "en": "Do you want to open the following link in your web browser?\n\n{0}",
+      "value": "Wil je de volgende koppeling openen in je webbrowser?\n\n{0}"
+    },
+    "Dialog_OpenExternalLink_Confirm": {
+      "en": "Open link",
+      "value": "Koppeling openen"
+    },
+    "Dialog_SendEmail_Title": {
+      "en": "Send email?",
+      "value": "E-mail verzenden?"
+    },
+    "Dialog_SendEmail_Content": {
+      "en": "Do you want to send an email to the following address?\n\n{0}",
+      "value": "Wil je een e-mail sturen naar het volgende adres?\n\n{0}"
+    },
+    "Dialog_SendEmail_Confirm": {
+      "en": "Send email",
+      "value": "E-mail verzenden"
+    },
+    "Dialog_CallPhone_Title": {
+      "en": "Place a call?",
+      "value": "Bellen?"
+    },
+    "Dialog_CallPhone_Content": {
+      "en": "Do you want to call the following number using your default app?\n\n{0}",
+      "value": "Wil je het volgende nummer bellen met je standaardapp?\n\n{0}"
+    },
+    "Dialog_CallPhone_Confirm": {
+      "en": "Call",
+      "value": "Bellen"
+    },
+    "Dialog_SendSms_Title": {
+      "en": "Send message?",
+      "value": "Bericht verzenden?"
+    },
+    "Dialog_SendSms_Content": {
+      "en": "Do you want to send a message to the following number?\n\n{0}",
+      "value": "Wil je een bericht sturen naar het volgende nummer?\n\n{0}"
+    },
+    "Dialog_SendSms_Confirm": {
+      "en": "Send message",
+      "value": "Bericht verzenden"
+    },
+    "Dialog_OpenLocation_Title": {
+      "en": "Open location?",
+      "value": "Locatie openen?"
+    },
+    "Dialog_OpenLocation_Content": {
+      "en": "Do you want to open the following location in your maps app?\n\n{0}",
+      "value": "Wil je de volgende locatie openen in je kaartenapp?\n\n{0}"
+    },
+    "Dialog_OpenLocation_Confirm": {
+      "en": "Open map",
+      "value": "Kaart openen"
+    },
+    "Dialog_OpenFtp_Title": {
+      "en": "Open FTP address?",
+      "value": "FTP-adres openen?"
+    },
+    "Dialog_OpenFtp_Content": {
+      "en": "Do you want to open the following FTP address in your default app?\n\n{0}",
+      "value": "Wil je het volgende FTP-adres openen in je standaardapp?\n\n{0}"
+    },
+    "Dialog_OpenFtp_Confirm": {
+      "en": "Open FTP",
+      "value": "FTP openen"
+    },
+    "Dialog_OpenExternalApp_Title": {
+      "en": "Open external app?",
+      "value": "Externe app openen?"
+    },
+    "Dialog_OpenExternalApp_Content": {
+      "en": "Do you want to open the following link in an external app?\n\n{0}",
+      "value": "Wil je de volgende koppeling openen in een externe app?\n\n{0}"
+    },
+    "Dialog_OpenExternalApp_Confirm": {
+      "en": "Open app",
+      "value": "App openen"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Rename bookmark",
+      "value": "Bladwijzer hernoemen"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Rename bookmark",
+      "value": "Bladwijzer hernoemen"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Remove bookmark",
+      "value": "Bladwijzer verwijderen"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Remove bookmark",
+      "value": "Bladwijzer verwijderen"
+    },
+    "Settings_Viewing_ReopenHeader.Text": {
+      "en": "Reopen last document on startup",
+      "value": "Laatste document opnieuw openen bij opstarten"
+    },
+    "Settings_Viewing_ReopenDescription.Text": {
+      "en": "Automatically restore the last opened PDF file when launching the application",
+      "value": "Herstel automatisch het laatst geopende PDF-bestand bij het starten van de app"
+    },
+    "Settings_Viewing_RememberPageHeader.Text": {
+      "en": "Remember last page",
+      "value": "Laatste pagina onthouden"
+    },
+    "Settings_Viewing_RememberPageDescription.Text": {
+      "en": "Resume reading on the last viewed page when reopening a document",
+      "value": "Hervat het lezen op de laatst bekeken pagina bij heropenen"
+    },
+    "Settings_Viewing_SaveViewHeader.Text": {
+      "en": "Save view settings per document",
+      "value": "Weergave-instellingen per document opslaan"
+    },
+    "Settings_Viewing_SaveViewDescription.Text": {
+      "en": "Preserve and restore each document's zoom level and view mode (continuous or paged)",
+      "value": "Bewaar en herstel het zoomniveau en de weergavemodus (doorlopend of gepagineerd) per document"
+    },
+    "Settings_Nav_Advanced.Text": {
+      "en": "Advanced",
+      "value": "Geavanceerd"
+    },
+    "Settings_Advanced_LanguageHeader.Text": {
+      "en": "Language",
+      "value": "Taal"
+    },
+    "Settings_Advanced_LanguageDescription.Text": {
+      "en": "Choose the display language for the application",
+      "value": "Kies de weergavetaal voor de app"
+    },
+    "Settings_Advanced_LanguageSystem.Content": {
+      "en": "System default",
+      "value": "Systeemstandaard"
+    },
+    "Settings_Advanced_LanguageSystem_Label": {
+      "en": "System default",
+      "value": "Systeemstandaard"
+    },
+    "Settings_Advanced_BetaBadge": {
+      "en": "Beta",
+      "value": "Bèta"
+    },
+    "Settings_Advanced_AiTranslationsHeader.Text": {
+      "en": "Enable AI translations (Beta)",
+      "value": "AI-vertalingen inschakelen (Bèta)"
+    },
+    "Settings_Advanced_AiTranslationsDescription.Text": {
+      "en": "Show experimental AI-translated languages in the language list for community review",
+      "value": "Toon experimentele door AI vertaalde talen in de taallijst ter controle"
+    },
+    "Settings_Advanced_LanguageRestartNotice.Text": {
+      "en": "Restart the app to fully apply the new language",
+      "value": "Herstart de app om de nieuwe taal volledig toe te passen"
+    },
+    "PreviousCrashInfoBar_Title": {
+      "en": "Previous session closed unexpectedly",
+      "value": "Vorige sessie is onverwacht gesloten"
+    },
+    "PreviousCrashInfoBar_Message": {
+      "en": "An anonymous error log was saved. Open Settings → Advanced to access or export it.",
+      "value": "Er is een anoniem foutenlogboek opgeslagen. Open Instellingen → Geavanceerd om het te bekijken of te exporteren."
+    },
+    "Settings_Advanced_LogsHeader.Text": {
+      "en": "Diagnostic logs",
+      "value": "Diagnoselogboeken"
+    },
+    "Settings_Advanced_LogsDescription.Text": {
+      "en": "Error and crash logs are stored locally without file names, paths, or personal data. Attach them when reporting bugs.",
+      "value": "Fout- en crashlogboeken worden lokaal opgeslagen zonder bestandsnamen, paden of persoonlijke gegevens. Voeg ze toe bij bugmeldingen."
+    },
+    "Settings_Advanced_LogsSizeFormat": {
+      "en": "Current log size: {0}",
+      "value": "Huidige logboekgrootte: {0}"
+    },
+    "Settings_Advanced_OpenLogsButton.Content": {
+      "en": "Open logs folder",
+      "value": "Logboekmap openen"
+    },
+    "Settings_Advanced_ExportReportButton.Content": {
+      "en": "Export report…",
+      "value": "Rapport exporteren…"
+    },
+    "Settings_Advanced_ReportBugButton.Content": {
+      "en": "Report bug (GitHub)",
+      "value": "Bug melden (GitHub)"
+    },
+    "Settings_Advanced_ClearLogsButton.Content": {
+      "en": "Clear logs",
+      "value": "Logboeken wissen"
+    },
+    "Status_BugReportExported_Title": {
+      "en": "Bug report exported",
+      "value": "Bugrapport geëxporteerd"
+    },
+    "Status_BugReportExported_Message": {
+      "en": "Saved without file names or personal data.",
+      "value": "Opgeslagen zonder bestandsnamen of persoonlijke gegevens."
+    },
+    "Status_LogsCleared_Title": {
+      "en": "Logs cleared",
+      "value": "Logboeken gewist"
+    },
+    "Status_LogsCleared_Message": {
+      "en": "Diagnostic logs have been reset.",
+      "value": "Diagnoselogboeken zijn gereset."
+    },
+    "MissingLastDocInfoBar_Title": {
+      "en": "Document not found",
+      "value": "Document niet gevonden"
+    },
+    "MissingLastDocInfoBar_MessageFormat": {
+      "en": "Could not reopen “{0}” because the file was moved or deleted.",
+      "value": "Kan ‘{0}’ niet opnieuw openen omdat het bestand is verplaatst of verwijderd."
+    },
+    "Properties_Title.Text": {
+      "en": "Information",
+      "value": "Informatie"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close information (Esc)",
+      "value": "Informatie sluiten (Esc)"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "Sluiten"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Copy full file path to clipboard",
+      "value": "Volledig pad naar klembord kopiëren"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Copy path",
+      "value": "Pad kopiëren"
+    },
+    "Properties_CopyPathLabel.Text": {
+      "en": "Copy Path",
+      "value": "Pad kopiëren"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open containing folder in File Explorer",
+      "value": "Bovenliggende map openen in Verkenner"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file location",
+      "value": "Bestandslocatie openen"
+    },
+    "Properties_OpenFileLocationLabel.Text": {
+      "en": "Open file location",
+      "value": "Bestandslocatie openen"
+    },
+    "Properties_FileNameHeading.Text": {
+      "en": "File name",
+      "value": "Bestandsnaam"
+    },
+    "Properties_DateTimeHeading.Text": {
+      "en": "Date modified",
+      "value": "Gewijzigd op"
+    },
+    "Properties_SizeHeading.Text": {
+      "en": "File size",
+      "value": "Bestandsgrootte"
+    },
+    "Properties_PageSizeHeading.Text": {
+      "en": "Page dimensions",
+      "value": "Pagina-afmetingen"
+    },
+    "Properties_PageCountHeading.Text": {
+      "en": "Pages",
+      "value": "Pagina’s"
+    },
+    "Properties_PagesCountLabel.Text": {
+      "en": "pages",
+      "value": "pagina’s"
+    },
+    "Properties_FolderLocationHeading.Text": {
+      "en": "File location",
+      "value": "Bestandslocatie"
+    },
+    "Properties_AdditionalInfoHeading.Text": {
+      "en": "Additional information",
+      "value": "Aanvullende informatie"
+    },
+    "Properties_PdfVersionLabel.Text": {
+      "en": "PDF version",
+      "value": "PDF-versie"
+    },
+    "Properties_DocTitleLabel.Text": {
+      "en": "Title",
+      "value": "Titel"
+    },
+    "Properties_DocAuthorLabel.Text": {
+      "en": "Author",
+      "value": "Auteur"
+    },
+    "Properties_DocSubjectLabel.Text": {
+      "en": "Subject",
+      "value": "Onderwerp"
+    },
+    "Properties_DocKeywordsLabel.Text": {
+      "en": "Keywords",
+      "value": "Trefwoorden"
+    },
+    "Properties_DocCreatorLabel.Text": {
+      "en": "Creation application",
+      "value": "Gemaakt met"
+    },
+    "Properties_DocProducerLabel.Text": {
+      "en": "PDF producer",
+      "value": "PDF-producent"
+    },
+    "Menu_Save.Text": {
+      "en": "Save",
+      "value": "Opslaan"
+    },
+    "Context_Save.Text": {
+      "en": "Save",
+      "value": "Opslaan"
+    },
+    "Context_Highlight.Text": {
+      "en": "Highlight",
+      "value": "Markeren"
+    },
+    "Context_HighlightWithComment.Text": {
+      "en": "Add comment to selection…",
+      "value": "Opmerking toevoegen aan selectie…"
+    },
+    "Context_MarkupSubMenu.Text": {
+      "en": "Text markup",
+      "value": "Tekstmarkering"
+    },
+    "Context_Underline.Text": {
+      "en": "Underline",
+      "value": "Onderstrepen"
+    },
+    "Context_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "Doorhalen"
+    },
+    "Context_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "Golvend onderstrepen"
+    },
+    "Context_AddComment.Text": {
+      "en": "Add comment note…",
+      "value": "Opmerkingsnotitie toevoegen…"
+    },
+    "Context_AddTextBox.Text": {
+      "en": "Add comment…",
+      "value": "Opmerking toevoegen…"
+    },
+    "Context_EditAnnotation.Text": {
+      "en": "Edit comment…",
+      "value": "Opmerking bewerken…"
+    },
+    "Context_DeleteAnnotation.Text": {
+      "en": "Delete annotation",
+      "value": "Annotatie verwijderen"
+    },
+    "Context_InspectSignature.Text": {
+      "en": "View digital signature details",
+      "value": "Details digitale handtekening bekijken"
+    },
+    "TouchSelection_Copy_ToolTip": {
+      "en": "Copy",
+      "value": "Kopiëren"
+    },
+    "TouchSelection_Highlight_ToolTip": {
+      "en": "Highlight",
+      "value": "Markeren"
+    },
+    "TouchSelection_Comment_ToolTip": {
+      "en": "Highlight with comment",
+      "value": "Markeren met opmerking"
+    },
+    "TouchSelection_Underline.Text": {
+      "en": "Underline",
+      "value": "Onderstrepen"
+    },
+    "TouchSelection_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "Doorhalen"
+    },
+    "TouchSelection_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "Golvend onderstrepen"
+    },
+    "Annot_Save": {
+      "en": "Save",
+      "value": "Opslaan"
+    },
+    "Annot_Delete": {
+      "en": "Delete",
+      "value": "Verwijderen"
+    },
+    "Annot_Close": {
+      "en": "Close",
+      "value": "Sluiten"
+    },
+    "Annot_CommentPlaceholder": {
+      "en": "Write a comment…",
+      "value": "Schrijf een opmerking…"
+    },
+    "Annot_TextBoxPlaceholder": {
+      "en": "Enter text…",
+      "value": "Voer tekst in…"
+    },
+    "Color_Yellow": {
+      "en": "Yellow",
+      "value": "Geel"
+    },
+    "Color_Green": {
+      "en": "Green",
+      "value": "Groen"
+    },
+    "Color_Blue": {
+      "en": "Blue",
+      "value": "Blauw"
+    },
+    "Color_Pink": {
+      "en": "Pink",
+      "value": "Roze"
+    },
+    "Color_Orange": {
+      "en": "Orange",
+      "value": "Oranje"
+    },
+    "Color_Red": {
+      "en": "Red",
+      "value": "Rood"
+    },
+    "Color_Black": {
+      "en": "Black",
+      "value": "Zwart"
+    },
+    "Annot_Subtype_Highlight": {
+      "en": "Highlight",
+      "value": "Markering"
+    },
+    "Annot_Subtype_Underline": {
+      "en": "Underline",
+      "value": "Onderstreping"
+    },
+    "Annot_Subtype_Squiggly": {
+      "en": "Squiggly",
+      "value": "Golvend"
+    },
+    "Annot_Subtype_StrikeOut": {
+      "en": "Strikethrough",
+      "value": "Doorgehaald"
+    },
+    "Annot_Subtype_Text": {
+      "en": "Comment",
+      "value": "Opmerking"
+    },
+    "Annot_Subtype_FreeText": {
+      "en": "Text Box",
+      "value": "Tekstvak"
+    },
+    "Annot_Subtype_Ink": {
+      "en": "Drawing (Ink)",
+      "value": "Tekening (Inkt)"
+    },
+    "Annot_Subtype_Square": {
+      "en": "Rectangle",
+      "value": "Rechthoek"
+    },
+    "Annot_Subtype_Circle": {
+      "en": "Circle",
+      "value": "Cirkel"
+    },
+    "Annot_Subtype_Line": {
+      "en": "Line",
+      "value": "Lijn"
+    },
+    "Annot_Subtype_Polygon": {
+      "en": "Polygon",
+      "value": "Veelhoek"
+    },
+    "Annot_Subtype_PolyLine": {
+      "en": "Polyline",
+      "value": "Polylijn"
+    },
+    "Annot_Subtype_Stamp": {
+      "en": "Stamp",
+      "value": "Stempel"
+    },
+    "Annot_Subtype_Caret": {
+      "en": "Insertion",
+      "value": "Invoeging"
+    },
+    "Annot_Subtype_FileAttachment": {
+      "en": "Attachment",
+      "value": "Bijlage"
+    },
+    "Annot_Subtype_Redact": {
+      "en": "Redaction",
+      "value": "Redactie"
+    },
+    "Annot_Subtype_Signature": {
+      "en": "Digital Signature",
+      "value": "Digitale handtekening"
+    },
+    "Annot_Subtype_Other": {
+      "en": "Annotation",
+      "value": "Annotatie"
+    },
+    "Annotations_FilterCommentsCheckBox.Content": {
+      "en": "Only with comments",
+      "value": "Alleen met opmerkingen"
+    },
+    "Annotations_FilterEmptyText.Text": {
+      "en": "No annotations with comments.",
+      "value": "Geen annotaties met opmerkingen."
+    },
+    "Annotations_SignaturesHeader.Text": {
+      "en": "Digital Signatures",
+      "value": "Digitale handtekeningen"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Delete annotation",
+      "value": "Annotatie verwijderen"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Delete annotation",
+      "value": "Annotatie verwijderen"
+    },
+    "Sig_Banner_SingleFormat": {
+      "en": "Digitally signed by {0}",
+      "value": "Digitaal ondertekend door {0}"
+    },
+    "Sig_Banner_MultiFormat": {
+      "en": "Digitally signed ({0} signatures) — {1}",
+      "value": "Digitaal ondertekend ({0} handtekeningen) — {1}"
+    },
+    "Sig_Banner_ViewButton": {
+      "en": "View signatures",
+      "value": "Handtekeningen bekijken"
+    },
+    "Sig_Dialog_Title": {
+      "en": "Digital Signatures",
+      "value": "Digitale handtekeningen"
+    },
+    "Sig_Dialog_Signer": {
+      "en": "Signer",
+      "value": "Ondertekenaar"
+    },
+    "Sig_Dialog_Issuer": {
+      "en": "Issuer (CA)",
+      "value": "Uitgever (CA)"
+    },
+    "Sig_Dialog_Time": {
+      "en": "Signed on",
+      "value": "Ondertekend op"
+    },
+    "Sig_Dialog_Reason": {
+      "en": "Reason",
+      "value": "Reden"
+    },
+    "Sig_Dialog_Format": {
+      "en": "Signature format",
+      "value": "Handtekeningindeling"
+    },
+    "Sig_Dialog_Coverage": {
+      "en": "Document coverage",
+      "value": "Documentdekking"
+    },
+    "Sig_Dialog_CoverageWhole": {
+      "en": "Covers the entire document",
+      "value": "Dekt het hele document"
+    },
+    "Sig_Dialog_CoverageModified": {
+      "en": "Incremental updates appended after signing",
+      "value": "Incrementele updates toegevoegd na ondertekening"
+    },
+    "Sig_Dialog_Permission": {
+      "en": "Modification policy",
+      "value": "Wijzigingsbeleid"
+    },
+    "Sig_Dialog_CertValidity": {
+      "en": "Certificate validity",
+      "value": "Certificaatgeldigheid"
+    },
+    "Sig_Dialog_Thumbprint": {
+      "en": "Thumbprint (SHA-256)",
+      "value": "Vingerafdruk (SHA-256)"
+    },
+    "Sig_Status_Valid": {
+      "en": "Valid digital signature",
+      "value": "Geldige digitale handtekening"
+    },
+    "Sig_Status_ValidUntrustedRoot": {
+      "en": "Valid signature (integrity verified)",
+      "value": "Geldige handtekening (integriteit geverifieerd)"
+    },
+    "Sig_Status_ModifiedAfterSigning": {
+      "en": "Document modified after signing",
+      "value": "Document gewijzigd na ondertekening"
+    },
+    "Sig_Status_Invalid": {
+      "en": "Invalid signature (content altered)",
+      "value": "Ongeldige handtekening (inhoud gewijzigd)"
+    },
+    "Sig_Status_Unknown": {
+      "en": "Unknown / unsupported signature",
+      "value": "Onbekende / niet-ondersteunde handtekening"
+    },
+    "Sig_DocMdp_NoChanges": {
+      "en": "No changes allowed",
+      "value": "Geen wijzigingen toegestaan"
+    },
+    "Sig_DocMdp_FormFillAndSign": {
+      "en": "Form fill and signing allowed",
+      "value": "Formulieren invullen en ondertekenen toegestaan"
+    },
+    "Sig_DocMdp_AnnotationsAllowed": {
+      "en": "Annotations, form fill and signing allowed",
+      "value": "Annotaties, formulieren en ondertekenen toegestaan"
+    },
+    "Sig_DocMdp_Unspecified": {
+      "en": "Standard",
+      "value": "Standaard"
+    },
+    "StatusBar_SignedLabel": {
+      "en": "Digitally signed",
+      "value": "Digitaal ondertekend"
+    },
+    "Annot_AddComment_ToolTip": {
+      "en": "Add comment",
+      "value": "Opmerking toevoegen"
+    },
+    "Annot_Color_ToolTip": {
+      "en": "Change color",
+      "value": "Kleur wijzigen"
+    },
+    "Annot_Copy_ToolTip": {
+      "en": "Copy annotation",
+      "value": "Annotatie kopiëren"
+    },
+    "Annot_Cut_ToolTip": {
+      "en": "Cut annotation",
+      "value": "Annotatie knippen"
+    },
+    "Context_CopyAnnotation.Text": {
+      "en": "Copy annotation",
+      "value": "Annotatie kopiëren"
+    },
+    "Context_CutAnnotation.Text": {
+      "en": "Cut annotation",
+      "value": "Annotatie knippen"
+    },
+    "Context_PasteAnnotation.Text": {
+      "en": "Paste annotation",
+      "value": "Annotatie plakken"
+    },
+    "TouchEmpty_Paste_Label": {
+      "en": "Paste",
+      "value": "Plakken"
+    },
+    "Sig_Detail_Valid": {
+      "en": "The cryptographic signature is valid, the document has not been altered, and the certificate chain is trusted by Windows.",
+      "value": "De cryptografische handtekening is geldig, het document is niet gewijzigd en de certificaatketen wordt vertrouwd door Windows."
+    },
+    "Sig_Detail_ValidUntrustedRoot": {
+      "en": "The cryptographic signature and document integrity are valid. Note: the issuer's root CA is not installed in the default Windows certificate store.",
+      "value": "De cryptografische handtekening en documentintegriteit zijn geldig. Opmerking: de basis-CA van de uitgever is niet geïnstalleerd in het standaard Windows-certificaatarchief."
+    },
+    "Sig_Detail_ModifiedAfterSigning": {
+      "en": "The signature is intact over its signed revision, but data or annotations were appended afterwards.",
+      "value": "De handtekening is intact voor de ondertekende revisie, maar er zijn later gegevens of annotaties toegevoegd."
+    },
+    "Sig_Detail_Invalid": {
+      "en": "The cryptographic signature verification failed or the signed byte range was altered.",
+      "value": "Cryptografische handtekeningverificatie mislukt of het ondertekende bytebereik is gewijzigd."
+    },
+    "Sig_Detail_Unknown": {
+      "en": "The embedded signature format could not be verified offline.",
+      "value": "De ingebedde handtekeningindeling kon offline niet worden geverifieerd."
+    },
+    "Annot_Undo_ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "Ongedaan maken (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "Ongedaan maken (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Undo",
+      "value": "Ongedaan maken"
+    },
+    "Context_UndoAnnotation.Text": {
+      "en": "Undo",
+      "value": "Ongedaan maken"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Redo (Ctrl+Y)",
+      "value": "Opnieuw uitvoeren (Ctrl+Y)"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Redo",
+      "value": "Opnieuw uitvoeren"
+    },
+    "Context_RedoAnnotation.Text": {
+      "en": "Redo",
+      "value": "Opnieuw uitvoeren"
+    },
+    "Toolbar_Color_ToolTip": {
+      "en": "Default annotation color",
+      "value": "Standaard annotatiekleur"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Insert",
+      "value": "Invoegen"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Insert",
+      "value": "Invoegen"
+    },
+    "InsertMenu_Comment.Text": {
+      "en": "Add comment",
+      "value": "Opmerking toevoegen"
+    },
+    "InsertMenu_Text.Text": {
+      "en": "Add text",
+      "value": "Tekst toevoegen"
+    },
+    "InsertMenu_Image.Text": {
+      "en": "Insert image",
+      "value": "Afbeelding invoegen"
+    },
+    "InsertMenu_Signature.Text": {
+      "en": "Insert signature",
+      "value": "Handtekening invoegen"
+    },
+    "Insert_CommentHint": {
+      "en": "Click on the page to add a comment",
+      "value": "Klik op de pagina om een opmerking toe te voegen"
+    },
+    "Insert_ImageHint": {
+      "en": "Click on the page to position the image",
+      "value": "Klik op de pagina om de afbeelding te plaatsen"
+    },
+    "Insert_ImageTooLarge": {
+      "en": "The selected image exceeds the 20 MB maximum file size limit.",
+      "value": "De geselecteerde afbeelding overschrijdt de limiet van 20 MB."
+    },
+    "Insert_TextHint": {
+      "en": "Click on the page to add text",
+      "value": "Klik op de pagina om tekst toe te voegen"
+    },
+    "Annot_EditText_ToolTip": {
+      "en": "Edit text",
+      "value": "Tekst bewerken"
+    },
+    "TextBar_Size_ToolTip": {
+      "en": "Font size",
+      "value": "Tekengrootte"
+    },
+    "TextBar_Bold_ToolTip": {
+      "en": "Bold (Ctrl+B)",
+      "value": "Vet (Ctrl+B)"
+    },
+    "TextBar_Italic_ToolTip": {
+      "en": "Italic (Ctrl+I)",
+      "value": "Cursief (Ctrl+I)"
+    },
+    "TextBar_Underline_ToolTip": {
+      "en": "Underline (Ctrl+U)",
+      "value": "Onderstrepen (Ctrl+U)"
+    },
+    "TextBar_Color_ToolTip": {
+      "en": "Text color",
+      "value": "Tekstkleur"
+    },
+    "TextBar_Delete_ToolTip": {
+      "en": "Discard / Delete",
+      "value": "Verwerpen / Verwijderen"
+    },
+    "TextBar_Confirm_ToolTip": {
+      "en": "Confirm (Ctrl+Enter)",
+      "value": "Bevestigen (Ctrl+Enter)"
+    },
+    "Annot_Subtype_Arrow": {
+      "en": "Arrow",
+      "value": "Pijl"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Line thickness",
+      "value": "Lijndikte"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Line thickness",
+      "value": "Lijndikte"
+    },
+    "ToolbarThicknessHeader.Text": {
+      "en": "Line thickness",
+      "value": "Lijndikte"
+    },
+    "ToolbarThickness_PtFormat": {
+      "en": "{0:0.#} pt",
+      "value": "{0:0.#} pt"
+    },
+    "ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Shapes",
+      "value": "Vormen"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose shape",
+      "value": "Vorm kiezen"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose shape",
+      "value": "Vorm kiezen"
+    },
+    "Tool_Shape_FormatToolTip": {
+      "en": "Insert {0} (Hold Shift to snap)",
+      "value": "{0} invoegen (Shift ingedrukt houden voor uitlijnen)"
+    },
+    "ShapeLineMenuItem.Text": {
+      "en": "Line",
+      "value": "Lijn"
+    },
+    "ShapeArrowMenuItem.Text": {
+      "en": "Arrow",
+      "value": "Pijl"
+    },
+    "ShapeRectangleMenuItem.Text": {
+      "en": "Rectangle",
+      "value": "Rechthoek"
+    },
+    "ShapeEllipseMenuItem.Text": {
+      "en": "Ellipse",
+      "value": "Ellips"
+    },
+    "ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "Gum"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose eraser mode",
+      "value": "Gummodus kiezen"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose eraser mode",
+      "value": "Gummodus kiezen"
+    },
+    "EraserModeStrokeMenuItem.Text": {
+      "en": "Object eraser",
+      "value": "Objectgum"
+    },
+    "EraserModePointMenuItem.Text": {
+      "en": "Partial eraser",
+      "value": "Gedeeltelijke gum"
+    },
+    "Tool_Eraser_StrokeToolTip": {
+      "en": "Object eraser",
+      "value": "Objectgum"
+    },
+    "Tool_Eraser_PointToolTip": {
+      "en": "Partial eraser",
+      "value": "Gedeeltelijke gum"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stylus draws directly in reading mode",
+      "value": "Stylus tekent direct in leesmodus"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Stylus as pen",
+      "value": "Stylus als pen"
+    },
+    "Settings_Annotations_StrokeTimeoutHeader.Text": {
+      "en": "Pen stroke grouping time",
+      "value": "Groeperingstijd voor penstreken"
+    },
+    "Settings_Annotations_StrokeTimeoutDescription.Text": {
+      "en": "Combine consecutive pen strokes made within this interval into a single ink annotation.",
+      "value": "Combineer opeenvolgende penstreken binnen dit interval tot één inktannotatie."
+    },
+    "Settings_Annotations_StrokeTimeout_Off.Content": {
+      "en": "Off (separate strokes)",
+      "value": "Uit (afzonderlijke streken)"
+    },
+    "Settings_Annotations_StrokeTimeout_05s.Content": {
+      "en": "0.5 seconds",
+      "value": "0,5 seconden"
+    },
+    "Settings_Annotations_StrokeTimeout_10s.Content": {
+      "en": "1 second",
+      "value": "1 seconde"
+    },
+    "Settings_Annotations_StrokeTimeout_15s.Content": {
+      "en": "1.5 seconds",
+      "value": "1,5 seconden"
+    },
+    "Settings_Annotations_StrokeTimeout_20s.Content": {
+      "en": "2 seconds",
+      "value": "2 seconden"
+    },
+    "Settings_Annotations_StrokeTimeout_30s.Content": {
+      "en": "3 seconds",
+      "value": "3 seconden"
+    },
+    "Settings_Annotations_AutoSaveHeader.Text": {
+      "en": "Auto-save edits",
+      "value": "Wijzigingen automatisch opslaan"
+    },
+    "Settings_Annotations_AutoSaveDescription.Text": {
+      "en": "Automatically save annotation and rotation changes to the open PDF file.",
+      "value": "Sla wijzigingen aan annotaties en rotatie automatisch op in het geopende PDF-bestand."
+    },
+    "Settings_Annotations_AutoSaveIntervalHeader.Text": {
+      "en": "Auto-save interval",
+      "value": "Interval voor automatisch opslaan"
+    },
+    "Settings_Annotations_AutoSaveInterval_5s.Content": {
+      "en": "5 seconds",
+      "value": "5 seconden"
+    },
+    "Settings_Annotations_AutoSaveInterval_15s.Content": {
+      "en": "15 seconds",
+      "value": "15 seconden"
+    },
+    "Settings_Annotations_AutoSaveInterval_30s.Content": {
+      "en": "30 seconds",
+      "value": "30 seconden"
+    },
+    "Settings_Annotations_AutoSaveInterval_1m.Content": {
+      "en": "1 minute",
+      "value": "1 minuut"
+    },
+    "Settings_Annotations_AutoSaveInterval_2m.Content": {
+      "en": "2 minutes",
+      "value": "2 minuten"
+    },
+    "Settings_Annotations_AutoSaveInterval_5m.Content": {
+      "en": "5 minutes",
+      "value": "5 minuten"
+    },
+    "Insert_SignatureHint": {
+      "en": "Click or tap anywhere on the page to place the signature",
+      "value": "Klik of tik ergens op de pagina om de handtekening te plaatsen"
+    },
+    "SignatureDialog_Title": {
+      "en": "Signatures",
+      "value": "Handtekeningen"
+    },
+    "SignatureDialog_DrawButton": {
+      "en": "Draw signature",
+      "value": "Handtekening tekenen"
+    },
+    "SignatureDialog_AddImageButton": {
+      "en": "Add image",
+      "value": "Afbeelding toevoegen"
+    },
+    "SignatureDialog_CloseButton": {
+      "en": "Close",
+      "value": "Sluiten"
+    },
+    "SignatureDialog_EmptyText": {
+      "en": "No saved signatures yet. Draw a signature or add an image below.",
+      "value": "Nog geen opgeslagen handtekeningen. Teken een handtekening of voeg hieronder een afbeelding toe."
+    },
+    "SignatureDialog_LimitReached": {
+      "en": "Maximum of {0} signatures reached. Delete one to add another.",
+      "value": "Maximum van {0} handtekeningen bereikt. Verwijder er een om een andere toe te voegen."
+    },
+    "SignatureDialog_CountFormat": {
+      "en": "{0} / {1}",
+      "value": "{0} / {1}"
+    },
+    "SignatureDialog_SelectHint": {
+      "en": "Click a signature to place it on the document",
+      "value": "Klik op een handtekening om deze op het document te plaatsen"
+    },
+    "SignatureDialog_DeleteToolTip": {
+      "en": "Delete signature",
+      "value": "Handtekening verwijderen"
+    },
+    "SignatureDialog_DeleteConfirmText": {
+      "en": "Delete this signature?",
+      "value": "Deze handtekening verwijderen?"
+    },
+    "SignatureDialog_DeleteConfirmButton": {
+      "en": "Delete",
+      "value": "Verwijderen"
+    },
+    "SignatureDialog_CancelButton": {
+      "en": "Cancel",
+      "value": "Annuleren"
+    },
+    "SignatureDialog_OpaqueWarningTitle": {
+      "en": "No transparent background detected",
+      "value": "Geen transparante achtergrond gedetecteerd"
+    },
+    "SignatureDialog_OpaqueWarningMessage": {
+      "en": "This image does not have a transparent background. You can still add it, but it may cover part of the document behind it.",
+      "value": "Deze afbeelding heeft geen transparante achtergrond. Je kunt hem toch toevoegen, maar hij kan een deel van het document bedekken."
+    },
+    "SignatureDialog_AddAnywayButton": {
+      "en": "Add anyway",
+      "value": "Toch toevoegen"
+    },
+    "SignatureDialog_DrawHint": {
+      "en": "Draw your signature on the line below",
+      "value": "Teken je handtekening op de onderstaande lijn"
+    },
+    "SignatureDialog_ClearButton": {
+      "en": "Clear",
+      "value": "Wissen"
+    },
+    "SignatureDialog_BackButton": {
+      "en": "Back",
+      "value": "Terug"
+    },
+    "SignatureDialog_SaveButton": {
+      "en": "Save signature",
+      "value": "Handtekening opslaan"
+    },
+    "SignatureDialog_ColorBlack": {
+      "en": "Black ink",
+      "value": "Zwarte inkt"
+    },
+    "SignatureDialog_ColorBlue": {
+      "en": "Blue ink",
+      "value": "Blauwe inkt"
+    },
+    "SignatureDialog_ColorRed": {
+      "en": "Red ink",
+      "value": "Rode inkt"
+    },
+    "SignatureDialog_OpaqueBadgeToolTip": {
+      "en": "No transparent background — this signature may cover part of the document behind it.",
+      "value": "Geen transparante achtergrond — deze handtekening kan een deel van het document bedekken."
+    },
+    "JumpList_RecentCategory": {
+      "en": "Recent",
+      "value": "Recent"
+    },
+    "JumpList_NewWindowTask": {
+      "en": "New window",
+      "value": "Nieuw venster"
+    },
+    "Settings_Viewing_RememberWindowSizeHeader.Text": {
+      "en": "Remember window size per document",
+      "value": "Venstergrootte per document onthouden"
+    },
+    "Settings_Viewing_RememberWindowSizeDescription.Text": {
+      "en": "Save and restore the window size and maximized state separately for each PDF",
+      "value": "Sla de venstergrootte en gemaximaliseerde status voor elk PDF-bestand afzonderlijk op en herstel deze"
+    }
+  }
+}

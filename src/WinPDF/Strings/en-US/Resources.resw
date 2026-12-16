@@ -274,6 +274,10 @@
   <data name="Settings_Advanced_LanguageHeader.Text" xml:space="preserve"><value>Language</value></data>
   <data name="Settings_Advanced_LanguageDescription.Text" xml:space="preserve"><value>Choose the display language for the application</value></data>
   <data name="Settings_Advanced_LanguageSystem.Content" xml:space="preserve"><value>System default</value></data>
+  <data name="Settings_Advanced_LanguageSystem_Label" xml:space="preserve"><value>System default</value></data>
+  <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
+  <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>Enable AI translations (Beta)</value></data>
+  <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>Show experimental AI-translated languages in the language list for community review</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Restart the app to fully apply the new language</value></data>
   <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>Previous session closed unexpectedly</value></data>
   <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>An anonymous error log was saved. Open Settings → Advanced to access or export it.</value></data>

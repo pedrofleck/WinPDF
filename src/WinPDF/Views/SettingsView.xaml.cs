@@ -16,6 +16,7 @@ public sealed partial class SettingsView : Page
 {
     private const double ResponsiveBreakpoint = 860.0;
     private Storyboard? _entranceStoryboard;
+    private bool _isUpdatingLanguageCombo;
 
     /// <summary>
     /// Gets the settings view model.
@@ -32,12 +33,33 @@ public sealed partial class SettingsView : Page
 
         SizeChanged += OnSettingsViewSizeChanged;
         Loaded += OnSettingsViewLoaded;
+        Unloaded += OnSettingsViewUnloaded;
+    }
+
+    private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SettingsViewModel.AvailableLanguages))
+        {
+            RebuildLanguageComboBox();
+        }
+        else if (e.PropertyName == nameof(SettingsViewModel.SelectedLanguage) && !_isUpdatingLanguageCombo)
+        {
+            SyncLanguageComboBoxSelection();
+        }
     }
 
     private void OnSettingsViewLoaded(object sender, RoutedEventArgs e)
     {
+        ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
+        ViewModel.PropertyChanged += OnViewModelPropertyChanged;
         UpdateLayoutForWidth(ActualWidth);
         ViewModel.RefreshLogSize();
+        RebuildLanguageComboBox();
+    }
+
+    private void OnSettingsViewUnloaded(object sender, RoutedEventArgs e)
+    {
+        ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
     }
 
     private void OnSettingsViewSizeChanged(object sender, SizeChangedEventArgs e)
@@ -174,6 +196,125 @@ public sealed partial class SettingsView : Page
         }
 
         ViewModel.RefreshLogSize();
+        RebuildLanguageComboBox();
+    }
+
+    private void RebuildLanguageComboBox()
+    {
+        if (LanguageComboBox is null)
+        {
+            return;
+        }
+
+        _isUpdatingLanguageCombo = true;
+        try
+        {
+            LanguageComboBox.Items.Clear();
+
+            var systemItem = new ComboBoxItem
+            {
+                Content = ResourceStrings.Get(ResourceKeys.SettingsAdvancedLanguageSystem),
+                Tag = string.Empty
+            };
+            LanguageComboBox.Items.Add(systemItem);
+
+            var separatorItem = new ComboBoxItem
+            {
+                IsEnabled = false,
+                IsHitTestVisible = false,
+                MinHeight = 1,
+                Height = 9,
+                Padding = new Thickness(0),
+                Content = new MenuFlyoutSeparator { Margin = new Thickness(-12, 0, -12, 0) }
+            };
+            LanguageComboBox.Items.Add(separatorItem);
+
+            ComboBoxItem selectedItem = systemItem;
+            string currentLang = ViewModel.SelectedLanguage ?? string.Empty;
+            string betaBadge = ResourceStrings.Get(ResourceKeys.SettingsAdvancedBetaBadge);
+
+            foreach (AppLanguageInfo lang in ViewModel.AvailableLanguages)
+            {
+                string label = lang.IsBeta ? $"{lang.NativeName} ({betaBadge})" : lang.NativeName;
+                var item = new ComboBoxItem
+                {
+                    Content = label,
+                    Tag = lang.Code
+                };
+                LanguageComboBox.Items.Add(item);
+
+                if (string.Equals(lang.Code, currentLang, StringComparison.OrdinalIgnoreCase))
+                {
+                    selectedItem = item;
+                }
+            }
+
+            LanguageComboBox.SelectedItem = selectedItem;
+        }
+        finally
+        {
+            _isUpdatingLanguageCombo = false;
+        }
+    }
+
+    private void SyncLanguageComboBoxSelection()
+    {
+        if (LanguageComboBox is null)
+        {
+            return;
+        }
+
+        _isUpdatingLanguageCombo = true;
+        try
+        {
+            string currentLang = ViewModel.SelectedLanguage ?? string.Empty;
+            ComboBoxItem? match = null;
+            ComboBoxItem? fallback = null;
+
+            foreach (object obj in LanguageComboBox.Items)
+            {
+                if (obj is ComboBoxItem cbi && cbi.Tag is string tag)
+                {
+                    if (string.IsNullOrEmpty(tag))
+                    {
+                        fallback = cbi;
+                    }
+
+                    if (string.Equals(tag, currentLang, StringComparison.OrdinalIgnoreCase))
+                    {
+                        match = cbi;
+                        break;
+                    }
+                }
+            }
+
+            LanguageComboBox.SelectedItem = match ?? fallback;
+        }
+        finally
+        {
+            _isUpdatingLanguageCombo = false;
+        }
+    }
+
+    private void OnLanguageComboBoxSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_isUpdatingLanguageCombo || LanguageComboBox?.SelectedItem is not ComboBoxItem item)
+        {
+            return;
+        }
+
+        if (item.Tag is string code)
+        {
+            _isUpdatingLanguageCombo = true;
+            try
+            {
+                ViewModel.SelectedLanguage = code;
+            }
+            finally
+            {
+                _isUpdatingLanguageCombo = false;
+            }
+        }
     }
 
     private async void OnLicenseLinkClick(object sender, RoutedEventArgs e)

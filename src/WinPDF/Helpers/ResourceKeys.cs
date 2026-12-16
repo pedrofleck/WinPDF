@@ -205,6 +205,12 @@ public static class ResourceKeys
     /// <summary>Formatted log size caption in Settings Advanced card. {0} = formatted size.</summary>
     public const string SettingsAdvancedLogsSizeFormat = "Settings_Advanced_LogsSizeFormat";
 
+    /// <summary>Label for the System default option in the Settings language selector.</summary>
+    public const string SettingsAdvancedLanguageSystem = "Settings_Advanced_LanguageSystem_Label";
+
+    /// <summary>Short badge label appended to experimental AI-translated languages.</summary>
+    public const string SettingsAdvancedBetaBadge = "Settings_Advanced_BetaBadge";
+
     /// <summary>InfoBar title when a sanitized bug report has been exported.</summary>
     public const string StatusBugReportExportedTitle = "Status_BugReportExported_Title";
 

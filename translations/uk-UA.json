@@ -1,0 +1,1851 @@
+{
+  "_meta": {
+    "language": "uk-UA",
+    "nativeName": "Українська",
+    "status": "beta",
+    "source": "ai-translated",
+    "note": "Edit only the 'value' fields. Keep placeholders like {0} intact."
+  },
+  "strings": {
+    "AppDisplayName": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "AppDescription": {
+      "en": "A modern, lightweight PDF reader and annotator for Windows.",
+      "value": "Сучасний, легкий переглядач та редактор анотацій PDF для Windows."
+    },
+    "AppTitleBarText.Text": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "Window_TitleFormat": {
+      "en": "{0} – WinPDF",
+      "value": "{0} – WinPDF"
+    },
+    "Window_TitleModifiedFormat": {
+      "en": "• {0} – WinPDF",
+      "value": "• {0} – WinPDF"
+    },
+    "EmptyStateTitle.Text": {
+      "en": "Open a document",
+      "value": "Відкрити документ"
+    },
+    "EmptyStateSubtitle.Text": {
+      "en": "Drag a PDF file here or use the Open button to get started.",
+      "value": "Перетягніть PDF-файл сюди або натисніть кнопку «Відкрити», щоб почати."
+    },
+    "EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file",
+      "value": "Відкрити файл"
+    },
+    "EmptyStateOpenButtonText.Text": {
+      "en": "Open file…",
+      "value": "Відкрити файл…"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Sidebar",
+      "value": "Бічна панель"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle sidebar (F9)",
+      "value": "Показати або приховати бічну панель (F9)"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open",
+      "value": "Відкрити"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "Відкрити PDF-файл (Ctrl+O)"
+    },
+    "OpenFileButtonText.Text": {
+      "en": "Open file",
+      "value": "Відкрити файл"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Search",
+      "value": "Пошук"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Find in document (Ctrl+F)",
+      "value": "Знайти в документі (Ctrl+F)"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotation tools",
+      "value": "Інструменти анотацій"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle annotation toolbar",
+      "value": "Показати або приховати панель анотацій"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Document options",
+      "value": "Параметри документа"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document options",
+      "value": "Параметри документа"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Settings",
+      "value": "Налаштування"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Settings",
+      "value": "Налаштування"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Back to document",
+      "value": "Повернутися до документа"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Back to document",
+      "value": "Повернутися до документа"
+    },
+    "SettingsBackNavButton.Text": {
+      "en": "Back to document",
+      "value": "Повернутися до документа"
+    },
+    "SettingsTitleText.Text": {
+      "en": "WinPDF – Settings",
+      "value": "WinPDF – Налаштування"
+    },
+    "Menu_Print.Text": {
+      "en": "Print…",
+      "value": "Друк…"
+    },
+    "Menu_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "Повний екран"
+    },
+    "Menu_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "Показ слайдів"
+    },
+    "Menu_OpenCopy.Text": {
+      "en": "Open a copy",
+      "value": "Відкрити копію"
+    },
+    "Menu_OpenWith.Text": {
+      "en": "Open with…",
+      "value": "Відкрити за допомогою…"
+    },
+    "Menu_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "Зберегти як…"
+    },
+    "Menu_Continuous.Text": {
+      "en": "Continuous",
+      "value": "Безперервний"
+    },
+    "Menu_DualPage.Text": {
+      "en": "Dual page",
+      "value": "Дві сторінки"
+    },
+    "Menu_OddPagesLeft.Text": {
+      "en": "Odd pages on left",
+      "value": "Непарні сторінки ліворуч"
+    },
+    "Menu_Rtl.Text": {
+      "en": "Right-to-left document",
+      "value": "Документ справа наліво"
+    },
+    "Menu_Rotate.Text": {
+      "en": "Rotate",
+      "value": "Повернути"
+    },
+    "Menu_NightMode.Text": {
+      "en": "Night mode",
+      "value": "Нічний режим"
+    },
+    "Menu_DocumentProperties.Text": {
+      "en": "Document properties",
+      "value": "Властивості документа"
+    },
+    "FilePicker_PdfFileType": {
+      "en": "PDF document",
+      "value": "Документ PDF"
+    },
+    "FilePicker_TextFileType": {
+      "en": "Text document",
+      "value": "Текстовий документ"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pages",
+      "value": "Сторінки"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Page thumbnails",
+      "value": "Мініатюри сторінок"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Outline",
+      "value": "Зміст"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document outline",
+      "value": "Зміст документа"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotations",
+      "value": "Анотації"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Annotations and comments",
+      "value": "Анотації та коментарі"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Bookmarks",
+      "value": "Закладки"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Bookmarked pages",
+      "value": "Сторінки із закладками"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Attachments",
+      "value": "Вкладення"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Embedded attachments",
+      "value": "Вбудовані вкладення"
+    },
+    "OutlineEmptyText.Text": {
+      "en": "This document has no outline.",
+      "value": "У цьому документі немає змісту."
+    },
+    "AnnotationsEmptyText.Text": {
+      "en": "This document has no annotations.",
+      "value": "У цьому документі немає анотацій."
+    },
+    "BookmarksEmptyText.Text": {
+      "en": "No bookmarked pages yet.",
+      "value": "Поки що немає сторінок із закладками."
+    },
+    "AttachmentsEmptyText.Text": {
+      "en": "This document has no embedded attachments.",
+      "value": "У цьому документі немає вбудованих вкладень."
+    },
+    "BookmarkCurrentPageButton.Text": {
+      "en": "Bookmark this page",
+      "value": "Додати закладку на цю сторінку"
+    },
+    "BookmarkRemoveButton.Text": {
+      "en": "Remove bookmark",
+      "value": "Видалити закладку"
+    },
+    "PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Current page",
+      "value": "Поточна сторінка"
+    },
+    "Page_CountFormat": {
+      "en": "of {0}",
+      "value": "з {0}"
+    },
+    "Bookmark_PageFormat": {
+      "en": "Page {0}",
+      "value": "Стор. {0}"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom in",
+      "value": "Збільшити"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom in (Ctrl++)",
+      "value": "Збільшити (Ctrl++)"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom out",
+      "value": "Зменшити"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom out (Ctrl+-)",
+      "value": "Зменшити (Ctrl+-)"
+    },
+    "ZoomFitWidthButton.Text": {
+      "en": "Fit width",
+      "value": "За шириною"
+    },
+    "ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit page width to window",
+      "value": "Припасувати ширину сторінки до вікна"
+    },
+    "ZoomFitPageButton.Text": {
+      "en": "Fit page",
+      "value": "За сторінкою"
+    },
+    "ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit whole page to window",
+      "value": "Припасувати всю сторінку до вікна"
+    },
+    "ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom level",
+      "value": "Масштаб"
+    },
+    "Zoom_PercentFormat": {
+      "en": "{0}%",
+      "value": "{0}%"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pen",
+      "value": "Перо"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Freehand drawing (P)",
+      "value": "Довільне малювання (P)"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Highlighter",
+      "value": "Маркер"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Highlight an area (H)",
+      "value": "Виділити область (H)"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "Гумка"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Erase annotations (E)",
+      "value": "Стерти анотації (E)"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Note",
+      "value": "Нотатка"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Add a text note (N)",
+      "value": "Додати текстову нотатку (N)"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Draw with touch",
+      "value": "Малювати дотиком"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "When off, fingers pan and zoom while only the pen draws",
+      "value": "Якщо вимкнено, пальці прокручують і масштабують, а малює лише перо"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Color",
+      "value": "Колір"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stroke color",
+      "value": "Колір лінії"
+    },
+    "StrokeThicknessSlider.Header": {
+      "en": "Thickness",
+      "value": "Товщина"
+    },
+    "Note_Placeholder": {
+      "en": "Write a note…",
+      "value": "Напишіть нотатку…"
+    },
+    "Note_Delete": {
+      "en": "Delete note",
+      "value": "Видалити нотатку"
+    },
+    "SettingsDialog_Title": {
+      "en": "Settings",
+      "value": "Налаштування"
+    },
+    "Settings_Page_Title.Text": {
+      "en": "Settings",
+      "value": "Налаштування"
+    },
+    "Settings_Theme_Header.Text": {
+      "en": "App theme",
+      "value": "Тема застосунку"
+    },
+    "Settings_Theme_System.Content": {
+      "en": "Use system setting",
+      "value": "Використовувати системну"
+    },
+    "Settings_Theme_Light.Content": {
+      "en": "Light",
+      "value": "Світла"
+    },
+    "Settings_Theme_Dark.Content": {
+      "en": "Dark",
+      "value": "Темна"
+    },
+    "Settings_Theme_Description.Text": {
+      "en": "Select which app theme to display",
+      "value": "Виберіть тему оформлення застосунку"
+    },
+    "Settings_Nav_PreferencesHeader.Text": {
+      "en": "PREFERENCES",
+      "value": "ПАРАМЕТРИ"
+    },
+    "Settings_Nav_Appearance.Text": {
+      "en": "Appearance",
+      "value": "Вигляд"
+    },
+    "Settings_Nav_Viewing.Text": {
+      "en": "Viewing",
+      "value": "Перегляд"
+    },
+    "Settings_Nav_Annotations.Text": {
+      "en": "Annotations",
+      "value": "Анотації"
+    },
+    "Settings_Nav_About.Text": {
+      "en": "About",
+      "value": "Про програму"
+    },
+    "Settings_Viewing_ModeHeader.Text": {
+      "en": "Default viewing mode",
+      "value": "Типовий режим перегляду"
+    },
+    "Settings_Viewing_ModeDescription.Text": {
+      "en": "Choose how PDF pages are presented when opening",
+      "value": "Виберіть, як відображати сторінки PDF під час відкриття"
+    },
+    "Settings_Viewing_ModeContinuous.Content": {
+      "en": "Continuous",
+      "value": "Безперервний"
+    },
+    "Settings_Viewing_ModePaged.Content": {
+      "en": "Paged / Slides",
+      "value": "Посторінковий / Слайди"
+    },
+    "Settings_Viewing_ZoomHeader.Text": {
+      "en": "Default zoom level",
+      "value": "Типовий масштаб"
+    },
+    "Settings_Viewing_ZoomDescription.Text": {
+      "en": "Set the initial zoom level when loading a new document",
+      "value": "Початковий масштаб при відкритті нового документа"
+    },
+    "Settings_Viewing_ZoomDefault.Content": {
+      "en": "100% (Actual size)",
+      "value": "100% (Реальний розмір)"
+    },
+    "Settings_Viewing_ZoomFitWidth.Content": {
+      "en": "Fit to width",
+      "value": "За шириною"
+    },
+    "Settings_Viewing_ZoomFitPage.Content": {
+      "en": "Fit to page",
+      "value": "За сторінкою"
+    },
+    "Settings_Annotations_TouchHeader.Text": {
+      "en": "Touch drawing",
+      "value": "Малювання дотиком"
+    },
+    "Settings_Annotations_TouchDescription.Text": {
+      "en": "When disabled, fingers pan and zoom while pen draws.",
+      "value": "Коли вимкнено, пальці прокручують і масштабують, а перо малює."
+    },
+    "Settings_About_AppHeader.Text": {
+      "en": "WinPDF Reader & Annotator",
+      "value": "WinPDF Reader & Annotator"
+    },
+    "Settings_About_Description.Text": {
+      "en": "A modern, lightweight native PDF reader and annotator for Windows 11.",
+      "value": "Нативний, сучасний і легкий переглядач PDF для Windows 11."
+    },
+    "Settings_About_Copyright.Text": {
+      "en": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.",
+      "value": "© 2026 Pedro H. F. Fleck (Fluentify). Усі права захищено."
+    },
+    "Settings_About_LicenseLink.Content": {
+      "en": "GNU General Public License v3.0 (GPLv3)",
+      "value": "GNU General Public License v3.0 (GPLv3)"
+    },
+    "Settings_About_ThirdPartyLink.Content": {
+      "en": "Third-party software acknowledgments",
+      "value": "Відомості про стороннє ПЗ"
+    },
+    "Dialog_License_Title": {
+      "en": "License Terms (GNU GPLv3)",
+      "value": "Умови ліцензії (GNU GPLv3)"
+    },
+    "Dialog_ThirdParty_Title": {
+      "en": "Third-party software acknowledgments",
+      "value": "Відомості про стороннє ПЗ"
+    },
+    "Dialog_CloseButton": {
+      "en": "Close",
+      "value": "Закрити"
+    },
+    "DocProps_Title": {
+      "en": "Properties",
+      "value": "Властивості"
+    },
+    "DocProps_FileName": {
+      "en": "File name:",
+      "value": "Ім’я файлу:"
+    },
+    "DocProps_FilePath": {
+      "en": "Location:",
+      "value": "Розташування:"
+    },
+    "DocProps_FileSize": {
+      "en": "File size:",
+      "value": "Розмір файлу:"
+    },
+    "DocProps_PageCount": {
+      "en": "Page count:",
+      "value": "Кількість сторінок:"
+    },
+    "DocProps_PageSize": {
+      "en": "Page dimensions:",
+      "value": "Розмір сторінки:"
+    },
+    "AboutMenuItem.Text": {
+      "en": "About WinPDF",
+      "value": "Про WinPDF"
+    },
+    "Dialog_Ok": {
+      "en": "OK",
+      "value": "ОК"
+    },
+    "Dialog_Cancel": {
+      "en": "Cancel",
+      "value": "Скасувати"
+    },
+    "Dialog_Close": {
+      "en": "Close",
+      "value": "Закрити"
+    },
+    "Dialog_UnsavedChanges_Title": {
+      "en": "Save changes to “{0}”?",
+      "value": "Зберегти зміни в «{0}»?"
+    },
+    "Dialog_UnsavedChanges_Content": {
+      "en": "Your annotations will be lost if you don't save them.",
+      "value": "Ваші анотації буде втрачено, якщо їх не зберегти."
+    },
+    "Dialog_UnsavedChanges_Save": {
+      "en": "Save",
+      "value": "Зберегти"
+    },
+    "Dialog_UnsavedChanges_DontSave": {
+      "en": "Don't save",
+      "value": "Не зберігати"
+    },
+    "Dialog_OpenError_Title": {
+      "en": "Unable to open document",
+      "value": "Не вдалося відкрити документ"
+    },
+    "Dialog_OpenError_Content": {
+      "en": "“{0}” could not be opened. {1}",
+      "value": "Не вдалося відкрити «{0}». {1}"
+    },
+    "Dialog_SaveError_Title": {
+      "en": "Unable to save document",
+      "value": "Не вдалося зберегти документ"
+    },
+    "Dialog_SaveError_Content": {
+      "en": "“{0}” could not be saved. {1}",
+      "value": "Не вдалося зберегти «{0}». {1}"
+    },
+    "Dialog_Password_Title": {
+      "en": "Password required",
+      "value": "Потрібен пароль"
+    },
+    "Dialog_Password_Content": {
+      "en": "“{0}” is password protected. Enter the password to open it.",
+      "value": "«{0}» захищено паролем. Введіть пароль для відкриття."
+    },
+    "Dialog_Password_Placeholder": {
+      "en": "Password",
+      "value": "Пароль"
+    },
+    "Dialog_Password_Unlock": {
+      "en": "Unlock",
+      "value": "Розблокувати"
+    },
+    "Error_InvalidPassword": {
+      "en": "The password is incorrect.",
+      "value": "Неправильний пароль."
+    },
+    "Error_FileNotFound": {
+      "en": "The file was not found or cannot be read.",
+      "value": "Файл не знайдено або неможливо прочитати."
+    },
+    "Error_InvalidFormat": {
+      "en": "The file is not a valid PDF document or is damaged.",
+      "value": "Файл не є дійсним документом PDF або пошкоджений."
+    },
+    "Error_UnsupportedSecurity": {
+      "en": "The document uses an unsupported security handler.",
+      "value": "Документ використовує непідтримуваний спосіб захисту."
+    },
+    "Error_Page": {
+      "en": "A page could not be loaded.",
+      "value": "Не вдалося завантажити сторінку."
+    },
+    "Error_WriteFailed": {
+      "en": "The file could not be written. Check that it is not read-only or open in another app.",
+      "value": "Не вдалося записати файл. Перевірте, чи він не лише для читання та чи не відкритий в іншій програмі."
+    },
+    "Error_Unknown": {
+      "en": "An unknown error occurred.",
+      "value": "Сталася невідома помилка."
+    },
+    "Status_Loading": {
+      "en": "Loading document…",
+      "value": "Завантаження документа…"
+    },
+    "Status_Saving": {
+      "en": "Saving…",
+      "value": "Збереження…"
+    },
+    "Status_Saved": {
+      "en": "Saved",
+      "value": "Збережено"
+    },
+    "OpenFile_DragCaption": {
+      "en": "Open PDF",
+      "value": "Відкрити PDF"
+    },
+    "StatusBar_PagePrefix": {
+      "en": "Page",
+      "value": "Стор."
+    },
+    "StatusBar_PageBoxToolTip": {
+      "en": "Current page",
+      "value": "Поточна сторінка"
+    },
+    "StatusBar_FormatToolTip": {
+      "en": "Document format",
+      "value": "Формат документа"
+    },
+    "StatusBar_PropertiesToolTip": {
+      "en": "Document properties (Alt+Enter)",
+      "value": "Властивості документа (Alt+Enter)"
+    },
+    "StatusBar_DoublePageToolTip": {
+      "en": "Two pages",
+      "value": "Дві сторінки"
+    },
+    "StatusBar_ContinuousToolTip": {
+      "en": "Continuous scrolling",
+      "value": "Безперервне прокручування"
+    },
+    "StatusBar_FitVerticalToolTip": {
+      "en": "Fit to page",
+      "value": "За сторінкою"
+    },
+    "StatusBar_FitHorizontalToolTip": {
+      "en": "Fit to width",
+      "value": "За шириною"
+    },
+    "StatusBar_ZoomPresetToolTip": {
+      "en": "Zoom level",
+      "value": "Масштаб"
+    },
+    "StatusBar_ZoomOutToolTip": {
+      "en": "Zoom out",
+      "value": "Зменшити"
+    },
+    "StatusBar_ZoomSliderToolTip": {
+      "en": "Zoom slider",
+      "value": "Повзунок масштабу"
+    },
+    "StatusBar_ZoomInToolTip": {
+      "en": "Zoom in",
+      "value": "Збільшити"
+    },
+    "StatusBar_SlideshowToolTip": {
+      "en": "Slide show (F5)",
+      "value": "Слайд-шоу (F5)"
+    },
+    "StatusBar_FullScreenToolTip": {
+      "en": "Full screen (F11)",
+      "value": "Повний екран (F11)"
+    },
+    "Presentation_ExitButton": {
+      "en": "Exit presentation (Esc)",
+      "value": "Вийти з презентації (Esc)"
+    },
+    "FullScreenInfoBar.Title": {
+      "en": "Full screen",
+      "value": "Повний екран"
+    },
+    "FullScreenInfoBar.Message": {
+      "en": "Press Esc to exit full screen",
+      "value": "Натисніть Esc, щоб вийти з повноекранного режиму"
+    },
+    "AnnotationNotImplementedInfoBar.Title": {
+      "en": "Annotations",
+      "value": "Анотації"
+    },
+    "AnnotationNotImplementedInfoBar.Message": {
+      "en": "This feature has not been implemented yet.",
+      "value": "Цю функцію ще не реалізовано."
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Exit full screen",
+      "value": "Вийти з повного екрана"
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Exit full screen (F11)",
+      "value": "Вийти з повного екрана (F11)"
+    },
+    "Menu_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "Закрити документ"
+    },
+    "Context_Copy.Text": {
+      "en": "Copy",
+      "value": "Копіювати"
+    },
+    "Context_PrevPage.Text": {
+      "en": "Previous page",
+      "value": "Попередня сторінка"
+    },
+    "Context_NextPage.Text": {
+      "en": "Next page",
+      "value": "Наступна сторінка"
+    },
+    "Context_FitPage.Text": {
+      "en": "Fit to page",
+      "value": "За сторінкою"
+    },
+    "Context_FitWidth.Text": {
+      "en": "Fit to width",
+      "value": "За шириною"
+    },
+    "Context_RotateClockwise.Text": {
+      "en": "Rotate clockwise",
+      "value": "Повернути за годинниковою стрілкою"
+    },
+    "Context_RotateCounterClockwise.Text": {
+      "en": "Rotate counterclockwise",
+      "value": "Повернути проти годинникової стрілки"
+    },
+    "Context_NightMode.Text": {
+      "en": "Night mode",
+      "value": "Нічний режим"
+    },
+    "Context_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "Показ слайдів"
+    },
+    "Context_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "Повний екран"
+    },
+    "Context_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "Зберегти як…"
+    },
+    "Context_Print.Text": {
+      "en": "Print…",
+      "value": "Друк…"
+    },
+    "Context_Properties.Text": {
+      "en": "Document properties",
+      "value": "Властивості документа"
+    },
+    "Context_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "Закрити документ"
+    },
+    "SearchBox.PlaceholderText": {
+      "en": "Find in document…",
+      "value": "Знайти в документі…"
+    },
+    "SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Find in document",
+      "value": "Знайти в документі"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Previous match",
+      "value": "Попередній збіг"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Previous match (Shift+F3)",
+      "value": "Попередній збіг (Shift+F3)"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Next match",
+      "value": "Наступний збіг"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Next match (F3)",
+      "value": "Наступний збіг (F3)"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Match case",
+      "value": "Враховувати регістр"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Match case",
+      "value": "Враховувати регістр"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close search",
+      "value": "Закрити пошук"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close search (Esc)",
+      "value": "Закрити пошук (Esc)"
+    },
+    "Search_MatchCountFormat": {
+      "en": "{0} of {1}",
+      "value": "{0} з {1}"
+    },
+    "Dialog_OpenExternalLink_Title": {
+      "en": "Open external link?",
+      "value": "Відкрити зовнішнє посилання?"
+    },
+    "Dialog_OpenExternalLink_Content": {
+      "en": "Do you want to open the following link in your web browser?\n\n{0}",
+      "value": "Відкрити таке посилання у веббраузері?\n\n{0}"
+    },
+    "Dialog_OpenExternalLink_Confirm": {
+      "en": "Open link",
+      "value": "Відкрити посилання"
+    },
+    "Dialog_SendEmail_Title": {
+      "en": "Send email?",
+      "value": "Надіслати електронний лист?"
+    },
+    "Dialog_SendEmail_Content": {
+      "en": "Do you want to send an email to the following address?\n\n{0}",
+      "value": "Надіслати лист на таку адресу?\n\n{0}"
+    },
+    "Dialog_SendEmail_Confirm": {
+      "en": "Send email",
+      "value": "Надіслати лист"
+    },
+    "Dialog_CallPhone_Title": {
+      "en": "Place a call?",
+      "value": "Зателефонувати?"
+    },
+    "Dialog_CallPhone_Content": {
+      "en": "Do you want to call the following number using your default app?\n\n{0}",
+      "value": "Зателефонувати за таким номером у типовому застосунку?\n\n{0}"
+    },
+    "Dialog_CallPhone_Confirm": {
+      "en": "Call",
+      "value": "Зателефонувати"
+    },
+    "Dialog_SendSms_Title": {
+      "en": "Send message?",
+      "value": "Надіслати повідомлення?"
+    },
+    "Dialog_SendSms_Content": {
+      "en": "Do you want to send a message to the following number?\n\n{0}",
+      "value": "Надіслати повідомлення на такий номер?\n\n{0}"
+    },
+    "Dialog_SendSms_Confirm": {
+      "en": "Send message",
+      "value": "Надіслати повідомлення"
+    },
+    "Dialog_OpenLocation_Title": {
+      "en": "Open location?",
+      "value": "Відкрити розташування?"
+    },
+    "Dialog_OpenLocation_Content": {
+      "en": "Do you want to open the following location in your maps app?\n\n{0}",
+      "value": "Відкрити таке розташування в застосунку карт?\n\n{0}"
+    },
+    "Dialog_OpenLocation_Confirm": {
+      "en": "Open map",
+      "value": "Відкрити карту"
+    },
+    "Dialog_OpenFtp_Title": {
+      "en": "Open FTP address?",
+      "value": "Відкрити FTP-адресу?"
+    },
+    "Dialog_OpenFtp_Content": {
+      "en": "Do you want to open the following FTP address in your default app?\n\n{0}",
+      "value": "Відкрити таку FTP-адресу в типовому застосунку?\n\n{0}"
+    },
+    "Dialog_OpenFtp_Confirm": {
+      "en": "Open FTP",
+      "value": "Відкрити FTP"
+    },
+    "Dialog_OpenExternalApp_Title": {
+      "en": "Open external app?",
+      "value": "Відкрити зовнішній застосунок?"
+    },
+    "Dialog_OpenExternalApp_Content": {
+      "en": "Do you want to open the following link in an external app?\n\n{0}",
+      "value": "Відкрити таке посилання в зовнішньому застосунку?\n\n{0}"
+    },
+    "Dialog_OpenExternalApp_Confirm": {
+      "en": "Open app",
+      "value": "Відкрити застосунок"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Rename bookmark",
+      "value": "Перейменувати закладку"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Rename bookmark",
+      "value": "Перейменувати закладку"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Remove bookmark",
+      "value": "Видалити закладку"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Remove bookmark",
+      "value": "Видалити закладку"
+    },
+    "Settings_Viewing_ReopenHeader.Text": {
+      "en": "Reopen last document on startup",
+      "value": "Відкривати останній документ під час запуску"
+    },
+    "Settings_Viewing_ReopenDescription.Text": {
+      "en": "Automatically restore the last opened PDF file when launching the application",
+      "value": "Автоматично відновлювати останній відкритий PDF-файл під час запуску застосунку"
+    },
+    "Settings_Viewing_RememberPageHeader.Text": {
+      "en": "Remember last page",
+      "value": "Запам’ятовувати останню сторінку"
+    },
+    "Settings_Viewing_RememberPageDescription.Text": {
+      "en": "Resume reading on the last viewed page when reopening a document",
+      "value": "Продовжувати читання з останньої переглянутої сторінки при повторному відкритті"
+    },
+    "Settings_Viewing_SaveViewHeader.Text": {
+      "en": "Save view settings per document",
+      "value": "Зберігати параметри перегляду для документа"
+    },
+    "Settings_Viewing_SaveViewDescription.Text": {
+      "en": "Preserve and restore each document's zoom level and view mode (continuous or paged)",
+      "value": "Зберігати та відновлювати масштаб і режим перегляду (безперервний чи посторінковий) для кожного документа"
+    },
+    "Settings_Nav_Advanced.Text": {
+      "en": "Advanced",
+      "value": "Додатково"
+    },
+    "Settings_Advanced_LanguageHeader.Text": {
+      "en": "Language",
+      "value": "Мова"
+    },
+    "Settings_Advanced_LanguageDescription.Text": {
+      "en": "Choose the display language for the application",
+      "value": "Виберіть мову інтерфейсу застосунку"
+    },
+    "Settings_Advanced_LanguageSystem.Content": {
+      "en": "System default",
+      "value": "Системна типова"
+    },
+    "Settings_Advanced_LanguageSystem_Label": {
+      "en": "System default",
+      "value": "Системна типова"
+    },
+    "Settings_Advanced_BetaBadge": {
+      "en": "Beta",
+      "value": "Бета"
+    },
+    "Settings_Advanced_AiTranslationsHeader.Text": {
+      "en": "Enable AI translations (Beta)",
+      "value": "Увімкнути переклади ШІ (Бета)"
+    },
+    "Settings_Advanced_AiTranslationsDescription.Text": {
+      "en": "Show experimental AI-translated languages in the language list for community review",
+      "value": "Показувати експериментальні переклади ШІ у списку мов для перевірки"
+    },
+    "Settings_Advanced_LanguageRestartNotice.Text": {
+      "en": "Restart the app to fully apply the new language",
+      "value": "Перезапустіть застосунок, щоб повністю застосувати нову мову"
+    },
+    "PreviousCrashInfoBar_Title": {
+      "en": "Previous session closed unexpectedly",
+      "value": "Попередній сеанс завершився несподівано"
+    },
+    "PreviousCrashInfoBar_Message": {
+      "en": "An anonymous error log was saved. Open Settings → Advanced to access or export it.",
+      "value": "Збережено анонімний журнал помилок. Відкрийте «Налаштування → Додатково», щоб переглянути або експортувати його."
+    },
+    "Settings_Advanced_LogsHeader.Text": {
+      "en": "Diagnostic logs",
+      "value": "Журнали діагностики"
+    },
+    "Settings_Advanced_LogsDescription.Text": {
+      "en": "Error and crash logs are stored locally without file names, paths, or personal data. Attach them when reporting bugs.",
+      "value": "Журнали помилок і збоїв зберігаються локально без імен файлів, шляхів чи особистих даних. Додавайте їх під час повідомлення про помилки."
+    },
+    "Settings_Advanced_LogsSizeFormat": {
+      "en": "Current log size: {0}",
+      "value": "Поточний розмір журналів: {0}"
+    },
+    "Settings_Advanced_OpenLogsButton.Content": {
+      "en": "Open logs folder",
+      "value": "Відкрити папку журналів"
+    },
+    "Settings_Advanced_ExportReportButton.Content": {
+      "en": "Export report…",
+      "value": "Експортувати звіт…"
+    },
+    "Settings_Advanced_ReportBugButton.Content": {
+      "en": "Report bug (GitHub)",
+      "value": "Повідомити про помилку (GitHub)"
+    },
+    "Settings_Advanced_ClearLogsButton.Content": {
+      "en": "Clear logs",
+      "value": "Очистити журнали"
+    },
+    "Status_BugReportExported_Title": {
+      "en": "Bug report exported",
+      "value": "Звіт про помилку експортовано"
+    },
+    "Status_BugReportExported_Message": {
+      "en": "Saved without file names or personal data.",
+      "value": "Збережено без імен файлів та особистих даних."
+    },
+    "Status_LogsCleared_Title": {
+      "en": "Logs cleared",
+      "value": "Журнали очищено"
+    },
+    "Status_LogsCleared_Message": {
+      "en": "Diagnostic logs have been reset.",
+      "value": "Журнали діагностики скинуто."
+    },
+    "MissingLastDocInfoBar_Title": {
+      "en": "Document not found",
+      "value": "Документ не знайдено"
+    },
+    "MissingLastDocInfoBar_MessageFormat": {
+      "en": "Could not reopen “{0}” because the file was moved or deleted.",
+      "value": "Не вдалося повторно відкрити «{0}», оскільки файл було переміщено або видалено."
+    },
+    "Properties_Title.Text": {
+      "en": "Information",
+      "value": "Відомості"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close information (Esc)",
+      "value": "Закрити відомості (Esc)"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "Закрити"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Copy full file path to clipboard",
+      "value": "Скопіювати повний шлях до буфера обміну"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Copy path",
+      "value": "Копіювати шлях"
+    },
+    "Properties_CopyPathLabel.Text": {
+      "en": "Copy Path",
+      "value": "Копіювати шлях"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open containing folder in File Explorer",
+      "value": "Відкрити теку з файлом у Провіднику"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file location",
+      "value": "Відкрити розташування файлу"
+    },
+    "Properties_OpenFileLocationLabel.Text": {
+      "en": "Open file location",
+      "value": "Відкрити розташування файлу"
+    },
+    "Properties_FileNameHeading.Text": {
+      "en": "File name",
+      "value": "Ім’я файлу"
+    },
+    "Properties_DateTimeHeading.Text": {
+      "en": "Date modified",
+      "value": "Дата зміни"
+    },
+    "Properties_SizeHeading.Text": {
+      "en": "File size",
+      "value": "Розмір файлу"
+    },
+    "Properties_PageSizeHeading.Text": {
+      "en": "Page dimensions",
+      "value": "Розмір сторінки"
+    },
+    "Properties_PageCountHeading.Text": {
+      "en": "Pages",
+      "value": "Сторінки"
+    },
+    "Properties_PagesCountLabel.Text": {
+      "en": "pages",
+      "value": "стор."
+    },
+    "Properties_FolderLocationHeading.Text": {
+      "en": "File location",
+      "value": "Розташування файлу"
+    },
+    "Properties_AdditionalInfoHeading.Text": {
+      "en": "Additional information",
+      "value": "Додаткові відомості"
+    },
+    "Properties_PdfVersionLabel.Text": {
+      "en": "PDF version",
+      "value": "Версія PDF"
+    },
+    "Properties_DocTitleLabel.Text": {
+      "en": "Title",
+      "value": "Назва"
+    },
+    "Properties_DocAuthorLabel.Text": {
+      "en": "Author",
+      "value": "Автор"
+    },
+    "Properties_DocSubjectLabel.Text": {
+      "en": "Subject",
+      "value": "Тема"
+    },
+    "Properties_DocKeywordsLabel.Text": {
+      "en": "Keywords",
+      "value": "Ключові слова"
+    },
+    "Properties_DocCreatorLabel.Text": {
+      "en": "Creation application",
+      "value": "Програма створення"
+    },
+    "Properties_DocProducerLabel.Text": {
+      "en": "PDF producer",
+      "value": "Виробник PDF"
+    },
+    "Menu_Save.Text": {
+      "en": "Save",
+      "value": "Зберегти"
+    },
+    "Context_Save.Text": {
+      "en": "Save",
+      "value": "Зберегти"
+    },
+    "Context_Highlight.Text": {
+      "en": "Highlight",
+      "value": "Виділити кольором"
+    },
+    "Context_HighlightWithComment.Text": {
+      "en": "Add comment to selection…",
+      "value": "Додати коментар до виділення…"
+    },
+    "Context_MarkupSubMenu.Text": {
+      "en": "Text markup",
+      "value": "Розмітка тексту"
+    },
+    "Context_Underline.Text": {
+      "en": "Underline",
+      "value": "Підкреслення"
+    },
+    "Context_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "Закреслення"
+    },
+    "Context_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "Хвилясте підкреслення"
+    },
+    "Context_AddComment.Text": {
+      "en": "Add comment note…",
+      "value": "Додати нотатку з коментарем…"
+    },
+    "Context_AddTextBox.Text": {
+      "en": "Add comment…",
+      "value": "Додати коментар…"
+    },
+    "Context_EditAnnotation.Text": {
+      "en": "Edit comment…",
+      "value": "Редагувати коментар…"
+    },
+    "Context_DeleteAnnotation.Text": {
+      "en": "Delete annotation",
+      "value": "Видалити анотацію"
+    },
+    "Context_InspectSignature.Text": {
+      "en": "View digital signature details",
+      "value": "Переглянути відомості про цифровий підпис"
+    },
+    "TouchSelection_Copy_ToolTip": {
+      "en": "Copy",
+      "value": "Копіювати"
+    },
+    "TouchSelection_Highlight_ToolTip": {
+      "en": "Highlight",
+      "value": "Виділити кольором"
+    },
+    "TouchSelection_Comment_ToolTip": {
+      "en": "Highlight with comment",
+      "value": "Виділити з коментарем"
+    },
+    "TouchSelection_Underline.Text": {
+      "en": "Underline",
+      "value": "Підкреслення"
+    },
+    "TouchSelection_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "Закреслення"
+    },
+    "TouchSelection_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "Хвилясте підкреслення"
+    },
+    "Annot_Save": {
+      "en": "Save",
+      "value": "Зберегти"
+    },
+    "Annot_Delete": {
+      "en": "Delete",
+      "value": "Видалити"
+    },
+    "Annot_Close": {
+      "en": "Close",
+      "value": "Закрити"
+    },
+    "Annot_CommentPlaceholder": {
+      "en": "Write a comment…",
+      "value": "Напишіть коментар…"
+    },
+    "Annot_TextBoxPlaceholder": {
+      "en": "Enter text…",
+      "value": "Введіть текст…"
+    },
+    "Color_Yellow": {
+      "en": "Yellow",
+      "value": "Жовтий"
+    },
+    "Color_Green": {
+      "en": "Green",
+      "value": "Зелений"
+    },
+    "Color_Blue": {
+      "en": "Blue",
+      "value": "Синій"
+    },
+    "Color_Pink": {
+      "en": "Pink",
+      "value": "Рожевий"
+    },
+    "Color_Orange": {
+      "en": "Orange",
+      "value": "Помаранчевий"
+    },
+    "Color_Red": {
+      "en": "Red",
+      "value": "Червоний"
+    },
+    "Color_Black": {
+      "en": "Black",
+      "value": "Чорний"
+    },
+    "Annot_Subtype_Highlight": {
+      "en": "Highlight",
+      "value": "Виділення"
+    },
+    "Annot_Subtype_Underline": {
+      "en": "Underline",
+      "value": "Підкреслення"
+    },
+    "Annot_Subtype_Squiggly": {
+      "en": "Squiggly",
+      "value": "Хвиляста лінія"
+    },
+    "Annot_Subtype_StrikeOut": {
+      "en": "Strikethrough",
+      "value": "Закреслення"
+    },
+    "Annot_Subtype_Text": {
+      "en": "Comment",
+      "value": "Коментар"
+    },
+    "Annot_Subtype_FreeText": {
+      "en": "Text Box",
+      "value": "Текстове поле"
+    },
+    "Annot_Subtype_Ink": {
+      "en": "Drawing (Ink)",
+      "value": "Малюнок (Чорнило)"
+    },
+    "Annot_Subtype_Square": {
+      "en": "Rectangle",
+      "value": "Прямокутник"
+    },
+    "Annot_Subtype_Circle": {
+      "en": "Circle",
+      "value": "Коло"
+    },
+    "Annot_Subtype_Line": {
+      "en": "Line",
+      "value": "Лінія"
+    },
+    "Annot_Subtype_Polygon": {
+      "en": "Polygon",
+      "value": "Багатокутник"
+    },
+    "Annot_Subtype_PolyLine": {
+      "en": "Polyline",
+      "value": "Ламана"
+    },
+    "Annot_Subtype_Stamp": {
+      "en": "Stamp",
+      "value": "Штамп"
+    },
+    "Annot_Subtype_Caret": {
+      "en": "Insertion",
+      "value": "Вставка"
+    },
+    "Annot_Subtype_FileAttachment": {
+      "en": "Attachment",
+      "value": "Вкладення"
+    },
+    "Annot_Subtype_Redact": {
+      "en": "Redaction",
+      "value": "Редагування (приховування)"
+    },
+    "Annot_Subtype_Signature": {
+      "en": "Digital Signature",
+      "value": "Цифровий підпис"
+    },
+    "Annot_Subtype_Other": {
+      "en": "Annotation",
+      "value": "Анотація"
+    },
+    "Annotations_FilterCommentsCheckBox.Content": {
+      "en": "Only with comments",
+      "value": "Лише з коментарями"
+    },
+    "Annotations_FilterEmptyText.Text": {
+      "en": "No annotations with comments.",
+      "value": "Немає анотацій із коментарями."
+    },
+    "Annotations_SignaturesHeader.Text": {
+      "en": "Digital Signatures",
+      "value": "Цифрові підписи"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Delete annotation",
+      "value": "Видалити анотацію"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Delete annotation",
+      "value": "Видалити анотацію"
+    },
+    "Sig_Banner_SingleFormat": {
+      "en": "Digitally signed by {0}",
+      "value": "Цифровий підпис: {0}"
+    },
+    "Sig_Banner_MultiFormat": {
+      "en": "Digitally signed ({0} signatures) — {1}",
+      "value": "Цифровий підпис ({0} підп.) — {1}"
+    },
+    "Sig_Banner_ViewButton": {
+      "en": "View signatures",
+      "value": "Переглянути підписи"
+    },
+    "Sig_Dialog_Title": {
+      "en": "Digital Signatures",
+      "value": "Цифрові підписи"
+    },
+    "Sig_Dialog_Signer": {
+      "en": "Signer",
+      "value": "Підписант"
+    },
+    "Sig_Dialog_Issuer": {
+      "en": "Issuer (CA)",
+      "value": "Видавець (ЦСК)"
+    },
+    "Sig_Dialog_Time": {
+      "en": "Signed on",
+      "value": "Дата підпису"
+    },
+    "Sig_Dialog_Reason": {
+      "en": "Reason",
+      "value": "Причина"
+    },
+    "Sig_Dialog_Format": {
+      "en": "Signature format",
+      "value": "Формат підпису"
+    },
+    "Sig_Dialog_Coverage": {
+      "en": "Document coverage",
+      "value": "Охоплення документа"
+    },
+    "Sig_Dialog_CoverageWhole": {
+      "en": "Covers the entire document",
+      "value": "Охоплює весь документ"
+    },
+    "Sig_Dialog_CoverageModified": {
+      "en": "Incremental updates appended after signing",
+      "value": "Після підписання додано інкрементні оновлення"
+    },
+    "Sig_Dialog_Permission": {
+      "en": "Modification policy",
+      "value": "Політика змін"
+    },
+    "Sig_Dialog_CertValidity": {
+      "en": "Certificate validity",
+      "value": "Дійсність сертифіката"
+    },
+    "Sig_Dialog_Thumbprint": {
+      "en": "Thumbprint (SHA-256)",
+      "value": "Відбиток (SHA-256)"
+    },
+    "Sig_Status_Valid": {
+      "en": "Valid digital signature",
+      "value": "Дійсний цифровий підпис"
+    },
+    "Sig_Status_ValidUntrustedRoot": {
+      "en": "Valid signature (integrity verified)",
+      "value": "Дійсний підпис (цілісність підтверджено)"
+    },
+    "Sig_Status_ModifiedAfterSigning": {
+      "en": "Document modified after signing",
+      "value": "Документ змінено після підписання"
+    },
+    "Sig_Status_Invalid": {
+      "en": "Invalid signature (content altered)",
+      "value": "Недійсний підпис (вміст змінено)"
+    },
+    "Sig_Status_Unknown": {
+      "en": "Unknown / unsupported signature",
+      "value": "Невідомий / непідтримуваний підпис"
+    },
+    "Sig_DocMdp_NoChanges": {
+      "en": "No changes allowed",
+      "value": "Зміни заборонено"
+    },
+    "Sig_DocMdp_FormFillAndSign": {
+      "en": "Form fill and signing allowed",
+      "value": "Дозволено заповнення форм і підписання"
+    },
+    "Sig_DocMdp_AnnotationsAllowed": {
+      "en": "Annotations, form fill and signing allowed",
+      "value": "Дозволено анотації, форми та підписання"
+    },
+    "Sig_DocMdp_Unspecified": {
+      "en": "Standard",
+      "value": "Стандарт"
+    },
+    "StatusBar_SignedLabel": {
+      "en": "Digitally signed",
+      "value": "Із цифровим підписом"
+    },
+    "Annot_AddComment_ToolTip": {
+      "en": "Add comment",
+      "value": "Додати коментар"
+    },
+    "Annot_Color_ToolTip": {
+      "en": "Change color",
+      "value": "Змінити колір"
+    },
+    "Annot_Copy_ToolTip": {
+      "en": "Copy annotation",
+      "value": "Копіювати анотацію"
+    },
+    "Annot_Cut_ToolTip": {
+      "en": "Cut annotation",
+      "value": "Вирізати анотацію"
+    },
+    "Context_CopyAnnotation.Text": {
+      "en": "Copy annotation",
+      "value": "Копіювати анотацію"
+    },
+    "Context_CutAnnotation.Text": {
+      "en": "Cut annotation",
+      "value": "Вирізати анотацію"
+    },
+    "Context_PasteAnnotation.Text": {
+      "en": "Paste annotation",
+      "value": "Вставити анотацію"
+    },
+    "TouchEmpty_Paste_Label": {
+      "en": "Paste",
+      "value": "Вставити"
+    },
+    "Sig_Detail_Valid": {
+      "en": "The cryptographic signature is valid, the document has not been altered, and the certificate chain is trusted by Windows.",
+      "value": "Криптографічний підпис дійсний, документ не змінено, а ланцюжок сертифікатів є довіреним у Windows."
+    },
+    "Sig_Detail_ValidUntrustedRoot": {
+      "en": "The cryptographic signature and document integrity are valid. Note: the issuer's root CA is not installed in the default Windows certificate store.",
+      "value": "Криптографічний підпис і цілісність документа дійсні. Примітка: кореневий ЦСК видавця не встановлено в стандартному сховищі сертифікатів Windows."
+    },
+    "Sig_Detail_ModifiedAfterSigning": {
+      "en": "The signature is intact over its signed revision, but data or annotations were appended afterwards.",
+      "value": "Підпис не порушено для підписаної редакції, але пізніше було додано дані або анотації."
+    },
+    "Sig_Detail_Invalid": {
+      "en": "The cryptographic signature verification failed or the signed byte range was altered.",
+      "value": "Перевірка криптографічного підпису не вдалася або змінено підписаний діапазон байтів."
+    },
+    "Sig_Detail_Unknown": {
+      "en": "The embedded signature format could not be verified offline.",
+      "value": "Не вдалося перевірити вбудований формат підпису в автономному режимі."
+    },
+    "Annot_Undo_ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "Скасувати (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "Скасувати (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Undo",
+      "value": "Скасувати"
+    },
+    "Context_UndoAnnotation.Text": {
+      "en": "Undo",
+      "value": "Скасувати"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Redo (Ctrl+Y)",
+      "value": "Повторити (Ctrl+Y)"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Redo",
+      "value": "Повторити"
+    },
+    "Context_RedoAnnotation.Text": {
+      "en": "Redo",
+      "value": "Повторити"
+    },
+    "Toolbar_Color_ToolTip": {
+      "en": "Default annotation color",
+      "value": "Типовий колір анотацій"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Insert",
+      "value": "Вставити"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Insert",
+      "value": "Вставити"
+    },
+    "InsertMenu_Comment.Text": {
+      "en": "Add comment",
+      "value": "Додати коментар"
+    },
+    "InsertMenu_Text.Text": {
+      "en": "Add text",
+      "value": "Додати текст"
+    },
+    "InsertMenu_Image.Text": {
+      "en": "Insert image",
+      "value": "Вставити зображення"
+    },
+    "InsertMenu_Signature.Text": {
+      "en": "Insert signature",
+      "value": "Вставити підпис"
+    },
+    "Insert_CommentHint": {
+      "en": "Click on the page to add a comment",
+      "value": "Клацніть на сторінці, щоб додати коментар"
+    },
+    "Insert_ImageHint": {
+      "en": "Click on the page to position the image",
+      "value": "Клацніть на сторінці, щоб розмістити зображення"
+    },
+    "Insert_ImageTooLarge": {
+      "en": "The selected image exceeds the 20 MB maximum file size limit.",
+      "value": "Вибране зображення перевищує максимальний розмір 20 МБ."
+    },
+    "Insert_TextHint": {
+      "en": "Click on the page to add text",
+      "value": "Клацніть на сторінці, щоб додати текст"
+    },
+    "Annot_EditText_ToolTip": {
+      "en": "Edit text",
+      "value": "Редагувати текст"
+    },
+    "TextBar_Size_ToolTip": {
+      "en": "Font size",
+      "value": "Розмір шрифту"
+    },
+    "TextBar_Bold_ToolTip": {
+      "en": "Bold (Ctrl+B)",
+      "value": "Жирний (Ctrl+B)"
+    },
+    "TextBar_Italic_ToolTip": {
+      "en": "Italic (Ctrl+I)",
+      "value": "Курсив (Ctrl+I)"
+    },
+    "TextBar_Underline_ToolTip": {
+      "en": "Underline (Ctrl+U)",
+      "value": "Підкреслений (Ctrl+U)"
+    },
+    "TextBar_Color_ToolTip": {
+      "en": "Text color",
+      "value": "Колір тексту"
+    },
+    "TextBar_Delete_ToolTip": {
+      "en": "Discard / Delete",
+      "value": "Відхилити / Видалити"
+    },
+    "TextBar_Confirm_ToolTip": {
+      "en": "Confirm (Ctrl+Enter)",
+      "value": "Підтвердити (Ctrl+Enter)"
+    },
+    "Annot_Subtype_Arrow": {
+      "en": "Arrow",
+      "value": "Стрілка"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Line thickness",
+      "value": "Товщина лінії"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Line thickness",
+      "value": "Товщина лінії"
+    },
+    "ToolbarThicknessHeader.Text": {
+      "en": "Line thickness",
+      "value": "Товщина лінії"
+    },
+    "ToolbarThickness_PtFormat": {
+      "en": "{0:0.#} pt",
+      "value": "{0:0.#} пт"
+    },
+    "ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Shapes",
+      "value": "Фігури"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose shape",
+      "value": "Вибрати фігуру"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose shape",
+      "value": "Вибрати фігуру"
+    },
+    "Tool_Shape_FormatToolTip": {
+      "en": "Insert {0} (Hold Shift to snap)",
+      "value": "Вставити {0} (утримуйте Shift для прив’язки)"
+    },
+    "ShapeLineMenuItem.Text": {
+      "en": "Line",
+      "value": "Лінія"
+    },
+    "ShapeArrowMenuItem.Text": {
+      "en": "Arrow",
+      "value": "Стрілка"
+    },
+    "ShapeRectangleMenuItem.Text": {
+      "en": "Rectangle",
+      "value": "Прямокутник"
+    },
+    "ShapeEllipseMenuItem.Text": {
+      "en": "Ellipse",
+      "value": "Еліпс"
+    },
+    "ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "Гумка"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose eraser mode",
+      "value": "Вибрати режим гумки"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose eraser mode",
+      "value": "Вибрати режим гумки"
+    },
+    "EraserModeStrokeMenuItem.Text": {
+      "en": "Object eraser",
+      "value": "Гумка об’єктів"
+    },
+    "EraserModePointMenuItem.Text": {
+      "en": "Partial eraser",
+      "value": "Часткова гумка"
+    },
+    "Tool_Eraser_StrokeToolTip": {
+      "en": "Object eraser",
+      "value": "Гумка об’єктів"
+    },
+    "Tool_Eraser_PointToolTip": {
+      "en": "Partial eraser",
+      "value": "Часткова гумка"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stylus draws directly in reading mode",
+      "value": "Стилус малює одразу в режимі читання"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Stylus as pen",
+      "value": "Стилус як перо"
+    },
+    "Settings_Annotations_StrokeTimeoutHeader.Text": {
+      "en": "Pen stroke grouping time",
+      "value": "Час групування штрихів"
+    },
+    "Settings_Annotations_StrokeTimeoutDescription.Text": {
+      "en": "Combine consecutive pen strokes made within this interval into a single ink annotation.",
+      "value": "Об’єднувати послідовні штрихи в межах цього інтервалу в одну рукописну анотацію."
+    },
+    "Settings_Annotations_StrokeTimeout_Off.Content": {
+      "en": "Off (separate strokes)",
+      "value": "Вимк. (окремі штрихи)"
+    },
+    "Settings_Annotations_StrokeTimeout_05s.Content": {
+      "en": "0.5 seconds",
+      "value": "0,5 секунди"
+    },
+    "Settings_Annotations_StrokeTimeout_10s.Content": {
+      "en": "1 second",
+      "value": "1 секунда"
+    },
+    "Settings_Annotations_StrokeTimeout_15s.Content": {
+      "en": "1.5 seconds",
+      "value": "1,5 секунди"
+    },
+    "Settings_Annotations_StrokeTimeout_20s.Content": {
+      "en": "2 seconds",
+      "value": "2 секунди"
+    },
+    "Settings_Annotations_StrokeTimeout_30s.Content": {
+      "en": "3 seconds",
+      "value": "3 секунди"
+    },
+    "Settings_Annotations_AutoSaveHeader.Text": {
+      "en": "Auto-save edits",
+      "value": "Автозбереження змін"
+    },
+    "Settings_Annotations_AutoSaveDescription.Text": {
+      "en": "Automatically save annotation and rotation changes to the open PDF file.",
+      "value": "Автоматично зберігати зміни анотацій та обертання у відкритий PDF-файл."
+    },
+    "Settings_Annotations_AutoSaveIntervalHeader.Text": {
+      "en": "Auto-save interval",
+      "value": "Інтервал автозбереження"
+    },
+    "Settings_Annotations_AutoSaveInterval_5s.Content": {
+      "en": "5 seconds",
+      "value": "5 секунд"
+    },
+    "Settings_Annotations_AutoSaveInterval_15s.Content": {
+      "en": "15 seconds",
+      "value": "15 секунд"
+    },
+    "Settings_Annotations_AutoSaveInterval_30s.Content": {
+      "en": "30 seconds",
+      "value": "30 секунд"
+    },
+    "Settings_Annotations_AutoSaveInterval_1m.Content": {
+      "en": "1 minute",
+      "value": "1 хвилина"
+    },
+    "Settings_Annotations_AutoSaveInterval_2m.Content": {
+      "en": "2 minutes",
+      "value": "2 хвилини"
+    },
+    "Settings_Annotations_AutoSaveInterval_5m.Content": {
+      "en": "5 minutes",
+      "value": "5 хвилин"
+    },
+    "Insert_SignatureHint": {
+      "en": "Click or tap anywhere on the page to place the signature",
+      "value": "Клацніть або торкніться будь-де на сторінці, щоб розмістити підпис"
+    },
+    "SignatureDialog_Title": {
+      "en": "Signatures",
+      "value": "Підписи"
+    },
+    "SignatureDialog_DrawButton": {
+      "en": "Draw signature",
+      "value": "Намалювати підпис"
+    },
+    "SignatureDialog_AddImageButton": {
+      "en": "Add image",
+      "value": "Додати зображення"
+    },
+    "SignatureDialog_CloseButton": {
+      "en": "Close",
+      "value": "Закрити"
+    },
+    "SignatureDialog_EmptyText": {
+      "en": "No saved signatures yet. Draw a signature or add an image below.",
+      "value": "Немає збережених підписів. Намалюйте підпис або додайте зображення нижче."
+    },
+    "SignatureDialog_LimitReached": {
+      "en": "Maximum of {0} signatures reached. Delete one to add another.",
+      "value": "Досягнуто ліміту в {0} підписів. Видаліть один, щоб додати інший."
+    },
+    "SignatureDialog_CountFormat": {
+      "en": "{0} / {1}",
+      "value": "{0} / {1}"
+    },
+    "SignatureDialog_SelectHint": {
+      "en": "Click a signature to place it on the document",
+      "value": "Клацніть на підпис, щоб розмістити його в документі"
+    },
+    "SignatureDialog_DeleteToolTip": {
+      "en": "Delete signature",
+      "value": "Видалити підпис"
+    },
+    "SignatureDialog_DeleteConfirmText": {
+      "en": "Delete this signature?",
+      "value": "Видалити цей підпис?"
+    },
+    "SignatureDialog_DeleteConfirmButton": {
+      "en": "Delete",
+      "value": "Видалити"
+    },
+    "SignatureDialog_CancelButton": {
+      "en": "Cancel",
+      "value": "Скасувати"
+    },
+    "SignatureDialog_OpaqueWarningTitle": {
+      "en": "No transparent background detected",
+      "value": "Прозорий фон не виявлено"
+    },
+    "SignatureDialog_OpaqueWarningMessage": {
+      "en": "This image does not have a transparent background. You can still add it, but it may cover part of the document behind it.",
+      "value": "Це зображення не має прозорого фону. Ви все одно можете додати його, але воно може перекривати частину документа."
+    },
+    "SignatureDialog_AddAnywayButton": {
+      "en": "Add anyway",
+      "value": "Все одно додати"
+    },
+    "SignatureDialog_DrawHint": {
+      "en": "Draw your signature on the line below",
+      "value": "Намалюйте підпис на лінії нижче"
+    },
+    "SignatureDialog_ClearButton": {
+      "en": "Clear",
+      "value": "Очистити"
+    },
+    "SignatureDialog_BackButton": {
+      "en": "Back",
+      "value": "Назад"
+    },
+    "SignatureDialog_SaveButton": {
+      "en": "Save signature",
+      "value": "Зберегти підпис"
+    },
+    "SignatureDialog_ColorBlack": {
+      "en": "Black ink",
+      "value": "Чорне чорнило"
+    },
+    "SignatureDialog_ColorBlue": {
+      "en": "Blue ink",
+      "value": "Синє чорнило"
+    },
+    "SignatureDialog_ColorRed": {
+      "en": "Red ink",
+      "value": "Червоне чорнило"
+    },
+    "SignatureDialog_OpaqueBadgeToolTip": {
+      "en": "No transparent background — this signature may cover part of the document behind it.",
+      "value": "Немає прозорого фону — цей підпис може перекривати частину документа."
+    },
+    "JumpList_RecentCategory": {
+      "en": "Recent",
+      "value": "Нещодавні"
+    },
+    "JumpList_NewWindowTask": {
+      "en": "New window",
+      "value": "Нове вікно"
+    },
+    "Settings_Viewing_RememberWindowSizeHeader.Text": {
+      "en": "Remember window size per document",
+      "value": "Запам’ятовувати розмір вікна для документа"
+    },
+    "Settings_Viewing_RememberWindowSizeDescription.Text": {
+      "en": "Save and restore the window size and maximized state separately for each PDF",
+      "value": "Окремо зберігати та відновлювати розмір і стан розгорнутості вікна для кожного PDF"
+    }
+  }
+}

@@ -1,0 +1,1851 @@
+{
+  "_meta": {
+    "language": "zh-CN",
+    "nativeName": "中文 (简体)",
+    "status": "beta",
+    "source": "ai-translated",
+    "note": "Edit only the 'value' fields. Keep placeholders like {0} intact."
+  },
+  "strings": {
+    "AppDisplayName": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "AppDescription": {
+      "en": "A modern, lightweight PDF reader and annotator for Windows.",
+      "value": "适用于 Windows 的现代轻量级 PDF 阅读器与批注工具。"
+    },
+    "AppTitleBarText.Text": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "Window_TitleFormat": {
+      "en": "{0} – WinPDF",
+      "value": "{0} – WinPDF"
+    },
+    "Window_TitleModifiedFormat": {
+      "en": "• {0} – WinPDF",
+      "value": "• {0} – WinPDF"
+    },
+    "EmptyStateTitle.Text": {
+      "en": "Open a document",
+      "value": "打开文档"
+    },
+    "EmptyStateSubtitle.Text": {
+      "en": "Drag a PDF file here or use the Open button to get started.",
+      "value": "将 PDF 文件拖到此处，或使用“打开”按钮开始。"
+    },
+    "EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file",
+      "value": "打开文件"
+    },
+    "EmptyStateOpenButtonText.Text": {
+      "en": "Open file…",
+      "value": "打开文件…"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Sidebar",
+      "value": "侧边栏"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle sidebar (F9)",
+      "value": "切换侧边栏 (F9)"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open",
+      "value": "打开"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "打开 PDF 文件 (Ctrl+O)"
+    },
+    "OpenFileButtonText.Text": {
+      "en": "Open file",
+      "value": "打开文件"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Search",
+      "value": "搜索"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Find in document (Ctrl+F)",
+      "value": "在文档中查找 (Ctrl+F)"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotation tools",
+      "value": "批注工具"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle annotation toolbar",
+      "value": "切换批注工具栏"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Document options",
+      "value": "文档选项"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document options",
+      "value": "文档选项"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Settings",
+      "value": "设置"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Settings",
+      "value": "设置"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Back to document",
+      "value": "返回文档"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Back to document",
+      "value": "返回文档"
+    },
+    "SettingsBackNavButton.Text": {
+      "en": "Back to document",
+      "value": "返回文档"
+    },
+    "SettingsTitleText.Text": {
+      "en": "WinPDF – Settings",
+      "value": "WinPDF – 设置"
+    },
+    "Menu_Print.Text": {
+      "en": "Print…",
+      "value": "打印…"
+    },
+    "Menu_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "全屏"
+    },
+    "Menu_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "幻灯片放映"
+    },
+    "Menu_OpenCopy.Text": {
+      "en": "Open a copy",
+      "value": "打开副本"
+    },
+    "Menu_OpenWith.Text": {
+      "en": "Open with…",
+      "value": "打开方式…"
+    },
+    "Menu_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "另存为…"
+    },
+    "Menu_Continuous.Text": {
+      "en": "Continuous",
+      "value": "连续"
+    },
+    "Menu_DualPage.Text": {
+      "en": "Dual page",
+      "value": "双页"
+    },
+    "Menu_OddPagesLeft.Text": {
+      "en": "Odd pages on left",
+      "value": "奇数页在左侧"
+    },
+    "Menu_Rtl.Text": {
+      "en": "Right-to-left document",
+      "value": "从右到左文档"
+    },
+    "Menu_Rotate.Text": {
+      "en": "Rotate",
+      "value": "旋转"
+    },
+    "Menu_NightMode.Text": {
+      "en": "Night mode",
+      "value": "夜间模式"
+    },
+    "Menu_DocumentProperties.Text": {
+      "en": "Document properties",
+      "value": "文档属性"
+    },
+    "FilePicker_PdfFileType": {
+      "en": "PDF document",
+      "value": "PDF 文档"
+    },
+    "FilePicker_TextFileType": {
+      "en": "Text document",
+      "value": "文本文档"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pages",
+      "value": "页面"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Page thumbnails",
+      "value": "页面缩略图"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Outline",
+      "value": "大纲"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document outline",
+      "value": "文档大纲"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotations",
+      "value": "批注"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Annotations and comments",
+      "value": "批注和评论"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Bookmarks",
+      "value": "书签"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Bookmarked pages",
+      "value": "已添加书签的页面"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Attachments",
+      "value": "附件"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Embedded attachments",
+      "value": "嵌入的附件"
+    },
+    "OutlineEmptyText.Text": {
+      "en": "This document has no outline.",
+      "value": "此文档没有大纲。"
+    },
+    "AnnotationsEmptyText.Text": {
+      "en": "This document has no annotations.",
+      "value": "此文档没有批注。"
+    },
+    "BookmarksEmptyText.Text": {
+      "en": "No bookmarked pages yet.",
+      "value": "尚无书签页面。"
+    },
+    "AttachmentsEmptyText.Text": {
+      "en": "This document has no embedded attachments.",
+      "value": "此文档没有嵌入的附件。"
+    },
+    "BookmarkCurrentPageButton.Text": {
+      "en": "Bookmark this page",
+      "value": "为当前页添加书签"
+    },
+    "BookmarkRemoveButton.Text": {
+      "en": "Remove bookmark",
+      "value": "移除书签"
+    },
+    "PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Current page",
+      "value": "当前页"
+    },
+    "Page_CountFormat": {
+      "en": "of {0}",
+      "value": "共 {0} 页"
+    },
+    "Bookmark_PageFormat": {
+      "en": "Page {0}",
+      "value": "第 {0} 页"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom in",
+      "value": "放大"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom in (Ctrl++)",
+      "value": "放大 (Ctrl++)"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom out",
+      "value": "缩小"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom out (Ctrl+-)",
+      "value": "缩小 (Ctrl+-)"
+    },
+    "ZoomFitWidthButton.Text": {
+      "en": "Fit width",
+      "value": "适合宽度"
+    },
+    "ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit page width to window",
+      "value": "使页面宽度适合窗口"
+    },
+    "ZoomFitPageButton.Text": {
+      "en": "Fit page",
+      "value": "适合页面"
+    },
+    "ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit whole page to window",
+      "value": "使整页适合窗口"
+    },
+    "ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom level",
+      "value": "缩放比例"
+    },
+    "Zoom_PercentFormat": {
+      "en": "{0}%",
+      "value": "{0}%"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pen",
+      "value": "画笔"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Freehand drawing (P)",
+      "value": "自由绘图 (P)"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Highlighter",
+      "value": "荧光笔"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Highlight an area (H)",
+      "value": "高亮区域 (H)"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "橡皮擦"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Erase annotations (E)",
+      "value": "擦除批注 (E)"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Note",
+      "value": "便签"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Add a text note (N)",
+      "value": "添加文本便签 (N)"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Draw with touch",
+      "value": "触控绘图"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "When off, fingers pan and zoom while only the pen draws",
+      "value": "关闭时，手指用于平移和缩放，仅触控笔可绘图"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Color",
+      "value": "颜色"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stroke color",
+      "value": "线条颜色"
+    },
+    "StrokeThicknessSlider.Header": {
+      "en": "Thickness",
+      "value": "粗细"
+    },
+    "Note_Placeholder": {
+      "en": "Write a note…",
+      "value": "写下便签…"
+    },
+    "Note_Delete": {
+      "en": "Delete note",
+      "value": "删除便签"
+    },
+    "SettingsDialog_Title": {
+      "en": "Settings",
+      "value": "设置"
+    },
+    "Settings_Page_Title.Text": {
+      "en": "Settings",
+      "value": "设置"
+    },
+    "Settings_Theme_Header.Text": {
+      "en": "App theme",
+      "value": "应用主题"
+    },
+    "Settings_Theme_System.Content": {
+      "en": "Use system setting",
+      "value": "使用系统设置"
+    },
+    "Settings_Theme_Light.Content": {
+      "en": "Light",
+      "value": "浅色"
+    },
+    "Settings_Theme_Dark.Content": {
+      "en": "Dark",
+      "value": "深色"
+    },
+    "Settings_Theme_Description.Text": {
+      "en": "Select which app theme to display",
+      "value": "选择应用显示主题"
+    },
+    "Settings_Nav_PreferencesHeader.Text": {
+      "en": "PREFERENCES",
+      "value": "偏好设置"
+    },
+    "Settings_Nav_Appearance.Text": {
+      "en": "Appearance",
+      "value": "外观"
+    },
+    "Settings_Nav_Viewing.Text": {
+      "en": "Viewing",
+      "value": "视图"
+    },
+    "Settings_Nav_Annotations.Text": {
+      "en": "Annotations",
+      "value": "批注"
+    },
+    "Settings_Nav_About.Text": {
+      "en": "About",
+      "value": "关于"
+    },
+    "Settings_Viewing_ModeHeader.Text": {
+      "en": "Default viewing mode",
+      "value": "默认视图模式"
+    },
+    "Settings_Viewing_ModeDescription.Text": {
+      "en": "Choose how PDF pages are presented when opening",
+      "value": "选择打开 PDF 时的页面显示方式"
+    },
+    "Settings_Viewing_ModeContinuous.Content": {
+      "en": "Continuous",
+      "value": "连续"
+    },
+    "Settings_Viewing_ModePaged.Content": {
+      "en": "Paged / Slides",
+      "value": "分页 / 幻灯片"
+    },
+    "Settings_Viewing_ZoomHeader.Text": {
+      "en": "Default zoom level",
+      "value": "默认缩放比例"
+    },
+    "Settings_Viewing_ZoomDescription.Text": {
+      "en": "Set the initial zoom level when loading a new document",
+      "value": "设置加载新文档时的初始缩放级别"
+    },
+    "Settings_Viewing_ZoomDefault.Content": {
+      "en": "100% (Actual size)",
+      "value": "100%（实际大小）"
+    },
+    "Settings_Viewing_ZoomFitWidth.Content": {
+      "en": "Fit to width",
+      "value": "适合宽度"
+    },
+    "Settings_Viewing_ZoomFitPage.Content": {
+      "en": "Fit to page",
+      "value": "适合页面"
+    },
+    "Settings_Annotations_TouchHeader.Text": {
+      "en": "Touch drawing",
+      "value": "触控绘图"
+    },
+    "Settings_Annotations_TouchDescription.Text": {
+      "en": "When disabled, fingers pan and zoom while pen draws.",
+      "value": "关闭时，手指用于平移和缩放，触控笔用于绘图。"
+    },
+    "Settings_About_AppHeader.Text": {
+      "en": "WinPDF Reader & Annotator",
+      "value": "WinPDF Reader & Annotator"
+    },
+    "Settings_About_Description.Text": {
+      "en": "A modern, lightweight native PDF reader and annotator for Windows 11.",
+      "value": "适用于 Windows 11 的原生、现代、轻量级 PDF 阅读器与批注工具。"
+    },
+    "Settings_About_Copyright.Text": {
+      "en": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.",
+      "value": "© 2026 Pedro H. F. Fleck (Fluentify). 保留所有权利。"
+    },
+    "Settings_About_LicenseLink.Content": {
+      "en": "GNU General Public License v3.0 (GPLv3)",
+      "value": "GNU 通用公共许可证 v3.0 (GPLv3)"
+    },
+    "Settings_About_ThirdPartyLink.Content": {
+      "en": "Third-party software acknowledgments",
+      "value": "第三方软件致谢"
+    },
+    "Dialog_License_Title": {
+      "en": "License Terms (GNU GPLv3)",
+      "value": "许可条款 (GNU GPLv3)"
+    },
+    "Dialog_ThirdParty_Title": {
+      "en": "Third-party software acknowledgments",
+      "value": "第三方软件致谢"
+    },
+    "Dialog_CloseButton": {
+      "en": "Close",
+      "value": "关闭"
+    },
+    "DocProps_Title": {
+      "en": "Properties",
+      "value": "属性"
+    },
+    "DocProps_FileName": {
+      "en": "File name:",
+      "value": "文件名："
+    },
+    "DocProps_FilePath": {
+      "en": "Location:",
+      "value": "位置："
+    },
+    "DocProps_FileSize": {
+      "en": "File size:",
+      "value": "文件大小："
+    },
+    "DocProps_PageCount": {
+      "en": "Page count:",
+      "value": "页数："
+    },
+    "DocProps_PageSize": {
+      "en": "Page dimensions:",
+      "value": "页面尺寸："
+    },
+    "AboutMenuItem.Text": {
+      "en": "About WinPDF",
+      "value": "关于 WinPDF"
+    },
+    "Dialog_Ok": {
+      "en": "OK",
+      "value": "确定"
+    },
+    "Dialog_Cancel": {
+      "en": "Cancel",
+      "value": "取消"
+    },
+    "Dialog_Close": {
+      "en": "Close",
+      "value": "关闭"
+    },
+    "Dialog_UnsavedChanges_Title": {
+      "en": "Save changes to “{0}”?",
+      "value": "是否保存对“{0}”的更改？"
+    },
+    "Dialog_UnsavedChanges_Content": {
+      "en": "Your annotations will be lost if you don't save them.",
+      "value": "如果不保存，您的批注将会丢失。"
+    },
+    "Dialog_UnsavedChanges_Save": {
+      "en": "Save",
+      "value": "保存"
+    },
+    "Dialog_UnsavedChanges_DontSave": {
+      "en": "Don't save",
+      "value": "不保存"
+    },
+    "Dialog_OpenError_Title": {
+      "en": "Unable to open document",
+      "value": "无法打开文档"
+    },
+    "Dialog_OpenError_Content": {
+      "en": "“{0}” could not be opened. {1}",
+      "value": "无法打开“{0}”。{1}"
+    },
+    "Dialog_SaveError_Title": {
+      "en": "Unable to save document",
+      "value": "无法保存文档"
+    },
+    "Dialog_SaveError_Content": {
+      "en": "“{0}” could not be saved. {1}",
+      "value": "无法保存“{0}”。{1}"
+    },
+    "Dialog_Password_Title": {
+      "en": "Password required",
+      "value": "需要密码"
+    },
+    "Dialog_Password_Content": {
+      "en": "“{0}” is password protected. Enter the password to open it.",
+      "value": "“{0}”受密码保护。请输入密码以打开。"
+    },
+    "Dialog_Password_Placeholder": {
+      "en": "Password",
+      "value": "密码"
+    },
+    "Dialog_Password_Unlock": {
+      "en": "Unlock",
+      "value": "解锁"
+    },
+    "Error_InvalidPassword": {
+      "en": "The password is incorrect.",
+      "value": "密码不正确。"
+    },
+    "Error_FileNotFound": {
+      "en": "The file was not found or cannot be read.",
+      "value": "找不到文件或无法读取。"
+    },
+    "Error_InvalidFormat": {
+      "en": "The file is not a valid PDF document or is damaged.",
+      "value": "文件不是有效的 PDF 文档或已损坏。"
+    },
+    "Error_UnsupportedSecurity": {
+      "en": "The document uses an unsupported security handler.",
+      "value": "文档使用了不受支持的安全处理程序。"
+    },
+    "Error_Page": {
+      "en": "A page could not be loaded.",
+      "value": "无法加载页面。"
+    },
+    "Error_WriteFailed": {
+      "en": "The file could not be written. Check that it is not read-only or open in another app.",
+      "value": "无法写入文件。请检查文件是否为只读或已在其他应用中打开。"
+    },
+    "Error_Unknown": {
+      "en": "An unknown error occurred.",
+      "value": "发生未知错误。"
+    },
+    "Status_Loading": {
+      "en": "Loading document…",
+      "value": "正在加载文档…"
+    },
+    "Status_Saving": {
+      "en": "Saving…",
+      "value": "正在保存…"
+    },
+    "Status_Saved": {
+      "en": "Saved",
+      "value": "已保存"
+    },
+    "OpenFile_DragCaption": {
+      "en": "Open PDF",
+      "value": "打开 PDF"
+    },
+    "StatusBar_PagePrefix": {
+      "en": "Page",
+      "value": "第"
+    },
+    "StatusBar_PageBoxToolTip": {
+      "en": "Current page",
+      "value": "当前页"
+    },
+    "StatusBar_FormatToolTip": {
+      "en": "Document format",
+      "value": "文档格式"
+    },
+    "StatusBar_PropertiesToolTip": {
+      "en": "Document properties (Alt+Enter)",
+      "value": "文档属性 (Alt+Enter)"
+    },
+    "StatusBar_DoublePageToolTip": {
+      "en": "Two pages",
+      "value": "双页"
+    },
+    "StatusBar_ContinuousToolTip": {
+      "en": "Continuous scrolling",
+      "value": "连续滚动"
+    },
+    "StatusBar_FitVerticalToolTip": {
+      "en": "Fit to page",
+      "value": "适合页面"
+    },
+    "StatusBar_FitHorizontalToolTip": {
+      "en": "Fit to width",
+      "value": "适合宽度"
+    },
+    "StatusBar_ZoomPresetToolTip": {
+      "en": "Zoom level",
+      "value": "缩放比例"
+    },
+    "StatusBar_ZoomOutToolTip": {
+      "en": "Zoom out",
+      "value": "缩小"
+    },
+    "StatusBar_ZoomSliderToolTip": {
+      "en": "Zoom slider",
+      "value": "缩放滑块"
+    },
+    "StatusBar_ZoomInToolTip": {
+      "en": "Zoom in",
+      "value": "放大"
+    },
+    "StatusBar_SlideshowToolTip": {
+      "en": "Slide show (F5)",
+      "value": "幻灯片放映 (F5)"
+    },
+    "StatusBar_FullScreenToolTip": {
+      "en": "Full screen (F11)",
+      "value": "全屏 (F11)"
+    },
+    "Presentation_ExitButton": {
+      "en": "Exit presentation (Esc)",
+      "value": "退出演示 (Esc)"
+    },
+    "FullScreenInfoBar.Title": {
+      "en": "Full screen",
+      "value": "全屏"
+    },
+    "FullScreenInfoBar.Message": {
+      "en": "Press Esc to exit full screen",
+      "value": "按 Esc 退出全屏"
+    },
+    "AnnotationNotImplementedInfoBar.Title": {
+      "en": "Annotations",
+      "value": "批注"
+    },
+    "AnnotationNotImplementedInfoBar.Message": {
+      "en": "This feature has not been implemented yet.",
+      "value": "此功能尚未实现。"
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Exit full screen",
+      "value": "退出全屏"
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Exit full screen (F11)",
+      "value": "退出全屏 (F11)"
+    },
+    "Menu_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "关闭文档"
+    },
+    "Context_Copy.Text": {
+      "en": "Copy",
+      "value": "复制"
+    },
+    "Context_PrevPage.Text": {
+      "en": "Previous page",
+      "value": "上一页"
+    },
+    "Context_NextPage.Text": {
+      "en": "Next page",
+      "value": "下一页"
+    },
+    "Context_FitPage.Text": {
+      "en": "Fit to page",
+      "value": "适合页面"
+    },
+    "Context_FitWidth.Text": {
+      "en": "Fit to width",
+      "value": "适合宽度"
+    },
+    "Context_RotateClockwise.Text": {
+      "en": "Rotate clockwise",
+      "value": "顺时针旋转"
+    },
+    "Context_RotateCounterClockwise.Text": {
+      "en": "Rotate counterclockwise",
+      "value": "逆时针旋转"
+    },
+    "Context_NightMode.Text": {
+      "en": "Night mode",
+      "value": "夜间模式"
+    },
+    "Context_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "幻灯片放映"
+    },
+    "Context_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "全屏"
+    },
+    "Context_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "另存为…"
+    },
+    "Context_Print.Text": {
+      "en": "Print…",
+      "value": "打印…"
+    },
+    "Context_Properties.Text": {
+      "en": "Document properties",
+      "value": "文档属性"
+    },
+    "Context_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "关闭文档"
+    },
+    "SearchBox.PlaceholderText": {
+      "en": "Find in document…",
+      "value": "在文档中查找…"
+    },
+    "SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Find in document",
+      "value": "在文档中查找"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Previous match",
+      "value": "上一个匹配项"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Previous match (Shift+F3)",
+      "value": "上一个匹配项 (Shift+F3)"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Next match",
+      "value": "下一个匹配项"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Next match (F3)",
+      "value": "下一个匹配项 (F3)"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Match case",
+      "value": "区分大小写"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Match case",
+      "value": "区分大小写"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close search",
+      "value": "关闭搜索"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close search (Esc)",
+      "value": "关闭搜索 (Esc)"
+    },
+    "Search_MatchCountFormat": {
+      "en": "{0} of {1}",
+      "value": "{0} / {1}"
+    },
+    "Dialog_OpenExternalLink_Title": {
+      "en": "Open external link?",
+      "value": "打开外部链接？"
+    },
+    "Dialog_OpenExternalLink_Content": {
+      "en": "Do you want to open the following link in your web browser?\n\n{0}",
+      "value": "是否要在网页浏览器中打开以下链接？\n\n{0}"
+    },
+    "Dialog_OpenExternalLink_Confirm": {
+      "en": "Open link",
+      "value": "打开链接"
+    },
+    "Dialog_SendEmail_Title": {
+      "en": "Send email?",
+      "value": "发送电子邮件？"
+    },
+    "Dialog_SendEmail_Content": {
+      "en": "Do you want to send an email to the following address?\n\n{0}",
+      "value": "是否要向以下地址发送电子邮件？\n\n{0}"
+    },
+    "Dialog_SendEmail_Confirm": {
+      "en": "Send email",
+      "value": "发送电子邮件"
+    },
+    "Dialog_CallPhone_Title": {
+      "en": "Place a call?",
+      "value": "拨打电话？"
+    },
+    "Dialog_CallPhone_Content": {
+      "en": "Do you want to call the following number using your default app?\n\n{0}",
+      "value": "是否要使用默认应用拨打以下号码？\n\n{0}"
+    },
+    "Dialog_CallPhone_Confirm": {
+      "en": "Call",
+      "value": "拨打"
+    },
+    "Dialog_SendSms_Title": {
+      "en": "Send message?",
+      "value": "发送短信？"
+    },
+    "Dialog_SendSms_Content": {
+      "en": "Do you want to send a message to the following number?\n\n{0}",
+      "value": "是否要向以下号码发送消息？\n\n{0}"
+    },
+    "Dialog_SendSms_Confirm": {
+      "en": "Send message",
+      "value": "发送消息"
+    },
+    "Dialog_OpenLocation_Title": {
+      "en": "Open location?",
+      "value": "打开位置？"
+    },
+    "Dialog_OpenLocation_Content": {
+      "en": "Do you want to open the following location in your maps app?\n\n{0}",
+      "value": "是否要在地图应用中打开以下位置？\n\n{0}"
+    },
+    "Dialog_OpenLocation_Confirm": {
+      "en": "Open map",
+      "value": "打开地图"
+    },
+    "Dialog_OpenFtp_Title": {
+      "en": "Open FTP address?",
+      "value": "打开 FTP 地址？"
+    },
+    "Dialog_OpenFtp_Content": {
+      "en": "Do you want to open the following FTP address in your default app?\n\n{0}",
+      "value": "是否要在默认应用中打开以下 FTP 地址？\n\n{0}"
+    },
+    "Dialog_OpenFtp_Confirm": {
+      "en": "Open FTP",
+      "value": "打开 FTP"
+    },
+    "Dialog_OpenExternalApp_Title": {
+      "en": "Open external app?",
+      "value": "打开外部应用？"
+    },
+    "Dialog_OpenExternalApp_Content": {
+      "en": "Do you want to open the following link in an external app?\n\n{0}",
+      "value": "是否要在外部应用中打开以下链接？\n\n{0}"
+    },
+    "Dialog_OpenExternalApp_Confirm": {
+      "en": "Open app",
+      "value": "打开应用"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Rename bookmark",
+      "value": "重命名书签"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Rename bookmark",
+      "value": "重命名书签"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Remove bookmark",
+      "value": "移除书签"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Remove bookmark",
+      "value": "移除书签"
+    },
+    "Settings_Viewing_ReopenHeader.Text": {
+      "en": "Reopen last document on startup",
+      "value": "启动时重新打开上次的文档"
+    },
+    "Settings_Viewing_ReopenDescription.Text": {
+      "en": "Automatically restore the last opened PDF file when launching the application",
+      "value": "启动应用时自动恢复上次打开的 PDF 文件"
+    },
+    "Settings_Viewing_RememberPageHeader.Text": {
+      "en": "Remember last page",
+      "value": "记住上次阅读页面"
+    },
+    "Settings_Viewing_RememberPageDescription.Text": {
+      "en": "Resume reading on the last viewed page when reopening a document",
+      "value": "重新打开文档时从上次查看的页面继续阅读"
+    },
+    "Settings_Viewing_SaveViewHeader.Text": {
+      "en": "Save view settings per document",
+      "value": "按文档保存视图设置"
+    },
+    "Settings_Viewing_SaveViewDescription.Text": {
+      "en": "Preserve and restore each document's zoom level and view mode (continuous or paged)",
+      "value": "保留并恢复每个文档的缩放比例和视图模式（连续或分页）"
+    },
+    "Settings_Nav_Advanced.Text": {
+      "en": "Advanced",
+      "value": "高级"
+    },
+    "Settings_Advanced_LanguageHeader.Text": {
+      "en": "Language",
+      "value": "语言"
+    },
+    "Settings_Advanced_LanguageDescription.Text": {
+      "en": "Choose the display language for the application",
+      "value": "选择应用的显示语言"
+    },
+    "Settings_Advanced_LanguageSystem.Content": {
+      "en": "System default",
+      "value": "系统默认"
+    },
+    "Settings_Advanced_LanguageSystem_Label": {
+      "en": "System default",
+      "value": "系统默认"
+    },
+    "Settings_Advanced_BetaBadge": {
+      "en": "Beta",
+      "value": "Beta"
+    },
+    "Settings_Advanced_AiTranslationsHeader.Text": {
+      "en": "Enable AI translations (Beta)",
+      "value": "启用 AI 翻译 (Beta)"
+    },
+    "Settings_Advanced_AiTranslationsDescription.Text": {
+      "en": "Show experimental AI-translated languages in the language list for community review",
+      "value": "在语言列表中显示实验性的 AI 翻译语言以供社区审阅"
+    },
+    "Settings_Advanced_LanguageRestartNotice.Text": {
+      "en": "Restart the app to fully apply the new language",
+      "value": "重启应用以完全应用新语言"
+    },
+    "PreviousCrashInfoBar_Title": {
+      "en": "Previous session closed unexpectedly",
+      "value": "上次会话意外关闭"
+    },
+    "PreviousCrashInfoBar_Message": {
+      "en": "An anonymous error log was saved. Open Settings → Advanced to access or export it.",
+      "value": "已保存匿名错误日志。打开“设置 → 高级”以访问或导出该日志。"
+    },
+    "Settings_Advanced_LogsHeader.Text": {
+      "en": "Diagnostic logs",
+      "value": "诊断日志"
+    },
+    "Settings_Advanced_LogsDescription.Text": {
+      "en": "Error and crash logs are stored locally without file names, paths, or personal data. Attach them when reporting bugs.",
+      "value": "错误和崩溃日志保存在本地，不包含文件名、路径或个人数据。反馈问题时请附上它们。"
+    },
+    "Settings_Advanced_LogsSizeFormat": {
+      "en": "Current log size: {0}",
+      "value": "当前日志大小：{0}"
+    },
+    "Settings_Advanced_OpenLogsButton.Content": {
+      "en": "Open logs folder",
+      "value": "打开日志文件夹"
+    },
+    "Settings_Advanced_ExportReportButton.Content": {
+      "en": "Export report…",
+      "value": "导出报告…"
+    },
+    "Settings_Advanced_ReportBugButton.Content": {
+      "en": "Report bug (GitHub)",
+      "value": "报告错误 (GitHub)"
+    },
+    "Settings_Advanced_ClearLogsButton.Content": {
+      "en": "Clear logs",
+      "value": "清除日志"
+    },
+    "Status_BugReportExported_Title": {
+      "en": "Bug report exported",
+      "value": "错误报告已导出"
+    },
+    "Status_BugReportExported_Message": {
+      "en": "Saved without file names or personal data.",
+      "value": "已保存且不包含文件名或个人数据。"
+    },
+    "Status_LogsCleared_Title": {
+      "en": "Logs cleared",
+      "value": "日志已清除"
+    },
+    "Status_LogsCleared_Message": {
+      "en": "Diagnostic logs have been reset.",
+      "value": "诊断日志已重置。"
+    },
+    "MissingLastDocInfoBar_Title": {
+      "en": "Document not found",
+      "value": "找不到文档"
+    },
+    "MissingLastDocInfoBar_MessageFormat": {
+      "en": "Could not reopen “{0}” because the file was moved or deleted.",
+      "value": "无法重新打开“{0}”，因为文件已被移动或删除。"
+    },
+    "Properties_Title.Text": {
+      "en": "Information",
+      "value": "信息"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close information (Esc)",
+      "value": "关闭信息 (Esc)"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "关闭"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Copy full file path to clipboard",
+      "value": "将完整路径复制到剪贴板"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Copy path",
+      "value": "复制路径"
+    },
+    "Properties_CopyPathLabel.Text": {
+      "en": "Copy Path",
+      "value": "复制路径"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open containing folder in File Explorer",
+      "value": "在文件资源管理器中打开所在文件夹"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file location",
+      "value": "打开文件位置"
+    },
+    "Properties_OpenFileLocationLabel.Text": {
+      "en": "Open file location",
+      "value": "打开文件位置"
+    },
+    "Properties_FileNameHeading.Text": {
+      "en": "File name",
+      "value": "文件名"
+    },
+    "Properties_DateTimeHeading.Text": {
+      "en": "Date modified",
+      "value": "修改日期"
+    },
+    "Properties_SizeHeading.Text": {
+      "en": "File size",
+      "value": "文件大小"
+    },
+    "Properties_PageSizeHeading.Text": {
+      "en": "Page dimensions",
+      "value": "页面尺寸"
+    },
+    "Properties_PageCountHeading.Text": {
+      "en": "Pages",
+      "value": "页数"
+    },
+    "Properties_PagesCountLabel.Text": {
+      "en": "pages",
+      "value": "页"
+    },
+    "Properties_FolderLocationHeading.Text": {
+      "en": "File location",
+      "value": "文件位置"
+    },
+    "Properties_AdditionalInfoHeading.Text": {
+      "en": "Additional information",
+      "value": "其他信息"
+    },
+    "Properties_PdfVersionLabel.Text": {
+      "en": "PDF version",
+      "value": "PDF 版本"
+    },
+    "Properties_DocTitleLabel.Text": {
+      "en": "Title",
+      "value": "标题"
+    },
+    "Properties_DocAuthorLabel.Text": {
+      "en": "Author",
+      "value": "作者"
+    },
+    "Properties_DocSubjectLabel.Text": {
+      "en": "Subject",
+      "value": "主题"
+    },
+    "Properties_DocKeywordsLabel.Text": {
+      "en": "Keywords",
+      "value": "关键词"
+    },
+    "Properties_DocCreatorLabel.Text": {
+      "en": "Creation application",
+      "value": "创建程序"
+    },
+    "Properties_DocProducerLabel.Text": {
+      "en": "PDF producer",
+      "value": "PDF 生成器"
+    },
+    "Menu_Save.Text": {
+      "en": "Save",
+      "value": "保存"
+    },
+    "Context_Save.Text": {
+      "en": "Save",
+      "value": "保存"
+    },
+    "Context_Highlight.Text": {
+      "en": "Highlight",
+      "value": "高亮"
+    },
+    "Context_HighlightWithComment.Text": {
+      "en": "Add comment to selection…",
+      "value": "向选中内容添加评论…"
+    },
+    "Context_MarkupSubMenu.Text": {
+      "en": "Text markup",
+      "value": "文本标记"
+    },
+    "Context_Underline.Text": {
+      "en": "Underline",
+      "value": "下划线"
+    },
+    "Context_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "删除线"
+    },
+    "Context_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "波浪下划线"
+    },
+    "Context_AddComment.Text": {
+      "en": "Add comment note…",
+      "value": "添加评论便签…"
+    },
+    "Context_AddTextBox.Text": {
+      "en": "Add comment…",
+      "value": "添加评论…"
+    },
+    "Context_EditAnnotation.Text": {
+      "en": "Edit comment…",
+      "value": "编辑评论…"
+    },
+    "Context_DeleteAnnotation.Text": {
+      "en": "Delete annotation",
+      "value": "删除批注"
+    },
+    "Context_InspectSignature.Text": {
+      "en": "View digital signature details",
+      "value": "查看数字签名详情"
+    },
+    "TouchSelection_Copy_ToolTip": {
+      "en": "Copy",
+      "value": "复制"
+    },
+    "TouchSelection_Highlight_ToolTip": {
+      "en": "Highlight",
+      "value": "高亮"
+    },
+    "TouchSelection_Comment_ToolTip": {
+      "en": "Highlight with comment",
+      "value": "高亮并添加评论"
+    },
+    "TouchSelection_Underline.Text": {
+      "en": "Underline",
+      "value": "下划线"
+    },
+    "TouchSelection_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "删除线"
+    },
+    "TouchSelection_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "波浪下划线"
+    },
+    "Annot_Save": {
+      "en": "Save",
+      "value": "保存"
+    },
+    "Annot_Delete": {
+      "en": "Delete",
+      "value": "删除"
+    },
+    "Annot_Close": {
+      "en": "Close",
+      "value": "关闭"
+    },
+    "Annot_CommentPlaceholder": {
+      "en": "Write a comment…",
+      "value": "写下评论…"
+    },
+    "Annot_TextBoxPlaceholder": {
+      "en": "Enter text…",
+      "value": "输入文本…"
+    },
+    "Color_Yellow": {
+      "en": "Yellow",
+      "value": "黄色"
+    },
+    "Color_Green": {
+      "en": "Green",
+      "value": "绿色"
+    },
+    "Color_Blue": {
+      "en": "Blue",
+      "value": "蓝色"
+    },
+    "Color_Pink": {
+      "en": "Pink",
+      "value": "粉色"
+    },
+    "Color_Orange": {
+      "en": "Orange",
+      "value": "橙色"
+    },
+    "Color_Red": {
+      "en": "Red",
+      "value": "红色"
+    },
+    "Color_Black": {
+      "en": "Black",
+      "value": "黑色"
+    },
+    "Annot_Subtype_Highlight": {
+      "en": "Highlight",
+      "value": "高亮"
+    },
+    "Annot_Subtype_Underline": {
+      "en": "Underline",
+      "value": "下划线"
+    },
+    "Annot_Subtype_Squiggly": {
+      "en": "Squiggly",
+      "value": "波浪线"
+    },
+    "Annot_Subtype_StrikeOut": {
+      "en": "Strikethrough",
+      "value": "删除线"
+    },
+    "Annot_Subtype_Text": {
+      "en": "Comment",
+      "value": "评论"
+    },
+    "Annot_Subtype_FreeText": {
+      "en": "Text Box",
+      "value": "文本框"
+    },
+    "Annot_Subtype_Ink": {
+      "en": "Drawing (Ink)",
+      "value": "绘图（墨迹）"
+    },
+    "Annot_Subtype_Square": {
+      "en": "Rectangle",
+      "value": "矩形"
+    },
+    "Annot_Subtype_Circle": {
+      "en": "Circle",
+      "value": "圆形"
+    },
+    "Annot_Subtype_Line": {
+      "en": "Line",
+      "value": "直线"
+    },
+    "Annot_Subtype_Polygon": {
+      "en": "Polygon",
+      "value": "多边形"
+    },
+    "Annot_Subtype_PolyLine": {
+      "en": "Polyline",
+      "value": "折线"
+    },
+    "Annot_Subtype_Stamp": {
+      "en": "Stamp",
+      "value": "图章"
+    },
+    "Annot_Subtype_Caret": {
+      "en": "Insertion",
+      "value": "插入"
+    },
+    "Annot_Subtype_FileAttachment": {
+      "en": "Attachment",
+      "value": "附件"
+    },
+    "Annot_Subtype_Redact": {
+      "en": "Redaction",
+      "value": "密文"
+    },
+    "Annot_Subtype_Signature": {
+      "en": "Digital Signature",
+      "value": "数字签名"
+    },
+    "Annot_Subtype_Other": {
+      "en": "Annotation",
+      "value": "批注"
+    },
+    "Annotations_FilterCommentsCheckBox.Content": {
+      "en": "Only with comments",
+      "value": "仅显示含评论"
+    },
+    "Annotations_FilterEmptyText.Text": {
+      "en": "No annotations with comments.",
+      "value": "没有包含评论的批注。"
+    },
+    "Annotations_SignaturesHeader.Text": {
+      "en": "Digital Signatures",
+      "value": "数字签名"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Delete annotation",
+      "value": "删除批注"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Delete annotation",
+      "value": "删除批注"
+    },
+    "Sig_Banner_SingleFormat": {
+      "en": "Digitally signed by {0}",
+      "value": "由 {0} 数字签名"
+    },
+    "Sig_Banner_MultiFormat": {
+      "en": "Digitally signed ({0} signatures) — {1}",
+      "value": "已数字签名（{0} 个签名）— {1}"
+    },
+    "Sig_Banner_ViewButton": {
+      "en": "View signatures",
+      "value": "查看签名"
+    },
+    "Sig_Dialog_Title": {
+      "en": "Digital Signatures",
+      "value": "数字签名"
+    },
+    "Sig_Dialog_Signer": {
+      "en": "Signer",
+      "value": "签名者"
+    },
+    "Sig_Dialog_Issuer": {
+      "en": "Issuer (CA)",
+      "value": "颁发者 (CA)"
+    },
+    "Sig_Dialog_Time": {
+      "en": "Signed on",
+      "value": "签名时间"
+    },
+    "Sig_Dialog_Reason": {
+      "en": "Reason",
+      "value": "原因"
+    },
+    "Sig_Dialog_Format": {
+      "en": "Signature format",
+      "value": "签名格式"
+    },
+    "Sig_Dialog_Coverage": {
+      "en": "Document coverage",
+      "value": "文档覆盖范围"
+    },
+    "Sig_Dialog_CoverageWhole": {
+      "en": "Covers the entire document",
+      "value": "覆盖整个文档"
+    },
+    "Sig_Dialog_CoverageModified": {
+      "en": "Incremental updates appended after signing",
+      "value": "签名后追加了增量更新"
+    },
+    "Sig_Dialog_Permission": {
+      "en": "Modification policy",
+      "value": "修改策略"
+    },
+    "Sig_Dialog_CertValidity": {
+      "en": "Certificate validity",
+      "value": "证书有效性"
+    },
+    "Sig_Dialog_Thumbprint": {
+      "en": "Thumbprint (SHA-256)",
+      "value": "指纹 (SHA-256)"
+    },
+    "Sig_Status_Valid": {
+      "en": "Valid digital signature",
+      "value": "有效的数字签名"
+    },
+    "Sig_Status_ValidUntrustedRoot": {
+      "en": "Valid signature (integrity verified)",
+      "value": "有效签名（完整性已验证）"
+    },
+    "Sig_Status_ModifiedAfterSigning": {
+      "en": "Document modified after signing",
+      "value": "签名后文档已被修改"
+    },
+    "Sig_Status_Invalid": {
+      "en": "Invalid signature (content altered)",
+      "value": "无效签名（内容已被篡改）"
+    },
+    "Sig_Status_Unknown": {
+      "en": "Unknown / unsupported signature",
+      "value": "未知 / 不受支持的签名"
+    },
+    "Sig_DocMdp_NoChanges": {
+      "en": "No changes allowed",
+      "value": "不允许任何更改"
+    },
+    "Sig_DocMdp_FormFillAndSign": {
+      "en": "Form fill and signing allowed",
+      "value": "允许填写表单和签名"
+    },
+    "Sig_DocMdp_AnnotationsAllowed": {
+      "en": "Annotations, form fill and signing allowed",
+      "value": "允许批注、填写表单和签名"
+    },
+    "Sig_DocMdp_Unspecified": {
+      "en": "Standard",
+      "value": "标准"
+    },
+    "StatusBar_SignedLabel": {
+      "en": "Digitally signed",
+      "value": "已数字签名"
+    },
+    "Annot_AddComment_ToolTip": {
+      "en": "Add comment",
+      "value": "添加评论"
+    },
+    "Annot_Color_ToolTip": {
+      "en": "Change color",
+      "value": "更改颜色"
+    },
+    "Annot_Copy_ToolTip": {
+      "en": "Copy annotation",
+      "value": "复制批注"
+    },
+    "Annot_Cut_ToolTip": {
+      "en": "Cut annotation",
+      "value": "剪切批注"
+    },
+    "Context_CopyAnnotation.Text": {
+      "en": "Copy annotation",
+      "value": "复制批注"
+    },
+    "Context_CutAnnotation.Text": {
+      "en": "Cut annotation",
+      "value": "剪切批注"
+    },
+    "Context_PasteAnnotation.Text": {
+      "en": "Paste annotation",
+      "value": "粘贴批注"
+    },
+    "TouchEmpty_Paste_Label": {
+      "en": "Paste",
+      "value": "粘贴"
+    },
+    "Sig_Detail_Valid": {
+      "en": "The cryptographic signature is valid, the document has not been altered, and the certificate chain is trusted by Windows.",
+      "value": "加密签名有效，文档未被篡改，且证书链受 Windows 信任。"
+    },
+    "Sig_Detail_ValidUntrustedRoot": {
+      "en": "The cryptographic signature and document integrity are valid. Note: the issuer's root CA is not installed in the default Windows certificate store.",
+      "value": "加密签名和文档完整性均有效。注意：颁发者的根 CA 未安装在默认的 Windows 证书存储中。"
+    },
+    "Sig_Detail_ModifiedAfterSigning": {
+      "en": "The signature is intact over its signed revision, but data or annotations were appended afterwards.",
+      "value": "签名在已签名修订版上完整无损，但此后追加了数据或批注。"
+    },
+    "Sig_Detail_Invalid": {
+      "en": "The cryptographic signature verification failed or the signed byte range was altered.",
+      "value": "加密签名验证失败或已签名的字节范围被更改。"
+    },
+    "Sig_Detail_Unknown": {
+      "en": "The embedded signature format could not be verified offline.",
+      "value": "无法离线验证嵌入的签名格式。"
+    },
+    "Annot_Undo_ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "撤销 (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "撤销 (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Undo",
+      "value": "撤销"
+    },
+    "Context_UndoAnnotation.Text": {
+      "en": "Undo",
+      "value": "撤销"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Redo (Ctrl+Y)",
+      "value": "重做 (Ctrl+Y)"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Redo",
+      "value": "重做"
+    },
+    "Context_RedoAnnotation.Text": {
+      "en": "Redo",
+      "value": "重做"
+    },
+    "Toolbar_Color_ToolTip": {
+      "en": "Default annotation color",
+      "value": "默认批注颜色"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Insert",
+      "value": "插入"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Insert",
+      "value": "插入"
+    },
+    "InsertMenu_Comment.Text": {
+      "en": "Add comment",
+      "value": "添加评论"
+    },
+    "InsertMenu_Text.Text": {
+      "en": "Add text",
+      "value": "添加文本"
+    },
+    "InsertMenu_Image.Text": {
+      "en": "Insert image",
+      "value": "插入图片"
+    },
+    "InsertMenu_Signature.Text": {
+      "en": "Insert signature",
+      "value": "插入签名"
+    },
+    "Insert_CommentHint": {
+      "en": "Click on the page to add a comment",
+      "value": "点击页面以添加评论"
+    },
+    "Insert_ImageHint": {
+      "en": "Click on the page to position the image",
+      "value": "点击页面以放置图片"
+    },
+    "Insert_ImageTooLarge": {
+      "en": "The selected image exceeds the 20 MB maximum file size limit.",
+      "value": "所选图片超过了 20 MB 的最大文件大小限制。"
+    },
+    "Insert_TextHint": {
+      "en": "Click on the page to add text",
+      "value": "点击页面以添加文本"
+    },
+    "Annot_EditText_ToolTip": {
+      "en": "Edit text",
+      "value": "编辑文本"
+    },
+    "TextBar_Size_ToolTip": {
+      "en": "Font size",
+      "value": "字体大小"
+    },
+    "TextBar_Bold_ToolTip": {
+      "en": "Bold (Ctrl+B)",
+      "value": "粗体 (Ctrl+B)"
+    },
+    "TextBar_Italic_ToolTip": {
+      "en": "Italic (Ctrl+I)",
+      "value": "斜体 (Ctrl+I)"
+    },
+    "TextBar_Underline_ToolTip": {
+      "en": "Underline (Ctrl+U)",
+      "value": "下划线 (Ctrl+U)"
+    },
+    "TextBar_Color_ToolTip": {
+      "en": "Text color",
+      "value": "文本颜色"
+    },
+    "TextBar_Delete_ToolTip": {
+      "en": "Discard / Delete",
+      "value": "放弃 / 删除"
+    },
+    "TextBar_Confirm_ToolTip": {
+      "en": "Confirm (Ctrl+Enter)",
+      "value": "确认 (Ctrl+Enter)"
+    },
+    "Annot_Subtype_Arrow": {
+      "en": "Arrow",
+      "value": "箭头"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Line thickness",
+      "value": "线条粗细"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Line thickness",
+      "value": "线条粗细"
+    },
+    "ToolbarThicknessHeader.Text": {
+      "en": "Line thickness",
+      "value": "线条粗细"
+    },
+    "ToolbarThickness_PtFormat": {
+      "en": "{0:0.#} pt",
+      "value": "{0:0.#} 磅"
+    },
+    "ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Shapes",
+      "value": "形状"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose shape",
+      "value": "选择形状"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose shape",
+      "value": "选择形状"
+    },
+    "Tool_Shape_FormatToolTip": {
+      "en": "Insert {0} (Hold Shift to snap)",
+      "value": "插入{0}（按住 Shift 对齐）"
+    },
+    "ShapeLineMenuItem.Text": {
+      "en": "Line",
+      "value": "直线"
+    },
+    "ShapeArrowMenuItem.Text": {
+      "en": "Arrow",
+      "value": "箭头"
+    },
+    "ShapeRectangleMenuItem.Text": {
+      "en": "Rectangle",
+      "value": "矩形"
+    },
+    "ShapeEllipseMenuItem.Text": {
+      "en": "Ellipse",
+      "value": "椭圆"
+    },
+    "ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "橡皮擦"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose eraser mode",
+      "value": "选择橡皮擦模式"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose eraser mode",
+      "value": "选择橡皮擦模式"
+    },
+    "EraserModeStrokeMenuItem.Text": {
+      "en": "Object eraser",
+      "value": "对象橡皮擦"
+    },
+    "EraserModePointMenuItem.Text": {
+      "en": "Partial eraser",
+      "value": "局部橡皮擦"
+    },
+    "Tool_Eraser_StrokeToolTip": {
+      "en": "Object eraser",
+      "value": "对象橡皮擦"
+    },
+    "Tool_Eraser_PointToolTip": {
+      "en": "Partial eraser",
+      "value": "局部橡皮擦"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stylus draws directly in reading mode",
+      "value": "触控笔在阅读模式下直接绘图"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Stylus as pen",
+      "value": "触控笔作画笔使用"
+    },
+    "Settings_Annotations_StrokeTimeoutHeader.Text": {
+      "en": "Pen stroke grouping time",
+      "value": "笔划分组时间"
+    },
+    "Settings_Annotations_StrokeTimeoutDescription.Text": {
+      "en": "Combine consecutive pen strokes made within this interval into a single ink annotation.",
+      "value": "将此时间间隔内的连续笔划合并为一条墨迹批注。"
+    },
+    "Settings_Annotations_StrokeTimeout_Off.Content": {
+      "en": "Off (separate strokes)",
+      "value": "关闭（独立笔划）"
+    },
+    "Settings_Annotations_StrokeTimeout_05s.Content": {
+      "en": "0.5 seconds",
+      "value": "0.5 秒"
+    },
+    "Settings_Annotations_StrokeTimeout_10s.Content": {
+      "en": "1 second",
+      "value": "1 秒"
+    },
+    "Settings_Annotations_StrokeTimeout_15s.Content": {
+      "en": "1.5 seconds",
+      "value": "1.5 秒"
+    },
+    "Settings_Annotations_StrokeTimeout_20s.Content": {
+      "en": "2 seconds",
+      "value": "2 秒"
+    },
+    "Settings_Annotations_StrokeTimeout_30s.Content": {
+      "en": "3 seconds",
+      "value": "3 秒"
+    },
+    "Settings_Annotations_AutoSaveHeader.Text": {
+      "en": "Auto-save edits",
+      "value": "自动保存编辑"
+    },
+    "Settings_Annotations_AutoSaveDescription.Text": {
+      "en": "Automatically save annotation and rotation changes to the open PDF file.",
+      "value": "自动将批注和旋转更改保存到打开的 PDF 文件中。"
+    },
+    "Settings_Annotations_AutoSaveIntervalHeader.Text": {
+      "en": "Auto-save interval",
+      "value": "自动保存间隔"
+    },
+    "Settings_Annotations_AutoSaveInterval_5s.Content": {
+      "en": "5 seconds",
+      "value": "5 秒"
+    },
+    "Settings_Annotations_AutoSaveInterval_15s.Content": {
+      "en": "15 seconds",
+      "value": "15 秒"
+    },
+    "Settings_Annotations_AutoSaveInterval_30s.Content": {
+      "en": "30 seconds",
+      "value": "30 秒"
+    },
+    "Settings_Annotations_AutoSaveInterval_1m.Content": {
+      "en": "1 minute",
+      "value": "1 分钟"
+    },
+    "Settings_Annotations_AutoSaveInterval_2m.Content": {
+      "en": "2 minutes",
+      "value": "2 分钟"
+    },
+    "Settings_Annotations_AutoSaveInterval_5m.Content": {
+      "en": "5 minutes",
+      "value": "5 分钟"
+    },
+    "Insert_SignatureHint": {
+      "en": "Click or tap anywhere on the page to place the signature",
+      "value": "点击或轻触页面任意位置放置签名"
+    },
+    "SignatureDialog_Title": {
+      "en": "Signatures",
+      "value": "签名"
+    },
+    "SignatureDialog_DrawButton": {
+      "en": "Draw signature",
+      "value": "手绘签名"
+    },
+    "SignatureDialog_AddImageButton": {
+      "en": "Add image",
+      "value": "添加图片"
+    },
+    "SignatureDialog_CloseButton": {
+      "en": "Close",
+      "value": "关闭"
+    },
+    "SignatureDialog_EmptyText": {
+      "en": "No saved signatures yet. Draw a signature or add an image below.",
+      "value": "尚无保存的签名。请在下方手绘签名或添加图片。"
+    },
+    "SignatureDialog_LimitReached": {
+      "en": "Maximum of {0} signatures reached. Delete one to add another.",
+      "value": "已达到 {0} 个签名的上限。请先删除一个再添加。"
+    },
+    "SignatureDialog_CountFormat": {
+      "en": "{0} / {1}",
+      "value": "{0} / {1}"
+    },
+    "SignatureDialog_SelectHint": {
+      "en": "Click a signature to place it on the document",
+      "value": "点击签名以将其放置在文档上"
+    },
+    "SignatureDialog_DeleteToolTip": {
+      "en": "Delete signature",
+      "value": "删除签名"
+    },
+    "SignatureDialog_DeleteConfirmText": {
+      "en": "Delete this signature?",
+      "value": "删除此签名？"
+    },
+    "SignatureDialog_DeleteConfirmButton": {
+      "en": "Delete",
+      "value": "删除"
+    },
+    "SignatureDialog_CancelButton": {
+      "en": "Cancel",
+      "value": "取消"
+    },
+    "SignatureDialog_OpaqueWarningTitle": {
+      "en": "No transparent background detected",
+      "value": "未检测到透明背景"
+    },
+    "SignatureDialog_OpaqueWarningMessage": {
+      "en": "This image does not have a transparent background. You can still add it, but it may cover part of the document behind it.",
+      "value": "此图片没有透明背景。您仍可添加，但它可能会遮挡文档的部分内容。"
+    },
+    "SignatureDialog_AddAnywayButton": {
+      "en": "Add anyway",
+      "value": "仍然添加"
+    },
+    "SignatureDialog_DrawHint": {
+      "en": "Draw your signature on the line below",
+      "value": "在下方横线上绘制您的签名"
+    },
+    "SignatureDialog_ClearButton": {
+      "en": "Clear",
+      "value": "清除"
+    },
+    "SignatureDialog_BackButton": {
+      "en": "Back",
+      "value": "返回"
+    },
+    "SignatureDialog_SaveButton": {
+      "en": "Save signature",
+      "value": "保存签名"
+    },
+    "SignatureDialog_ColorBlack": {
+      "en": "Black ink",
+      "value": "黑色墨水"
+    },
+    "SignatureDialog_ColorBlue": {
+      "en": "Blue ink",
+      "value": "蓝色墨水"
+    },
+    "SignatureDialog_ColorRed": {
+      "en": "Red ink",
+      "value": "红色墨水"
+    },
+    "SignatureDialog_OpaqueBadgeToolTip": {
+      "en": "No transparent background — this signature may cover part of the document behind it.",
+      "value": "无透明背景 — 此签名可能会遮挡文档的部分内容。"
+    },
+    "JumpList_RecentCategory": {
+      "en": "Recent",
+      "value": "最近使用"
+    },
+    "JumpList_NewWindowTask": {
+      "en": "New window",
+      "value": "新建窗口"
+    },
+    "Settings_Viewing_RememberWindowSizeHeader.Text": {
+      "en": "Remember window size per document",
+      "value": "按文档记住窗口大小"
+    },
+    "Settings_Viewing_RememberWindowSizeDescription.Text": {
+      "en": "Save and restore the window size and maximized state separately for each PDF",
+      "value": "分别保存和恢复每个 PDF 的窗口大小和最大化状态"
+    }
+  }
+}

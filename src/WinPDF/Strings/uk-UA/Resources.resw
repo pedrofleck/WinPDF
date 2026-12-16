@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WinPDF - uk-UA localization.
+  Generated from translations/uk-UA.json via tools/Sync-Translations.ps1 -Mode Import.
+  Do not edit this XML directly if a matching translations/<lang>.json exists.
+-->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppDisplayName" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>Сучасний, легкий переглядач та редактор анотацій PDF для Windows.</value></data>
+  <data name="AppTitleBarText.Text" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="Window_TitleFormat" xml:space="preserve"><value>{0} – WinPDF</value></data>
+  <data name="Window_TitleModifiedFormat" xml:space="preserve"><value>• {0} – WinPDF</value></data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve"><value>Відкрити документ</value></data>
+  <data name="EmptyStateSubtitle.Text" xml:space="preserve"><value>Перетягніть PDF-файл сюди або натисніть кнопку «Відкрити», щоб почати.</value></data>
+  <data name="EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Відкрити файл</value></data>
+  <data name="EmptyStateOpenButtonText.Text" xml:space="preserve"><value>Відкрити файл…</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Бічна панель</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Показати або приховати бічну панель (F9)</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Відкрити</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Відкрити PDF-файл (Ctrl+O)</value></data>
+  <data name="OpenFileButtonText.Text" xml:space="preserve"><value>Відкрити файл</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Пошук</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Знайти в документі (Ctrl+F)</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Інструменти анотацій</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Показати або приховати панель анотацій</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Параметри документа</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Параметри документа</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Повернутися до документа</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Повернутися до документа</value></data>
+  <data name="SettingsBackNavButton.Text" xml:space="preserve"><value>Повернутися до документа</value></data>
+  <data name="SettingsTitleText.Text" xml:space="preserve"><value>WinPDF – Налаштування</value></data>
+  <data name="Menu_Print.Text" xml:space="preserve"><value>Друк…</value></data>
+  <data name="Menu_FullScreen.Text" xml:space="preserve"><value>Повний екран</value></data>
+  <data name="Menu_Presentation.Text" xml:space="preserve"><value>Показ слайдів</value></data>
+  <data name="Menu_OpenCopy.Text" xml:space="preserve"><value>Відкрити копію</value></data>
+  <data name="Menu_OpenWith.Text" xml:space="preserve"><value>Відкрити за допомогою…</value></data>
+  <data name="Menu_SaveAs.Text" xml:space="preserve"><value>Зберегти як…</value></data>
+  <data name="Menu_Continuous.Text" xml:space="preserve"><value>Безперервний</value></data>
+  <data name="Menu_DualPage.Text" xml:space="preserve"><value>Дві сторінки</value></data>
+  <data name="Menu_OddPagesLeft.Text" xml:space="preserve"><value>Непарні сторінки ліворуч</value></data>
+  <data name="Menu_Rtl.Text" xml:space="preserve"><value>Документ справа наліво</value></data>
+  <data name="Menu_Rotate.Text" xml:space="preserve"><value>Повернути</value></data>
+  <data name="Menu_NightMode.Text" xml:space="preserve"><value>Нічний режим</value></data>
+  <data name="Menu_DocumentProperties.Text" xml:space="preserve"><value>Властивості документа</value></data>
+  <data name="FilePicker_PdfFileType" xml:space="preserve"><value>Документ PDF</value></data>
+  <data name="FilePicker_TextFileType" xml:space="preserve"><value>Текстовий документ</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Сторінки</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Мініатюри сторінок</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Зміст</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Зміст документа</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Анотації</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Анотації та коментарі</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Закладки</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Сторінки із закладками</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Вкладення</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Вбудовані вкладення</value></data>
+  <data name="OutlineEmptyText.Text" xml:space="preserve"><value>У цьому документі немає змісту.</value></data>
+  <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>У цьому документі немає анотацій.</value></data>
+  <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>Поки що немає сторінок із закладками.</value></data>
+  <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>У цьому документі немає вбудованих вкладень.</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Додати закладку на цю сторінку</value></data>
+  <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>Видалити закладку</value></data>
+  <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Поточна сторінка</value></data>
+  <data name="Page_CountFormat" xml:space="preserve"><value>з {0}</value></data>
+  <data name="Bookmark_PageFormat" xml:space="preserve"><value>Стор. {0}</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Збільшити</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Збільшити (Ctrl++)</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Зменшити</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Зменшити (Ctrl+-)</value></data>
+  <data name="ZoomFitWidthButton.Text" xml:space="preserve"><value>За шириною</value></data>
+  <data name="ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Припасувати ширину сторінки до вікна</value></data>
+  <data name="ZoomFitPageButton.Text" xml:space="preserve"><value>За сторінкою</value></data>
+  <data name="ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Припасувати всю сторінку до вікна</value></data>
+  <data name="ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Масштаб</value></data>
+  <data name="Zoom_PercentFormat" xml:space="preserve"><value>{0}%</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Перо</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Довільне малювання (P)</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Маркер</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Виділити область (H)</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Гумка</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Стерти анотації (E)</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Нотатка</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Додати текстову нотатку (N)</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Малювати дотиком</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Якщо вимкнено, пальці прокручують і масштабують, а малює лише перо</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Колір</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Колір лінії</value></data>
+  <data name="StrokeThicknessSlider.Header" xml:space="preserve"><value>Товщина</value></data>
+  <data name="Note_Placeholder" xml:space="preserve"><value>Напишіть нотатку…</value></data>
+  <data name="Note_Delete" xml:space="preserve"><value>Видалити нотатку</value></data>
+  <data name="SettingsDialog_Title" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="Settings_Page_Title.Text" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="Settings_Theme_Header.Text" xml:space="preserve"><value>Тема застосунку</value></data>
+  <data name="Settings_Theme_System.Content" xml:space="preserve"><value>Використовувати системну</value></data>
+  <data name="Settings_Theme_Light.Content" xml:space="preserve"><value>Світла</value></data>
+  <data name="Settings_Theme_Dark.Content" xml:space="preserve"><value>Темна</value></data>
+  <data name="Settings_Theme_Description.Text" xml:space="preserve"><value>Виберіть тему оформлення застосунку</value></data>
+  <data name="Settings_Nav_PreferencesHeader.Text" xml:space="preserve"><value>ПАРАМЕТРИ</value></data>
+  <data name="Settings_Nav_Appearance.Text" xml:space="preserve"><value>Вигляд</value></data>
+  <data name="Settings_Nav_Viewing.Text" xml:space="preserve"><value>Перегляд</value></data>
+  <data name="Settings_Nav_Annotations.Text" xml:space="preserve"><value>Анотації</value></data>
+  <data name="Settings_Nav_About.Text" xml:space="preserve"><value>Про програму</value></data>
+  <data name="Settings_Viewing_ModeHeader.Text" xml:space="preserve"><value>Типовий режим перегляду</value></data>
+  <data name="Settings_Viewing_ModeDescription.Text" xml:space="preserve"><value>Виберіть, як відображати сторінки PDF під час відкриття</value></data>
+  <data name="Settings_Viewing_ModeContinuous.Content" xml:space="preserve"><value>Безперервний</value></data>
+  <data name="Settings_Viewing_ModePaged.Content" xml:space="preserve"><value>Посторінковий / Слайди</value></data>
+  <data name="Settings_Viewing_ZoomHeader.Text" xml:space="preserve"><value>Типовий масштаб</value></data>
+  <data name="Settings_Viewing_ZoomDescription.Text" xml:space="preserve"><value>Початковий масштаб при відкритті нового документа</value></data>
+  <data name="Settings_Viewing_ZoomDefault.Content" xml:space="preserve"><value>100% (Реальний розмір)</value></data>
+  <data name="Settings_Viewing_ZoomFitWidth.Content" xml:space="preserve"><value>За шириною</value></data>
+  <data name="Settings_Viewing_ZoomFitPage.Content" xml:space="preserve"><value>За сторінкою</value></data>
+  <data name="Settings_Annotations_TouchHeader.Text" xml:space="preserve"><value>Малювання дотиком</value></data>
+  <data name="Settings_Annotations_TouchDescription.Text" xml:space="preserve"><value>Коли вимкнено, пальці прокручують і масштабують, а перо малює.</value></data>
+  <data name="Settings_About_AppHeader.Text" xml:space="preserve"><value>WinPDF Reader &amp; Annotator</value></data>
+  <data name="Settings_About_Description.Text" xml:space="preserve"><value>Нативний, сучасний і легкий переглядач PDF для Windows 11.</value></data>
+  <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). Усі права захищено.</value></data>
+  <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>GNU General Public License v3.0 (GPLv3)</value></data>
+  <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>Відомості про стороннє ПЗ</value></data>
+  <data name="Dialog_License_Title" xml:space="preserve"><value>Умови ліцензії (GNU GPLv3)</value></data>
+  <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>Відомості про стороннє ПЗ</value></data>
+  <data name="Dialog_CloseButton" xml:space="preserve"><value>Закрити</value></data>
+  <data name="DocProps_Title" xml:space="preserve"><value>Властивості</value></data>
+  <data name="DocProps_FileName" xml:space="preserve"><value>Ім’я файлу:</value></data>
+  <data name="DocProps_FilePath" xml:space="preserve"><value>Розташування:</value></data>
+  <data name="DocProps_FileSize" xml:space="preserve"><value>Розмір файлу:</value></data>
+  <data name="DocProps_PageCount" xml:space="preserve"><value>Кількість сторінок:</value></data>
+  <data name="DocProps_PageSize" xml:space="preserve"><value>Розмір сторінки:</value></data>
+  <data name="AboutMenuItem.Text" xml:space="preserve"><value>Про WinPDF</value></data>
+  <data name="Dialog_Ok" xml:space="preserve"><value>ОК</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Dialog_Close" xml:space="preserve"><value>Закрити</value></data>
+  <data name="Dialog_UnsavedChanges_Title" xml:space="preserve"><value>Зберегти зміни в «{0}»?</value></data>
+  <data name="Dialog_UnsavedChanges_Content" xml:space="preserve"><value>Ваші анотації буде втрачено, якщо їх не зберегти.</value></data>
+  <data name="Dialog_UnsavedChanges_Save" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="Dialog_UnsavedChanges_DontSave" xml:space="preserve"><value>Не зберігати</value></data>
+  <data name="Dialog_OpenError_Title" xml:space="preserve"><value>Не вдалося відкрити документ</value></data>
+  <data name="Dialog_OpenError_Content" xml:space="preserve"><value>Не вдалося відкрити «{0}». {1}</value></data>
+  <data name="Dialog_SaveError_Title" xml:space="preserve"><value>Не вдалося зберегти документ</value></data>
+  <data name="Dialog_SaveError_Content" xml:space="preserve"><value>Не вдалося зберегти «{0}». {1}</value></data>
+  <data name="Dialog_Password_Title" xml:space="preserve"><value>Потрібен пароль</value></data>
+  <data name="Dialog_Password_Content" xml:space="preserve"><value>«{0}» захищено паролем. Введіть пароль для відкриття.</value></data>
+  <data name="Dialog_Password_Placeholder" xml:space="preserve"><value>Пароль</value></data>
+  <data name="Dialog_Password_Unlock" xml:space="preserve"><value>Розблокувати</value></data>
+  <data name="Error_InvalidPassword" xml:space="preserve"><value>Неправильний пароль.</value></data>
+  <data name="Error_FileNotFound" xml:space="preserve"><value>Файл не знайдено або неможливо прочитати.</value></data>
+  <data name="Error_InvalidFormat" xml:space="preserve"><value>Файл не є дійсним документом PDF або пошкоджений.</value></data>
+  <data name="Error_UnsupportedSecurity" xml:space="preserve"><value>Документ використовує непідтримуваний спосіб захисту.</value></data>
+  <data name="Error_Page" xml:space="preserve"><value>Не вдалося завантажити сторінку.</value></data>
+  <data name="Error_WriteFailed" xml:space="preserve"><value>Не вдалося записати файл. Перевірте, чи він не лише для читання та чи не відкритий в іншій програмі.</value></data>
+  <data name="Error_Unknown" xml:space="preserve"><value>Сталася невідома помилка.</value></data>
+  <data name="Status_Loading" xml:space="preserve"><value>Завантаження документа…</value></data>
+  <data name="Status_Saving" xml:space="preserve"><value>Збереження…</value></data>
+  <data name="Status_Saved" xml:space="preserve"><value>Збережено</value></data>
+  <data name="OpenFile_DragCaption" xml:space="preserve"><value>Відкрити PDF</value></data>
+  <data name="StatusBar_PagePrefix" xml:space="preserve"><value>Стор.</value></data>
+  <data name="StatusBar_PageBoxToolTip" xml:space="preserve"><value>Поточна сторінка</value></data>
+  <data name="StatusBar_FormatToolTip" xml:space="preserve"><value>Формат документа</value></data>
+  <data name="StatusBar_PropertiesToolTip" xml:space="preserve"><value>Властивості документа (Alt+Enter)</value></data>
+  <data name="StatusBar_DoublePageToolTip" xml:space="preserve"><value>Дві сторінки</value></data>
+  <data name="StatusBar_ContinuousToolTip" xml:space="preserve"><value>Безперервне прокручування</value></data>
+  <data name="StatusBar_FitVerticalToolTip" xml:space="preserve"><value>За сторінкою</value></data>
+  <data name="StatusBar_FitHorizontalToolTip" xml:space="preserve"><value>За шириною</value></data>
+  <data name="StatusBar_ZoomPresetToolTip" xml:space="preserve"><value>Масштаб</value></data>
+  <data name="StatusBar_ZoomOutToolTip" xml:space="preserve"><value>Зменшити</value></data>
+  <data name="StatusBar_ZoomSliderToolTip" xml:space="preserve"><value>Повзунок масштабу</value></data>
+  <data name="StatusBar_ZoomInToolTip" xml:space="preserve"><value>Збільшити</value></data>
+  <data name="StatusBar_SlideshowToolTip" xml:space="preserve"><value>Слайд-шоу (F5)</value></data>
+  <data name="StatusBar_FullScreenToolTip" xml:space="preserve"><value>Повний екран (F11)</value></data>
+  <data name="Presentation_ExitButton" xml:space="preserve"><value>Вийти з презентації (Esc)</value></data>
+  <data name="FullScreenInfoBar.Title" xml:space="preserve"><value>Повний екран</value></data>
+  <data name="FullScreenInfoBar.Message" xml:space="preserve"><value>Натисніть Esc, щоб вийти з повноекранного режиму</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Title" xml:space="preserve"><value>Анотації</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Message" xml:space="preserve"><value>Цю функцію ще не реалізовано.</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Вийти з повного екрана</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Вийти з повного екрана (F11)</value></data>
+  <data name="Menu_CloseDocument.Text" xml:space="preserve"><value>Закрити документ</value></data>
+  <data name="Context_Copy.Text" xml:space="preserve"><value>Копіювати</value></data>
+  <data name="Context_PrevPage.Text" xml:space="preserve"><value>Попередня сторінка</value></data>
+  <data name="Context_NextPage.Text" xml:space="preserve"><value>Наступна сторінка</value></data>
+  <data name="Context_FitPage.Text" xml:space="preserve"><value>За сторінкою</value></data>
+  <data name="Context_FitWidth.Text" xml:space="preserve"><value>За шириною</value></data>
+  <data name="Context_RotateClockwise.Text" xml:space="preserve"><value>Повернути за годинниковою стрілкою</value></data>
+  <data name="Context_RotateCounterClockwise.Text" xml:space="preserve"><value>Повернути проти годинникової стрілки</value></data>
+  <data name="Context_NightMode.Text" xml:space="preserve"><value>Нічний режим</value></data>
+  <data name="Context_Presentation.Text" xml:space="preserve"><value>Показ слайдів</value></data>
+  <data name="Context_FullScreen.Text" xml:space="preserve"><value>Повний екран</value></data>
+  <data name="Context_SaveAs.Text" xml:space="preserve"><value>Зберегти як…</value></data>
+  <data name="Context_Print.Text" xml:space="preserve"><value>Друк…</value></data>
+  <data name="Context_Properties.Text" xml:space="preserve"><value>Властивості документа</value></data>
+  <data name="Context_CloseDocument.Text" xml:space="preserve"><value>Закрити документ</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>Знайти в документі…</value></data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Знайти в документі</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Попередній збіг</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Попередній збіг (Shift+F3)</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Наступний збіг</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Наступний збіг (F3)</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Враховувати регістр</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Враховувати регістр</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Закрити пошук</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Закрити пошук (Esc)</value></data>
+  <data name="Search_MatchCountFormat" xml:space="preserve"><value>{0} з {1}</value></data>
+  <data name="Dialog_OpenExternalLink_Title" xml:space="preserve"><value>Відкрити зовнішнє посилання?</value></data>
+  <data name="Dialog_OpenExternalLink_Content" xml:space="preserve"><value>Відкрити таке посилання у веббраузері?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalLink_Confirm" xml:space="preserve"><value>Відкрити посилання</value></data>
+  <data name="Dialog_SendEmail_Title" xml:space="preserve"><value>Надіслати електронний лист?</value></data>
+  <data name="Dialog_SendEmail_Content" xml:space="preserve"><value>Надіслати лист на таку адресу?&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendEmail_Confirm" xml:space="preserve"><value>Надіслати лист</value></data>
+  <data name="Dialog_CallPhone_Title" xml:space="preserve"><value>Зателефонувати?</value></data>
+  <data name="Dialog_CallPhone_Content" xml:space="preserve"><value>Зателефонувати за таким номером у типовому застосунку?&#10;&#10;{0}</value></data>
+  <data name="Dialog_CallPhone_Confirm" xml:space="preserve"><value>Зателефонувати</value></data>
+  <data name="Dialog_SendSms_Title" xml:space="preserve"><value>Надіслати повідомлення?</value></data>
+  <data name="Dialog_SendSms_Content" xml:space="preserve"><value>Надіслати повідомлення на такий номер?&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendSms_Confirm" xml:space="preserve"><value>Надіслати повідомлення</value></data>
+  <data name="Dialog_OpenLocation_Title" xml:space="preserve"><value>Відкрити розташування?</value></data>
+  <data name="Dialog_OpenLocation_Content" xml:space="preserve"><value>Відкрити таке розташування в застосунку карт?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenLocation_Confirm" xml:space="preserve"><value>Відкрити карту</value></data>
+  <data name="Dialog_OpenFtp_Title" xml:space="preserve"><value>Відкрити FTP-адресу?</value></data>
+  <data name="Dialog_OpenFtp_Content" xml:space="preserve"><value>Відкрити таку FTP-адресу в типовому застосунку?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenFtp_Confirm" xml:space="preserve"><value>Відкрити FTP</value></data>
+  <data name="Dialog_OpenExternalApp_Title" xml:space="preserve"><value>Відкрити зовнішній застосунок?</value></data>
+  <data name="Dialog_OpenExternalApp_Content" xml:space="preserve"><value>Відкрити таке посилання в зовнішньому застосунку?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalApp_Confirm" xml:space="preserve"><value>Відкрити застосунок</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Перейменувати закладку</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Перейменувати закладку</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Видалити закладку</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Видалити закладку</value></data>
+  <data name="Settings_Viewing_ReopenHeader.Text" xml:space="preserve"><value>Відкривати останній документ під час запуску</value></data>
+  <data name="Settings_Viewing_ReopenDescription.Text" xml:space="preserve"><value>Автоматично відновлювати останній відкритий PDF-файл під час запуску застосунку</value></data>
+  <data name="Settings_Viewing_RememberPageHeader.Text" xml:space="preserve"><value>Запам’ятовувати останню сторінку</value></data>
+  <data name="Settings_Viewing_RememberPageDescription.Text" xml:space="preserve"><value>Продовжувати читання з останньої переглянутої сторінки при повторному відкритті</value></data>
+  <data name="Settings_Viewing_SaveViewHeader.Text" xml:space="preserve"><value>Зберігати параметри перегляду для документа</value></data>
+  <data name="Settings_Viewing_SaveViewDescription.Text" xml:space="preserve"><value>Зберігати та відновлювати масштаб і режим перегляду (безперервний чи посторінковий) для кожного документа</value></data>
+  <data name="Settings_Nav_Advanced.Text" xml:space="preserve"><value>Додатково</value></data>
+  <data name="Settings_Advanced_LanguageHeader.Text" xml:space="preserve"><value>Мова</value></data>
+  <data name="Settings_Advanced_LanguageDescription.Text" xml:space="preserve"><value>Виберіть мову інтерфейсу застосунку</value></data>
+  <data name="Settings_Advanced_LanguageSystem.Content" xml:space="preserve"><value>Системна типова</value></data>
+  <data name="Settings_Advanced_LanguageSystem_Label" xml:space="preserve"><value>Системна типова</value></data>
+  <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Бета</value></data>
+  <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>Увімкнути переклади ШІ (Бета)</value></data>
+  <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>Показувати експериментальні переклади ШІ у списку мов для перевірки</value></data>
+  <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Перезапустіть застосунок, щоб повністю застосувати нову мову</value></data>
+  <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>Попередній сеанс завершився несподівано</value></data>
+  <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Збережено анонімний журнал помилок. Відкрийте «Налаштування → Додатково», щоб переглянути або експортувати його.</value></data>
+  <data name="Settings_Advanced_LogsHeader.Text" xml:space="preserve"><value>Журнали діагностики</value></data>
+  <data name="Settings_Advanced_LogsDescription.Text" xml:space="preserve"><value>Журнали помилок і збоїв зберігаються локально без імен файлів, шляхів чи особистих даних. Додавайте їх під час повідомлення про помилки.</value></data>
+  <data name="Settings_Advanced_LogsSizeFormat" xml:space="preserve"><value>Поточний розмір журналів: {0}</value></data>
+  <data name="Settings_Advanced_OpenLogsButton.Content" xml:space="preserve"><value>Відкрити папку журналів</value></data>
+  <data name="Settings_Advanced_ExportReportButton.Content" xml:space="preserve"><value>Експортувати звіт…</value></data>
+  <data name="Settings_Advanced_ReportBugButton.Content" xml:space="preserve"><value>Повідомити про помилку (GitHub)</value></data>
+  <data name="Settings_Advanced_ClearLogsButton.Content" xml:space="preserve"><value>Очистити журнали</value></data>
+  <data name="Status_BugReportExported_Title" xml:space="preserve"><value>Звіт про помилку експортовано</value></data>
+  <data name="Status_BugReportExported_Message" xml:space="preserve"><value>Збережено без імен файлів та особистих даних.</value></data>
+  <data name="Status_LogsCleared_Title" xml:space="preserve"><value>Журнали очищено</value></data>
+  <data name="Status_LogsCleared_Message" xml:space="preserve"><value>Журнали діагностики скинуто.</value></data>
+  <data name="MissingLastDocInfoBar_Title" xml:space="preserve"><value>Документ не знайдено</value></data>
+  <data name="MissingLastDocInfoBar_MessageFormat" xml:space="preserve"><value>Не вдалося повторно відкрити «{0}», оскільки файл було переміщено або видалено.</value></data>
+  <data name="Properties_Title.Text" xml:space="preserve"><value>Відомості</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Закрити відомості (Esc)</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Закрити</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Скопіювати повний шлях до буфера обміну</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Копіювати шлях</value></data>
+  <data name="Properties_CopyPathLabel.Text" xml:space="preserve"><value>Копіювати шлях</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Відкрити теку з файлом у Провіднику</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Відкрити розташування файлу</value></data>
+  <data name="Properties_OpenFileLocationLabel.Text" xml:space="preserve"><value>Відкрити розташування файлу</value></data>
+  <data name="Properties_FileNameHeading.Text" xml:space="preserve"><value>Ім’я файлу</value></data>
+  <data name="Properties_DateTimeHeading.Text" xml:space="preserve"><value>Дата зміни</value></data>
+  <data name="Properties_SizeHeading.Text" xml:space="preserve"><value>Розмір файлу</value></data>
+  <data name="Properties_PageSizeHeading.Text" xml:space="preserve"><value>Розмір сторінки</value></data>
+  <data name="Properties_PageCountHeading.Text" xml:space="preserve"><value>Сторінки</value></data>
+  <data name="Properties_PagesCountLabel.Text" xml:space="preserve"><value>стор.</value></data>
+  <data name="Properties_FolderLocationHeading.Text" xml:space="preserve"><value>Розташування файлу</value></data>
+  <data name="Properties_AdditionalInfoHeading.Text" xml:space="preserve"><value>Додаткові відомості</value></data>
+  <data name="Properties_PdfVersionLabel.Text" xml:space="preserve"><value>Версія PDF</value></data>
+  <data name="Properties_DocTitleLabel.Text" xml:space="preserve"><value>Назва</value></data>
+  <data name="Properties_DocAuthorLabel.Text" xml:space="preserve"><value>Автор</value></data>
+  <data name="Properties_DocSubjectLabel.Text" xml:space="preserve"><value>Тема</value></data>
+  <data name="Properties_DocKeywordsLabel.Text" xml:space="preserve"><value>Ключові слова</value></data>
+  <data name="Properties_DocCreatorLabel.Text" xml:space="preserve"><value>Програма створення</value></data>
+  <data name="Properties_DocProducerLabel.Text" xml:space="preserve"><value>Виробник PDF</value></data>
+  <data name="Menu_Save.Text" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="Context_Save.Text" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="Context_Highlight.Text" xml:space="preserve"><value>Виділити кольором</value></data>
+  <data name="Context_HighlightWithComment.Text" xml:space="preserve"><value>Додати коментар до виділення…</value></data>
+  <data name="Context_MarkupSubMenu.Text" xml:space="preserve"><value>Розмітка тексту</value></data>
+  <data name="Context_Underline.Text" xml:space="preserve"><value>Підкреслення</value></data>
+  <data name="Context_StrikeOut.Text" xml:space="preserve"><value>Закреслення</value></data>
+  <data name="Context_Squiggly.Text" xml:space="preserve"><value>Хвилясте підкреслення</value></data>
+  <data name="Context_AddComment.Text" xml:space="preserve"><value>Додати нотатку з коментарем…</value></data>
+  <data name="Context_AddTextBox.Text" xml:space="preserve"><value>Додати коментар…</value></data>
+  <data name="Context_EditAnnotation.Text" xml:space="preserve"><value>Редагувати коментар…</value></data>
+  <data name="Context_DeleteAnnotation.Text" xml:space="preserve"><value>Видалити анотацію</value></data>
+  <data name="Context_InspectSignature.Text" xml:space="preserve"><value>Переглянути відомості про цифровий підпис</value></data>
+  <data name="TouchSelection_Copy_ToolTip" xml:space="preserve"><value>Копіювати</value></data>
+  <data name="TouchSelection_Highlight_ToolTip" xml:space="preserve"><value>Виділити кольором</value></data>
+  <data name="TouchSelection_Comment_ToolTip" xml:space="preserve"><value>Виділити з коментарем</value></data>
+  <data name="TouchSelection_Underline.Text" xml:space="preserve"><value>Підкреслення</value></data>
+  <data name="TouchSelection_StrikeOut.Text" xml:space="preserve"><value>Закреслення</value></data>
+  <data name="TouchSelection_Squiggly.Text" xml:space="preserve"><value>Хвилясте підкреслення</value></data>
+  <data name="Annot_Save" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="Annot_Delete" xml:space="preserve"><value>Видалити</value></data>
+  <data name="Annot_Close" xml:space="preserve"><value>Закрити</value></data>
+  <data name="Annot_CommentPlaceholder" xml:space="preserve"><value>Напишіть коментар…</value></data>
+  <data name="Annot_TextBoxPlaceholder" xml:space="preserve"><value>Введіть текст…</value></data>
+  <data name="Color_Yellow" xml:space="preserve"><value>Жовтий</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>Зелений</value></data>
+  <data name="Color_Blue" xml:space="preserve"><value>Синій</value></data>
+  <data name="Color_Pink" xml:space="preserve"><value>Рожевий</value></data>
+  <data name="Color_Orange" xml:space="preserve"><value>Помаранчевий</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>Червоний</value></data>
+  <data name="Color_Black" xml:space="preserve"><value>Чорний</value></data>
+  <data name="Annot_Subtype_Highlight" xml:space="preserve"><value>Виділення</value></data>
+  <data name="Annot_Subtype_Underline" xml:space="preserve"><value>Підкреслення</value></data>
+  <data name="Annot_Subtype_Squiggly" xml:space="preserve"><value>Хвиляста лінія</value></data>
+  <data name="Annot_Subtype_StrikeOut" xml:space="preserve"><value>Закреслення</value></data>
+  <data name="Annot_Subtype_Text" xml:space="preserve"><value>Коментар</value></data>
+  <data name="Annot_Subtype_FreeText" xml:space="preserve"><value>Текстове поле</value></data>
+  <data name="Annot_Subtype_Ink" xml:space="preserve"><value>Малюнок (Чорнило)</value></data>
+  <data name="Annot_Subtype_Square" xml:space="preserve"><value>Прямокутник</value></data>
+  <data name="Annot_Subtype_Circle" xml:space="preserve"><value>Коло</value></data>
+  <data name="Annot_Subtype_Line" xml:space="preserve"><value>Лінія</value></data>
+  <data name="Annot_Subtype_Polygon" xml:space="preserve"><value>Багатокутник</value></data>
+  <data name="Annot_Subtype_PolyLine" xml:space="preserve"><value>Ламана</value></data>
+  <data name="Annot_Subtype_Stamp" xml:space="preserve"><value>Штамп</value></data>
+  <data name="Annot_Subtype_Caret" xml:space="preserve"><value>Вставка</value></data>
+  <data name="Annot_Subtype_FileAttachment" xml:space="preserve"><value>Вкладення</value></data>
+  <data name="Annot_Subtype_Redact" xml:space="preserve"><value>Редагування (приховування)</value></data>
+  <data name="Annot_Subtype_Signature" xml:space="preserve"><value>Цифровий підпис</value></data>
+  <data name="Annot_Subtype_Other" xml:space="preserve"><value>Анотація</value></data>
+  <data name="Annotations_FilterCommentsCheckBox.Content" xml:space="preserve"><value>Лише з коментарями</value></data>
+  <data name="Annotations_FilterEmptyText.Text" xml:space="preserve"><value>Немає анотацій із коментарями.</value></data>
+  <data name="Annotations_SignaturesHeader.Text" xml:space="preserve"><value>Цифрові підписи</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Видалити анотацію</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Видалити анотацію</value></data>
+  <data name="Sig_Banner_SingleFormat" xml:space="preserve"><value>Цифровий підпис: {0}</value></data>
+  <data name="Sig_Banner_MultiFormat" xml:space="preserve"><value>Цифровий підпис ({0} підп.) — {1}</value></data>
+  <data name="Sig_Banner_ViewButton" xml:space="preserve"><value>Переглянути підписи</value></data>
+  <data name="Sig_Dialog_Title" xml:space="preserve"><value>Цифрові підписи</value></data>
+  <data name="Sig_Dialog_Signer" xml:space="preserve"><value>Підписант</value></data>
+  <data name="Sig_Dialog_Issuer" xml:space="preserve"><value>Видавець (ЦСК)</value></data>
+  <data name="Sig_Dialog_Time" xml:space="preserve"><value>Дата підпису</value></data>
+  <data name="Sig_Dialog_Reason" xml:space="preserve"><value>Причина</value></data>
+  <data name="Sig_Dialog_Format" xml:space="preserve"><value>Формат підпису</value></data>
+  <data name="Sig_Dialog_Coverage" xml:space="preserve"><value>Охоплення документа</value></data>
+  <data name="Sig_Dialog_CoverageWhole" xml:space="preserve"><value>Охоплює весь документ</value></data>
+  <data name="Sig_Dialog_CoverageModified" xml:space="preserve"><value>Після підписання додано інкрементні оновлення</value></data>
+  <data name="Sig_Dialog_Permission" xml:space="preserve"><value>Політика змін</value></data>
+  <data name="Sig_Dialog_CertValidity" xml:space="preserve"><value>Дійсність сертифіката</value></data>
+  <data name="Sig_Dialog_Thumbprint" xml:space="preserve"><value>Відбиток (SHA-256)</value></data>
+  <data name="Sig_Status_Valid" xml:space="preserve"><value>Дійсний цифровий підпис</value></data>
+  <data name="Sig_Status_ValidUntrustedRoot" xml:space="preserve"><value>Дійсний підпис (цілісність підтверджено)</value></data>
+  <data name="Sig_Status_ModifiedAfterSigning" xml:space="preserve"><value>Документ змінено після підписання</value></data>
+  <data name="Sig_Status_Invalid" xml:space="preserve"><value>Недійсний підпис (вміст змінено)</value></data>
+  <data name="Sig_Status_Unknown" xml:space="preserve"><value>Невідомий / непідтримуваний підпис</value></data>
+  <data name="Sig_DocMdp_NoChanges" xml:space="preserve"><value>Зміни заборонено</value></data>
+  <data name="Sig_DocMdp_FormFillAndSign" xml:space="preserve"><value>Дозволено заповнення форм і підписання</value></data>
+  <data name="Sig_DocMdp_AnnotationsAllowed" xml:space="preserve"><value>Дозволено анотації, форми та підписання</value></data>
+  <data name="Sig_DocMdp_Unspecified" xml:space="preserve"><value>Стандарт</value></data>
+  <data name="StatusBar_SignedLabel" xml:space="preserve"><value>Із цифровим підписом</value></data>
+  <data name="Annot_AddComment_ToolTip" xml:space="preserve"><value>Додати коментар</value></data>
+  <data name="Annot_Color_ToolTip" xml:space="preserve"><value>Змінити колір</value></data>
+  <data name="Annot_Copy_ToolTip" xml:space="preserve"><value>Копіювати анотацію</value></data>
+  <data name="Annot_Cut_ToolTip" xml:space="preserve"><value>Вирізати анотацію</value></data>
+  <data name="Context_CopyAnnotation.Text" xml:space="preserve"><value>Копіювати анотацію</value></data>
+  <data name="Context_CutAnnotation.Text" xml:space="preserve"><value>Вирізати анотацію</value></data>
+  <data name="Context_PasteAnnotation.Text" xml:space="preserve"><value>Вставити анотацію</value></data>
+  <data name="TouchEmpty_Paste_Label" xml:space="preserve"><value>Вставити</value></data>
+  <data name="Sig_Detail_Valid" xml:space="preserve"><value>Криптографічний підпис дійсний, документ не змінено, а ланцюжок сертифікатів є довіреним у Windows.</value></data>
+  <data name="Sig_Detail_ValidUntrustedRoot" xml:space="preserve"><value>Криптографічний підпис і цілісність документа дійсні. Примітка: кореневий ЦСК видавця не встановлено в стандартному сховищі сертифікатів Windows.</value></data>
+  <data name="Sig_Detail_ModifiedAfterSigning" xml:space="preserve"><value>Підпис не порушено для підписаної редакції, але пізніше було додано дані або анотації.</value></data>
+  <data name="Sig_Detail_Invalid" xml:space="preserve"><value>Перевірка криптографічного підпису не вдалася або змінено підписаний діапазон байтів.</value></data>
+  <data name="Sig_Detail_Unknown" xml:space="preserve"><value>Не вдалося перевірити вбудований формат підпису в автономному режимі.</value></data>
+  <data name="Annot_Undo_ToolTip" xml:space="preserve"><value>Скасувати (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Скасувати (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Context_UndoAnnotation.Text" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Повторити (Ctrl+Y)</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Повторити</value></data>
+  <data name="Context_RedoAnnotation.Text" xml:space="preserve"><value>Повторити</value></data>
+  <data name="Toolbar_Color_ToolTip" xml:space="preserve"><value>Типовий колір анотацій</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Вставити</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Вставити</value></data>
+  <data name="InsertMenu_Comment.Text" xml:space="preserve"><value>Додати коментар</value></data>
+  <data name="InsertMenu_Text.Text" xml:space="preserve"><value>Додати текст</value></data>
+  <data name="InsertMenu_Image.Text" xml:space="preserve"><value>Вставити зображення</value></data>
+  <data name="InsertMenu_Signature.Text" xml:space="preserve"><value>Вставити підпис</value></data>
+  <data name="Insert_CommentHint" xml:space="preserve"><value>Клацніть на сторінці, щоб додати коментар</value></data>
+  <data name="Insert_ImageHint" xml:space="preserve"><value>Клацніть на сторінці, щоб розмістити зображення</value></data>
+  <data name="Insert_ImageTooLarge" xml:space="preserve"><value>Вибране зображення перевищує максимальний розмір 20 МБ.</value></data>
+  <data name="Insert_TextHint" xml:space="preserve"><value>Клацніть на сторінці, щоб додати текст</value></data>
+  <data name="Annot_EditText_ToolTip" xml:space="preserve"><value>Редагувати текст</value></data>
+  <data name="TextBar_Size_ToolTip" xml:space="preserve"><value>Розмір шрифту</value></data>
+  <data name="TextBar_Bold_ToolTip" xml:space="preserve"><value>Жирний (Ctrl+B)</value></data>
+  <data name="TextBar_Italic_ToolTip" xml:space="preserve"><value>Курсив (Ctrl+I)</value></data>
+  <data name="TextBar_Underline_ToolTip" xml:space="preserve"><value>Підкреслений (Ctrl+U)</value></data>
+  <data name="TextBar_Color_ToolTip" xml:space="preserve"><value>Колір тексту</value></data>
+  <data name="TextBar_Delete_ToolTip" xml:space="preserve"><value>Відхилити / Видалити</value></data>
+  <data name="TextBar_Confirm_ToolTip" xml:space="preserve"><value>Підтвердити (Ctrl+Enter)</value></data>
+  <data name="Annot_Subtype_Arrow" xml:space="preserve"><value>Стрілка</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Товщина лінії</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Товщина лінії</value></data>
+  <data name="ToolbarThicknessHeader.Text" xml:space="preserve"><value>Товщина лінії</value></data>
+  <data name="ToolbarThickness_PtFormat" xml:space="preserve"><value>{0:0.#} пт</value></data>
+  <data name="ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Фігури</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Вибрати фігуру</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Вибрати фігуру</value></data>
+  <data name="Tool_Shape_FormatToolTip" xml:space="preserve"><value>Вставити {0} (утримуйте Shift для прив’язки)</value></data>
+  <data name="ShapeLineMenuItem.Text" xml:space="preserve"><value>Лінія</value></data>
+  <data name="ShapeArrowMenuItem.Text" xml:space="preserve"><value>Стрілка</value></data>
+  <data name="ShapeRectangleMenuItem.Text" xml:space="preserve"><value>Прямокутник</value></data>
+  <data name="ShapeEllipseMenuItem.Text" xml:space="preserve"><value>Еліпс</value></data>
+  <data name="ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Гумка</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Вибрати режим гумки</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Вибрати режим гумки</value></data>
+  <data name="EraserModeStrokeMenuItem.Text" xml:space="preserve"><value>Гумка об’єктів</value></data>
+  <data name="EraserModePointMenuItem.Text" xml:space="preserve"><value>Часткова гумка</value></data>
+  <data name="Tool_Eraser_StrokeToolTip" xml:space="preserve"><value>Гумка об’єктів</value></data>
+  <data name="Tool_Eraser_PointToolTip" xml:space="preserve"><value>Часткова гумка</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Стилус малює одразу в режимі читання</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Стилус як перо</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutHeader.Text" xml:space="preserve"><value>Час групування штрихів</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutDescription.Text" xml:space="preserve"><value>Об’єднувати послідовні штрихи в межах цього інтервалу в одну рукописну анотацію.</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_Off.Content" xml:space="preserve"><value>Вимк. (окремі штрихи)</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_05s.Content" xml:space="preserve"><value>0,5 секунди</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_10s.Content" xml:space="preserve"><value>1 секунда</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_15s.Content" xml:space="preserve"><value>1,5 секунди</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_20s.Content" xml:space="preserve"><value>2 секунди</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_30s.Content" xml:space="preserve"><value>3 секунди</value></data>
+  <data name="Settings_Annotations_AutoSaveHeader.Text" xml:space="preserve"><value>Автозбереження змін</value></data>
+  <data name="Settings_Annotations_AutoSaveDescription.Text" xml:space="preserve"><value>Автоматично зберігати зміни анотацій та обертання у відкритий PDF-файл.</value></data>
+  <data name="Settings_Annotations_AutoSaveIntervalHeader.Text" xml:space="preserve"><value>Інтервал автозбереження</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5s.Content" xml:space="preserve"><value>5 секунд</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_15s.Content" xml:space="preserve"><value>15 секунд</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_30s.Content" xml:space="preserve"><value>30 секунд</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_1m.Content" xml:space="preserve"><value>1 хвилина</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_2m.Content" xml:space="preserve"><value>2 хвилини</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5m.Content" xml:space="preserve"><value>5 хвилин</value></data>
+  <data name="Insert_SignatureHint" xml:space="preserve"><value>Клацніть або торкніться будь-де на сторінці, щоб розмістити підпис</value></data>
+  <data name="SignatureDialog_Title" xml:space="preserve"><value>Підписи</value></data>
+  <data name="SignatureDialog_DrawButton" xml:space="preserve"><value>Намалювати підпис</value></data>
+  <data name="SignatureDialog_AddImageButton" xml:space="preserve"><value>Додати зображення</value></data>
+  <data name="SignatureDialog_CloseButton" xml:space="preserve"><value>Закрити</value></data>
+  <data name="SignatureDialog_EmptyText" xml:space="preserve"><value>Немає збережених підписів. Намалюйте підпис або додайте зображення нижче.</value></data>
+  <data name="SignatureDialog_LimitReached" xml:space="preserve"><value>Досягнуто ліміту в {0} підписів. Видаліть один, щоб додати інший.</value></data>
+  <data name="SignatureDialog_CountFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="SignatureDialog_SelectHint" xml:space="preserve"><value>Клацніть на підпис, щоб розмістити його в документі</value></data>
+  <data name="SignatureDialog_DeleteToolTip" xml:space="preserve"><value>Видалити підпис</value></data>
+  <data name="SignatureDialog_DeleteConfirmText" xml:space="preserve"><value>Видалити цей підпис?</value></data>
+  <data name="SignatureDialog_DeleteConfirmButton" xml:space="preserve"><value>Видалити</value></data>
+  <data name="SignatureDialog_CancelButton" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="SignatureDialog_OpaqueWarningTitle" xml:space="preserve"><value>Прозорий фон не виявлено</value></data>
+  <data name="SignatureDialog_OpaqueWarningMessage" xml:space="preserve"><value>Це зображення не має прозорого фону. Ви все одно можете додати його, але воно може перекривати частину документа.</value></data>
+  <data name="SignatureDialog_AddAnywayButton" xml:space="preserve"><value>Все одно додати</value></data>
+  <data name="SignatureDialog_DrawHint" xml:space="preserve"><value>Намалюйте підпис на лінії нижче</value></data>
+  <data name="SignatureDialog_ClearButton" xml:space="preserve"><value>Очистити</value></data>
+  <data name="SignatureDialog_BackButton" xml:space="preserve"><value>Назад</value></data>
+  <data name="SignatureDialog_SaveButton" xml:space="preserve"><value>Зберегти підпис</value></data>
+  <data name="SignatureDialog_ColorBlack" xml:space="preserve"><value>Чорне чорнило</value></data>
+  <data name="SignatureDialog_ColorBlue" xml:space="preserve"><value>Синє чорнило</value></data>
+  <data name="SignatureDialog_ColorRed" xml:space="preserve"><value>Червоне чорнило</value></data>
+  <data name="SignatureDialog_OpaqueBadgeToolTip" xml:space="preserve"><value>Немає прозорого фону — цей підпис може перекривати частину документа.</value></data>
+  <data name="JumpList_RecentCategory" xml:space="preserve"><value>Нещодавні</value></data>
+  <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Нове вікно</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Запам’ятовувати розмір вікна для документа</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Окремо зберігати та відновлювати розмір і стан розгорнутості вікна для кожного PDF</value></data>
+</root>

@@ -1,0 +1,1851 @@
+{
+  "_meta": {
+    "language": "ja-JP",
+    "nativeName": "日本語",
+    "status": "beta",
+    "source": "ai-translated",
+    "note": "Edit only the 'value' fields. Keep placeholders like {0} intact."
+  },
+  "strings": {
+    "AppDisplayName": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "AppDescription": {
+      "en": "A modern, lightweight PDF reader and annotator for Windows.",
+      "value": "Windows 向けのモダンで軽量な PDF リーダー＆注釈アプリ。"
+    },
+    "AppTitleBarText.Text": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "Window_TitleFormat": {
+      "en": "{0} – WinPDF",
+      "value": "{0} – WinPDF"
+    },
+    "Window_TitleModifiedFormat": {
+      "en": "• {0} – WinPDF",
+      "value": "• {0} – WinPDF"
+    },
+    "EmptyStateTitle.Text": {
+      "en": "Open a document",
+      "value": "ドキュメントを開く"
+    },
+    "EmptyStateSubtitle.Text": {
+      "en": "Drag a PDF file here or use the Open button to get started.",
+      "value": "PDF ファイルをここにドラッグするか、「開く」ボタンから始めます。"
+    },
+    "EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file",
+      "value": "ファイルを開く"
+    },
+    "EmptyStateOpenButtonText.Text": {
+      "en": "Open file…",
+      "value": "ファイルを開く…"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Sidebar",
+      "value": "サイドバー"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle sidebar (F9)",
+      "value": "サイドバーの表示/非表示 (F9)"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open",
+      "value": "開く"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "PDF ファイルを開く (Ctrl+O)"
+    },
+    "OpenFileButtonText.Text": {
+      "en": "Open file",
+      "value": "ファイルを開く"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Search",
+      "value": "検索"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Find in document (Ctrl+F)",
+      "value": "ドキュメント内を検索 (Ctrl+F)"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotation tools",
+      "value": "注釈ツール"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle annotation toolbar",
+      "value": "注釈ツールバーの表示/非表示"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Document options",
+      "value": "ドキュメント オプション"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document options",
+      "value": "ドキュメント オプション"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Settings",
+      "value": "設定"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Settings",
+      "value": "設定"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Back to document",
+      "value": "ドキュメントに戻る"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Back to document",
+      "value": "ドキュメントに戻る"
+    },
+    "SettingsBackNavButton.Text": {
+      "en": "Back to document",
+      "value": "ドキュメントに戻る"
+    },
+    "SettingsTitleText.Text": {
+      "en": "WinPDF – Settings",
+      "value": "WinPDF – 設定"
+    },
+    "Menu_Print.Text": {
+      "en": "Print…",
+      "value": "印刷…"
+    },
+    "Menu_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "全画面表示"
+    },
+    "Menu_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "スライドショー"
+    },
+    "Menu_OpenCopy.Text": {
+      "en": "Open a copy",
+      "value": "コピーを開く"
+    },
+    "Menu_OpenWith.Text": {
+      "en": "Open with…",
+      "value": "プログラムから開く…"
+    },
+    "Menu_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "名前を付けて保存…"
+    },
+    "Menu_Continuous.Text": {
+      "en": "Continuous",
+      "value": "連続"
+    },
+    "Menu_DualPage.Text": {
+      "en": "Dual page",
+      "value": "見開き"
+    },
+    "Menu_OddPagesLeft.Text": {
+      "en": "Odd pages on left",
+      "value": "奇数ページを左側に表示"
+    },
+    "Menu_Rtl.Text": {
+      "en": "Right-to-left document",
+      "value": "右から左へのドキュメント"
+    },
+    "Menu_Rotate.Text": {
+      "en": "Rotate",
+      "value": "回転"
+    },
+    "Menu_NightMode.Text": {
+      "en": "Night mode",
+      "value": "ナイトモード"
+    },
+    "Menu_DocumentProperties.Text": {
+      "en": "Document properties",
+      "value": "ドキュメントのプロパティ"
+    },
+    "FilePicker_PdfFileType": {
+      "en": "PDF document",
+      "value": "PDF ドキュメント"
+    },
+    "FilePicker_TextFileType": {
+      "en": "Text document",
+      "value": "テキスト ドキュメント"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pages",
+      "value": "ページ"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Page thumbnails",
+      "value": "ページ サムネイル"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Outline",
+      "value": "目次"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document outline",
+      "value": "ドキュメントの目次"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotations",
+      "value": "注釈"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Annotations and comments",
+      "value": "注釈とコメント"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Bookmarks",
+      "value": "ブックマーク"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Bookmarked pages",
+      "value": "ブックマークしたページ"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Attachments",
+      "value": "添付ファイル"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Embedded attachments",
+      "value": "埋め込み添付ファイル"
+    },
+    "OutlineEmptyText.Text": {
+      "en": "This document has no outline.",
+      "value": "このドキュメントには目次がありません。"
+    },
+    "AnnotationsEmptyText.Text": {
+      "en": "This document has no annotations.",
+      "value": "このドキュメントには注釈がありません。"
+    },
+    "BookmarksEmptyText.Text": {
+      "en": "No bookmarked pages yet.",
+      "value": "ブックマークされたページはまだありません。"
+    },
+    "AttachmentsEmptyText.Text": {
+      "en": "This document has no embedded attachments.",
+      "value": "このドキュメントには埋め込み添付ファイルがありません。"
+    },
+    "BookmarkCurrentPageButton.Text": {
+      "en": "Bookmark this page",
+      "value": "このページをブックマーク"
+    },
+    "BookmarkRemoveButton.Text": {
+      "en": "Remove bookmark",
+      "value": "ブックマークを削除"
+    },
+    "PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Current page",
+      "value": "現在のページ"
+    },
+    "Page_CountFormat": {
+      "en": "of {0}",
+      "value": "/ {0}"
+    },
+    "Bookmark_PageFormat": {
+      "en": "Page {0}",
+      "value": "ページ {0}"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom in",
+      "value": "拡大"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom in (Ctrl++)",
+      "value": "拡大 (Ctrl++)"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom out",
+      "value": "縮小"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom out (Ctrl+-)",
+      "value": "縮小 (Ctrl+-)"
+    },
+    "ZoomFitWidthButton.Text": {
+      "en": "Fit width",
+      "value": "幅に合わせる"
+    },
+    "ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit page width to window",
+      "value": "ページ幅をウィンドウに合わせる"
+    },
+    "ZoomFitPageButton.Text": {
+      "en": "Fit page",
+      "value": "ページに合わせる"
+    },
+    "ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit whole page to window",
+      "value": "ページ全体をウィンドウに合わせる"
+    },
+    "ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom level",
+      "value": "ズーム レベル"
+    },
+    "Zoom_PercentFormat": {
+      "en": "{0}%",
+      "value": "{0}%"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pen",
+      "value": "ペン"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Freehand drawing (P)",
+      "value": "フリーハンド描画 (P)"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Highlighter",
+      "value": "蛍光ペン"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Highlight an area (H)",
+      "value": "範囲をハイライト (H)"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "消しゴム"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Erase annotations (E)",
+      "value": "注釈を消去 (E)"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Note",
+      "value": "メモ"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Add a text note (N)",
+      "value": "テキスト メモを追加 (N)"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Draw with touch",
+      "value": "タッチで描画"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "When off, fingers pan and zoom while only the pen draws",
+      "value": "オフの場合、指でスクロールやズームを行い、ペンのみで描画します"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Color",
+      "value": "色"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stroke color",
+      "value": "線の色"
+    },
+    "StrokeThicknessSlider.Header": {
+      "en": "Thickness",
+      "value": "太さ"
+    },
+    "Note_Placeholder": {
+      "en": "Write a note…",
+      "value": "メモを入力…"
+    },
+    "Note_Delete": {
+      "en": "Delete note",
+      "value": "メモを削除"
+    },
+    "SettingsDialog_Title": {
+      "en": "Settings",
+      "value": "設定"
+    },
+    "Settings_Page_Title.Text": {
+      "en": "Settings",
+      "value": "設定"
+    },
+    "Settings_Theme_Header.Text": {
+      "en": "App theme",
+      "value": "アプリ テーマ"
+    },
+    "Settings_Theme_System.Content": {
+      "en": "Use system setting",
+      "value": "システム設定を使用"
+    },
+    "Settings_Theme_Light.Content": {
+      "en": "Light",
+      "value": "ライト"
+    },
+    "Settings_Theme_Dark.Content": {
+      "en": "Dark",
+      "value": "ダーク"
+    },
+    "Settings_Theme_Description.Text": {
+      "en": "Select which app theme to display",
+      "value": "表示するアプリ テーマを選択"
+    },
+    "Settings_Nav_PreferencesHeader.Text": {
+      "en": "PREFERENCES",
+      "value": "基本設定"
+    },
+    "Settings_Nav_Appearance.Text": {
+      "en": "Appearance",
+      "value": "外観"
+    },
+    "Settings_Nav_Viewing.Text": {
+      "en": "Viewing",
+      "value": "表示"
+    },
+    "Settings_Nav_Annotations.Text": {
+      "en": "Annotations",
+      "value": "注釈"
+    },
+    "Settings_Nav_About.Text": {
+      "en": "About",
+      "value": "バージョン情報"
+    },
+    "Settings_Viewing_ModeHeader.Text": {
+      "en": "Default viewing mode",
+      "value": "既定の表示モード"
+    },
+    "Settings_Viewing_ModeDescription.Text": {
+      "en": "Choose how PDF pages are presented when opening",
+      "value": "PDF を開いたときのページ表示方法を選択"
+    },
+    "Settings_Viewing_ModeContinuous.Content": {
+      "en": "Continuous",
+      "value": "連続"
+    },
+    "Settings_Viewing_ModePaged.Content": {
+      "en": "Paged / Slides",
+      "value": "ページ単位 / スライド"
+    },
+    "Settings_Viewing_ZoomHeader.Text": {
+      "en": "Default zoom level",
+      "value": "既定のズーム レベル"
+    },
+    "Settings_Viewing_ZoomDescription.Text": {
+      "en": "Set the initial zoom level when loading a new document",
+      "value": "新しいドキュメントを開いたときの初期ズームを設定"
+    },
+    "Settings_Viewing_ZoomDefault.Content": {
+      "en": "100% (Actual size)",
+      "value": "100%（実際のサイズ）"
+    },
+    "Settings_Viewing_ZoomFitWidth.Content": {
+      "en": "Fit to width",
+      "value": "幅に合わせる"
+    },
+    "Settings_Viewing_ZoomFitPage.Content": {
+      "en": "Fit to page",
+      "value": "ページに合わせる"
+    },
+    "Settings_Annotations_TouchHeader.Text": {
+      "en": "Touch drawing",
+      "value": "タッチ描画"
+    },
+    "Settings_Annotations_TouchDescription.Text": {
+      "en": "When disabled, fingers pan and zoom while pen draws.",
+      "value": "オフの場合、指で移動・ズームし、ペンで描画します。"
+    },
+    "Settings_About_AppHeader.Text": {
+      "en": "WinPDF Reader & Annotator",
+      "value": "WinPDF Reader & Annotator"
+    },
+    "Settings_About_Description.Text": {
+      "en": "A modern, lightweight native PDF reader and annotator for Windows 11.",
+      "value": "Windows 11 向けのネイティブでモダンな軽量 PDF リーダー＆注釈アプリ。"
+    },
+    "Settings_About_Copyright.Text": {
+      "en": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.",
+      "value": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved."
+    },
+    "Settings_About_LicenseLink.Content": {
+      "en": "GNU General Public License v3.0 (GPLv3)",
+      "value": "GNU 一般公衆利用許諾書 v3.0 (GPLv3)"
+    },
+    "Settings_About_ThirdPartyLink.Content": {
+      "en": "Third-party software acknowledgments",
+      "value": "サードパーティ製ソフトウェアに関する通知"
+    },
+    "Dialog_License_Title": {
+      "en": "License Terms (GNU GPLv3)",
+      "value": "ライセンス条項 (GNU GPLv3)"
+    },
+    "Dialog_ThirdParty_Title": {
+      "en": "Third-party software acknowledgments",
+      "value": "サードパーティ製ソフトウェアに関する通知"
+    },
+    "Dialog_CloseButton": {
+      "en": "Close",
+      "value": "閉じる"
+    },
+    "DocProps_Title": {
+      "en": "Properties",
+      "value": "プロパティ"
+    },
+    "DocProps_FileName": {
+      "en": "File name:",
+      "value": "ファイル名:"
+    },
+    "DocProps_FilePath": {
+      "en": "Location:",
+      "value": "場所:"
+    },
+    "DocProps_FileSize": {
+      "en": "File size:",
+      "value": "ファイル サイズ:"
+    },
+    "DocProps_PageCount": {
+      "en": "Page count:",
+      "value": "ページ数:"
+    },
+    "DocProps_PageSize": {
+      "en": "Page dimensions:",
+      "value": "ページ サイズ:"
+    },
+    "AboutMenuItem.Text": {
+      "en": "About WinPDF",
+      "value": "WinPDF について"
+    },
+    "Dialog_Ok": {
+      "en": "OK",
+      "value": "OK"
+    },
+    "Dialog_Cancel": {
+      "en": "Cancel",
+      "value": "キャンセル"
+    },
+    "Dialog_Close": {
+      "en": "Close",
+      "value": "閉じる"
+    },
+    "Dialog_UnsavedChanges_Title": {
+      "en": "Save changes to “{0}”?",
+      "value": "「{0}」への変更を保存しますか？"
+    },
+    "Dialog_UnsavedChanges_Content": {
+      "en": "Your annotations will be lost if you don't save them.",
+      "value": "保存しない場合、注釈は失われます。"
+    },
+    "Dialog_UnsavedChanges_Save": {
+      "en": "Save",
+      "value": "保存"
+    },
+    "Dialog_UnsavedChanges_DontSave": {
+      "en": "Don't save",
+      "value": "保存しない"
+    },
+    "Dialog_OpenError_Title": {
+      "en": "Unable to open document",
+      "value": "ドキュメントを開けません"
+    },
+    "Dialog_OpenError_Content": {
+      "en": "“{0}” could not be opened. {1}",
+      "value": "「{0}」を開けませんでした。{1}"
+    },
+    "Dialog_SaveError_Title": {
+      "en": "Unable to save document",
+      "value": "ドキュメントを保存できません"
+    },
+    "Dialog_SaveError_Content": {
+      "en": "“{0}” could not be saved. {1}",
+      "value": "「{0}」を保存できませんでした。{1}"
+    },
+    "Dialog_Password_Title": {
+      "en": "Password required",
+      "value": "パスワードが必要です"
+    },
+    "Dialog_Password_Content": {
+      "en": "“{0}” is password protected. Enter the password to open it.",
+      "value": "「{0}」はパスワードで保護されています。開くにはパスワードを入力してください。"
+    },
+    "Dialog_Password_Placeholder": {
+      "en": "Password",
+      "value": "パスワード"
+    },
+    "Dialog_Password_Unlock": {
+      "en": "Unlock",
+      "value": "ロック解除"
+    },
+    "Error_InvalidPassword": {
+      "en": "The password is incorrect.",
+      "value": "パスワードが正しくありません。"
+    },
+    "Error_FileNotFound": {
+      "en": "The file was not found or cannot be read.",
+      "value": "ファイルが見つからないか、読み取れません。"
+    },
+    "Error_InvalidFormat": {
+      "en": "The file is not a valid PDF document or is damaged.",
+      "value": "有効な PDF ファイルではないか、破損しています。"
+    },
+    "Error_UnsupportedSecurity": {
+      "en": "The document uses an unsupported security handler.",
+      "value": "サポートされていないセキュリティ方式が使用されています。"
+    },
+    "Error_Page": {
+      "en": "A page could not be loaded.",
+      "value": "ページを読み込めませんでした。"
+    },
+    "Error_WriteFailed": {
+      "en": "The file could not be written. Check that it is not read-only or open in another app.",
+      "value": "ファイルに書き込めませんでした。読み取り専用でないか、他のアプリで開かれていないか確認してください。"
+    },
+    "Error_Unknown": {
+      "en": "An unknown error occurred.",
+      "value": "不明なエラーが発生しました。"
+    },
+    "Status_Loading": {
+      "en": "Loading document…",
+      "value": "ドキュメントを読み込み中…"
+    },
+    "Status_Saving": {
+      "en": "Saving…",
+      "value": "保存中…"
+    },
+    "Status_Saved": {
+      "en": "Saved",
+      "value": "保存しました"
+    },
+    "OpenFile_DragCaption": {
+      "en": "Open PDF",
+      "value": "PDF を開く"
+    },
+    "StatusBar_PagePrefix": {
+      "en": "Page",
+      "value": "ページ"
+    },
+    "StatusBar_PageBoxToolTip": {
+      "en": "Current page",
+      "value": "現在のページ"
+    },
+    "StatusBar_FormatToolTip": {
+      "en": "Document format",
+      "value": "ドキュメント形式"
+    },
+    "StatusBar_PropertiesToolTip": {
+      "en": "Document properties (Alt+Enter)",
+      "value": "ドキュメントのプロパティ (Alt+Enter)"
+    },
+    "StatusBar_DoublePageToolTip": {
+      "en": "Two pages",
+      "value": "見開き"
+    },
+    "StatusBar_ContinuousToolTip": {
+      "en": "Continuous scrolling",
+      "value": "連続スクロール"
+    },
+    "StatusBar_FitVerticalToolTip": {
+      "en": "Fit to page",
+      "value": "ページに合わせる"
+    },
+    "StatusBar_FitHorizontalToolTip": {
+      "en": "Fit to width",
+      "value": "幅に合わせる"
+    },
+    "StatusBar_ZoomPresetToolTip": {
+      "en": "Zoom level",
+      "value": "ズーム レベル"
+    },
+    "StatusBar_ZoomOutToolTip": {
+      "en": "Zoom out",
+      "value": "縮小"
+    },
+    "StatusBar_ZoomSliderToolTip": {
+      "en": "Zoom slider",
+      "value": "ズーム スライダー"
+    },
+    "StatusBar_ZoomInToolTip": {
+      "en": "Zoom in",
+      "value": "拡大"
+    },
+    "StatusBar_SlideshowToolTip": {
+      "en": "Slide show (F5)",
+      "value": "スライドショー (F5)"
+    },
+    "StatusBar_FullScreenToolTip": {
+      "en": "Full screen (F11)",
+      "value": "全画面表示 (F11)"
+    },
+    "Presentation_ExitButton": {
+      "en": "Exit presentation (Esc)",
+      "value": "プレゼンテーションを終了 (Esc)"
+    },
+    "FullScreenInfoBar.Title": {
+      "en": "Full screen",
+      "value": "全画面表示"
+    },
+    "FullScreenInfoBar.Message": {
+      "en": "Press Esc to exit full screen",
+      "value": "Esc キーで全画面表示を終了します"
+    },
+    "AnnotationNotImplementedInfoBar.Title": {
+      "en": "Annotations",
+      "value": "注釈"
+    },
+    "AnnotationNotImplementedInfoBar.Message": {
+      "en": "This feature has not been implemented yet.",
+      "value": "この機能はまだ実装されていません。"
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Exit full screen",
+      "value": "全画面表示を終了"
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Exit full screen (F11)",
+      "value": "全画面表示を終了 (F11)"
+    },
+    "Menu_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "ドキュメントを閉じる"
+    },
+    "Context_Copy.Text": {
+      "en": "Copy",
+      "value": "コピー"
+    },
+    "Context_PrevPage.Text": {
+      "en": "Previous page",
+      "value": "前のページ"
+    },
+    "Context_NextPage.Text": {
+      "en": "Next page",
+      "value": "次のページ"
+    },
+    "Context_FitPage.Text": {
+      "en": "Fit to page",
+      "value": "ページに合わせる"
+    },
+    "Context_FitWidth.Text": {
+      "en": "Fit to width",
+      "value": "幅に合わせる"
+    },
+    "Context_RotateClockwise.Text": {
+      "en": "Rotate clockwise",
+      "value": "右に回転"
+    },
+    "Context_RotateCounterClockwise.Text": {
+      "en": "Rotate counterclockwise",
+      "value": "左に回転"
+    },
+    "Context_NightMode.Text": {
+      "en": "Night mode",
+      "value": "ナイトモード"
+    },
+    "Context_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "スライドショー"
+    },
+    "Context_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "全画面表示"
+    },
+    "Context_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "名前を付けて保存…"
+    },
+    "Context_Print.Text": {
+      "en": "Print…",
+      "value": "印刷…"
+    },
+    "Context_Properties.Text": {
+      "en": "Document properties",
+      "value": "ドキュメントのプロパティ"
+    },
+    "Context_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "ドキュメントを閉じる"
+    },
+    "SearchBox.PlaceholderText": {
+      "en": "Find in document…",
+      "value": "ドキュメント内を検索…"
+    },
+    "SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Find in document",
+      "value": "ドキュメント内を検索"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Previous match",
+      "value": "前の一致"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Previous match (Shift+F3)",
+      "value": "前の一致 (Shift+F3)"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Next match",
+      "value": "次の一致"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Next match (F3)",
+      "value": "次の一致 (F3)"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Match case",
+      "value": "大文字と小文字を区別"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Match case",
+      "value": "大文字と小文字を区別"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close search",
+      "value": "検索を閉じる"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close search (Esc)",
+      "value": "検索を閉じる (Esc)"
+    },
+    "Search_MatchCountFormat": {
+      "en": "{0} of {1}",
+      "value": "{0} / {1}"
+    },
+    "Dialog_OpenExternalLink_Title": {
+      "en": "Open external link?",
+      "value": "外部リンクを開きますか？"
+    },
+    "Dialog_OpenExternalLink_Content": {
+      "en": "Do you want to open the following link in your web browser?\n\n{0}",
+      "value": "次のリンクを Web ブラウザーで開きますか？\n\n{0}"
+    },
+    "Dialog_OpenExternalLink_Confirm": {
+      "en": "Open link",
+      "value": "リンクを開く"
+    },
+    "Dialog_SendEmail_Title": {
+      "en": "Send email?",
+      "value": "メールを送信しますか？"
+    },
+    "Dialog_SendEmail_Content": {
+      "en": "Do you want to send an email to the following address?\n\n{0}",
+      "value": "次のアドレスにメールを送信しますか？\n\n{0}"
+    },
+    "Dialog_SendEmail_Confirm": {
+      "en": "Send email",
+      "value": "メールを送信"
+    },
+    "Dialog_CallPhone_Title": {
+      "en": "Place a call?",
+      "value": "電話をかけますか？"
+    },
+    "Dialog_CallPhone_Content": {
+      "en": "Do you want to call the following number using your default app?\n\n{0}",
+      "value": "既定のアプリで次の番号に発信しますか？\n\n{0}"
+    },
+    "Dialog_CallPhone_Confirm": {
+      "en": "Call",
+      "value": "発信"
+    },
+    "Dialog_SendSms_Title": {
+      "en": "Send message?",
+      "value": "メッセージを送信しますか？"
+    },
+    "Dialog_SendSms_Content": {
+      "en": "Do you want to send a message to the following number?\n\n{0}",
+      "value": "次の番号にメッセージを送信しますか？\n\n{0}"
+    },
+    "Dialog_SendSms_Confirm": {
+      "en": "Send message",
+      "value": "メッセージを送信"
+    },
+    "Dialog_OpenLocation_Title": {
+      "en": "Open location?",
+      "value": "場所を開きますか？"
+    },
+    "Dialog_OpenLocation_Content": {
+      "en": "Do you want to open the following location in your maps app?\n\n{0}",
+      "value": "マップ アプリで次の場所を開きますか？\n\n{0}"
+    },
+    "Dialog_OpenLocation_Confirm": {
+      "en": "Open map",
+      "value": "マップを開く"
+    },
+    "Dialog_OpenFtp_Title": {
+      "en": "Open FTP address?",
+      "value": "FTP アドレスを開きますか？"
+    },
+    "Dialog_OpenFtp_Content": {
+      "en": "Do you want to open the following FTP address in your default app?\n\n{0}",
+      "value": "既定のアプリで次の FTP アドレスを開きますか？\n\n{0}"
+    },
+    "Dialog_OpenFtp_Confirm": {
+      "en": "Open FTP",
+      "value": "FTP を開く"
+    },
+    "Dialog_OpenExternalApp_Title": {
+      "en": "Open external app?",
+      "value": "外部アプリを開きますか？"
+    },
+    "Dialog_OpenExternalApp_Content": {
+      "en": "Do you want to open the following link in an external app?\n\n{0}",
+      "value": "外部アプリで次のリンクを開きますか？\n\n{0}"
+    },
+    "Dialog_OpenExternalApp_Confirm": {
+      "en": "Open app",
+      "value": "アプリを開く"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Rename bookmark",
+      "value": "ブックマーク名を変更"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Rename bookmark",
+      "value": "ブックマーク名を変更"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Remove bookmark",
+      "value": "ブックマークを削除"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Remove bookmark",
+      "value": "ブックマークを削除"
+    },
+    "Settings_Viewing_ReopenHeader.Text": {
+      "en": "Reopen last document on startup",
+      "value": "起動時に前回のドキュメントを再度開く"
+    },
+    "Settings_Viewing_ReopenDescription.Text": {
+      "en": "Automatically restore the last opened PDF file when launching the application",
+      "value": "アプリ起動時に前回開いていた PDF ファイルを自動的に復元します"
+    },
+    "Settings_Viewing_RememberPageHeader.Text": {
+      "en": "Remember last page",
+      "value": "最後のページを記憶"
+    },
+    "Settings_Viewing_RememberPageDescription.Text": {
+      "en": "Resume reading on the last viewed page when reopening a document",
+      "value": "ドキュメントを再度開いたときに前回見ていたページから再開します"
+    },
+    "Settings_Viewing_SaveViewHeader.Text": {
+      "en": "Save view settings per document",
+      "value": "ドキュメントごとに表示設定を保存"
+    },
+    "Settings_Viewing_SaveViewDescription.Text": {
+      "en": "Preserve and restore each document's zoom level and view mode (continuous or paged)",
+      "value": "ドキュメントごとのズーム レベルと表示モード（連続またはページ単位）を保持して復元します"
+    },
+    "Settings_Nav_Advanced.Text": {
+      "en": "Advanced",
+      "value": "詳細設定"
+    },
+    "Settings_Advanced_LanguageHeader.Text": {
+      "en": "Language",
+      "value": "言語"
+    },
+    "Settings_Advanced_LanguageDescription.Text": {
+      "en": "Choose the display language for the application",
+      "value": "アプリの表示言語を選択"
+    },
+    "Settings_Advanced_LanguageSystem.Content": {
+      "en": "System default",
+      "value": "システム既定"
+    },
+    "Settings_Advanced_LanguageSystem_Label": {
+      "en": "System default",
+      "value": "システム既定"
+    },
+    "Settings_Advanced_BetaBadge": {
+      "en": "Beta",
+      "value": "Beta"
+    },
+    "Settings_Advanced_AiTranslationsHeader.Text": {
+      "en": "Enable AI translations (Beta)",
+      "value": "AI 翻訳を有効にする (Beta)"
+    },
+    "Settings_Advanced_AiTranslationsDescription.Text": {
+      "en": "Show experimental AI-translated languages in the language list for community review",
+      "value": "コミュニティ レビュー用に AI 翻訳された実験的な言語をリストに表示します"
+    },
+    "Settings_Advanced_LanguageRestartNotice.Text": {
+      "en": "Restart the app to fully apply the new language",
+      "value": "新しい言語を完全に適用するにはアプリを再起動してください"
+    },
+    "PreviousCrashInfoBar_Title": {
+      "en": "Previous session closed unexpectedly",
+      "value": "前回のセッションが予期せず終了しました"
+    },
+    "PreviousCrashInfoBar_Message": {
+      "en": "An anonymous error log was saved. Open Settings → Advanced to access or export it.",
+      "value": "匿名のエラー ログが保存されました。アクセスまたはエクスポートするには「設定 → 詳細設定」を開いてください。"
+    },
+    "Settings_Advanced_LogsHeader.Text": {
+      "en": "Diagnostic logs",
+      "value": "診断ログ"
+    },
+    "Settings_Advanced_LogsDescription.Text": {
+      "en": "Error and crash logs are stored locally without file names, paths, or personal data. Attach them when reporting bugs.",
+      "value": "エラーおよびクラッシュ ログは、ファイル名・パス・個人情報なしでローカルに保存されます。バグ報告時に添付してください。"
+    },
+    "Settings_Advanced_LogsSizeFormat": {
+      "en": "Current log size: {0}",
+      "value": "現在のログ サイズ: {0}"
+    },
+    "Settings_Advanced_OpenLogsButton.Content": {
+      "en": "Open logs folder",
+      "value": "ログ フォルダーを開く"
+    },
+    "Settings_Advanced_ExportReportButton.Content": {
+      "en": "Export report…",
+      "value": "レポートをエクスポート…"
+    },
+    "Settings_Advanced_ReportBugButton.Content": {
+      "en": "Report bug (GitHub)",
+      "value": "バグを報告 (GitHub)"
+    },
+    "Settings_Advanced_ClearLogsButton.Content": {
+      "en": "Clear logs",
+      "value": "ログを消去"
+    },
+    "Status_BugReportExported_Title": {
+      "en": "Bug report exported",
+      "value": "バグ レポートをエクスポートしました"
+    },
+    "Status_BugReportExported_Message": {
+      "en": "Saved without file names or personal data.",
+      "value": "ファイル名や個人情報なしで保存されました。"
+    },
+    "Status_LogsCleared_Title": {
+      "en": "Logs cleared",
+      "value": "ログを消去しました"
+    },
+    "Status_LogsCleared_Message": {
+      "en": "Diagnostic logs have been reset.",
+      "value": "診断ログをリセットしました。"
+    },
+    "MissingLastDocInfoBar_Title": {
+      "en": "Document not found",
+      "value": "ドキュメントが見つかりません"
+    },
+    "MissingLastDocInfoBar_MessageFormat": {
+      "en": "Could not reopen “{0}” because the file was moved or deleted.",
+      "value": "ファイルが移動または削除されたため、「{0}」を再度開けませんでした。"
+    },
+    "Properties_Title.Text": {
+      "en": "Information",
+      "value": "情報"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close information (Esc)",
+      "value": "情報を閉じる (Esc)"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "閉じる"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Copy full file path to clipboard",
+      "value": "完全なファイル パスをクリップボードにコピー"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Copy path",
+      "value": "パスをコピー"
+    },
+    "Properties_CopyPathLabel.Text": {
+      "en": "Copy Path",
+      "value": "パスをコピー"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open containing folder in File Explorer",
+      "value": "エクスプローラーでフォルダーを開く"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file location",
+      "value": "ファイルの場所を開く"
+    },
+    "Properties_OpenFileLocationLabel.Text": {
+      "en": "Open file location",
+      "value": "ファイルの場所を開く"
+    },
+    "Properties_FileNameHeading.Text": {
+      "en": "File name",
+      "value": "ファイル名"
+    },
+    "Properties_DateTimeHeading.Text": {
+      "en": "Date modified",
+      "value": "更新日時"
+    },
+    "Properties_SizeHeading.Text": {
+      "en": "File size",
+      "value": "ファイル サイズ"
+    },
+    "Properties_PageSizeHeading.Text": {
+      "en": "Page dimensions",
+      "value": "ページ サイズ"
+    },
+    "Properties_PageCountHeading.Text": {
+      "en": "Pages",
+      "value": "ページ"
+    },
+    "Properties_PagesCountLabel.Text": {
+      "en": "pages",
+      "value": "ページ"
+    },
+    "Properties_FolderLocationHeading.Text": {
+      "en": "File location",
+      "value": "ファイルの場所"
+    },
+    "Properties_AdditionalInfoHeading.Text": {
+      "en": "Additional information",
+      "value": "追加情報"
+    },
+    "Properties_PdfVersionLabel.Text": {
+      "en": "PDF version",
+      "value": "PDF バージョン"
+    },
+    "Properties_DocTitleLabel.Text": {
+      "en": "Title",
+      "value": "タイトル"
+    },
+    "Properties_DocAuthorLabel.Text": {
+      "en": "Author",
+      "value": "作成者"
+    },
+    "Properties_DocSubjectLabel.Text": {
+      "en": "Subject",
+      "value": "サブタイトル"
+    },
+    "Properties_DocKeywordsLabel.Text": {
+      "en": "Keywords",
+      "value": "キーワード"
+    },
+    "Properties_DocCreatorLabel.Text": {
+      "en": "Creation application",
+      "value": "作成アプリケーション"
+    },
+    "Properties_DocProducerLabel.Text": {
+      "en": "PDF producer",
+      "value": "PDF 変換"
+    },
+    "Menu_Save.Text": {
+      "en": "Save",
+      "value": "保存"
+    },
+    "Context_Save.Text": {
+      "en": "Save",
+      "value": "保存"
+    },
+    "Context_Highlight.Text": {
+      "en": "Highlight",
+      "value": "ハイライト"
+    },
+    "Context_HighlightWithComment.Text": {
+      "en": "Add comment to selection…",
+      "value": "選択範囲にコメントを追加…"
+    },
+    "Context_MarkupSubMenu.Text": {
+      "en": "Text markup",
+      "value": "テキスト マークアップ"
+    },
+    "Context_Underline.Text": {
+      "en": "Underline",
+      "value": "下線"
+    },
+    "Context_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "取り消し線"
+    },
+    "Context_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "波線"
+    },
+    "Context_AddComment.Text": {
+      "en": "Add comment note…",
+      "value": "コメント メモを追加…"
+    },
+    "Context_AddTextBox.Text": {
+      "en": "Add comment…",
+      "value": "コメントを追加…"
+    },
+    "Context_EditAnnotation.Text": {
+      "en": "Edit comment…",
+      "value": "コメントを編集…"
+    },
+    "Context_DeleteAnnotation.Text": {
+      "en": "Delete annotation",
+      "value": "注釈を削除"
+    },
+    "Context_InspectSignature.Text": {
+      "en": "View digital signature details",
+      "value": "デジタル署名の詳細を表示"
+    },
+    "TouchSelection_Copy_ToolTip": {
+      "en": "Copy",
+      "value": "コピー"
+    },
+    "TouchSelection_Highlight_ToolTip": {
+      "en": "Highlight",
+      "value": "ハイライト"
+    },
+    "TouchSelection_Comment_ToolTip": {
+      "en": "Highlight with comment",
+      "value": "コメント付きハイライト"
+    },
+    "TouchSelection_Underline.Text": {
+      "en": "Underline",
+      "value": "下線"
+    },
+    "TouchSelection_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "取り消し線"
+    },
+    "TouchSelection_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "波線"
+    },
+    "Annot_Save": {
+      "en": "Save",
+      "value": "保存"
+    },
+    "Annot_Delete": {
+      "en": "Delete",
+      "value": "削除"
+    },
+    "Annot_Close": {
+      "en": "Close",
+      "value": "閉じる"
+    },
+    "Annot_CommentPlaceholder": {
+      "en": "Write a comment…",
+      "value": "コメントを入力…"
+    },
+    "Annot_TextBoxPlaceholder": {
+      "en": "Enter text…",
+      "value": "テキストを入力…"
+    },
+    "Color_Yellow": {
+      "en": "Yellow",
+      "value": "黄色"
+    },
+    "Color_Green": {
+      "en": "Green",
+      "value": "緑"
+    },
+    "Color_Blue": {
+      "en": "Blue",
+      "value": "青"
+    },
+    "Color_Pink": {
+      "en": "Pink",
+      "value": "ピンク"
+    },
+    "Color_Orange": {
+      "en": "Orange",
+      "value": "オレンジ"
+    },
+    "Color_Red": {
+      "en": "Red",
+      "value": "赤"
+    },
+    "Color_Black": {
+      "en": "Black",
+      "value": "黒"
+    },
+    "Annot_Subtype_Highlight": {
+      "en": "Highlight",
+      "value": "ハイライト"
+    },
+    "Annot_Subtype_Underline": {
+      "en": "Underline",
+      "value": "下線"
+    },
+    "Annot_Subtype_Squiggly": {
+      "en": "Squiggly",
+      "value": "波線"
+    },
+    "Annot_Subtype_StrikeOut": {
+      "en": "Strikethrough",
+      "value": "取り消し線"
+    },
+    "Annot_Subtype_Text": {
+      "en": "Comment",
+      "value": "コメント"
+    },
+    "Annot_Subtype_FreeText": {
+      "en": "Text Box",
+      "value": "テキスト ボックス"
+    },
+    "Annot_Subtype_Ink": {
+      "en": "Drawing (Ink)",
+      "value": "手書き（インク）"
+    },
+    "Annot_Subtype_Square": {
+      "en": "Rectangle",
+      "value": "四角形"
+    },
+    "Annot_Subtype_Circle": {
+      "en": "Circle",
+      "value": "円"
+    },
+    "Annot_Subtype_Line": {
+      "en": "Line",
+      "value": "直線"
+    },
+    "Annot_Subtype_Polygon": {
+      "en": "Polygon",
+      "value": "多角形"
+    },
+    "Annot_Subtype_PolyLine": {
+      "en": "Polyline",
+      "value": "折れ線"
+    },
+    "Annot_Subtype_Stamp": {
+      "en": "Stamp",
+      "value": "スタンプ"
+    },
+    "Annot_Subtype_Caret": {
+      "en": "Insertion",
+      "value": "挿入"
+    },
+    "Annot_Subtype_FileAttachment": {
+      "en": "Attachment",
+      "value": "添付ファイル"
+    },
+    "Annot_Subtype_Redact": {
+      "en": "Redaction",
+      "value": "墨消し"
+    },
+    "Annot_Subtype_Signature": {
+      "en": "Digital Signature",
+      "value": "デジタル署名"
+    },
+    "Annot_Subtype_Other": {
+      "en": "Annotation",
+      "value": "注釈"
+    },
+    "Annotations_FilterCommentsCheckBox.Content": {
+      "en": "Only with comments",
+      "value": "コメントありのみ"
+    },
+    "Annotations_FilterEmptyText.Text": {
+      "en": "No annotations with comments.",
+      "value": "コメント付きの注釈はありません。"
+    },
+    "Annotations_SignaturesHeader.Text": {
+      "en": "Digital Signatures",
+      "value": "デジタル署名"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Delete annotation",
+      "value": "注釈を削除"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Delete annotation",
+      "value": "注釈を削除"
+    },
+    "Sig_Banner_SingleFormat": {
+      "en": "Digitally signed by {0}",
+      "value": "{0} によるデジタル署名"
+    },
+    "Sig_Banner_MultiFormat": {
+      "en": "Digitally signed ({0} signatures) — {1}",
+      "value": "デジタル署名済み（{0} 件の署名）— {1}"
+    },
+    "Sig_Banner_ViewButton": {
+      "en": "View signatures",
+      "value": "署名を表示"
+    },
+    "Sig_Dialog_Title": {
+      "en": "Digital Signatures",
+      "value": "デジタル署名"
+    },
+    "Sig_Dialog_Signer": {
+      "en": "Signer",
+      "value": "署名者"
+    },
+    "Sig_Dialog_Issuer": {
+      "en": "Issuer (CA)",
+      "value": "発行者 (CA)"
+    },
+    "Sig_Dialog_Time": {
+      "en": "Signed on",
+      "value": "署名日時"
+    },
+    "Sig_Dialog_Reason": {
+      "en": "Reason",
+      "value": "理由"
+    },
+    "Sig_Dialog_Format": {
+      "en": "Signature format",
+      "value": "署名形式"
+    },
+    "Sig_Dialog_Coverage": {
+      "en": "Document coverage",
+      "value": "ドキュメントの適用範囲"
+    },
+    "Sig_Dialog_CoverageWhole": {
+      "en": "Covers the entire document",
+      "value": "ドキュメント全体を保護"
+    },
+    "Sig_Dialog_CoverageModified": {
+      "en": "Incremental updates appended after signing",
+      "value": "署名後に増分更新が追加されました"
+    },
+    "Sig_Dialog_Permission": {
+      "en": "Modification policy",
+      "value": "変更ポリシー"
+    },
+    "Sig_Dialog_CertValidity": {
+      "en": "Certificate validity",
+      "value": "証明書の有効性"
+    },
+    "Sig_Dialog_Thumbprint": {
+      "en": "Thumbprint (SHA-256)",
+      "value": "拇印 (SHA-256)"
+    },
+    "Sig_Status_Valid": {
+      "en": "Valid digital signature",
+      "value": "有効なデジタル署名"
+    },
+    "Sig_Status_ValidUntrustedRoot": {
+      "en": "Valid signature (integrity verified)",
+      "value": "有効な署名（整合性を確認済み）"
+    },
+    "Sig_Status_ModifiedAfterSigning": {
+      "en": "Document modified after signing",
+      "value": "署名後にドキュメントが変更されました"
+    },
+    "Sig_Status_Invalid": {
+      "en": "Invalid signature (content altered)",
+      "value": "無効な署名（内容が改ざんされています）"
+    },
+    "Sig_Status_Unknown": {
+      "en": "Unknown / unsupported signature",
+      "value": "不明または未対応の署名"
+    },
+    "Sig_DocMdp_NoChanges": {
+      "en": "No changes allowed",
+      "value": "変更不可"
+    },
+    "Sig_DocMdp_FormFillAndSign": {
+      "en": "Form fill and signing allowed",
+      "value": "フォーム入力と署名のみ許可"
+    },
+    "Sig_DocMdp_AnnotationsAllowed": {
+      "en": "Annotations, form fill and signing allowed",
+      "value": "注釈・フォーム入力・署名を許可"
+    },
+    "Sig_DocMdp_Unspecified": {
+      "en": "Standard",
+      "value": "標準"
+    },
+    "StatusBar_SignedLabel": {
+      "en": "Digitally signed",
+      "value": "デジタル署名済み"
+    },
+    "Annot_AddComment_ToolTip": {
+      "en": "Add comment",
+      "value": "コメントを追加"
+    },
+    "Annot_Color_ToolTip": {
+      "en": "Change color",
+      "value": "色を変更"
+    },
+    "Annot_Copy_ToolTip": {
+      "en": "Copy annotation",
+      "value": "注釈をコピー"
+    },
+    "Annot_Cut_ToolTip": {
+      "en": "Cut annotation",
+      "value": "注釈を切り取り"
+    },
+    "Context_CopyAnnotation.Text": {
+      "en": "Copy annotation",
+      "value": "注釈をコピー"
+    },
+    "Context_CutAnnotation.Text": {
+      "en": "Cut annotation",
+      "value": "注釈を切り取り"
+    },
+    "Context_PasteAnnotation.Text": {
+      "en": "Paste annotation",
+      "value": "注釈を貼り付け"
+    },
+    "TouchEmpty_Paste_Label": {
+      "en": "Paste",
+      "value": "貼り付け"
+    },
+    "Sig_Detail_Valid": {
+      "en": "The cryptographic signature is valid, the document has not been altered, and the certificate chain is trusted by Windows.",
+      "value": "暗号署名は有効で、ドキュメントは改ざんされておらず、証明書チェーンは Windows によって信頼されています。"
+    },
+    "Sig_Detail_ValidUntrustedRoot": {
+      "en": "The cryptographic signature and document integrity are valid. Note: the issuer's root CA is not installed in the default Windows certificate store.",
+      "value": "暗号署名とドキュメントの整合性は有効です。注：発行元のルート CA は既定の Windows 証明書ストアにインストールされていません。"
+    },
+    "Sig_Detail_ModifiedAfterSigning": {
+      "en": "The signature is intact over its signed revision, but data or annotations were appended afterwards.",
+      "value": "署名されたリビジョンでは署名は有効ですが、その後にデータまたは注釈が追加されています。"
+    },
+    "Sig_Detail_Invalid": {
+      "en": "The cryptographic signature verification failed or the signed byte range was altered.",
+      "value": "暗号署名の検証に失敗したか、署名済みのバイト範囲が変更されました。"
+    },
+    "Sig_Detail_Unknown": {
+      "en": "The embedded signature format could not be verified offline.",
+      "value": "埋め込まれた署名形式をオフラインで検証できませんでした。"
+    },
+    "Annot_Undo_ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "元に戻す (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "元に戻す (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Undo",
+      "value": "元に戻す"
+    },
+    "Context_UndoAnnotation.Text": {
+      "en": "Undo",
+      "value": "元に戻す"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Redo (Ctrl+Y)",
+      "value": "やり直す (Ctrl+Y)"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Redo",
+      "value": "やり直す"
+    },
+    "Context_RedoAnnotation.Text": {
+      "en": "Redo",
+      "value": "やり直す"
+    },
+    "Toolbar_Color_ToolTip": {
+      "en": "Default annotation color",
+      "value": "既定の注釈の色"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Insert",
+      "value": "挿入"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Insert",
+      "value": "挿入"
+    },
+    "InsertMenu_Comment.Text": {
+      "en": "Add comment",
+      "value": "コメントを追加"
+    },
+    "InsertMenu_Text.Text": {
+      "en": "Add text",
+      "value": "テキストを追加"
+    },
+    "InsertMenu_Image.Text": {
+      "en": "Insert image",
+      "value": "画像を挿入"
+    },
+    "InsertMenu_Signature.Text": {
+      "en": "Insert signature",
+      "value": "署名を挿入"
+    },
+    "Insert_CommentHint": {
+      "en": "Click on the page to add a comment",
+      "value": "ページをクリックしてコメントを追加"
+    },
+    "Insert_ImageHint": {
+      "en": "Click on the page to position the image",
+      "value": "ページをクリックして画像を配置"
+    },
+    "Insert_ImageTooLarge": {
+      "en": "The selected image exceeds the 20 MB maximum file size limit.",
+      "value": "選択した画像は最大ファイル サイズ制限の 20 MB を超えています。"
+    },
+    "Insert_TextHint": {
+      "en": "Click on the page to add text",
+      "value": "ページをクリックしてテキストを追加"
+    },
+    "Annot_EditText_ToolTip": {
+      "en": "Edit text",
+      "value": "テキストを編集"
+    },
+    "TextBar_Size_ToolTip": {
+      "en": "Font size",
+      "value": "フォント サイズ"
+    },
+    "TextBar_Bold_ToolTip": {
+      "en": "Bold (Ctrl+B)",
+      "value": "太字 (Ctrl+B)"
+    },
+    "TextBar_Italic_ToolTip": {
+      "en": "Italic (Ctrl+I)",
+      "value": "斜体 (Ctrl+I)"
+    },
+    "TextBar_Underline_ToolTip": {
+      "en": "Underline (Ctrl+U)",
+      "value": "下線 (Ctrl+U)"
+    },
+    "TextBar_Color_ToolTip": {
+      "en": "Text color",
+      "value": "テキストの色"
+    },
+    "TextBar_Delete_ToolTip": {
+      "en": "Discard / Delete",
+      "value": "破棄 / 削除"
+    },
+    "TextBar_Confirm_ToolTip": {
+      "en": "Confirm (Ctrl+Enter)",
+      "value": "確定 (Ctrl+Enter)"
+    },
+    "Annot_Subtype_Arrow": {
+      "en": "Arrow",
+      "value": "矢印"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Line thickness",
+      "value": "線の太さ"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Line thickness",
+      "value": "線の太さ"
+    },
+    "ToolbarThicknessHeader.Text": {
+      "en": "Line thickness",
+      "value": "線の太さ"
+    },
+    "ToolbarThickness_PtFormat": {
+      "en": "{0:0.#} pt",
+      "value": "{0:0.#} pt"
+    },
+    "ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Shapes",
+      "value": "図形"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose shape",
+      "value": "図形を選択"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose shape",
+      "value": "図形を選択"
+    },
+    "Tool_Shape_FormatToolTip": {
+      "en": "Insert {0} (Hold Shift to snap)",
+      "value": "{0} を挿入（Shift キーを押しながらでスナップ）"
+    },
+    "ShapeLineMenuItem.Text": {
+      "en": "Line",
+      "value": "直線"
+    },
+    "ShapeArrowMenuItem.Text": {
+      "en": "Arrow",
+      "value": "矢印"
+    },
+    "ShapeRectangleMenuItem.Text": {
+      "en": "Rectangle",
+      "value": "四角形"
+    },
+    "ShapeEllipseMenuItem.Text": {
+      "en": "Ellipse",
+      "value": "楕円"
+    },
+    "ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "消しゴム"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose eraser mode",
+      "value": "消しゴム モードを選択"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose eraser mode",
+      "value": "消しゴム モードを選択"
+    },
+    "EraserModeStrokeMenuItem.Text": {
+      "en": "Object eraser",
+      "value": "オブジェクト消しゴム"
+    },
+    "EraserModePointMenuItem.Text": {
+      "en": "Partial eraser",
+      "value": "部分消しゴム"
+    },
+    "Tool_Eraser_StrokeToolTip": {
+      "en": "Object eraser",
+      "value": "オブジェクト消しゴム"
+    },
+    "Tool_Eraser_PointToolTip": {
+      "en": "Partial eraser",
+      "value": "部分消しゴム"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stylus draws directly in reading mode",
+      "value": "閲覧モードでスタイラスで直接描画"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Stylus as pen",
+      "value": "スタイラスをペンとして使用"
+    },
+    "Settings_Annotations_StrokeTimeoutHeader.Text": {
+      "en": "Pen stroke grouping time",
+      "value": "ペン ストロークのグループ化時間"
+    },
+    "Settings_Annotations_StrokeTimeoutDescription.Text": {
+      "en": "Combine consecutive pen strokes made within this interval into a single ink annotation.",
+      "value": "この間隔内に描かれた連続ストロークを 1 つのインク注釈にまとめます。"
+    },
+    "Settings_Annotations_StrokeTimeout_Off.Content": {
+      "en": "Off (separate strokes)",
+      "value": "オフ（個別のストローク）"
+    },
+    "Settings_Annotations_StrokeTimeout_05s.Content": {
+      "en": "0.5 seconds",
+      "value": "0.5 秒"
+    },
+    "Settings_Annotations_StrokeTimeout_10s.Content": {
+      "en": "1 second",
+      "value": "1 秒"
+    },
+    "Settings_Annotations_StrokeTimeout_15s.Content": {
+      "en": "1.5 seconds",
+      "value": "1.5 秒"
+    },
+    "Settings_Annotations_StrokeTimeout_20s.Content": {
+      "en": "2 seconds",
+      "value": "2 秒"
+    },
+    "Settings_Annotations_StrokeTimeout_30s.Content": {
+      "en": "3 seconds",
+      "value": "3 秒"
+    },
+    "Settings_Annotations_AutoSaveHeader.Text": {
+      "en": "Auto-save edits",
+      "value": "編集を自動保存"
+    },
+    "Settings_Annotations_AutoSaveDescription.Text": {
+      "en": "Automatically save annotation and rotation changes to the open PDF file.",
+      "value": "注釈や回転の変更を開いている PDF ファイルに自動保存します。"
+    },
+    "Settings_Annotations_AutoSaveIntervalHeader.Text": {
+      "en": "Auto-save interval",
+      "value": "自動保存間隔"
+    },
+    "Settings_Annotations_AutoSaveInterval_5s.Content": {
+      "en": "5 seconds",
+      "value": "5 秒"
+    },
+    "Settings_Annotations_AutoSaveInterval_15s.Content": {
+      "en": "15 seconds",
+      "value": "15 秒"
+    },
+    "Settings_Annotations_AutoSaveInterval_30s.Content": {
+      "en": "30 seconds",
+      "value": "30 秒"
+    },
+    "Settings_Annotations_AutoSaveInterval_1m.Content": {
+      "en": "1 minute",
+      "value": "1 分"
+    },
+    "Settings_Annotations_AutoSaveInterval_2m.Content": {
+      "en": "2 minutes",
+      "value": "2 分"
+    },
+    "Settings_Annotations_AutoSaveInterval_5m.Content": {
+      "en": "5 minutes",
+      "value": "5 分"
+    },
+    "Insert_SignatureHint": {
+      "en": "Click or tap anywhere on the page to place the signature",
+      "value": "ページの任意の場所をクリックまたはタップして署名を配置"
+    },
+    "SignatureDialog_Title": {
+      "en": "Signatures",
+      "value": "署名"
+    },
+    "SignatureDialog_DrawButton": {
+      "en": "Draw signature",
+      "value": "署名を描く"
+    },
+    "SignatureDialog_AddImageButton": {
+      "en": "Add image",
+      "value": "画像を追加"
+    },
+    "SignatureDialog_CloseButton": {
+      "en": "Close",
+      "value": "閉じる"
+    },
+    "SignatureDialog_EmptyText": {
+      "en": "No saved signatures yet. Draw a signature or add an image below.",
+      "value": "保存された署名はまだありません。下で署名を描くか画像を追加してください。"
+    },
+    "SignatureDialog_LimitReached": {
+      "en": "Maximum of {0} signatures reached. Delete one to add another.",
+      "value": "署名の上限（{0} 件）に達しました。追加するには 1 つ削除してください。"
+    },
+    "SignatureDialog_CountFormat": {
+      "en": "{0} / {1}",
+      "value": "{0} / {1}"
+    },
+    "SignatureDialog_SelectHint": {
+      "en": "Click a signature to place it on the document",
+      "value": "署名をクリックしてドキュメントに配置"
+    },
+    "SignatureDialog_DeleteToolTip": {
+      "en": "Delete signature",
+      "value": "署名を削除"
+    },
+    "SignatureDialog_DeleteConfirmText": {
+      "en": "Delete this signature?",
+      "value": "この署名を削除しますか？"
+    },
+    "SignatureDialog_DeleteConfirmButton": {
+      "en": "Delete",
+      "value": "削除"
+    },
+    "SignatureDialog_CancelButton": {
+      "en": "Cancel",
+      "value": "キャンセル"
+    },
+    "SignatureDialog_OpaqueWarningTitle": {
+      "en": "No transparent background detected",
+      "value": "透明な背景が検出されませんでした"
+    },
+    "SignatureDialog_OpaqueWarningMessage": {
+      "en": "This image does not have a transparent background. You can still add it, but it may cover part of the document behind it.",
+      "value": "この画像には透明な背景がありません。追加は可能ですが、背後のドキュメントの一部が隠れる場合があります。"
+    },
+    "SignatureDialog_AddAnywayButton": {
+      "en": "Add anyway",
+      "value": "そのまま追加"
+    },
+    "SignatureDialog_DrawHint": {
+      "en": "Draw your signature on the line below",
+      "value": "下の線の上に署名を描いてください"
+    },
+    "SignatureDialog_ClearButton": {
+      "en": "Clear",
+      "value": "消去"
+    },
+    "SignatureDialog_BackButton": {
+      "en": "Back",
+      "value": "戻る"
+    },
+    "SignatureDialog_SaveButton": {
+      "en": "Save signature",
+      "value": "署名を保存"
+    },
+    "SignatureDialog_ColorBlack": {
+      "en": "Black ink",
+      "value": "黒インク"
+    },
+    "SignatureDialog_ColorBlue": {
+      "en": "Blue ink",
+      "value": "青インク"
+    },
+    "SignatureDialog_ColorRed": {
+      "en": "Red ink",
+      "value": "赤インク"
+    },
+    "SignatureDialog_OpaqueBadgeToolTip": {
+      "en": "No transparent background — this signature may cover part of the document behind it.",
+      "value": "透明な背景がありません — この署名はドキュメントの一部を隠す可能性があります。"
+    },
+    "JumpList_RecentCategory": {
+      "en": "Recent",
+      "value": "最近使ったファイル"
+    },
+    "JumpList_NewWindowTask": {
+      "en": "New window",
+      "value": "新しいウィンドウ"
+    },
+    "Settings_Viewing_RememberWindowSizeHeader.Text": {
+      "en": "Remember window size per document",
+      "value": "ドキュメントごとにウィンドウ サイズを記憶"
+    },
+    "Settings_Viewing_RememberWindowSizeDescription.Text": {
+      "en": "Save and restore the window size and maximized state separately for each PDF",
+      "value": "PDF ごとにウィンドウ サイズと最大化状態を個別に保存・復元します"
+    }
+  }
+}

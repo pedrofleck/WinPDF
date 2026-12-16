@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WinPDF - zh-CN localization.
+  Generated from translations/zh-CN.json via tools/Sync-Translations.ps1 -Mode Import.
+  Do not edit this XML directly if a matching translations/<lang>.json exists.
+-->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppDisplayName" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>适用于 Windows 的现代轻量级 PDF 阅读器与批注工具。</value></data>
+  <data name="AppTitleBarText.Text" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="Window_TitleFormat" xml:space="preserve"><value>{0} – WinPDF</value></data>
+  <data name="Window_TitleModifiedFormat" xml:space="preserve"><value>• {0} – WinPDF</value></data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve"><value>打开文档</value></data>
+  <data name="EmptyStateSubtitle.Text" xml:space="preserve"><value>将 PDF 文件拖到此处，或使用“打开”按钮开始。</value></data>
+  <data name="EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>打开文件</value></data>
+  <data name="EmptyStateOpenButtonText.Text" xml:space="preserve"><value>打开文件…</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>侧边栏</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>切换侧边栏 (F9)</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>打开</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>打开 PDF 文件 (Ctrl+O)</value></data>
+  <data name="OpenFileButtonText.Text" xml:space="preserve"><value>打开文件</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>搜索</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在文档中查找 (Ctrl+F)</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>批注工具</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>切换批注工具栏</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>文档选项</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>文档选项</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>设置</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>设置</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>返回文档</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>返回文档</value></data>
+  <data name="SettingsBackNavButton.Text" xml:space="preserve"><value>返回文档</value></data>
+  <data name="SettingsTitleText.Text" xml:space="preserve"><value>WinPDF – 设置</value></data>
+  <data name="Menu_Print.Text" xml:space="preserve"><value>打印…</value></data>
+  <data name="Menu_FullScreen.Text" xml:space="preserve"><value>全屏</value></data>
+  <data name="Menu_Presentation.Text" xml:space="preserve"><value>幻灯片放映</value></data>
+  <data name="Menu_OpenCopy.Text" xml:space="preserve"><value>打开副本</value></data>
+  <data name="Menu_OpenWith.Text" xml:space="preserve"><value>打开方式…</value></data>
+  <data name="Menu_SaveAs.Text" xml:space="preserve"><value>另存为…</value></data>
+  <data name="Menu_Continuous.Text" xml:space="preserve"><value>连续</value></data>
+  <data name="Menu_DualPage.Text" xml:space="preserve"><value>双页</value></data>
+  <data name="Menu_OddPagesLeft.Text" xml:space="preserve"><value>奇数页在左侧</value></data>
+  <data name="Menu_Rtl.Text" xml:space="preserve"><value>从右到左文档</value></data>
+  <data name="Menu_Rotate.Text" xml:space="preserve"><value>旋转</value></data>
+  <data name="Menu_NightMode.Text" xml:space="preserve"><value>夜间模式</value></data>
+  <data name="Menu_DocumentProperties.Text" xml:space="preserve"><value>文档属性</value></data>
+  <data name="FilePicker_PdfFileType" xml:space="preserve"><value>PDF 文档</value></data>
+  <data name="FilePicker_TextFileType" xml:space="preserve"><value>文本文档</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>页面</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>页面缩略图</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>大纲</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>文档大纲</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>批注</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>批注和评论</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>书签</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>已添加书签的页面</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>附件</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>嵌入的附件</value></data>
+  <data name="OutlineEmptyText.Text" xml:space="preserve"><value>此文档没有大纲。</value></data>
+  <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>此文档没有批注。</value></data>
+  <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>尚无书签页面。</value></data>
+  <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>此文档没有嵌入的附件。</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>为当前页添加书签</value></data>
+  <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>移除书签</value></data>
+  <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>当前页</value></data>
+  <data name="Page_CountFormat" xml:space="preserve"><value>共 {0} 页</value></data>
+  <data name="Bookmark_PageFormat" xml:space="preserve"><value>第 {0} 页</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>放大</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>放大 (Ctrl++)</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>缩小</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>缩小 (Ctrl+-)</value></data>
+  <data name="ZoomFitWidthButton.Text" xml:space="preserve"><value>适合宽度</value></data>
+  <data name="ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>使页面宽度适合窗口</value></data>
+  <data name="ZoomFitPageButton.Text" xml:space="preserve"><value>适合页面</value></data>
+  <data name="ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>使整页适合窗口</value></data>
+  <data name="ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>缩放比例</value></data>
+  <data name="Zoom_PercentFormat" xml:space="preserve"><value>{0}%</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>画笔</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>自由绘图 (P)</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>荧光笔</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>高亮区域 (H)</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>橡皮擦</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>擦除批注 (E)</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>便签</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>添加文本便签 (N)</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>触控绘图</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>关闭时，手指用于平移和缩放，仅触控笔可绘图</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>颜色</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>线条颜色</value></data>
+  <data name="StrokeThicknessSlider.Header" xml:space="preserve"><value>粗细</value></data>
+  <data name="Note_Placeholder" xml:space="preserve"><value>写下便签…</value></data>
+  <data name="Note_Delete" xml:space="preserve"><value>删除便签</value></data>
+  <data name="SettingsDialog_Title" xml:space="preserve"><value>设置</value></data>
+  <data name="Settings_Page_Title.Text" xml:space="preserve"><value>设置</value></data>
+  <data name="Settings_Theme_Header.Text" xml:space="preserve"><value>应用主题</value></data>
+  <data name="Settings_Theme_System.Content" xml:space="preserve"><value>使用系统设置</value></data>
+  <data name="Settings_Theme_Light.Content" xml:space="preserve"><value>浅色</value></data>
+  <data name="Settings_Theme_Dark.Content" xml:space="preserve"><value>深色</value></data>
+  <data name="Settings_Theme_Description.Text" xml:space="preserve"><value>选择应用显示主题</value></data>
+  <data name="Settings_Nav_PreferencesHeader.Text" xml:space="preserve"><value>偏好设置</value></data>
+  <data name="Settings_Nav_Appearance.Text" xml:space="preserve"><value>外观</value></data>
+  <data name="Settings_Nav_Viewing.Text" xml:space="preserve"><value>视图</value></data>
+  <data name="Settings_Nav_Annotations.Text" xml:space="preserve"><value>批注</value></data>
+  <data name="Settings_Nav_About.Text" xml:space="preserve"><value>关于</value></data>
+  <data name="Settings_Viewing_ModeHeader.Text" xml:space="preserve"><value>默认视图模式</value></data>
+  <data name="Settings_Viewing_ModeDescription.Text" xml:space="preserve"><value>选择打开 PDF 时的页面显示方式</value></data>
+  <data name="Settings_Viewing_ModeContinuous.Content" xml:space="preserve"><value>连续</value></data>
+  <data name="Settings_Viewing_ModePaged.Content" xml:space="preserve"><value>分页 / 幻灯片</value></data>
+  <data name="Settings_Viewing_ZoomHeader.Text" xml:space="preserve"><value>默认缩放比例</value></data>
+  <data name="Settings_Viewing_ZoomDescription.Text" xml:space="preserve"><value>设置加载新文档时的初始缩放级别</value></data>
+  <data name="Settings_Viewing_ZoomDefault.Content" xml:space="preserve"><value>100%（实际大小）</value></data>
+  <data name="Settings_Viewing_ZoomFitWidth.Content" xml:space="preserve"><value>适合宽度</value></data>
+  <data name="Settings_Viewing_ZoomFitPage.Content" xml:space="preserve"><value>适合页面</value></data>
+  <data name="Settings_Annotations_TouchHeader.Text" xml:space="preserve"><value>触控绘图</value></data>
+  <data name="Settings_Annotations_TouchDescription.Text" xml:space="preserve"><value>关闭时，手指用于平移和缩放，触控笔用于绘图。</value></data>
+  <data name="Settings_About_AppHeader.Text" xml:space="preserve"><value>WinPDF Reader &amp; Annotator</value></data>
+  <data name="Settings_About_Description.Text" xml:space="preserve"><value>适用于 Windows 11 的原生、现代、轻量级 PDF 阅读器与批注工具。</value></data>
+  <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). 保留所有权利。</value></data>
+  <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>GNU 通用公共许可证 v3.0 (GPLv3)</value></data>
+  <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>第三方软件致谢</value></data>
+  <data name="Dialog_License_Title" xml:space="preserve"><value>许可条款 (GNU GPLv3)</value></data>
+  <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>第三方软件致谢</value></data>
+  <data name="Dialog_CloseButton" xml:space="preserve"><value>关闭</value></data>
+  <data name="DocProps_Title" xml:space="preserve"><value>属性</value></data>
+  <data name="DocProps_FileName" xml:space="preserve"><value>文件名：</value></data>
+  <data name="DocProps_FilePath" xml:space="preserve"><value>位置：</value></data>
+  <data name="DocProps_FileSize" xml:space="preserve"><value>文件大小：</value></data>
+  <data name="DocProps_PageCount" xml:space="preserve"><value>页数：</value></data>
+  <data name="DocProps_PageSize" xml:space="preserve"><value>页面尺寸：</value></data>
+  <data name="AboutMenuItem.Text" xml:space="preserve"><value>关于 WinPDF</value></data>
+  <data name="Dialog_Ok" xml:space="preserve"><value>确定</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Dialog_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Dialog_UnsavedChanges_Title" xml:space="preserve"><value>是否保存对“{0}”的更改？</value></data>
+  <data name="Dialog_UnsavedChanges_Content" xml:space="preserve"><value>如果不保存，您的批注将会丢失。</value></data>
+  <data name="Dialog_UnsavedChanges_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Dialog_UnsavedChanges_DontSave" xml:space="preserve"><value>不保存</value></data>
+  <data name="Dialog_OpenError_Title" xml:space="preserve"><value>无法打开文档</value></data>
+  <data name="Dialog_OpenError_Content" xml:space="preserve"><value>无法打开“{0}”。{1}</value></data>
+  <data name="Dialog_SaveError_Title" xml:space="preserve"><value>无法保存文档</value></data>
+  <data name="Dialog_SaveError_Content" xml:space="preserve"><value>无法保存“{0}”。{1}</value></data>
+  <data name="Dialog_Password_Title" xml:space="preserve"><value>需要密码</value></data>
+  <data name="Dialog_Password_Content" xml:space="preserve"><value>“{0}”受密码保护。请输入密码以打开。</value></data>
+  <data name="Dialog_Password_Placeholder" xml:space="preserve"><value>密码</value></data>
+  <data name="Dialog_Password_Unlock" xml:space="preserve"><value>解锁</value></data>
+  <data name="Error_InvalidPassword" xml:space="preserve"><value>密码不正确。</value></data>
+  <data name="Error_FileNotFound" xml:space="preserve"><value>找不到文件或无法读取。</value></data>
+  <data name="Error_InvalidFormat" xml:space="preserve"><value>文件不是有效的 PDF 文档或已损坏。</value></data>
+  <data name="Error_UnsupportedSecurity" xml:space="preserve"><value>文档使用了不受支持的安全处理程序。</value></data>
+  <data name="Error_Page" xml:space="preserve"><value>无法加载页面。</value></data>
+  <data name="Error_WriteFailed" xml:space="preserve"><value>无法写入文件。请检查文件是否为只读或已在其他应用中打开。</value></data>
+  <data name="Error_Unknown" xml:space="preserve"><value>发生未知错误。</value></data>
+  <data name="Status_Loading" xml:space="preserve"><value>正在加载文档…</value></data>
+  <data name="Status_Saving" xml:space="preserve"><value>正在保存…</value></data>
+  <data name="Status_Saved" xml:space="preserve"><value>已保存</value></data>
+  <data name="OpenFile_DragCaption" xml:space="preserve"><value>打开 PDF</value></data>
+  <data name="StatusBar_PagePrefix" xml:space="preserve"><value>第</value></data>
+  <data name="StatusBar_PageBoxToolTip" xml:space="preserve"><value>当前页</value></data>
+  <data name="StatusBar_FormatToolTip" xml:space="preserve"><value>文档格式</value></data>
+  <data name="StatusBar_PropertiesToolTip" xml:space="preserve"><value>文档属性 (Alt+Enter)</value></data>
+  <data name="StatusBar_DoublePageToolTip" xml:space="preserve"><value>双页</value></data>
+  <data name="StatusBar_ContinuousToolTip" xml:space="preserve"><value>连续滚动</value></data>
+  <data name="StatusBar_FitVerticalToolTip" xml:space="preserve"><value>适合页面</value></data>
+  <data name="StatusBar_FitHorizontalToolTip" xml:space="preserve"><value>适合宽度</value></data>
+  <data name="StatusBar_ZoomPresetToolTip" xml:space="preserve"><value>缩放比例</value></data>
+  <data name="StatusBar_ZoomOutToolTip" xml:space="preserve"><value>缩小</value></data>
+  <data name="StatusBar_ZoomSliderToolTip" xml:space="preserve"><value>缩放滑块</value></data>
+  <data name="StatusBar_ZoomInToolTip" xml:space="preserve"><value>放大</value></data>
+  <data name="StatusBar_SlideshowToolTip" xml:space="preserve"><value>幻灯片放映 (F5)</value></data>
+  <data name="StatusBar_FullScreenToolTip" xml:space="preserve"><value>全屏 (F11)</value></data>
+  <data name="Presentation_ExitButton" xml:space="preserve"><value>退出演示 (Esc)</value></data>
+  <data name="FullScreenInfoBar.Title" xml:space="preserve"><value>全屏</value></data>
+  <data name="FullScreenInfoBar.Message" xml:space="preserve"><value>按 Esc 退出全屏</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Title" xml:space="preserve"><value>批注</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Message" xml:space="preserve"><value>此功能尚未实现。</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>退出全屏</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>退出全屏 (F11)</value></data>
+  <data name="Menu_CloseDocument.Text" xml:space="preserve"><value>关闭文档</value></data>
+  <data name="Context_Copy.Text" xml:space="preserve"><value>复制</value></data>
+  <data name="Context_PrevPage.Text" xml:space="preserve"><value>上一页</value></data>
+  <data name="Context_NextPage.Text" xml:space="preserve"><value>下一页</value></data>
+  <data name="Context_FitPage.Text" xml:space="preserve"><value>适合页面</value></data>
+  <data name="Context_FitWidth.Text" xml:space="preserve"><value>适合宽度</value></data>
+  <data name="Context_RotateClockwise.Text" xml:space="preserve"><value>顺时针旋转</value></data>
+  <data name="Context_RotateCounterClockwise.Text" xml:space="preserve"><value>逆时针旋转</value></data>
+  <data name="Context_NightMode.Text" xml:space="preserve"><value>夜间模式</value></data>
+  <data name="Context_Presentation.Text" xml:space="preserve"><value>幻灯片放映</value></data>
+  <data name="Context_FullScreen.Text" xml:space="preserve"><value>全屏</value></data>
+  <data name="Context_SaveAs.Text" xml:space="preserve"><value>另存为…</value></data>
+  <data name="Context_Print.Text" xml:space="preserve"><value>打印…</value></data>
+  <data name="Context_Properties.Text" xml:space="preserve"><value>文档属性</value></data>
+  <data name="Context_CloseDocument.Text" xml:space="preserve"><value>关闭文档</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>在文档中查找…</value></data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>在文档中查找</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>上一个匹配项</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>上一个匹配项 (Shift+F3)</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>下一个匹配项</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>下一个匹配项 (F3)</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>区分大小写</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>区分大小写</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>关闭搜索</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>关闭搜索 (Esc)</value></data>
+  <data name="Search_MatchCountFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Dialog_OpenExternalLink_Title" xml:space="preserve"><value>打开外部链接？</value></data>
+  <data name="Dialog_OpenExternalLink_Content" xml:space="preserve"><value>是否要在网页浏览器中打开以下链接？&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalLink_Confirm" xml:space="preserve"><value>打开链接</value></data>
+  <data name="Dialog_SendEmail_Title" xml:space="preserve"><value>发送电子邮件？</value></data>
+  <data name="Dialog_SendEmail_Content" xml:space="preserve"><value>是否要向以下地址发送电子邮件？&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendEmail_Confirm" xml:space="preserve"><value>发送电子邮件</value></data>
+  <data name="Dialog_CallPhone_Title" xml:space="preserve"><value>拨打电话？</value></data>
+  <data name="Dialog_CallPhone_Content" xml:space="preserve"><value>是否要使用默认应用拨打以下号码？&#10;&#10;{0}</value></data>
+  <data name="Dialog_CallPhone_Confirm" xml:space="preserve"><value>拨打</value></data>
+  <data name="Dialog_SendSms_Title" xml:space="preserve"><value>发送短信？</value></data>
+  <data name="Dialog_SendSms_Content" xml:space="preserve"><value>是否要向以下号码发送消息？&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendSms_Confirm" xml:space="preserve"><value>发送消息</value></data>
+  <data name="Dialog_OpenLocation_Title" xml:space="preserve"><value>打开位置？</value></data>
+  <data name="Dialog_OpenLocation_Content" xml:space="preserve"><value>是否要在地图应用中打开以下位置？&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenLocation_Confirm" xml:space="preserve"><value>打开地图</value></data>
+  <data name="Dialog_OpenFtp_Title" xml:space="preserve"><value>打开 FTP 地址？</value></data>
+  <data name="Dialog_OpenFtp_Content" xml:space="preserve"><value>是否要在默认应用中打开以下 FTP 地址？&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenFtp_Confirm" xml:space="preserve"><value>打开 FTP</value></data>
+  <data name="Dialog_OpenExternalApp_Title" xml:space="preserve"><value>打开外部应用？</value></data>
+  <data name="Dialog_OpenExternalApp_Content" xml:space="preserve"><value>是否要在外部应用中打开以下链接？&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalApp_Confirm" xml:space="preserve"><value>打开应用</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重命名书签</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>重命名书签</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>移除书签</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>移除书签</value></data>
+  <data name="Settings_Viewing_ReopenHeader.Text" xml:space="preserve"><value>启动时重新打开上次的文档</value></data>
+  <data name="Settings_Viewing_ReopenDescription.Text" xml:space="preserve"><value>启动应用时自动恢复上次打开的 PDF 文件</value></data>
+  <data name="Settings_Viewing_RememberPageHeader.Text" xml:space="preserve"><value>记住上次阅读页面</value></data>
+  <data name="Settings_Viewing_RememberPageDescription.Text" xml:space="preserve"><value>重新打开文档时从上次查看的页面继续阅读</value></data>
+  <data name="Settings_Viewing_SaveViewHeader.Text" xml:space="preserve"><value>按文档保存视图设置</value></data>
+  <data name="Settings_Viewing_SaveViewDescription.Text" xml:space="preserve"><value>保留并恢复每个文档的缩放比例和视图模式（连续或分页）</value></data>
+  <data name="Settings_Nav_Advanced.Text" xml:space="preserve"><value>高级</value></data>
+  <data name="Settings_Advanced_LanguageHeader.Text" xml:space="preserve"><value>语言</value></data>
+  <data name="Settings_Advanced_LanguageDescription.Text" xml:space="preserve"><value>选择应用的显示语言</value></data>
+  <data name="Settings_Advanced_LanguageSystem.Content" xml:space="preserve"><value>系统默认</value></data>
+  <data name="Settings_Advanced_LanguageSystem_Label" xml:space="preserve"><value>系统默认</value></data>
+  <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
+  <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>启用 AI 翻译 (Beta)</value></data>
+  <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>在语言列表中显示实验性的 AI 翻译语言以供社区审阅</value></data>
+  <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>重启应用以完全应用新语言</value></data>
+  <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>上次会话意外关闭</value></data>
+  <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>已保存匿名错误日志。打开“设置 → 高级”以访问或导出该日志。</value></data>
+  <data name="Settings_Advanced_LogsHeader.Text" xml:space="preserve"><value>诊断日志</value></data>
+  <data name="Settings_Advanced_LogsDescription.Text" xml:space="preserve"><value>错误和崩溃日志保存在本地，不包含文件名、路径或个人数据。反馈问题时请附上它们。</value></data>
+  <data name="Settings_Advanced_LogsSizeFormat" xml:space="preserve"><value>当前日志大小：{0}</value></data>
+  <data name="Settings_Advanced_OpenLogsButton.Content" xml:space="preserve"><value>打开日志文件夹</value></data>
+  <data name="Settings_Advanced_ExportReportButton.Content" xml:space="preserve"><value>导出报告…</value></data>
+  <data name="Settings_Advanced_ReportBugButton.Content" xml:space="preserve"><value>报告错误 (GitHub)</value></data>
+  <data name="Settings_Advanced_ClearLogsButton.Content" xml:space="preserve"><value>清除日志</value></data>
+  <data name="Status_BugReportExported_Title" xml:space="preserve"><value>错误报告已导出</value></data>
+  <data name="Status_BugReportExported_Message" xml:space="preserve"><value>已保存且不包含文件名或个人数据。</value></data>
+  <data name="Status_LogsCleared_Title" xml:space="preserve"><value>日志已清除</value></data>
+  <data name="Status_LogsCleared_Message" xml:space="preserve"><value>诊断日志已重置。</value></data>
+  <data name="MissingLastDocInfoBar_Title" xml:space="preserve"><value>找不到文档</value></data>
+  <data name="MissingLastDocInfoBar_MessageFormat" xml:space="preserve"><value>无法重新打开“{0}”，因为文件已被移动或删除。</value></data>
+  <data name="Properties_Title.Text" xml:space="preserve"><value>信息</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>关闭信息 (Esc)</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>关闭</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>将完整路径复制到剪贴板</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>复制路径</value></data>
+  <data name="Properties_CopyPathLabel.Text" xml:space="preserve"><value>复制路径</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>在文件资源管理器中打开所在文件夹</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>打开文件位置</value></data>
+  <data name="Properties_OpenFileLocationLabel.Text" xml:space="preserve"><value>打开文件位置</value></data>
+  <data name="Properties_FileNameHeading.Text" xml:space="preserve"><value>文件名</value></data>
+  <data name="Properties_DateTimeHeading.Text" xml:space="preserve"><value>修改日期</value></data>
+  <data name="Properties_SizeHeading.Text" xml:space="preserve"><value>文件大小</value></data>
+  <data name="Properties_PageSizeHeading.Text" xml:space="preserve"><value>页面尺寸</value></data>
+  <data name="Properties_PageCountHeading.Text" xml:space="preserve"><value>页数</value></data>
+  <data name="Properties_PagesCountLabel.Text" xml:space="preserve"><value>页</value></data>
+  <data name="Properties_FolderLocationHeading.Text" xml:space="preserve"><value>文件位置</value></data>
+  <data name="Properties_AdditionalInfoHeading.Text" xml:space="preserve"><value>其他信息</value></data>
+  <data name="Properties_PdfVersionLabel.Text" xml:space="preserve"><value>PDF 版本</value></data>
+  <data name="Properties_DocTitleLabel.Text" xml:space="preserve"><value>标题</value></data>
+  <data name="Properties_DocAuthorLabel.Text" xml:space="preserve"><value>作者</value></data>
+  <data name="Properties_DocSubjectLabel.Text" xml:space="preserve"><value>主题</value></data>
+  <data name="Properties_DocKeywordsLabel.Text" xml:space="preserve"><value>关键词</value></data>
+  <data name="Properties_DocCreatorLabel.Text" xml:space="preserve"><value>创建程序</value></data>
+  <data name="Properties_DocProducerLabel.Text" xml:space="preserve"><value>PDF 生成器</value></data>
+  <data name="Menu_Save.Text" xml:space="preserve"><value>保存</value></data>
+  <data name="Context_Save.Text" xml:space="preserve"><value>保存</value></data>
+  <data name="Context_Highlight.Text" xml:space="preserve"><value>高亮</value></data>
+  <data name="Context_HighlightWithComment.Text" xml:space="preserve"><value>向选中内容添加评论…</value></data>
+  <data name="Context_MarkupSubMenu.Text" xml:space="preserve"><value>文本标记</value></data>
+  <data name="Context_Underline.Text" xml:space="preserve"><value>下划线</value></data>
+  <data name="Context_StrikeOut.Text" xml:space="preserve"><value>删除线</value></data>
+  <data name="Context_Squiggly.Text" xml:space="preserve"><value>波浪下划线</value></data>
+  <data name="Context_AddComment.Text" xml:space="preserve"><value>添加评论便签…</value></data>
+  <data name="Context_AddTextBox.Text" xml:space="preserve"><value>添加评论…</value></data>
+  <data name="Context_EditAnnotation.Text" xml:space="preserve"><value>编辑评论…</value></data>
+  <data name="Context_DeleteAnnotation.Text" xml:space="preserve"><value>删除批注</value></data>
+  <data name="Context_InspectSignature.Text" xml:space="preserve"><value>查看数字签名详情</value></data>
+  <data name="TouchSelection_Copy_ToolTip" xml:space="preserve"><value>复制</value></data>
+  <data name="TouchSelection_Highlight_ToolTip" xml:space="preserve"><value>高亮</value></data>
+  <data name="TouchSelection_Comment_ToolTip" xml:space="preserve"><value>高亮并添加评论</value></data>
+  <data name="TouchSelection_Underline.Text" xml:space="preserve"><value>下划线</value></data>
+  <data name="TouchSelection_StrikeOut.Text" xml:space="preserve"><value>删除线</value></data>
+  <data name="TouchSelection_Squiggly.Text" xml:space="preserve"><value>波浪下划线</value></data>
+  <data name="Annot_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Annot_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Annot_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Annot_CommentPlaceholder" xml:space="preserve"><value>写下评论…</value></data>
+  <data name="Annot_TextBoxPlaceholder" xml:space="preserve"><value>输入文本…</value></data>
+  <data name="Color_Yellow" xml:space="preserve"><value>黄色</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>绿色</value></data>
+  <data name="Color_Blue" xml:space="preserve"><value>蓝色</value></data>
+  <data name="Color_Pink" xml:space="preserve"><value>粉色</value></data>
+  <data name="Color_Orange" xml:space="preserve"><value>橙色</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>红色</value></data>
+  <data name="Color_Black" xml:space="preserve"><value>黑色</value></data>
+  <data name="Annot_Subtype_Highlight" xml:space="preserve"><value>高亮</value></data>
+  <data name="Annot_Subtype_Underline" xml:space="preserve"><value>下划线</value></data>
+  <data name="Annot_Subtype_Squiggly" xml:space="preserve"><value>波浪线</value></data>
+  <data name="Annot_Subtype_StrikeOut" xml:space="preserve"><value>删除线</value></data>
+  <data name="Annot_Subtype_Text" xml:space="preserve"><value>评论</value></data>
+  <data name="Annot_Subtype_FreeText" xml:space="preserve"><value>文本框</value></data>
+  <data name="Annot_Subtype_Ink" xml:space="preserve"><value>绘图（墨迹）</value></data>
+  <data name="Annot_Subtype_Square" xml:space="preserve"><value>矩形</value></data>
+  <data name="Annot_Subtype_Circle" xml:space="preserve"><value>圆形</value></data>
+  <data name="Annot_Subtype_Line" xml:space="preserve"><value>直线</value></data>
+  <data name="Annot_Subtype_Polygon" xml:space="preserve"><value>多边形</value></data>
+  <data name="Annot_Subtype_PolyLine" xml:space="preserve"><value>折线</value></data>
+  <data name="Annot_Subtype_Stamp" xml:space="preserve"><value>图章</value></data>
+  <data name="Annot_Subtype_Caret" xml:space="preserve"><value>插入</value></data>
+  <data name="Annot_Subtype_FileAttachment" xml:space="preserve"><value>附件</value></data>
+  <data name="Annot_Subtype_Redact" xml:space="preserve"><value>密文</value></data>
+  <data name="Annot_Subtype_Signature" xml:space="preserve"><value>数字签名</value></data>
+  <data name="Annot_Subtype_Other" xml:space="preserve"><value>批注</value></data>
+  <data name="Annotations_FilterCommentsCheckBox.Content" xml:space="preserve"><value>仅显示含评论</value></data>
+  <data name="Annotations_FilterEmptyText.Text" xml:space="preserve"><value>没有包含评论的批注。</value></data>
+  <data name="Annotations_SignaturesHeader.Text" xml:space="preserve"><value>数字签名</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>删除批注</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>删除批注</value></data>
+  <data name="Sig_Banner_SingleFormat" xml:space="preserve"><value>由 {0} 数字签名</value></data>
+  <data name="Sig_Banner_MultiFormat" xml:space="preserve"><value>已数字签名（{0} 个签名）— {1}</value></data>
+  <data name="Sig_Banner_ViewButton" xml:space="preserve"><value>查看签名</value></data>
+  <data name="Sig_Dialog_Title" xml:space="preserve"><value>数字签名</value></data>
+  <data name="Sig_Dialog_Signer" xml:space="preserve"><value>签名者</value></data>
+  <data name="Sig_Dialog_Issuer" xml:space="preserve"><value>颁发者 (CA)</value></data>
+  <data name="Sig_Dialog_Time" xml:space="preserve"><value>签名时间</value></data>
+  <data name="Sig_Dialog_Reason" xml:space="preserve"><value>原因</value></data>
+  <data name="Sig_Dialog_Format" xml:space="preserve"><value>签名格式</value></data>
+  <data name="Sig_Dialog_Coverage" xml:space="preserve"><value>文档覆盖范围</value></data>
+  <data name="Sig_Dialog_CoverageWhole" xml:space="preserve"><value>覆盖整个文档</value></data>
+  <data name="Sig_Dialog_CoverageModified" xml:space="preserve"><value>签名后追加了增量更新</value></data>
+  <data name="Sig_Dialog_Permission" xml:space="preserve"><value>修改策略</value></data>
+  <data name="Sig_Dialog_CertValidity" xml:space="preserve"><value>证书有效性</value></data>
+  <data name="Sig_Dialog_Thumbprint" xml:space="preserve"><value>指纹 (SHA-256)</value></data>
+  <data name="Sig_Status_Valid" xml:space="preserve"><value>有效的数字签名</value></data>
+  <data name="Sig_Status_ValidUntrustedRoot" xml:space="preserve"><value>有效签名（完整性已验证）</value></data>
+  <data name="Sig_Status_ModifiedAfterSigning" xml:space="preserve"><value>签名后文档已被修改</value></data>
+  <data name="Sig_Status_Invalid" xml:space="preserve"><value>无效签名（内容已被篡改）</value></data>
+  <data name="Sig_Status_Unknown" xml:space="preserve"><value>未知 / 不受支持的签名</value></data>
+  <data name="Sig_DocMdp_NoChanges" xml:space="preserve"><value>不允许任何更改</value></data>
+  <data name="Sig_DocMdp_FormFillAndSign" xml:space="preserve"><value>允许填写表单和签名</value></data>
+  <data name="Sig_DocMdp_AnnotationsAllowed" xml:space="preserve"><value>允许批注、填写表单和签名</value></data>
+  <data name="Sig_DocMdp_Unspecified" xml:space="preserve"><value>标准</value></data>
+  <data name="StatusBar_SignedLabel" xml:space="preserve"><value>已数字签名</value></data>
+  <data name="Annot_AddComment_ToolTip" xml:space="preserve"><value>添加评论</value></data>
+  <data name="Annot_Color_ToolTip" xml:space="preserve"><value>更改颜色</value></data>
+  <data name="Annot_Copy_ToolTip" xml:space="preserve"><value>复制批注</value></data>
+  <data name="Annot_Cut_ToolTip" xml:space="preserve"><value>剪切批注</value></data>
+  <data name="Context_CopyAnnotation.Text" xml:space="preserve"><value>复制批注</value></data>
+  <data name="Context_CutAnnotation.Text" xml:space="preserve"><value>剪切批注</value></data>
+  <data name="Context_PasteAnnotation.Text" xml:space="preserve"><value>粘贴批注</value></data>
+  <data name="TouchEmpty_Paste_Label" xml:space="preserve"><value>粘贴</value></data>
+  <data name="Sig_Detail_Valid" xml:space="preserve"><value>加密签名有效，文档未被篡改，且证书链受 Windows 信任。</value></data>
+  <data name="Sig_Detail_ValidUntrustedRoot" xml:space="preserve"><value>加密签名和文档完整性均有效。注意：颁发者的根 CA 未安装在默认的 Windows 证书存储中。</value></data>
+  <data name="Sig_Detail_ModifiedAfterSigning" xml:space="preserve"><value>签名在已签名修订版上完整无损，但此后追加了数据或批注。</value></data>
+  <data name="Sig_Detail_Invalid" xml:space="preserve"><value>加密签名验证失败或已签名的字节范围被更改。</value></data>
+  <data name="Sig_Detail_Unknown" xml:space="preserve"><value>无法离线验证嵌入的签名格式。</value></data>
+  <data name="Annot_Undo_ToolTip" xml:space="preserve"><value>撤销 (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>撤销 (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>撤销</value></data>
+  <data name="Context_UndoAnnotation.Text" xml:space="preserve"><value>撤销</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>重做 (Ctrl+Y)</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重做</value></data>
+  <data name="Context_RedoAnnotation.Text" xml:space="preserve"><value>重做</value></data>
+  <data name="Toolbar_Color_ToolTip" xml:space="preserve"><value>默认批注颜色</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>插入</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>插入</value></data>
+  <data name="InsertMenu_Comment.Text" xml:space="preserve"><value>添加评论</value></data>
+  <data name="InsertMenu_Text.Text" xml:space="preserve"><value>添加文本</value></data>
+  <data name="InsertMenu_Image.Text" xml:space="preserve"><value>插入图片</value></data>
+  <data name="InsertMenu_Signature.Text" xml:space="preserve"><value>插入签名</value></data>
+  <data name="Insert_CommentHint" xml:space="preserve"><value>点击页面以添加评论</value></data>
+  <data name="Insert_ImageHint" xml:space="preserve"><value>点击页面以放置图片</value></data>
+  <data name="Insert_ImageTooLarge" xml:space="preserve"><value>所选图片超过了 20 MB 的最大文件大小限制。</value></data>
+  <data name="Insert_TextHint" xml:space="preserve"><value>点击页面以添加文本</value></data>
+  <data name="Annot_EditText_ToolTip" xml:space="preserve"><value>编辑文本</value></data>
+  <data name="TextBar_Size_ToolTip" xml:space="preserve"><value>字体大小</value></data>
+  <data name="TextBar_Bold_ToolTip" xml:space="preserve"><value>粗体 (Ctrl+B)</value></data>
+  <data name="TextBar_Italic_ToolTip" xml:space="preserve"><value>斜体 (Ctrl+I)</value></data>
+  <data name="TextBar_Underline_ToolTip" xml:space="preserve"><value>下划线 (Ctrl+U)</value></data>
+  <data name="TextBar_Color_ToolTip" xml:space="preserve"><value>文本颜色</value></data>
+  <data name="TextBar_Delete_ToolTip" xml:space="preserve"><value>放弃 / 删除</value></data>
+  <data name="TextBar_Confirm_ToolTip" xml:space="preserve"><value>确认 (Ctrl+Enter)</value></data>
+  <data name="Annot_Subtype_Arrow" xml:space="preserve"><value>箭头</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>线条粗细</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>线条粗细</value></data>
+  <data name="ToolbarThicknessHeader.Text" xml:space="preserve"><value>线条粗细</value></data>
+  <data name="ToolbarThickness_PtFormat" xml:space="preserve"><value>{0:0.#} 磅</value></data>
+  <data name="ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>形状</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>选择形状</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>选择形状</value></data>
+  <data name="Tool_Shape_FormatToolTip" xml:space="preserve"><value>插入{0}（按住 Shift 对齐）</value></data>
+  <data name="ShapeLineMenuItem.Text" xml:space="preserve"><value>直线</value></data>
+  <data name="ShapeArrowMenuItem.Text" xml:space="preserve"><value>箭头</value></data>
+  <data name="ShapeRectangleMenuItem.Text" xml:space="preserve"><value>矩形</value></data>
+  <data name="ShapeEllipseMenuItem.Text" xml:space="preserve"><value>椭圆</value></data>
+  <data name="ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>橡皮擦</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>选择橡皮擦模式</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>选择橡皮擦模式</value></data>
+  <data name="EraserModeStrokeMenuItem.Text" xml:space="preserve"><value>对象橡皮擦</value></data>
+  <data name="EraserModePointMenuItem.Text" xml:space="preserve"><value>局部橡皮擦</value></data>
+  <data name="Tool_Eraser_StrokeToolTip" xml:space="preserve"><value>对象橡皮擦</value></data>
+  <data name="Tool_Eraser_PointToolTip" xml:space="preserve"><value>局部橡皮擦</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>触控笔在阅读模式下直接绘图</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>触控笔作画笔使用</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutHeader.Text" xml:space="preserve"><value>笔划分组时间</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutDescription.Text" xml:space="preserve"><value>将此时间间隔内的连续笔划合并为一条墨迹批注。</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_Off.Content" xml:space="preserve"><value>关闭（独立笔划）</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_05s.Content" xml:space="preserve"><value>0.5 秒</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_10s.Content" xml:space="preserve"><value>1 秒</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_15s.Content" xml:space="preserve"><value>1.5 秒</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_20s.Content" xml:space="preserve"><value>2 秒</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_30s.Content" xml:space="preserve"><value>3 秒</value></data>
+  <data name="Settings_Annotations_AutoSaveHeader.Text" xml:space="preserve"><value>自动保存编辑</value></data>
+  <data name="Settings_Annotations_AutoSaveDescription.Text" xml:space="preserve"><value>自动将批注和旋转更改保存到打开的 PDF 文件中。</value></data>
+  <data name="Settings_Annotations_AutoSaveIntervalHeader.Text" xml:space="preserve"><value>自动保存间隔</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5s.Content" xml:space="preserve"><value>5 秒</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_15s.Content" xml:space="preserve"><value>15 秒</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_30s.Content" xml:space="preserve"><value>30 秒</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_1m.Content" xml:space="preserve"><value>1 分钟</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_2m.Content" xml:space="preserve"><value>2 分钟</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5m.Content" xml:space="preserve"><value>5 分钟</value></data>
+  <data name="Insert_SignatureHint" xml:space="preserve"><value>点击或轻触页面任意位置放置签名</value></data>
+  <data name="SignatureDialog_Title" xml:space="preserve"><value>签名</value></data>
+  <data name="SignatureDialog_DrawButton" xml:space="preserve"><value>手绘签名</value></data>
+  <data name="SignatureDialog_AddImageButton" xml:space="preserve"><value>添加图片</value></data>
+  <data name="SignatureDialog_CloseButton" xml:space="preserve"><value>关闭</value></data>
+  <data name="SignatureDialog_EmptyText" xml:space="preserve"><value>尚无保存的签名。请在下方手绘签名或添加图片。</value></data>
+  <data name="SignatureDialog_LimitReached" xml:space="preserve"><value>已达到 {0} 个签名的上限。请先删除一个再添加。</value></data>
+  <data name="SignatureDialog_CountFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="SignatureDialog_SelectHint" xml:space="preserve"><value>点击签名以将其放置在文档上</value></data>
+  <data name="SignatureDialog_DeleteToolTip" xml:space="preserve"><value>删除签名</value></data>
+  <data name="SignatureDialog_DeleteConfirmText" xml:space="preserve"><value>删除此签名？</value></data>
+  <data name="SignatureDialog_DeleteConfirmButton" xml:space="preserve"><value>删除</value></data>
+  <data name="SignatureDialog_CancelButton" xml:space="preserve"><value>取消</value></data>
+  <data name="SignatureDialog_OpaqueWarningTitle" xml:space="preserve"><value>未检测到透明背景</value></data>
+  <data name="SignatureDialog_OpaqueWarningMessage" xml:space="preserve"><value>此图片没有透明背景。您仍可添加，但它可能会遮挡文档的部分内容。</value></data>
+  <data name="SignatureDialog_AddAnywayButton" xml:space="preserve"><value>仍然添加</value></data>
+  <data name="SignatureDialog_DrawHint" xml:space="preserve"><value>在下方横线上绘制您的签名</value></data>
+  <data name="SignatureDialog_ClearButton" xml:space="preserve"><value>清除</value></data>
+  <data name="SignatureDialog_BackButton" xml:space="preserve"><value>返回</value></data>
+  <data name="SignatureDialog_SaveButton" xml:space="preserve"><value>保存签名</value></data>
+  <data name="SignatureDialog_ColorBlack" xml:space="preserve"><value>黑色墨水</value></data>
+  <data name="SignatureDialog_ColorBlue" xml:space="preserve"><value>蓝色墨水</value></data>
+  <data name="SignatureDialog_ColorRed" xml:space="preserve"><value>红色墨水</value></data>
+  <data name="SignatureDialog_OpaqueBadgeToolTip" xml:space="preserve"><value>无透明背景 — 此签名可能会遮挡文档的部分内容。</value></data>
+  <data name="JumpList_RecentCategory" xml:space="preserve"><value>最近使用</value></data>
+  <data name="JumpList_NewWindowTask" xml:space="preserve"><value>新建窗口</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>按文档记住窗口大小</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>分别保存和恢复每个 PDF 的窗口大小和最大化状态</value></data>
+</root>

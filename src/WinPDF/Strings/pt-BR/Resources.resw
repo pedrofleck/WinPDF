@@ -1,28 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  WinPDF - Português (Brasil).
-  Must contain exactly the same keys as Strings/en-US/Resources.resw (the fallback language).
+  WinPDF - pt-BR localization.
+  Generated from translations/pt-BR.json via tools/Sync-Translations.ps1 -Mode Import.
+  Do not edit this XML directly if a matching translations/<lang>.json exists.
 -->
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-
-  <!-- ===================== Application ===================== -->
   <data name="AppDisplayName" xml:space="preserve"><value>WinPDF</value></data>
   <data name="AppDescription" xml:space="preserve"><value>Um leitor e anotador de PDF moderno e leve para Windows.</value></data>
   <data name="AppTitleBarText.Text" xml:space="preserve"><value>WinPDF</value></data>
   <data name="Window_TitleFormat" xml:space="preserve"><value>{0} – WinPDF</value></data>
   <data name="Window_TitleModifiedFormat" xml:space="preserve"><value>• {0} – WinPDF</value></data>
-
-  <!-- ===================== Empty state ===================== -->
   <data name="EmptyStateTitle.Text" xml:space="preserve"><value>Abra um documento</value></data>
   <data name="EmptyStateSubtitle.Text" xml:space="preserve"><value>Arraste um arquivo PDF para cá ou use o botão Abrir para começar.</value></data>
   <data name="EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Abrir arquivo</value></data>
   <data name="EmptyStateOpenButtonText.Text" xml:space="preserve"><value>Abrir arquivo…</value></data>
-
-  <!-- ===================== Top bar commands ===================== -->
   <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Barra lateral</value></data>
   <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Alternar barra lateral (F9)</value></data>
   <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Abrir</value></data>
@@ -40,8 +35,6 @@
   <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Voltar ao documento</value></data>
   <data name="SettingsBackNavButton.Text" xml:space="preserve"><value>Voltar ao documento</value></data>
   <data name="SettingsTitleText.Text" xml:space="preserve"><value>WinPDF – Configurações</value></data>
-
-  <!-- ===================== Document Flyout Menu (GNOME Papers) ===================== -->
   <data name="Menu_Print.Text" xml:space="preserve"><value>Imprimir…</value></data>
   <data name="Menu_FullScreen.Text" xml:space="preserve"><value>Tela cheia</value></data>
   <data name="Menu_Presentation.Text" xml:space="preserve"><value>Apresentar como slides</value></data>
@@ -57,8 +50,6 @@
   <data name="Menu_DocumentProperties.Text" xml:space="preserve"><value>Propriedades do documento</value></data>
   <data name="FilePicker_PdfFileType" xml:space="preserve"><value>Documento PDF</value></data>
   <data name="FilePicker_TextFileType" xml:space="preserve"><value>Documento de texto</value></data>
-
-  <!-- ===================== 5 Sidebar Footer Tabs ===================== -->
   <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Páginas</value></data>
   <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Miniaturas de páginas</value></data>
   <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sumário</value></data>
@@ -69,16 +60,12 @@
   <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Páginas marcadas</value></data>
   <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Anexos</value></data>
   <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Anexos incorporados</value></data>
-
-  <!-- ===================== Sidebar Content Empty States ===================== -->
   <data name="OutlineEmptyText.Text" xml:space="preserve"><value>Este documento não possui sumário.</value></data>
   <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>Este documento não possui anotações.</value></data>
   <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>Nenhuma página marcada ainda.</value></data>
   <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>Este documento não possui anexos incorporados.</value></data>
   <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Marcar esta página</value></data>
   <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>Remover marcador</value></data>
-
-  <!-- ===================== Navigation & zoom ===================== -->
   <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Página atual</value></data>
   <data name="Page_CountFormat" xml:space="preserve"><value>de {0}</value></data>
   <data name="Bookmark_PageFormat" xml:space="preserve"><value>Página {0}</value></data>
@@ -92,8 +79,6 @@
   <data name="ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ajustar a página inteira à janela</value></data>
   <data name="ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nível de zoom</value></data>
   <data name="Zoom_PercentFormat" xml:space="preserve"><value>{0}%</value></data>
-
-  <!-- ===================== Annotation tools ===================== -->
   <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Caneta</value></data>
   <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Desenho livre (P)</value></data>
   <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Marca-texto</value></data>
@@ -109,8 +94,6 @@
   <data name="StrokeThicknessSlider.Header" xml:space="preserve"><value>Espessura</value></data>
   <data name="Note_Placeholder" xml:space="preserve"><value>Escreva uma nota…</value></data>
   <data name="Note_Delete" xml:space="preserve"><value>Excluir nota</value></data>
-
-  <!-- ===================== Settings Dialog ===================== -->
   <data name="SettingsDialog_Title" xml:space="preserve"><value>Configurações</value></data>
   <data name="Settings_Page_Title.Text" xml:space="preserve"><value>Configurações</value></data>
   <data name="Settings_Theme_Header.Text" xml:space="preserve"><value>Tema do aplicativo</value></data>
@@ -142,19 +125,13 @@
   <data name="Dialog_License_Title" xml:space="preserve"><value>Termos de Licença (GNU GPLv3)</value></data>
   <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>Confirmações de software de terceiros</value></data>
   <data name="Dialog_CloseButton" xml:space="preserve"><value>Fechar</value></data>
-
-  <!-- ===================== Document Properties Dialog ===================== -->
   <data name="DocProps_Title" xml:space="preserve"><value>Propriedades</value></data>
   <data name="DocProps_FileName" xml:space="preserve"><value>Nome do arquivo:</value></data>
   <data name="DocProps_FilePath" xml:space="preserve"><value>Local:</value></data>
   <data name="DocProps_FileSize" xml:space="preserve"><value>Tamanho do arquivo:</value></data>
   <data name="DocProps_PageCount" xml:space="preserve"><value>Número de páginas:</value></data>
   <data name="DocProps_PageSize" xml:space="preserve"><value>Dimensões da página:</value></data>
-
-  <!-- ===================== More / About ===================== -->
   <data name="AboutMenuItem.Text" xml:space="preserve"><value>Sobre o WinPDF</value></data>
-
-  <!-- ===================== Dialogs ===================== -->
   <data name="Dialog_Ok" xml:space="preserve"><value>OK</value></data>
   <data name="Dialog_Cancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="Dialog_Close" xml:space="preserve"><value>Fechar</value></data>
@@ -170,8 +147,6 @@
   <data name="Dialog_Password_Content" xml:space="preserve"><value>“{0}” é protegido por senha. Digite a senha para abri-lo.</value></data>
   <data name="Dialog_Password_Placeholder" xml:space="preserve"><value>Senha</value></data>
   <data name="Dialog_Password_Unlock" xml:space="preserve"><value>Desbloquear</value></data>
-
-  <!-- ===================== Errors ===================== -->
   <data name="Error_InvalidPassword" xml:space="preserve"><value>A senha está incorreta.</value></data>
   <data name="Error_FileNotFound" xml:space="preserve"><value>O arquivo não foi encontrado ou não pode ser lido.</value></data>
   <data name="Error_InvalidFormat" xml:space="preserve"><value>O arquivo não é um documento PDF válido ou está danificado.</value></data>
@@ -179,14 +154,10 @@
   <data name="Error_Page" xml:space="preserve"><value>Não foi possível carregar uma página.</value></data>
   <data name="Error_WriteFailed" xml:space="preserve"><value>Não foi possível gravar o arquivo. Verifique se ele não é somente leitura ou se não está aberto em outro aplicativo.</value></data>
   <data name="Error_Unknown" xml:space="preserve"><value>Ocorreu um erro desconhecido.</value></data>
-
-  <!-- ===================== Status ===================== -->
   <data name="Status_Loading" xml:space="preserve"><value>Carregando documento…</value></data>
   <data name="Status_Saving" xml:space="preserve"><value>Salvando…</value></data>
   <data name="Status_Saved" xml:space="preserve"><value>Salvo</value></data>
   <data name="OpenFile_DragCaption" xml:space="preserve"><value>Abrir PDF</value></data>
-
-  <!-- ===================== Status Bar ===================== -->
   <data name="StatusBar_PagePrefix" xml:space="preserve"><value>Página</value></data>
   <data name="StatusBar_PageBoxToolTip" xml:space="preserve"><value>Página atual</value></data>
   <data name="StatusBar_FormatToolTip" xml:space="preserve"><value>Formato do documento</value></data>
@@ -208,7 +179,6 @@
   <data name="AnnotationNotImplementedInfoBar.Message" xml:space="preserve"><value>Esta função ainda não foi implementada.</value></data>
   <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sair da tela cheia</value></data>
   <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sair da tela cheia (F11)</value></data>
-  <!-- ===================== QoL 4: Search Bar, Context Menu & Close Document ===================== -->
   <data name="Menu_CloseDocument.Text" xml:space="preserve"><value>Fechar documento</value></data>
   <data name="Context_Copy.Text" xml:space="preserve"><value>Copiar</value></data>
   <data name="Context_PrevPage.Text" xml:space="preserve"><value>Página anterior</value></data>
@@ -270,6 +240,10 @@
   <data name="Settings_Advanced_LanguageHeader.Text" xml:space="preserve"><value>Idioma</value></data>
   <data name="Settings_Advanced_LanguageDescription.Text" xml:space="preserve"><value>Escolha o idioma de exibição do aplicativo</value></data>
   <data name="Settings_Advanced_LanguageSystem.Content" xml:space="preserve"><value>Padrão do Sistema</value></data>
+  <data name="Settings_Advanced_LanguageSystem_Label" xml:space="preserve"><value>Padrão do Sistema</value></data>
+  <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
+  <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>Ativar traduções por IA (Beta)</value></data>
+  <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>Exibir idiomas traduzidos por IA em fase de testes na lista de idiomas para validação</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Reinicie o aplicativo para aplicar o novo idioma</value></data>
   <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>A sessão anterior foi encerrada inesperadamente</value></data>
   <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Um log de erro anônimo foi salvo. Abra Configurações → Avançado para acessá-lo ou exportá-lo.</value></data>
@@ -286,7 +260,6 @@
   <data name="Status_LogsCleared_Message" xml:space="preserve"><value>Os logs de diagnóstico foram redefinidos.</value></data>
   <data name="MissingLastDocInfoBar_Title" xml:space="preserve"><value>Documento não encontrado</value></data>
   <data name="MissingLastDocInfoBar_MessageFormat" xml:space="preserve"><value>Não foi possível reabrir “{0}” porque o arquivo foi movido ou excluído.</value></data>
-  <!-- ===================== QoL 5: Document Properties Sidebar ===================== -->
   <data name="Properties_Title.Text" xml:space="preserve"><value>Informação</value></data>
   <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Fechar informações (Esc)</value></data>
   <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fechar</value></data>
@@ -311,7 +284,6 @@
   <data name="Properties_DocKeywordsLabel.Text" xml:space="preserve"><value>Palavras-chave</value></data>
   <data name="Properties_DocCreatorLabel.Text" xml:space="preserve"><value>Aplicativo de criação</value></data>
   <data name="Properties_DocProducerLabel.Text" xml:space="preserve"><value>Produtor do PDF</value></data>
-  <!-- ===================== Etapa 4 (0.6.0): Anotações de Texto, Comentários e Assinaturas Digitais ===================== -->
   <data name="Menu_Save.Text" xml:space="preserve"><value>Salvar</value></data>
   <data name="Context_Save.Text" xml:space="preserve"><value>Salvar</value></data>
   <data name="Context_Highlight.Text" xml:space="preserve"><value>Realçar</value></data>

@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WinPDF - tr-TR localization.
+  Generated from translations/tr-TR.json via tools/Sync-Translations.ps1 -Mode Import.
+  Do not edit this XML directly if a matching translations/<lang>.json exists.
+-->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppDisplayName" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>Windows için modern ve hafif PDF okuyucu ve not alma uygulaması.</value></data>
+  <data name="AppTitleBarText.Text" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="Window_TitleFormat" xml:space="preserve"><value>{0} – WinPDF</value></data>
+  <data name="Window_TitleModifiedFormat" xml:space="preserve"><value>• {0} – WinPDF</value></data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve"><value>Bir belge aç</value></data>
+  <data name="EmptyStateSubtitle.Text" xml:space="preserve"><value>Başlamak için buraya bir PDF dosyası sürükleyin veya Aç düğmesini kullanın.</value></data>
+  <data name="EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dosya aç</value></data>
+  <data name="EmptyStateOpenButtonText.Text" xml:space="preserve"><value>Dosya aç…</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kenar çubuğu</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kenar çubuğunu aç/kapat (F9)</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aç</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bir PDF dosyası aç (Ctrl+O)</value></data>
+  <data name="OpenFileButtonText.Text" xml:space="preserve"><value>Dosya aç</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ara</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Belgede bul (Ctrl+F)</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Açıklama araçları</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Açıklama araç çubuğunu aç/kapat</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Belge seçenekleri</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Belge seçenekleri</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Belgeye dön</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Belgeye dön</value></data>
+  <data name="SettingsBackNavButton.Text" xml:space="preserve"><value>Belgeye dön</value></data>
+  <data name="SettingsTitleText.Text" xml:space="preserve"><value>WinPDF – Ayarlar</value></data>
+  <data name="Menu_Print.Text" xml:space="preserve"><value>Yazdır…</value></data>
+  <data name="Menu_FullScreen.Text" xml:space="preserve"><value>Tam ekran</value></data>
+  <data name="Menu_Presentation.Text" xml:space="preserve"><value>Slayt olarak sun</value></data>
+  <data name="Menu_OpenCopy.Text" xml:space="preserve"><value>Kopyasını aç</value></data>
+  <data name="Menu_OpenWith.Text" xml:space="preserve"><value>Birlikte aç…</value></data>
+  <data name="Menu_SaveAs.Text" xml:space="preserve"><value>Farklı kaydet…</value></data>
+  <data name="Menu_Continuous.Text" xml:space="preserve"><value>Sürekli</value></data>
+  <data name="Menu_DualPage.Text" xml:space="preserve"><value>Çift sayfa</value></data>
+  <data name="Menu_OddPagesLeft.Text" xml:space="preserve"><value>Tek sayfalar solda</value></data>
+  <data name="Menu_Rtl.Text" xml:space="preserve"><value>Sağdan sola belge</value></data>
+  <data name="Menu_Rotate.Text" xml:space="preserve"><value>Döndür</value></data>
+  <data name="Menu_NightMode.Text" xml:space="preserve"><value>Gece modu</value></data>
+  <data name="Menu_DocumentProperties.Text" xml:space="preserve"><value>Belge özellikleri</value></data>
+  <data name="FilePicker_PdfFileType" xml:space="preserve"><value>PDF belgesi</value></data>
+  <data name="FilePicker_TextFileType" xml:space="preserve"><value>Metin belgesi</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sayfalar</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sayfa küçük resimleri</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Anahat</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Belge anahattı</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Açıklamalar</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Açıklamalar ve yorumlar</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yer imleri</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yer imi eklenen sayfalar</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ekler</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gömülü ekler</value></data>
+  <data name="OutlineEmptyText.Text" xml:space="preserve"><value>Bu belgede anahat yok.</value></data>
+  <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>Bu belgede açıklama yok.</value></data>
+  <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>Henüz yer imi eklenen sayfa yok.</value></data>
+  <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>Bu belgede gömülü ek yok.</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Bu sayfaya yer imi ekle</value></data>
+  <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>Yer imini kaldır</value></data>
+  <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Geçerli sayfa</value></data>
+  <data name="Page_CountFormat" xml:space="preserve"><value>/ {0}</value></data>
+  <data name="Bookmark_PageFormat" xml:space="preserve"><value>Sayfa {0}</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yakınlaştır</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yakınlaştır (Ctrl++)</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Uzaklaştır</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Uzaklaştır (Ctrl+-)</value></data>
+  <data name="ZoomFitWidthButton.Text" xml:space="preserve"><value>Genişliğe sığdır</value></data>
+  <data name="ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sayfa genişliğini pencereye sığdır</value></data>
+  <data name="ZoomFitPageButton.Text" xml:space="preserve"><value>Sayfaya sığdır</value></data>
+  <data name="ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tüm sayfayı pencereye sığdır</value></data>
+  <data name="ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yakınlaştırma düzeyi</value></data>
+  <data name="Zoom_PercentFormat" xml:space="preserve"><value>%{0}</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kalem</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Serbest çizim (P)</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vurgulayıcı</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Alanı vurgula (H)</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Silgi</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Açıklamaları sil (E)</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Not</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Metin notu ekle (N)</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dokunarak çiz</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kapalıyken parmaklar kaydırır ve yakınlaştırır, yalnızca kalem çizer</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Renk</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Çizgi rengi</value></data>
+  <data name="StrokeThicknessSlider.Header" xml:space="preserve"><value>Kalınlık</value></data>
+  <data name="Note_Placeholder" xml:space="preserve"><value>Bir not yazın…</value></data>
+  <data name="Note_Delete" xml:space="preserve"><value>Notu sil</value></data>
+  <data name="SettingsDialog_Title" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Settings_Page_Title.Text" xml:space="preserve"><value>Ayarlar</value></data>
+  <data name="Settings_Theme_Header.Text" xml:space="preserve"><value>Uygulama teması</value></data>
+  <data name="Settings_Theme_System.Content" xml:space="preserve"><value>Sistem ayarını kullan</value></data>
+  <data name="Settings_Theme_Light.Content" xml:space="preserve"><value>Açık</value></data>
+  <data name="Settings_Theme_Dark.Content" xml:space="preserve"><value>Koyu</value></data>
+  <data name="Settings_Theme_Description.Text" xml:space="preserve"><value>Görüntülenecek uygulama temasını seçin</value></data>
+  <data name="Settings_Nav_PreferencesHeader.Text" xml:space="preserve"><value>TERCİHLER</value></data>
+  <data name="Settings_Nav_Appearance.Text" xml:space="preserve"><value>Görünüm</value></data>
+  <data name="Settings_Nav_Viewing.Text" xml:space="preserve"><value>Görüntüleme</value></data>
+  <data name="Settings_Nav_Annotations.Text" xml:space="preserve"><value>Açıklamalar</value></data>
+  <data name="Settings_Nav_About.Text" xml:space="preserve"><value>Hakkında</value></data>
+  <data name="Settings_Viewing_ModeHeader.Text" xml:space="preserve"><value>Varsayılan görüntüleme modu</value></data>
+  <data name="Settings_Viewing_ModeDescription.Text" xml:space="preserve"><value>Açılışta PDF sayfalarının nasıl gösterileceğini seçin</value></data>
+  <data name="Settings_Viewing_ModeContinuous.Content" xml:space="preserve"><value>Sürekli</value></data>
+  <data name="Settings_Viewing_ModePaged.Content" xml:space="preserve"><value>Sayfalı / Slaytlar</value></data>
+  <data name="Settings_Viewing_ZoomHeader.Text" xml:space="preserve"><value>Varsayılan yakınlaştırma düzeyi</value></data>
+  <data name="Settings_Viewing_ZoomDescription.Text" xml:space="preserve"><value>Yeni belge yüklenirken başlangıç yakınlaştırma düzeyini ayarlayın</value></data>
+  <data name="Settings_Viewing_ZoomDefault.Content" xml:space="preserve"><value>%100 (Gerçek boyut)</value></data>
+  <data name="Settings_Viewing_ZoomFitWidth.Content" xml:space="preserve"><value>Genişliğe sığdır</value></data>
+  <data name="Settings_Viewing_ZoomFitPage.Content" xml:space="preserve"><value>Sayfaya sığdır</value></data>
+  <data name="Settings_Annotations_TouchHeader.Text" xml:space="preserve"><value>Dokunmatik çizim</value></data>
+  <data name="Settings_Annotations_TouchDescription.Text" xml:space="preserve"><value>Devre dışı bırakıldığında parmaklar kaydırır ve yakınlaştırır, kalem çizer.</value></data>
+  <data name="Settings_About_AppHeader.Text" xml:space="preserve"><value>WinPDF Reader &amp; Annotator</value></data>
+  <data name="Settings_About_Description.Text" xml:space="preserve"><value>Windows 11 için yerel, modern ve hafif bir PDF okuyucu ve açıklama aracı.</value></data>
+  <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). Tüm hakları saklıdır.</value></data>
+  <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>GNU Genel Kamu Lisansı v3.0 (GPLv3)</value></data>
+  <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>Üçüncü taraf yazılım bildirimleri</value></data>
+  <data name="Dialog_License_Title" xml:space="preserve"><value>Lisans Koşulları (GNU GPLv3)</value></data>
+  <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>Üçüncü taraf yazılım bildirimleri</value></data>
+  <data name="Dialog_CloseButton" xml:space="preserve"><value>Kapat</value></data>
+  <data name="DocProps_Title" xml:space="preserve"><value>Özellikler</value></data>
+  <data name="DocProps_FileName" xml:space="preserve"><value>Dosya adı:</value></data>
+  <data name="DocProps_FilePath" xml:space="preserve"><value>Konum:</value></data>
+  <data name="DocProps_FileSize" xml:space="preserve"><value>Dosya boyutu:</value></data>
+  <data name="DocProps_PageCount" xml:space="preserve"><value>Sayfa sayısı:</value></data>
+  <data name="DocProps_PageSize" xml:space="preserve"><value>Sayfa boyutları:</value></data>
+  <data name="AboutMenuItem.Text" xml:space="preserve"><value>WinPDF Hakkında</value></data>
+  <data name="Dialog_Ok" xml:space="preserve"><value>Tamam</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>İptal</value></data>
+  <data name="Dialog_Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Dialog_UnsavedChanges_Title" xml:space="preserve"><value>“{0}” üzerindeki değişiklikler kaydedilsin mi?</value></data>
+  <data name="Dialog_UnsavedChanges_Content" xml:space="preserve"><value>Kaydetmezseniz açıklamalarınız kaybolur.</value></data>
+  <data name="Dialog_UnsavedChanges_Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Dialog_UnsavedChanges_DontSave" xml:space="preserve"><value>Kaydetme</value></data>
+  <data name="Dialog_OpenError_Title" xml:space="preserve"><value>Belge açılamıyor</value></data>
+  <data name="Dialog_OpenError_Content" xml:space="preserve"><value>“{0}” açılamadı. {1}</value></data>
+  <data name="Dialog_SaveError_Title" xml:space="preserve"><value>Belge kaydedilemiyor</value></data>
+  <data name="Dialog_SaveError_Content" xml:space="preserve"><value>“{0}” kaydedilemedi. {1}</value></data>
+  <data name="Dialog_Password_Title" xml:space="preserve"><value>Parola gerekli</value></data>
+  <data name="Dialog_Password_Content" xml:space="preserve"><value>“{0}” parola korumalı. Açmak için parolayı girin.</value></data>
+  <data name="Dialog_Password_Placeholder" xml:space="preserve"><value>Parola</value></data>
+  <data name="Dialog_Password_Unlock" xml:space="preserve"><value>Kilidi aç</value></data>
+  <data name="Error_InvalidPassword" xml:space="preserve"><value>Parola yanlış.</value></data>
+  <data name="Error_FileNotFound" xml:space="preserve"><value>Dosya bulunamadı veya okunamıyor.</value></data>
+  <data name="Error_InvalidFormat" xml:space="preserve"><value>Dosya geçerli bir PDF belgesi değil veya bozuk.</value></data>
+  <data name="Error_UnsupportedSecurity" xml:space="preserve"><value>Belge desteklenmeyen bir güvenlik yöntemi kullanıyor.</value></data>
+  <data name="Error_Page" xml:space="preserve"><value>Bir sayfa yüklenemedi.</value></data>
+  <data name="Error_WriteFailed" xml:space="preserve"><value>Dosya yazılamadı. Salt okunur olmadığından veya başka bir uygulamada açık olmadığından emin olun.</value></data>
+  <data name="Error_Unknown" xml:space="preserve"><value>Bilinmeyen bir hata oluştu.</value></data>
+  <data name="Status_Loading" xml:space="preserve"><value>Belge yükleniyor…</value></data>
+  <data name="Status_Saving" xml:space="preserve"><value>Kaydediliyor…</value></data>
+  <data name="Status_Saved" xml:space="preserve"><value>Kaydedildi</value></data>
+  <data name="OpenFile_DragCaption" xml:space="preserve"><value>PDF Aç</value></data>
+  <data name="StatusBar_PagePrefix" xml:space="preserve"><value>Sayfa</value></data>
+  <data name="StatusBar_PageBoxToolTip" xml:space="preserve"><value>Geçerli sayfa</value></data>
+  <data name="StatusBar_FormatToolTip" xml:space="preserve"><value>Belge biçimi</value></data>
+  <data name="StatusBar_PropertiesToolTip" xml:space="preserve"><value>Belge özellikleri (Alt+Enter)</value></data>
+  <data name="StatusBar_DoublePageToolTip" xml:space="preserve"><value>İki sayfa</value></data>
+  <data name="StatusBar_ContinuousToolTip" xml:space="preserve"><value>Sürekli kaydırma</value></data>
+  <data name="StatusBar_FitVerticalToolTip" xml:space="preserve"><value>Sayfaya sığdır</value></data>
+  <data name="StatusBar_FitHorizontalToolTip" xml:space="preserve"><value>Genişliğe sığdır</value></data>
+  <data name="StatusBar_ZoomPresetToolTip" xml:space="preserve"><value>Yakınlaştırma düzeyi</value></data>
+  <data name="StatusBar_ZoomOutToolTip" xml:space="preserve"><value>Uzaklaştır</value></data>
+  <data name="StatusBar_ZoomSliderToolTip" xml:space="preserve"><value>Yakınlaştırma kaydırıcısı</value></data>
+  <data name="StatusBar_ZoomInToolTip" xml:space="preserve"><value>Yakınlaştır</value></data>
+  <data name="StatusBar_SlideshowToolTip" xml:space="preserve"><value>Slayt gösterisi (F5)</value></data>
+  <data name="StatusBar_FullScreenToolTip" xml:space="preserve"><value>Tam ekran (F11)</value></data>
+  <data name="Presentation_ExitButton" xml:space="preserve"><value>Sunumdan çık (Esc)</value></data>
+  <data name="FullScreenInfoBar.Title" xml:space="preserve"><value>Tam ekran</value></data>
+  <data name="FullScreenInfoBar.Message" xml:space="preserve"><value>Tam ekrandan çıkmak için Esc tuşuna basın</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Title" xml:space="preserve"><value>Açıklamalar</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Message" xml:space="preserve"><value>Bu özellik henüz uygulanmadı.</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tam ekrandan çık</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tam ekrandan çık (F11)</value></data>
+  <data name="Menu_CloseDocument.Text" xml:space="preserve"><value>Belgeyi kapat</value></data>
+  <data name="Context_Copy.Text" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="Context_PrevPage.Text" xml:space="preserve"><value>Önceki sayfa</value></data>
+  <data name="Context_NextPage.Text" xml:space="preserve"><value>Sonraki sayfa</value></data>
+  <data name="Context_FitPage.Text" xml:space="preserve"><value>Sayfaya sığdır</value></data>
+  <data name="Context_FitWidth.Text" xml:space="preserve"><value>Genişliğe sığdır</value></data>
+  <data name="Context_RotateClockwise.Text" xml:space="preserve"><value>Saat yönünde döndür</value></data>
+  <data name="Context_RotateCounterClockwise.Text" xml:space="preserve"><value>Saat yönünün tersine döndür</value></data>
+  <data name="Context_NightMode.Text" xml:space="preserve"><value>Gece modu</value></data>
+  <data name="Context_Presentation.Text" xml:space="preserve"><value>Slayt olarak sun</value></data>
+  <data name="Context_FullScreen.Text" xml:space="preserve"><value>Tam ekran</value></data>
+  <data name="Context_SaveAs.Text" xml:space="preserve"><value>Farklı kaydet…</value></data>
+  <data name="Context_Print.Text" xml:space="preserve"><value>Yazdır…</value></data>
+  <data name="Context_Properties.Text" xml:space="preserve"><value>Belge özellikleri</value></data>
+  <data name="Context_CloseDocument.Text" xml:space="preserve"><value>Belgeyi kapat</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>Belgede bul…</value></data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Belgede bul</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Önceki eşleşme</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Önceki eşleşme (Shift+F3)</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sonraki eşleşme</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sonraki eşleşme (F3)</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Büyük/küçük harf eşleştir</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Büyük/küçük harf eşleştir</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aramayı kapat</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Aramayı kapat (Esc)</value></data>
+  <data name="Search_MatchCountFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Dialog_OpenExternalLink_Title" xml:space="preserve"><value>Harici bağlantı açılsın mı?</value></data>
+  <data name="Dialog_OpenExternalLink_Content" xml:space="preserve"><value>Aşağıdaki bağlantıyı web tarayıcınızda açmak istiyor musunuz?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalLink_Confirm" xml:space="preserve"><value>Bağlantıyı aç</value></data>
+  <data name="Dialog_SendEmail_Title" xml:space="preserve"><value>E-posta gönderilsin mi?</value></data>
+  <data name="Dialog_SendEmail_Content" xml:space="preserve"><value>Aşağıdaki adrese bir e-posta göndermek istiyor musunuz?&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendEmail_Confirm" xml:space="preserve"><value>E-posta gönder</value></data>
+  <data name="Dialog_CallPhone_Title" xml:space="preserve"><value>Arama yapılsın mı?</value></data>
+  <data name="Dialog_CallPhone_Content" xml:space="preserve"><value>Varsayılan uygulamanızı kullanarak aşağıdaki numarayı aramak istiyor musunuz?&#10;&#10;{0}</value></data>
+  <data name="Dialog_CallPhone_Confirm" xml:space="preserve"><value>Ara</value></data>
+  <data name="Dialog_SendSms_Title" xml:space="preserve"><value>Mesaj gönderilsin mi?</value></data>
+  <data name="Dialog_SendSms_Content" xml:space="preserve"><value>Aşağıdaki numaraya bir mesaj göndermek istiyor musunuz?&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendSms_Confirm" xml:space="preserve"><value>Mesaj gönder</value></data>
+  <data name="Dialog_OpenLocation_Title" xml:space="preserve"><value>Konum açılsın mı?</value></data>
+  <data name="Dialog_OpenLocation_Content" xml:space="preserve"><value>Aşağıdaki konumu harita uygulamanızda açmak istiyor musunuz?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenLocation_Confirm" xml:space="preserve"><value>Haritayı aç</value></data>
+  <data name="Dialog_OpenFtp_Title" xml:space="preserve"><value>FTP adresi açılsın mı?</value></data>
+  <data name="Dialog_OpenFtp_Content" xml:space="preserve"><value>Aşağıdaki FTP adresini varsayılan uygulamanızda açmak istiyor musunuz?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenFtp_Confirm" xml:space="preserve"><value>FTP&apos;yi aç</value></data>
+  <data name="Dialog_OpenExternalApp_Title" xml:space="preserve"><value>Harici uygulama açılsın mı?</value></data>
+  <data name="Dialog_OpenExternalApp_Content" xml:space="preserve"><value>Aşağıdaki bağlantıyı harici bir uygulamada açmak istiyor musunuz?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalApp_Confirm" xml:space="preserve"><value>Uygulamayı aç</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yer imini yeniden adlandır</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yer imini yeniden adlandır</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yer imini kaldır</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yer imini kaldır</value></data>
+  <data name="Settings_Viewing_ReopenHeader.Text" xml:space="preserve"><value>Başlangıçta son belgeyi yeniden aç</value></data>
+  <data name="Settings_Viewing_ReopenDescription.Text" xml:space="preserve"><value>Uygulama başlatılırken en son açılan PDF dosyasını otomatik olarak geri yükle</value></data>
+  <data name="Settings_Viewing_RememberPageHeader.Text" xml:space="preserve"><value>Son sayfayı hatırla</value></data>
+  <data name="Settings_Viewing_RememberPageDescription.Text" xml:space="preserve"><value>Belgeyi yeniden açarken en son görüntülenen sayfadan okumaya devam et</value></data>
+  <data name="Settings_Viewing_SaveViewHeader.Text" xml:space="preserve"><value>Belge başına görünüm ayarlarını kaydet</value></data>
+  <data name="Settings_Viewing_SaveViewDescription.Text" xml:space="preserve"><value>Her belgenin yakınlaştırma düzeyini ve görünüm modunu (sürekli veya sayfalı) koru ve geri yükle</value></data>
+  <data name="Settings_Nav_Advanced.Text" xml:space="preserve"><value>Gelişmiş</value></data>
+  <data name="Settings_Advanced_LanguageHeader.Text" xml:space="preserve"><value>Dil</value></data>
+  <data name="Settings_Advanced_LanguageDescription.Text" xml:space="preserve"><value>Uygulamanın görüntüleme dilini seçin</value></data>
+  <data name="Settings_Advanced_LanguageSystem.Content" xml:space="preserve"><value>Sistem varsayılanı</value></data>
+  <data name="Settings_Advanced_LanguageSystem_Label" xml:space="preserve"><value>Sistem varsayılanı</value></data>
+  <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
+  <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>Yapay zeka çevirilerini etkinleştir (Beta)</value></data>
+  <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>İnceleme için dil listesinde yapay zeka ile çevrilmiş deneysel dilleri göster</value></data>
+  <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Yeni dili tam olarak uygulamak için uygulamayı yeniden başlatın</value></data>
+  <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>Önceki oturum beklenmedik şekilde kapandı</value></data>
+  <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Anonim bir hata günlüğü kaydedildi. Erişmek veya dışa aktarmak için Ayarlar → Gelişmiş bölümünü açın.</value></data>
+  <data name="Settings_Advanced_LogsHeader.Text" xml:space="preserve"><value>Tanılama günlükleri</value></data>
+  <data name="Settings_Advanced_LogsDescription.Text" xml:space="preserve"><value>Hata ve çökme günlükleri dosya adları, yollar veya kişisel veriler olmadan yerel olarak saklanır. Hata bildirirken bunları ekleyin.</value></data>
+  <data name="Settings_Advanced_LogsSizeFormat" xml:space="preserve"><value>Geçerli günlük boyutu: {0}</value></data>
+  <data name="Settings_Advanced_OpenLogsButton.Content" xml:space="preserve"><value>Günlük klasörünü aç</value></data>
+  <data name="Settings_Advanced_ExportReportButton.Content" xml:space="preserve"><value>Raporu dışa aktar…</value></data>
+  <data name="Settings_Advanced_ReportBugButton.Content" xml:space="preserve"><value>Hata bildir (GitHub)</value></data>
+  <data name="Settings_Advanced_ClearLogsButton.Content" xml:space="preserve"><value>Günlükleri temizle</value></data>
+  <data name="Status_BugReportExported_Title" xml:space="preserve"><value>Hata raporu dışa aktarıldı</value></data>
+  <data name="Status_BugReportExported_Message" xml:space="preserve"><value>Dosya adları veya kişisel veriler olmadan kaydedildi.</value></data>
+  <data name="Status_LogsCleared_Title" xml:space="preserve"><value>Günlükler temizlendi</value></data>
+  <data name="Status_LogsCleared_Message" xml:space="preserve"><value>Tanılama günlükleri sıfırlandı.</value></data>
+  <data name="MissingLastDocInfoBar_Title" xml:space="preserve"><value>Belge bulunamadı</value></data>
+  <data name="MissingLastDocInfoBar_MessageFormat" xml:space="preserve"><value>Dosya taşındığı veya silindiği için “{0}” yeniden açılamadı.</value></data>
+  <data name="Properties_Title.Text" xml:space="preserve"><value>Bilgi</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bilgileri kapat (Esc)</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tam dosya yolunu panoya kopyala</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yolu kopyala</value></data>
+  <data name="Properties_CopyPathLabel.Text" xml:space="preserve"><value>Yolu kopyala</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dosya Gezgini&apos;nde bulunduğu klasörü aç</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dosya konumunu aç</value></data>
+  <data name="Properties_OpenFileLocationLabel.Text" xml:space="preserve"><value>Dosya konumunu aç</value></data>
+  <data name="Properties_FileNameHeading.Text" xml:space="preserve"><value>Dosya adı</value></data>
+  <data name="Properties_DateTimeHeading.Text" xml:space="preserve"><value>Değiştirilme tarihi</value></data>
+  <data name="Properties_SizeHeading.Text" xml:space="preserve"><value>Dosya boyutu</value></data>
+  <data name="Properties_PageSizeHeading.Text" xml:space="preserve"><value>Sayfa boyutları</value></data>
+  <data name="Properties_PageCountHeading.Text" xml:space="preserve"><value>Sayfalar</value></data>
+  <data name="Properties_PagesCountLabel.Text" xml:space="preserve"><value>sayfa</value></data>
+  <data name="Properties_FolderLocationHeading.Text" xml:space="preserve"><value>Dosya konumu</value></data>
+  <data name="Properties_AdditionalInfoHeading.Text" xml:space="preserve"><value>Ek bilgiler</value></data>
+  <data name="Properties_PdfVersionLabel.Text" xml:space="preserve"><value>PDF sürümü</value></data>
+  <data name="Properties_DocTitleLabel.Text" xml:space="preserve"><value>Başlık</value></data>
+  <data name="Properties_DocAuthorLabel.Text" xml:space="preserve"><value>Yazar</value></data>
+  <data name="Properties_DocSubjectLabel.Text" xml:space="preserve"><value>Konu</value></data>
+  <data name="Properties_DocKeywordsLabel.Text" xml:space="preserve"><value>Anahtar sözcükler</value></data>
+  <data name="Properties_DocCreatorLabel.Text" xml:space="preserve"><value>Oluşturan uygulama</value></data>
+  <data name="Properties_DocProducerLabel.Text" xml:space="preserve"><value>PDF üreticisi</value></data>
+  <data name="Menu_Save.Text" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Context_Save.Text" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Context_Highlight.Text" xml:space="preserve"><value>Vurgula</value></data>
+  <data name="Context_HighlightWithComment.Text" xml:space="preserve"><value>Seçime yorum ekle…</value></data>
+  <data name="Context_MarkupSubMenu.Text" xml:space="preserve"><value>Metin işaretleme</value></data>
+  <data name="Context_Underline.Text" xml:space="preserve"><value>Altı çizili</value></data>
+  <data name="Context_StrikeOut.Text" xml:space="preserve"><value>Üstü çizili</value></data>
+  <data name="Context_Squiggly.Text" xml:space="preserve"><value>Dalgalı altı çizili</value></data>
+  <data name="Context_AddComment.Text" xml:space="preserve"><value>Yorum notu ekle…</value></data>
+  <data name="Context_AddTextBox.Text" xml:space="preserve"><value>Yorum ekle…</value></data>
+  <data name="Context_EditAnnotation.Text" xml:space="preserve"><value>Yorumu düzenle…</value></data>
+  <data name="Context_DeleteAnnotation.Text" xml:space="preserve"><value>Açıklamayı sil</value></data>
+  <data name="Context_InspectSignature.Text" xml:space="preserve"><value>Dijital imza ayrıntılarını görüntüle</value></data>
+  <data name="TouchSelection_Copy_ToolTip" xml:space="preserve"><value>Kopyala</value></data>
+  <data name="TouchSelection_Highlight_ToolTip" xml:space="preserve"><value>Vurgula</value></data>
+  <data name="TouchSelection_Comment_ToolTip" xml:space="preserve"><value>Yorumla vurgula</value></data>
+  <data name="TouchSelection_Underline.Text" xml:space="preserve"><value>Altı çizili</value></data>
+  <data name="TouchSelection_StrikeOut.Text" xml:space="preserve"><value>Üstü çizili</value></data>
+  <data name="TouchSelection_Squiggly.Text" xml:space="preserve"><value>Dalgalı altı çizili</value></data>
+  <data name="Annot_Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="Annot_Delete" xml:space="preserve"><value>Sil</value></data>
+  <data name="Annot_Close" xml:space="preserve"><value>Kapat</value></data>
+  <data name="Annot_CommentPlaceholder" xml:space="preserve"><value>Bir yorum yazın…</value></data>
+  <data name="Annot_TextBoxPlaceholder" xml:space="preserve"><value>Metin girin…</value></data>
+  <data name="Color_Yellow" xml:space="preserve"><value>Sarı</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>Yeşil</value></data>
+  <data name="Color_Blue" xml:space="preserve"><value>Mavi</value></data>
+  <data name="Color_Pink" xml:space="preserve"><value>Pembe</value></data>
+  <data name="Color_Orange" xml:space="preserve"><value>Turuncu</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>Kırmızı</value></data>
+  <data name="Color_Black" xml:space="preserve"><value>Siyah</value></data>
+  <data name="Annot_Subtype_Highlight" xml:space="preserve"><value>Vurgu</value></data>
+  <data name="Annot_Subtype_Underline" xml:space="preserve"><value>Altı çizili</value></data>
+  <data name="Annot_Subtype_Squiggly" xml:space="preserve"><value>Dalgalı</value></data>
+  <data name="Annot_Subtype_StrikeOut" xml:space="preserve"><value>Üstü çizili</value></data>
+  <data name="Annot_Subtype_Text" xml:space="preserve"><value>Yorum</value></data>
+  <data name="Annot_Subtype_FreeText" xml:space="preserve"><value>Metin Kutusu</value></data>
+  <data name="Annot_Subtype_Ink" xml:space="preserve"><value>Çizim (Mürekkep)</value></data>
+  <data name="Annot_Subtype_Square" xml:space="preserve"><value>Dikdörtgen</value></data>
+  <data name="Annot_Subtype_Circle" xml:space="preserve"><value>Daire</value></data>
+  <data name="Annot_Subtype_Line" xml:space="preserve"><value>Çizgi</value></data>
+  <data name="Annot_Subtype_Polygon" xml:space="preserve"><value>Çokgen</value></data>
+  <data name="Annot_Subtype_PolyLine" xml:space="preserve"><value>Çoklu çizgi</value></data>
+  <data name="Annot_Subtype_Stamp" xml:space="preserve"><value>Damga</value></data>
+  <data name="Annot_Subtype_Caret" xml:space="preserve"><value>Ekleme</value></data>
+  <data name="Annot_Subtype_FileAttachment" xml:space="preserve"><value>Ek</value></data>
+  <data name="Annot_Subtype_Redact" xml:space="preserve"><value>Sansürleme</value></data>
+  <data name="Annot_Subtype_Signature" xml:space="preserve"><value>Dijital İmza</value></data>
+  <data name="Annot_Subtype_Other" xml:space="preserve"><value>Açıklama</value></data>
+  <data name="Annotations_FilterCommentsCheckBox.Content" xml:space="preserve"><value>Yalnızca yorumlu olanlar</value></data>
+  <data name="Annotations_FilterEmptyText.Text" xml:space="preserve"><value>Yorum içeren açıklama yok.</value></data>
+  <data name="Annotations_SignaturesHeader.Text" xml:space="preserve"><value>Dijital İmzalar</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Açıklamayı sil</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Açıklamayı sil</value></data>
+  <data name="Sig_Banner_SingleFormat" xml:space="preserve"><value>{0} tarafından dijital olarak imzalandı</value></data>
+  <data name="Sig_Banner_MultiFormat" xml:space="preserve"><value>Dijital olarak imzalandı ({0} imza) — {1}</value></data>
+  <data name="Sig_Banner_ViewButton" xml:space="preserve"><value>İmzaları görüntüle</value></data>
+  <data name="Sig_Dialog_Title" xml:space="preserve"><value>Dijital İmzalar</value></data>
+  <data name="Sig_Dialog_Signer" xml:space="preserve"><value>İmzalayan</value></data>
+  <data name="Sig_Dialog_Issuer" xml:space="preserve"><value>Veren (CA)</value></data>
+  <data name="Sig_Dialog_Time" xml:space="preserve"><value>İmza tarihi</value></data>
+  <data name="Sig_Dialog_Reason" xml:space="preserve"><value>Neden</value></data>
+  <data name="Sig_Dialog_Format" xml:space="preserve"><value>İmza biçimi</value></data>
+  <data name="Sig_Dialog_Coverage" xml:space="preserve"><value>Belge kapsamı</value></data>
+  <data name="Sig_Dialog_CoverageWhole" xml:space="preserve"><value>Tüm belgeyi kapsar</value></data>
+  <data name="Sig_Dialog_CoverageModified" xml:space="preserve"><value>İmzadan sonra artımlı güncellemeler eklendi</value></data>
+  <data name="Sig_Dialog_Permission" xml:space="preserve"><value>Değişiklik ilkesi</value></data>
+  <data name="Sig_Dialog_CertValidity" xml:space="preserve"><value>Sertifika geçerliliği</value></data>
+  <data name="Sig_Dialog_Thumbprint" xml:space="preserve"><value>Parmak izi (SHA-256)</value></data>
+  <data name="Sig_Status_Valid" xml:space="preserve"><value>Geçerli dijital imza</value></data>
+  <data name="Sig_Status_ValidUntrustedRoot" xml:space="preserve"><value>Geçerli imza (bütünlük doğrulandı)</value></data>
+  <data name="Sig_Status_ModifiedAfterSigning" xml:space="preserve"><value>İmzalandıktan sonra değiştirilmiş belge</value></data>
+  <data name="Sig_Status_Invalid" xml:space="preserve"><value>Geçersiz imza (içerik değiştirilmiş)</value></data>
+  <data name="Sig_Status_Unknown" xml:space="preserve"><value>Bilinmeyen / desteklenmeyen imza</value></data>
+  <data name="Sig_DocMdp_NoChanges" xml:space="preserve"><value>Değişikliğe izin verilmiyor</value></data>
+  <data name="Sig_DocMdp_FormFillAndSign" xml:space="preserve"><value>Form doldurma ve imzalamaya izin veriliyor</value></data>
+  <data name="Sig_DocMdp_AnnotationsAllowed" xml:space="preserve"><value>Açıklamalar, form doldurma ve imzalamaya izin veriliyor</value></data>
+  <data name="Sig_DocMdp_Unspecified" xml:space="preserve"><value>Standart</value></data>
+  <data name="StatusBar_SignedLabel" xml:space="preserve"><value>Dijital olarak imzalı</value></data>
+  <data name="Annot_AddComment_ToolTip" xml:space="preserve"><value>Yorum ekle</value></data>
+  <data name="Annot_Color_ToolTip" xml:space="preserve"><value>Rengi değiştir</value></data>
+  <data name="Annot_Copy_ToolTip" xml:space="preserve"><value>Açıklamayı kopyala</value></data>
+  <data name="Annot_Cut_ToolTip" xml:space="preserve"><value>Açıklamayı kes</value></data>
+  <data name="Context_CopyAnnotation.Text" xml:space="preserve"><value>Açıklamayı kopyala</value></data>
+  <data name="Context_CutAnnotation.Text" xml:space="preserve"><value>Açıklamayı kes</value></data>
+  <data name="Context_PasteAnnotation.Text" xml:space="preserve"><value>Açıklamayı yapıştır</value></data>
+  <data name="TouchEmpty_Paste_Label" xml:space="preserve"><value>Yapıştır</value></data>
+  <data name="Sig_Detail_Valid" xml:space="preserve"><value>Şifreleme imzası geçerli, belge değiştirilmedi ve sertifika zincirine Windows tarafından güveniliyor.</value></data>
+  <data name="Sig_Detail_ValidUntrustedRoot" xml:space="preserve"><value>Şifreleme imzası ve belge bütünlüğü geçerli. Not: Veren kuruluşun kök CA&apos;sı varsayılan Windows sertifika deposunda yüklü değil.</value></data>
+  <data name="Sig_Detail_ModifiedAfterSigning" xml:space="preserve"><value>İmza, imzalanan revizyonda sağlam; ancak sonrasında veri veya açıklama eklendi.</value></data>
+  <data name="Sig_Detail_Invalid" xml:space="preserve"><value>Şifreleme imzası doğrulaması başarısız oldu veya imzalanan bayt aralığı değiştirildi.</value></data>
+  <data name="Sig_Detail_Unknown" xml:space="preserve"><value>Gömülü imza biçimi çevrimdışı doğrulanamadı.</value></data>
+  <data name="Annot_Undo_ToolTip" xml:space="preserve"><value>Geri al (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Geri al (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Geri al</value></data>
+  <data name="Context_UndoAnnotation.Text" xml:space="preserve"><value>Geri al</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Yinele (Ctrl+Y)</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yinele</value></data>
+  <data name="Context_RedoAnnotation.Text" xml:space="preserve"><value>Yinele</value></data>
+  <data name="Toolbar_Color_ToolTip" xml:space="preserve"><value>Varsayılan açıklama rengi</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ekle</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ekle</value></data>
+  <data name="InsertMenu_Comment.Text" xml:space="preserve"><value>Yorum ekle</value></data>
+  <data name="InsertMenu_Text.Text" xml:space="preserve"><value>Metin ekle</value></data>
+  <data name="InsertMenu_Image.Text" xml:space="preserve"><value>Resim ekle</value></data>
+  <data name="InsertMenu_Signature.Text" xml:space="preserve"><value>İmza ekle</value></data>
+  <data name="Insert_CommentHint" xml:space="preserve"><value>Yorum eklemek için sayfaya tıklayın</value></data>
+  <data name="Insert_ImageHint" xml:space="preserve"><value>Resmi yerleştirmek için sayfaya tıklayın</value></data>
+  <data name="Insert_ImageTooLarge" xml:space="preserve"><value>Seçilen resim 20 MB maksimum dosya boyutu sınırını aşıyor.</value></data>
+  <data name="Insert_TextHint" xml:space="preserve"><value>Metin eklemek için sayfaya tıklayın</value></data>
+  <data name="Annot_EditText_ToolTip" xml:space="preserve"><value>Metni düzenle</value></data>
+  <data name="TextBar_Size_ToolTip" xml:space="preserve"><value>Yazı tipi boyutu</value></data>
+  <data name="TextBar_Bold_ToolTip" xml:space="preserve"><value>Kalın (Ctrl+B)</value></data>
+  <data name="TextBar_Italic_ToolTip" xml:space="preserve"><value>İtalik (Ctrl+I)</value></data>
+  <data name="TextBar_Underline_ToolTip" xml:space="preserve"><value>Altı çizili (Ctrl+U)</value></data>
+  <data name="TextBar_Color_ToolTip" xml:space="preserve"><value>Metin rengi</value></data>
+  <data name="TextBar_Delete_ToolTip" xml:space="preserve"><value>At / Sil</value></data>
+  <data name="TextBar_Confirm_ToolTip" xml:space="preserve"><value>Onayla (Ctrl+Enter)</value></data>
+  <data name="Annot_Subtype_Arrow" xml:space="preserve"><value>Ok</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Çizgi kalınlığı</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Çizgi kalınlığı</value></data>
+  <data name="ToolbarThicknessHeader.Text" xml:space="preserve"><value>Çizgi kalınlığı</value></data>
+  <data name="ToolbarThickness_PtFormat" xml:space="preserve"><value>{0:0.#} pt</value></data>
+  <data name="ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Şekiller</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Şekil seç</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Şekil seç</value></data>
+  <data name="Tool_Shape_FormatToolTip" xml:space="preserve"><value>{0} ekle (Hizalamak için Shift&apos;i basılı tutun)</value></data>
+  <data name="ShapeLineMenuItem.Text" xml:space="preserve"><value>Çizgi</value></data>
+  <data name="ShapeArrowMenuItem.Text" xml:space="preserve"><value>Ok</value></data>
+  <data name="ShapeRectangleMenuItem.Text" xml:space="preserve"><value>Dikdörtgen</value></data>
+  <data name="ShapeEllipseMenuItem.Text" xml:space="preserve"><value>Elips</value></data>
+  <data name="ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Silgi</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Silgi modunu seç</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Silgi modunu seç</value></data>
+  <data name="EraserModeStrokeMenuItem.Text" xml:space="preserve"><value>Nesne silgisi</value></data>
+  <data name="EraserModePointMenuItem.Text" xml:space="preserve"><value>Kısmi silgi</value></data>
+  <data name="Tool_Eraser_StrokeToolTip" xml:space="preserve"><value>Nesne silgisi</value></data>
+  <data name="Tool_Eraser_PointToolTip" xml:space="preserve"><value>Kısmi silgi</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Kalem okuma modunda doğrudan çizer</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kalem olarak ekran kalemi</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutHeader.Text" xml:space="preserve"><value>Kalem darbesi gruplama süresi</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutDescription.Text" xml:space="preserve"><value>Bu aralıkta yapılan ardışık kalem darbelerini tek bir mürekkep açıklamasında birleştir.</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_Off.Content" xml:space="preserve"><value>Kapalı (ayrı darbeler)</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_05s.Content" xml:space="preserve"><value>0,5 saniye</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_10s.Content" xml:space="preserve"><value>1 saniye</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_15s.Content" xml:space="preserve"><value>1,5 saniye</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_20s.Content" xml:space="preserve"><value>2 saniye</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_30s.Content" xml:space="preserve"><value>3 saniye</value></data>
+  <data name="Settings_Annotations_AutoSaveHeader.Text" xml:space="preserve"><value>Düzenlemeleri otomatik kaydet</value></data>
+  <data name="Settings_Annotations_AutoSaveDescription.Text" xml:space="preserve"><value>Açıklama ve döndürme değişikliklerini açık PDF dosyasına otomatik olarak kaydet.</value></data>
+  <data name="Settings_Annotations_AutoSaveIntervalHeader.Text" xml:space="preserve"><value>Otomatik kaydetme aralığı</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5s.Content" xml:space="preserve"><value>5 saniye</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_15s.Content" xml:space="preserve"><value>15 saniye</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_30s.Content" xml:space="preserve"><value>30 saniye</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_1m.Content" xml:space="preserve"><value>1 dakika</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_2m.Content" xml:space="preserve"><value>2 dakika</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5m.Content" xml:space="preserve"><value>5 dakika</value></data>
+  <data name="Insert_SignatureHint" xml:space="preserve"><value>İmzayı yerleştirmek için sayfanın herhangi bir yerine tıklayın veya dokunun</value></data>
+  <data name="SignatureDialog_Title" xml:space="preserve"><value>İmzalar</value></data>
+  <data name="SignatureDialog_DrawButton" xml:space="preserve"><value>İmza çiz</value></data>
+  <data name="SignatureDialog_AddImageButton" xml:space="preserve"><value>Resim ekle</value></data>
+  <data name="SignatureDialog_CloseButton" xml:space="preserve"><value>Kapat</value></data>
+  <data name="SignatureDialog_EmptyText" xml:space="preserve"><value>Henüz kayıtlı imza yok. Aşağıdan bir imza çizin veya resim ekleyin.</value></data>
+  <data name="SignatureDialog_LimitReached" xml:space="preserve"><value>Maksimum {0} imza sınırına ulaşıldı. Başka eklemek için birini silin.</value></data>
+  <data name="SignatureDialog_CountFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="SignatureDialog_SelectHint" xml:space="preserve"><value>Belgeye yerleştirmek için bir imzaya tıklayın</value></data>
+  <data name="SignatureDialog_DeleteToolTip" xml:space="preserve"><value>İmzayı sil</value></data>
+  <data name="SignatureDialog_DeleteConfirmText" xml:space="preserve"><value>Bu imza silinsin mi?</value></data>
+  <data name="SignatureDialog_DeleteConfirmButton" xml:space="preserve"><value>Sil</value></data>
+  <data name="SignatureDialog_CancelButton" xml:space="preserve"><value>İptal</value></data>
+  <data name="SignatureDialog_OpaqueWarningTitle" xml:space="preserve"><value>Şeffaf arka plan algılanmadı</value></data>
+  <data name="SignatureDialog_OpaqueWarningMessage" xml:space="preserve"><value>Bu resmin şeffaf arka planı yok. Yine de ekleyebilirsiniz ancak arkasındaki belgenin bir kısmını kapatabilir.</value></data>
+  <data name="SignatureDialog_AddAnywayButton" xml:space="preserve"><value>Yine de ekle</value></data>
+  <data name="SignatureDialog_DrawHint" xml:space="preserve"><value>İmzanızı aşağıdaki çizgiye çizin</value></data>
+  <data name="SignatureDialog_ClearButton" xml:space="preserve"><value>Temizle</value></data>
+  <data name="SignatureDialog_BackButton" xml:space="preserve"><value>Geri</value></data>
+  <data name="SignatureDialog_SaveButton" xml:space="preserve"><value>İmzayı kaydet</value></data>
+  <data name="SignatureDialog_ColorBlack" xml:space="preserve"><value>Siyah mürekkep</value></data>
+  <data name="SignatureDialog_ColorBlue" xml:space="preserve"><value>Mavi mürekkep</value></data>
+  <data name="SignatureDialog_ColorRed" xml:space="preserve"><value>Kırmızı mürekkep</value></data>
+  <data name="SignatureDialog_OpaqueBadgeToolTip" xml:space="preserve"><value>Şeffaf arka plan yok — bu imza arkasındaki belgenin bir kısmını kapatabilir.</value></data>
+  <data name="JumpList_RecentCategory" xml:space="preserve"><value>Son kullanılanlar</value></data>
+  <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Yeni pencere</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Belge başına pencere boyutunu hatırla</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Her PDF için pencere boyutunu ve ekranı kaplama durumunu ayrı ayrı kaydet ve geri yükle</value></data>
+</root>

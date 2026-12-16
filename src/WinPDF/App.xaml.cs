@@ -46,6 +46,13 @@ public partial class App : Application
         try
         {
             string appLang = settingsService.Settings.AppLanguage;
+            bool allowBetaLangs = DiagnosticLogService.Instance.IsPreReleaseBuild &&
+                                  settingsService.Settings.EnableAiBetaTranslations;
+            if (!string.IsNullOrEmpty(appLang) && !WinPDF.Helpers.AppLanguageCatalog.IsSupported(appLang, allowBetaLangs))
+            {
+                appLang = string.Empty;
+            }
+
             if (!string.IsNullOrEmpty(appLang))
             {
                 Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = appLang;

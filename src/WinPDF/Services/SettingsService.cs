@@ -135,6 +135,12 @@ public sealed class SettingsService : ISettingsService
                     loaded.AppLanguage = langEl.GetString() ?? string.Empty;
                 }
 
+                if (TryGetPropertyIgnoreCase(root, "enableAiBetaTranslations", out JsonElement aiBetaEl) &&
+                    (aiBetaEl.ValueKind == JsonValueKind.True || aiBetaEl.ValueKind == JsonValueKind.False))
+                {
+                    loaded.EnableAiBetaTranslations = aiBetaEl.GetBoolean();
+                }
+
                 if (TryGetPropertyIgnoreCase(root, "rememberDocumentPage", out JsonElement remPageEl) &&
                     (remPageEl.ValueKind == JsonValueKind.True || remPageEl.ValueKind == JsonValueKind.False))
                 {
@@ -394,6 +400,7 @@ public sealed class SettingsService : ISettingsService
                 writer.WriteNumber("lastOpenedPageIndex", Math.Max(0, Settings.LastOpenedPageIndex));
                 writer.WriteBoolean("isSidebarOpen", Settings.IsSidebarOpen);
                 writer.WriteString("appLanguage", Settings.AppLanguage ?? string.Empty);
+                writer.WriteBoolean("enableAiBetaTranslations", Settings.EnableAiBetaTranslations);
                 writer.WriteBoolean("rememberDocumentPage", Settings.RememberDocumentPage);
                 writer.WriteBoolean("saveDocumentViewSettings", Settings.SaveDocumentViewSettings);
                 writer.WriteBoolean("rememberDocumentWindowBounds", Settings.RememberDocumentWindowBounds);
@@ -435,6 +442,7 @@ public sealed class SettingsService : ISettingsService
                     writer.WriteBoolean("isSidebarOpen", Settings.IsSidebarOpen);
                     writer.WriteNumber("sidebarWidth", Math.Round(Math.Clamp(Settings.SidebarWidth, 220.0, 480.0), 1));
                     writer.WriteString("appLanguage", Settings.AppLanguage ?? string.Empty);
+                    writer.WriteBoolean("enableAiBetaTranslations", Settings.EnableAiBetaTranslations);
                     writer.WriteBoolean("rememberDocumentPage", Settings.RememberDocumentPage);
                     writer.WriteBoolean("saveDocumentViewSettings", Settings.SaveDocumentViewSettings);
                     writer.WriteBoolean("rememberDocumentWindowBounds", Settings.RememberDocumentWindowBounds);

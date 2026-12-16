@@ -96,6 +96,12 @@ public sealed class AppSettings
     public string AppLanguage { get; set; } = string.Empty;
 
     /// <summary>
+    /// Gets or sets a value indicating whether experimental AI-translated (Beta) languages
+    /// are shown in the Settings language selector on Alpha/Beta builds.
+    /// </summary>
+    public bool EnableAiBetaTranslations { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the last viewed page of each document should be remembered and restored.
     /// </summary>
     public bool RememberDocumentPage { get; set; } = true;

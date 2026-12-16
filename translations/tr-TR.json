@@ -1,0 +1,1851 @@
+{
+  "_meta": {
+    "language": "tr-TR",
+    "nativeName": "Türkçe",
+    "status": "beta",
+    "source": "ai-translated",
+    "note": "Edit only the 'value' fields. Keep placeholders like {0} intact."
+  },
+  "strings": {
+    "AppDisplayName": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "AppDescription": {
+      "en": "A modern, lightweight PDF reader and annotator for Windows.",
+      "value": "Windows için modern ve hafif PDF okuyucu ve not alma uygulaması."
+    },
+    "AppTitleBarText.Text": {
+      "en": "WinPDF",
+      "value": "WinPDF"
+    },
+    "Window_TitleFormat": {
+      "en": "{0} – WinPDF",
+      "value": "{0} – WinPDF"
+    },
+    "Window_TitleModifiedFormat": {
+      "en": "• {0} – WinPDF",
+      "value": "• {0} – WinPDF"
+    },
+    "EmptyStateTitle.Text": {
+      "en": "Open a document",
+      "value": "Bir belge aç"
+    },
+    "EmptyStateSubtitle.Text": {
+      "en": "Drag a PDF file here or use the Open button to get started.",
+      "value": "Başlamak için buraya bir PDF dosyası sürükleyin veya Aç düğmesini kullanın."
+    },
+    "EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file",
+      "value": "Dosya aç"
+    },
+    "EmptyStateOpenButtonText.Text": {
+      "en": "Open file…",
+      "value": "Dosya aç…"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Sidebar",
+      "value": "Kenar çubuğu"
+    },
+    "SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle sidebar (F9)",
+      "value": "Kenar çubuğunu aç/kapat (F9)"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open",
+      "value": "Aç"
+    },
+    "OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "Bir PDF dosyası aç (Ctrl+O)"
+    },
+    "OpenFileButtonText.Text": {
+      "en": "Open file",
+      "value": "Dosya aç"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Search",
+      "value": "Ara"
+    },
+    "SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Find in document (Ctrl+F)",
+      "value": "Belgede bul (Ctrl+F)"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotation tools",
+      "value": "Açıklama araçları"
+    },
+    "AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Toggle annotation toolbar",
+      "value": "Açıklama araç çubuğunu aç/kapat"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Document options",
+      "value": "Belge seçenekleri"
+    },
+    "DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document options",
+      "value": "Belge seçenekleri"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Settings",
+      "value": "Ayarlar"
+    },
+    "SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Settings",
+      "value": "Ayarlar"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Back to document",
+      "value": "Belgeye dön"
+    },
+    "SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Back to document",
+      "value": "Belgeye dön"
+    },
+    "SettingsBackNavButton.Text": {
+      "en": "Back to document",
+      "value": "Belgeye dön"
+    },
+    "SettingsTitleText.Text": {
+      "en": "WinPDF – Settings",
+      "value": "WinPDF – Ayarlar"
+    },
+    "Menu_Print.Text": {
+      "en": "Print…",
+      "value": "Yazdır…"
+    },
+    "Menu_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "Tam ekran"
+    },
+    "Menu_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "Slayt olarak sun"
+    },
+    "Menu_OpenCopy.Text": {
+      "en": "Open a copy",
+      "value": "Kopyasını aç"
+    },
+    "Menu_OpenWith.Text": {
+      "en": "Open with…",
+      "value": "Birlikte aç…"
+    },
+    "Menu_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "Farklı kaydet…"
+    },
+    "Menu_Continuous.Text": {
+      "en": "Continuous",
+      "value": "Sürekli"
+    },
+    "Menu_DualPage.Text": {
+      "en": "Dual page",
+      "value": "Çift sayfa"
+    },
+    "Menu_OddPagesLeft.Text": {
+      "en": "Odd pages on left",
+      "value": "Tek sayfalar solda"
+    },
+    "Menu_Rtl.Text": {
+      "en": "Right-to-left document",
+      "value": "Sağdan sola belge"
+    },
+    "Menu_Rotate.Text": {
+      "en": "Rotate",
+      "value": "Döndür"
+    },
+    "Menu_NightMode.Text": {
+      "en": "Night mode",
+      "value": "Gece modu"
+    },
+    "Menu_DocumentProperties.Text": {
+      "en": "Document properties",
+      "value": "Belge özellikleri"
+    },
+    "FilePicker_PdfFileType": {
+      "en": "PDF document",
+      "value": "PDF belgesi"
+    },
+    "FilePicker_TextFileType": {
+      "en": "Text document",
+      "value": "Metin belgesi"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pages",
+      "value": "Sayfalar"
+    },
+    "Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Page thumbnails",
+      "value": "Sayfa küçük resimleri"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Outline",
+      "value": "Anahat"
+    },
+    "Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Document outline",
+      "value": "Belge anahattı"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Annotations",
+      "value": "Açıklamalar"
+    },
+    "Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Annotations and comments",
+      "value": "Açıklamalar ve yorumlar"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Bookmarks",
+      "value": "Yer imleri"
+    },
+    "Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Bookmarked pages",
+      "value": "Yer imi eklenen sayfalar"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Attachments",
+      "value": "Ekler"
+    },
+    "Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Embedded attachments",
+      "value": "Gömülü ekler"
+    },
+    "OutlineEmptyText.Text": {
+      "en": "This document has no outline.",
+      "value": "Bu belgede anahat yok."
+    },
+    "AnnotationsEmptyText.Text": {
+      "en": "This document has no annotations.",
+      "value": "Bu belgede açıklama yok."
+    },
+    "BookmarksEmptyText.Text": {
+      "en": "No bookmarked pages yet.",
+      "value": "Henüz yer imi eklenen sayfa yok."
+    },
+    "AttachmentsEmptyText.Text": {
+      "en": "This document has no embedded attachments.",
+      "value": "Bu belgede gömülü ek yok."
+    },
+    "BookmarkCurrentPageButton.Text": {
+      "en": "Bookmark this page",
+      "value": "Bu sayfaya yer imi ekle"
+    },
+    "BookmarkRemoveButton.Text": {
+      "en": "Remove bookmark",
+      "value": "Yer imini kaldır"
+    },
+    "PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Current page",
+      "value": "Geçerli sayfa"
+    },
+    "Page_CountFormat": {
+      "en": "of {0}",
+      "value": "/ {0}"
+    },
+    "Bookmark_PageFormat": {
+      "en": "Page {0}",
+      "value": "Sayfa {0}"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom in",
+      "value": "Yakınlaştır"
+    },
+    "ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom in (Ctrl++)",
+      "value": "Yakınlaştır (Ctrl++)"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom out",
+      "value": "Uzaklaştır"
+    },
+    "ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Zoom out (Ctrl+-)",
+      "value": "Uzaklaştır (Ctrl+-)"
+    },
+    "ZoomFitWidthButton.Text": {
+      "en": "Fit width",
+      "value": "Genişliğe sığdır"
+    },
+    "ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit page width to window",
+      "value": "Sayfa genişliğini pencereye sığdır"
+    },
+    "ZoomFitPageButton.Text": {
+      "en": "Fit page",
+      "value": "Sayfaya sığdır"
+    },
+    "ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Fit whole page to window",
+      "value": "Tüm sayfayı pencereye sığdır"
+    },
+    "ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Zoom level",
+      "value": "Yakınlaştırma düzeyi"
+    },
+    "Zoom_PercentFormat": {
+      "en": "{0}%",
+      "value": "%{0}"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Pen",
+      "value": "Kalem"
+    },
+    "ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Freehand drawing (P)",
+      "value": "Serbest çizim (P)"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Highlighter",
+      "value": "Vurgulayıcı"
+    },
+    "ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Highlight an area (H)",
+      "value": "Alanı vurgula (H)"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "Silgi"
+    },
+    "ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Erase annotations (E)",
+      "value": "Açıklamaları sil (E)"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Note",
+      "value": "Not"
+    },
+    "ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Add a text note (N)",
+      "value": "Metin notu ekle (N)"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Draw with touch",
+      "value": "Dokunarak çiz"
+    },
+    "TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "When off, fingers pan and zoom while only the pen draws",
+      "value": "Kapalıyken parmaklar kaydırır ve yakınlaştırır, yalnızca kalem çizer"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Color",
+      "value": "Renk"
+    },
+    "StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stroke color",
+      "value": "Çizgi rengi"
+    },
+    "StrokeThicknessSlider.Header": {
+      "en": "Thickness",
+      "value": "Kalınlık"
+    },
+    "Note_Placeholder": {
+      "en": "Write a note…",
+      "value": "Bir not yazın…"
+    },
+    "Note_Delete": {
+      "en": "Delete note",
+      "value": "Notu sil"
+    },
+    "SettingsDialog_Title": {
+      "en": "Settings",
+      "value": "Ayarlar"
+    },
+    "Settings_Page_Title.Text": {
+      "en": "Settings",
+      "value": "Ayarlar"
+    },
+    "Settings_Theme_Header.Text": {
+      "en": "App theme",
+      "value": "Uygulama teması"
+    },
+    "Settings_Theme_System.Content": {
+      "en": "Use system setting",
+      "value": "Sistem ayarını kullan"
+    },
+    "Settings_Theme_Light.Content": {
+      "en": "Light",
+      "value": "Açık"
+    },
+    "Settings_Theme_Dark.Content": {
+      "en": "Dark",
+      "value": "Koyu"
+    },
+    "Settings_Theme_Description.Text": {
+      "en": "Select which app theme to display",
+      "value": "Görüntülenecek uygulama temasını seçin"
+    },
+    "Settings_Nav_PreferencesHeader.Text": {
+      "en": "PREFERENCES",
+      "value": "TERCİHLER"
+    },
+    "Settings_Nav_Appearance.Text": {
+      "en": "Appearance",
+      "value": "Görünüm"
+    },
+    "Settings_Nav_Viewing.Text": {
+      "en": "Viewing",
+      "value": "Görüntüleme"
+    },
+    "Settings_Nav_Annotations.Text": {
+      "en": "Annotations",
+      "value": "Açıklamalar"
+    },
+    "Settings_Nav_About.Text": {
+      "en": "About",
+      "value": "Hakkında"
+    },
+    "Settings_Viewing_ModeHeader.Text": {
+      "en": "Default viewing mode",
+      "value": "Varsayılan görüntüleme modu"
+    },
+    "Settings_Viewing_ModeDescription.Text": {
+      "en": "Choose how PDF pages are presented when opening",
+      "value": "Açılışta PDF sayfalarının nasıl gösterileceğini seçin"
+    },
+    "Settings_Viewing_ModeContinuous.Content": {
+      "en": "Continuous",
+      "value": "Sürekli"
+    },
+    "Settings_Viewing_ModePaged.Content": {
+      "en": "Paged / Slides",
+      "value": "Sayfalı / Slaytlar"
+    },
+    "Settings_Viewing_ZoomHeader.Text": {
+      "en": "Default zoom level",
+      "value": "Varsayılan yakınlaştırma düzeyi"
+    },
+    "Settings_Viewing_ZoomDescription.Text": {
+      "en": "Set the initial zoom level when loading a new document",
+      "value": "Yeni belge yüklenirken başlangıç yakınlaştırma düzeyini ayarlayın"
+    },
+    "Settings_Viewing_ZoomDefault.Content": {
+      "en": "100% (Actual size)",
+      "value": "%100 (Gerçek boyut)"
+    },
+    "Settings_Viewing_ZoomFitWidth.Content": {
+      "en": "Fit to width",
+      "value": "Genişliğe sığdır"
+    },
+    "Settings_Viewing_ZoomFitPage.Content": {
+      "en": "Fit to page",
+      "value": "Sayfaya sığdır"
+    },
+    "Settings_Annotations_TouchHeader.Text": {
+      "en": "Touch drawing",
+      "value": "Dokunmatik çizim"
+    },
+    "Settings_Annotations_TouchDescription.Text": {
+      "en": "When disabled, fingers pan and zoom while pen draws.",
+      "value": "Devre dışı bırakıldığında parmaklar kaydırır ve yakınlaştırır, kalem çizer."
+    },
+    "Settings_About_AppHeader.Text": {
+      "en": "WinPDF Reader & Annotator",
+      "value": "WinPDF Reader & Annotator"
+    },
+    "Settings_About_Description.Text": {
+      "en": "A modern, lightweight native PDF reader and annotator for Windows 11.",
+      "value": "Windows 11 için yerel, modern ve hafif bir PDF okuyucu ve açıklama aracı."
+    },
+    "Settings_About_Copyright.Text": {
+      "en": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.",
+      "value": "© 2026 Pedro H. F. Fleck (Fluentify). Tüm hakları saklıdır."
+    },
+    "Settings_About_LicenseLink.Content": {
+      "en": "GNU General Public License v3.0 (GPLv3)",
+      "value": "GNU Genel Kamu Lisansı v3.0 (GPLv3)"
+    },
+    "Settings_About_ThirdPartyLink.Content": {
+      "en": "Third-party software acknowledgments",
+      "value": "Üçüncü taraf yazılım bildirimleri"
+    },
+    "Dialog_License_Title": {
+      "en": "License Terms (GNU GPLv3)",
+      "value": "Lisans Koşulları (GNU GPLv3)"
+    },
+    "Dialog_ThirdParty_Title": {
+      "en": "Third-party software acknowledgments",
+      "value": "Üçüncü taraf yazılım bildirimleri"
+    },
+    "Dialog_CloseButton": {
+      "en": "Close",
+      "value": "Kapat"
+    },
+    "DocProps_Title": {
+      "en": "Properties",
+      "value": "Özellikler"
+    },
+    "DocProps_FileName": {
+      "en": "File name:",
+      "value": "Dosya adı:"
+    },
+    "DocProps_FilePath": {
+      "en": "Location:",
+      "value": "Konum:"
+    },
+    "DocProps_FileSize": {
+      "en": "File size:",
+      "value": "Dosya boyutu:"
+    },
+    "DocProps_PageCount": {
+      "en": "Page count:",
+      "value": "Sayfa sayısı:"
+    },
+    "DocProps_PageSize": {
+      "en": "Page dimensions:",
+      "value": "Sayfa boyutları:"
+    },
+    "AboutMenuItem.Text": {
+      "en": "About WinPDF",
+      "value": "WinPDF Hakkında"
+    },
+    "Dialog_Ok": {
+      "en": "OK",
+      "value": "Tamam"
+    },
+    "Dialog_Cancel": {
+      "en": "Cancel",
+      "value": "İptal"
+    },
+    "Dialog_Close": {
+      "en": "Close",
+      "value": "Kapat"
+    },
+    "Dialog_UnsavedChanges_Title": {
+      "en": "Save changes to “{0}”?",
+      "value": "“{0}” üzerindeki değişiklikler kaydedilsin mi?"
+    },
+    "Dialog_UnsavedChanges_Content": {
+      "en": "Your annotations will be lost if you don't save them.",
+      "value": "Kaydetmezseniz açıklamalarınız kaybolur."
+    },
+    "Dialog_UnsavedChanges_Save": {
+      "en": "Save",
+      "value": "Kaydet"
+    },
+    "Dialog_UnsavedChanges_DontSave": {
+      "en": "Don't save",
+      "value": "Kaydetme"
+    },
+    "Dialog_OpenError_Title": {
+      "en": "Unable to open document",
+      "value": "Belge açılamıyor"
+    },
+    "Dialog_OpenError_Content": {
+      "en": "“{0}” could not be opened. {1}",
+      "value": "“{0}” açılamadı. {1}"
+    },
+    "Dialog_SaveError_Title": {
+      "en": "Unable to save document",
+      "value": "Belge kaydedilemiyor"
+    },
+    "Dialog_SaveError_Content": {
+      "en": "“{0}” could not be saved. {1}",
+      "value": "“{0}” kaydedilemedi. {1}"
+    },
+    "Dialog_Password_Title": {
+      "en": "Password required",
+      "value": "Parola gerekli"
+    },
+    "Dialog_Password_Content": {
+      "en": "“{0}” is password protected. Enter the password to open it.",
+      "value": "“{0}” parola korumalı. Açmak için parolayı girin."
+    },
+    "Dialog_Password_Placeholder": {
+      "en": "Password",
+      "value": "Parola"
+    },
+    "Dialog_Password_Unlock": {
+      "en": "Unlock",
+      "value": "Kilidi aç"
+    },
+    "Error_InvalidPassword": {
+      "en": "The password is incorrect.",
+      "value": "Parola yanlış."
+    },
+    "Error_FileNotFound": {
+      "en": "The file was not found or cannot be read.",
+      "value": "Dosya bulunamadı veya okunamıyor."
+    },
+    "Error_InvalidFormat": {
+      "en": "The file is not a valid PDF document or is damaged.",
+      "value": "Dosya geçerli bir PDF belgesi değil veya bozuk."
+    },
+    "Error_UnsupportedSecurity": {
+      "en": "The document uses an unsupported security handler.",
+      "value": "Belge desteklenmeyen bir güvenlik yöntemi kullanıyor."
+    },
+    "Error_Page": {
+      "en": "A page could not be loaded.",
+      "value": "Bir sayfa yüklenemedi."
+    },
+    "Error_WriteFailed": {
+      "en": "The file could not be written. Check that it is not read-only or open in another app.",
+      "value": "Dosya yazılamadı. Salt okunur olmadığından veya başka bir uygulamada açık olmadığından emin olun."
+    },
+    "Error_Unknown": {
+      "en": "An unknown error occurred.",
+      "value": "Bilinmeyen bir hata oluştu."
+    },
+    "Status_Loading": {
+      "en": "Loading document…",
+      "value": "Belge yükleniyor…"
+    },
+    "Status_Saving": {
+      "en": "Saving…",
+      "value": "Kaydediliyor…"
+    },
+    "Status_Saved": {
+      "en": "Saved",
+      "value": "Kaydedildi"
+    },
+    "OpenFile_DragCaption": {
+      "en": "Open PDF",
+      "value": "PDF Aç"
+    },
+    "StatusBar_PagePrefix": {
+      "en": "Page",
+      "value": "Sayfa"
+    },
+    "StatusBar_PageBoxToolTip": {
+      "en": "Current page",
+      "value": "Geçerli sayfa"
+    },
+    "StatusBar_FormatToolTip": {
+      "en": "Document format",
+      "value": "Belge biçimi"
+    },
+    "StatusBar_PropertiesToolTip": {
+      "en": "Document properties (Alt+Enter)",
+      "value": "Belge özellikleri (Alt+Enter)"
+    },
+    "StatusBar_DoublePageToolTip": {
+      "en": "Two pages",
+      "value": "İki sayfa"
+    },
+    "StatusBar_ContinuousToolTip": {
+      "en": "Continuous scrolling",
+      "value": "Sürekli kaydırma"
+    },
+    "StatusBar_FitVerticalToolTip": {
+      "en": "Fit to page",
+      "value": "Sayfaya sığdır"
+    },
+    "StatusBar_FitHorizontalToolTip": {
+      "en": "Fit to width",
+      "value": "Genişliğe sığdır"
+    },
+    "StatusBar_ZoomPresetToolTip": {
+      "en": "Zoom level",
+      "value": "Yakınlaştırma düzeyi"
+    },
+    "StatusBar_ZoomOutToolTip": {
+      "en": "Zoom out",
+      "value": "Uzaklaştır"
+    },
+    "StatusBar_ZoomSliderToolTip": {
+      "en": "Zoom slider",
+      "value": "Yakınlaştırma kaydırıcısı"
+    },
+    "StatusBar_ZoomInToolTip": {
+      "en": "Zoom in",
+      "value": "Yakınlaştır"
+    },
+    "StatusBar_SlideshowToolTip": {
+      "en": "Slide show (F5)",
+      "value": "Slayt gösterisi (F5)"
+    },
+    "StatusBar_FullScreenToolTip": {
+      "en": "Full screen (F11)",
+      "value": "Tam ekran (F11)"
+    },
+    "Presentation_ExitButton": {
+      "en": "Exit presentation (Esc)",
+      "value": "Sunumdan çık (Esc)"
+    },
+    "FullScreenInfoBar.Title": {
+      "en": "Full screen",
+      "value": "Tam ekran"
+    },
+    "FullScreenInfoBar.Message": {
+      "en": "Press Esc to exit full screen",
+      "value": "Tam ekrandan çıkmak için Esc tuşuna basın"
+    },
+    "AnnotationNotImplementedInfoBar.Title": {
+      "en": "Annotations",
+      "value": "Açıklamalar"
+    },
+    "AnnotationNotImplementedInfoBar.Message": {
+      "en": "This feature has not been implemented yet.",
+      "value": "Bu özellik henüz uygulanmadı."
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Exit full screen",
+      "value": "Tam ekrandan çık"
+    },
+    "ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Exit full screen (F11)",
+      "value": "Tam ekrandan çık (F11)"
+    },
+    "Menu_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "Belgeyi kapat"
+    },
+    "Context_Copy.Text": {
+      "en": "Copy",
+      "value": "Kopyala"
+    },
+    "Context_PrevPage.Text": {
+      "en": "Previous page",
+      "value": "Önceki sayfa"
+    },
+    "Context_NextPage.Text": {
+      "en": "Next page",
+      "value": "Sonraki sayfa"
+    },
+    "Context_FitPage.Text": {
+      "en": "Fit to page",
+      "value": "Sayfaya sığdır"
+    },
+    "Context_FitWidth.Text": {
+      "en": "Fit to width",
+      "value": "Genişliğe sığdır"
+    },
+    "Context_RotateClockwise.Text": {
+      "en": "Rotate clockwise",
+      "value": "Saat yönünde döndür"
+    },
+    "Context_RotateCounterClockwise.Text": {
+      "en": "Rotate counterclockwise",
+      "value": "Saat yönünün tersine döndür"
+    },
+    "Context_NightMode.Text": {
+      "en": "Night mode",
+      "value": "Gece modu"
+    },
+    "Context_Presentation.Text": {
+      "en": "Present as slides",
+      "value": "Slayt olarak sun"
+    },
+    "Context_FullScreen.Text": {
+      "en": "Full screen",
+      "value": "Tam ekran"
+    },
+    "Context_SaveAs.Text": {
+      "en": "Save as…",
+      "value": "Farklı kaydet…"
+    },
+    "Context_Print.Text": {
+      "en": "Print…",
+      "value": "Yazdır…"
+    },
+    "Context_Properties.Text": {
+      "en": "Document properties",
+      "value": "Belge özellikleri"
+    },
+    "Context_CloseDocument.Text": {
+      "en": "Close document",
+      "value": "Belgeyi kapat"
+    },
+    "SearchBox.PlaceholderText": {
+      "en": "Find in document…",
+      "value": "Belgede bul…"
+    },
+    "SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Find in document",
+      "value": "Belgede bul"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Previous match",
+      "value": "Önceki eşleşme"
+    },
+    "SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Previous match (Shift+F3)",
+      "value": "Önceki eşleşme (Shift+F3)"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Next match",
+      "value": "Sonraki eşleşme"
+    },
+    "SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Next match (F3)",
+      "value": "Sonraki eşleşme (F3)"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Match case",
+      "value": "Büyük/küçük harf eşleştir"
+    },
+    "SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Match case",
+      "value": "Büyük/küçük harf eşleştir"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close search",
+      "value": "Aramayı kapat"
+    },
+    "SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close search (Esc)",
+      "value": "Aramayı kapat (Esc)"
+    },
+    "Search_MatchCountFormat": {
+      "en": "{0} of {1}",
+      "value": "{0} / {1}"
+    },
+    "Dialog_OpenExternalLink_Title": {
+      "en": "Open external link?",
+      "value": "Harici bağlantı açılsın mı?"
+    },
+    "Dialog_OpenExternalLink_Content": {
+      "en": "Do you want to open the following link in your web browser?\n\n{0}",
+      "value": "Aşağıdaki bağlantıyı web tarayıcınızda açmak istiyor musunuz?\n\n{0}"
+    },
+    "Dialog_OpenExternalLink_Confirm": {
+      "en": "Open link",
+      "value": "Bağlantıyı aç"
+    },
+    "Dialog_SendEmail_Title": {
+      "en": "Send email?",
+      "value": "E-posta gönderilsin mi?"
+    },
+    "Dialog_SendEmail_Content": {
+      "en": "Do you want to send an email to the following address?\n\n{0}",
+      "value": "Aşağıdaki adrese bir e-posta göndermek istiyor musunuz?\n\n{0}"
+    },
+    "Dialog_SendEmail_Confirm": {
+      "en": "Send email",
+      "value": "E-posta gönder"
+    },
+    "Dialog_CallPhone_Title": {
+      "en": "Place a call?",
+      "value": "Arama yapılsın mı?"
+    },
+    "Dialog_CallPhone_Content": {
+      "en": "Do you want to call the following number using your default app?\n\n{0}",
+      "value": "Varsayılan uygulamanızı kullanarak aşağıdaki numarayı aramak istiyor musunuz?\n\n{0}"
+    },
+    "Dialog_CallPhone_Confirm": {
+      "en": "Call",
+      "value": "Ara"
+    },
+    "Dialog_SendSms_Title": {
+      "en": "Send message?",
+      "value": "Mesaj gönderilsin mi?"
+    },
+    "Dialog_SendSms_Content": {
+      "en": "Do you want to send a message to the following number?\n\n{0}",
+      "value": "Aşağıdaki numaraya bir mesaj göndermek istiyor musunuz?\n\n{0}"
+    },
+    "Dialog_SendSms_Confirm": {
+      "en": "Send message",
+      "value": "Mesaj gönder"
+    },
+    "Dialog_OpenLocation_Title": {
+      "en": "Open location?",
+      "value": "Konum açılsın mı?"
+    },
+    "Dialog_OpenLocation_Content": {
+      "en": "Do you want to open the following location in your maps app?\n\n{0}",
+      "value": "Aşağıdaki konumu harita uygulamanızda açmak istiyor musunuz?\n\n{0}"
+    },
+    "Dialog_OpenLocation_Confirm": {
+      "en": "Open map",
+      "value": "Haritayı aç"
+    },
+    "Dialog_OpenFtp_Title": {
+      "en": "Open FTP address?",
+      "value": "FTP adresi açılsın mı?"
+    },
+    "Dialog_OpenFtp_Content": {
+      "en": "Do you want to open the following FTP address in your default app?\n\n{0}",
+      "value": "Aşağıdaki FTP adresini varsayılan uygulamanızda açmak istiyor musunuz?\n\n{0}"
+    },
+    "Dialog_OpenFtp_Confirm": {
+      "en": "Open FTP",
+      "value": "FTP'yi aç"
+    },
+    "Dialog_OpenExternalApp_Title": {
+      "en": "Open external app?",
+      "value": "Harici uygulama açılsın mı?"
+    },
+    "Dialog_OpenExternalApp_Content": {
+      "en": "Do you want to open the following link in an external app?\n\n{0}",
+      "value": "Aşağıdaki bağlantıyı harici bir uygulamada açmak istiyor musunuz?\n\n{0}"
+    },
+    "Dialog_OpenExternalApp_Confirm": {
+      "en": "Open app",
+      "value": "Uygulamayı aç"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Rename bookmark",
+      "value": "Yer imini yeniden adlandır"
+    },
+    "RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Rename bookmark",
+      "value": "Yer imini yeniden adlandır"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Remove bookmark",
+      "value": "Yer imini kaldır"
+    },
+    "RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Remove bookmark",
+      "value": "Yer imini kaldır"
+    },
+    "Settings_Viewing_ReopenHeader.Text": {
+      "en": "Reopen last document on startup",
+      "value": "Başlangıçta son belgeyi yeniden aç"
+    },
+    "Settings_Viewing_ReopenDescription.Text": {
+      "en": "Automatically restore the last opened PDF file when launching the application",
+      "value": "Uygulama başlatılırken en son açılan PDF dosyasını otomatik olarak geri yükle"
+    },
+    "Settings_Viewing_RememberPageHeader.Text": {
+      "en": "Remember last page",
+      "value": "Son sayfayı hatırla"
+    },
+    "Settings_Viewing_RememberPageDescription.Text": {
+      "en": "Resume reading on the last viewed page when reopening a document",
+      "value": "Belgeyi yeniden açarken en son görüntülenen sayfadan okumaya devam et"
+    },
+    "Settings_Viewing_SaveViewHeader.Text": {
+      "en": "Save view settings per document",
+      "value": "Belge başına görünüm ayarlarını kaydet"
+    },
+    "Settings_Viewing_SaveViewDescription.Text": {
+      "en": "Preserve and restore each document's zoom level and view mode (continuous or paged)",
+      "value": "Her belgenin yakınlaştırma düzeyini ve görünüm modunu (sürekli veya sayfalı) koru ve geri yükle"
+    },
+    "Settings_Nav_Advanced.Text": {
+      "en": "Advanced",
+      "value": "Gelişmiş"
+    },
+    "Settings_Advanced_LanguageHeader.Text": {
+      "en": "Language",
+      "value": "Dil"
+    },
+    "Settings_Advanced_LanguageDescription.Text": {
+      "en": "Choose the display language for the application",
+      "value": "Uygulamanın görüntüleme dilini seçin"
+    },
+    "Settings_Advanced_LanguageSystem.Content": {
+      "en": "System default",
+      "value": "Sistem varsayılanı"
+    },
+    "Settings_Advanced_LanguageSystem_Label": {
+      "en": "System default",
+      "value": "Sistem varsayılanı"
+    },
+    "Settings_Advanced_BetaBadge": {
+      "en": "Beta",
+      "value": "Beta"
+    },
+    "Settings_Advanced_AiTranslationsHeader.Text": {
+      "en": "Enable AI translations (Beta)",
+      "value": "Yapay zeka çevirilerini etkinleştir (Beta)"
+    },
+    "Settings_Advanced_AiTranslationsDescription.Text": {
+      "en": "Show experimental AI-translated languages in the language list for community review",
+      "value": "İnceleme için dil listesinde yapay zeka ile çevrilmiş deneysel dilleri göster"
+    },
+    "Settings_Advanced_LanguageRestartNotice.Text": {
+      "en": "Restart the app to fully apply the new language",
+      "value": "Yeni dili tam olarak uygulamak için uygulamayı yeniden başlatın"
+    },
+    "PreviousCrashInfoBar_Title": {
+      "en": "Previous session closed unexpectedly",
+      "value": "Önceki oturum beklenmedik şekilde kapandı"
+    },
+    "PreviousCrashInfoBar_Message": {
+      "en": "An anonymous error log was saved. Open Settings → Advanced to access or export it.",
+      "value": "Anonim bir hata günlüğü kaydedildi. Erişmek veya dışa aktarmak için Ayarlar → Gelişmiş bölümünü açın."
+    },
+    "Settings_Advanced_LogsHeader.Text": {
+      "en": "Diagnostic logs",
+      "value": "Tanılama günlükleri"
+    },
+    "Settings_Advanced_LogsDescription.Text": {
+      "en": "Error and crash logs are stored locally without file names, paths, or personal data. Attach them when reporting bugs.",
+      "value": "Hata ve çökme günlükleri dosya adları, yollar veya kişisel veriler olmadan yerel olarak saklanır. Hata bildirirken bunları ekleyin."
+    },
+    "Settings_Advanced_LogsSizeFormat": {
+      "en": "Current log size: {0}",
+      "value": "Geçerli günlük boyutu: {0}"
+    },
+    "Settings_Advanced_OpenLogsButton.Content": {
+      "en": "Open logs folder",
+      "value": "Günlük klasörünü aç"
+    },
+    "Settings_Advanced_ExportReportButton.Content": {
+      "en": "Export report…",
+      "value": "Raporu dışa aktar…"
+    },
+    "Settings_Advanced_ReportBugButton.Content": {
+      "en": "Report bug (GitHub)",
+      "value": "Hata bildir (GitHub)"
+    },
+    "Settings_Advanced_ClearLogsButton.Content": {
+      "en": "Clear logs",
+      "value": "Günlükleri temizle"
+    },
+    "Status_BugReportExported_Title": {
+      "en": "Bug report exported",
+      "value": "Hata raporu dışa aktarıldı"
+    },
+    "Status_BugReportExported_Message": {
+      "en": "Saved without file names or personal data.",
+      "value": "Dosya adları veya kişisel veriler olmadan kaydedildi."
+    },
+    "Status_LogsCleared_Title": {
+      "en": "Logs cleared",
+      "value": "Günlükler temizlendi"
+    },
+    "Status_LogsCleared_Message": {
+      "en": "Diagnostic logs have been reset.",
+      "value": "Tanılama günlükleri sıfırlandı."
+    },
+    "MissingLastDocInfoBar_Title": {
+      "en": "Document not found",
+      "value": "Belge bulunamadı"
+    },
+    "MissingLastDocInfoBar_MessageFormat": {
+      "en": "Could not reopen “{0}” because the file was moved or deleted.",
+      "value": "Dosya taşındığı veya silindiği için “{0}” yeniden açılamadı."
+    },
+    "Properties_Title.Text": {
+      "en": "Information",
+      "value": "Bilgi"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Close information (Esc)",
+      "value": "Bilgileri kapat (Esc)"
+    },
+    "Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "Kapat"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Copy full file path to clipboard",
+      "value": "Tam dosya yolunu panoya kopyala"
+    },
+    "Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Copy path",
+      "value": "Yolu kopyala"
+    },
+    "Properties_CopyPathLabel.Text": {
+      "en": "Copy Path",
+      "value": "Yolu kopyala"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open containing folder in File Explorer",
+      "value": "Dosya Gezgini'nde bulunduğu klasörü aç"
+    },
+    "Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Open file location",
+      "value": "Dosya konumunu aç"
+    },
+    "Properties_OpenFileLocationLabel.Text": {
+      "en": "Open file location",
+      "value": "Dosya konumunu aç"
+    },
+    "Properties_FileNameHeading.Text": {
+      "en": "File name",
+      "value": "Dosya adı"
+    },
+    "Properties_DateTimeHeading.Text": {
+      "en": "Date modified",
+      "value": "Değiştirilme tarihi"
+    },
+    "Properties_SizeHeading.Text": {
+      "en": "File size",
+      "value": "Dosya boyutu"
+    },
+    "Properties_PageSizeHeading.Text": {
+      "en": "Page dimensions",
+      "value": "Sayfa boyutları"
+    },
+    "Properties_PageCountHeading.Text": {
+      "en": "Pages",
+      "value": "Sayfalar"
+    },
+    "Properties_PagesCountLabel.Text": {
+      "en": "pages",
+      "value": "sayfa"
+    },
+    "Properties_FolderLocationHeading.Text": {
+      "en": "File location",
+      "value": "Dosya konumu"
+    },
+    "Properties_AdditionalInfoHeading.Text": {
+      "en": "Additional information",
+      "value": "Ek bilgiler"
+    },
+    "Properties_PdfVersionLabel.Text": {
+      "en": "PDF version",
+      "value": "PDF sürümü"
+    },
+    "Properties_DocTitleLabel.Text": {
+      "en": "Title",
+      "value": "Başlık"
+    },
+    "Properties_DocAuthorLabel.Text": {
+      "en": "Author",
+      "value": "Yazar"
+    },
+    "Properties_DocSubjectLabel.Text": {
+      "en": "Subject",
+      "value": "Konu"
+    },
+    "Properties_DocKeywordsLabel.Text": {
+      "en": "Keywords",
+      "value": "Anahtar sözcükler"
+    },
+    "Properties_DocCreatorLabel.Text": {
+      "en": "Creation application",
+      "value": "Oluşturan uygulama"
+    },
+    "Properties_DocProducerLabel.Text": {
+      "en": "PDF producer",
+      "value": "PDF üreticisi"
+    },
+    "Menu_Save.Text": {
+      "en": "Save",
+      "value": "Kaydet"
+    },
+    "Context_Save.Text": {
+      "en": "Save",
+      "value": "Kaydet"
+    },
+    "Context_Highlight.Text": {
+      "en": "Highlight",
+      "value": "Vurgula"
+    },
+    "Context_HighlightWithComment.Text": {
+      "en": "Add comment to selection…",
+      "value": "Seçime yorum ekle…"
+    },
+    "Context_MarkupSubMenu.Text": {
+      "en": "Text markup",
+      "value": "Metin işaretleme"
+    },
+    "Context_Underline.Text": {
+      "en": "Underline",
+      "value": "Altı çizili"
+    },
+    "Context_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "Üstü çizili"
+    },
+    "Context_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "Dalgalı altı çizili"
+    },
+    "Context_AddComment.Text": {
+      "en": "Add comment note…",
+      "value": "Yorum notu ekle…"
+    },
+    "Context_AddTextBox.Text": {
+      "en": "Add comment…",
+      "value": "Yorum ekle…"
+    },
+    "Context_EditAnnotation.Text": {
+      "en": "Edit comment…",
+      "value": "Yorumu düzenle…"
+    },
+    "Context_DeleteAnnotation.Text": {
+      "en": "Delete annotation",
+      "value": "Açıklamayı sil"
+    },
+    "Context_InspectSignature.Text": {
+      "en": "View digital signature details",
+      "value": "Dijital imza ayrıntılarını görüntüle"
+    },
+    "TouchSelection_Copy_ToolTip": {
+      "en": "Copy",
+      "value": "Kopyala"
+    },
+    "TouchSelection_Highlight_ToolTip": {
+      "en": "Highlight",
+      "value": "Vurgula"
+    },
+    "TouchSelection_Comment_ToolTip": {
+      "en": "Highlight with comment",
+      "value": "Yorumla vurgula"
+    },
+    "TouchSelection_Underline.Text": {
+      "en": "Underline",
+      "value": "Altı çizili"
+    },
+    "TouchSelection_StrikeOut.Text": {
+      "en": "Strikethrough",
+      "value": "Üstü çizili"
+    },
+    "TouchSelection_Squiggly.Text": {
+      "en": "Squiggly underline",
+      "value": "Dalgalı altı çizili"
+    },
+    "Annot_Save": {
+      "en": "Save",
+      "value": "Kaydet"
+    },
+    "Annot_Delete": {
+      "en": "Delete",
+      "value": "Sil"
+    },
+    "Annot_Close": {
+      "en": "Close",
+      "value": "Kapat"
+    },
+    "Annot_CommentPlaceholder": {
+      "en": "Write a comment…",
+      "value": "Bir yorum yazın…"
+    },
+    "Annot_TextBoxPlaceholder": {
+      "en": "Enter text…",
+      "value": "Metin girin…"
+    },
+    "Color_Yellow": {
+      "en": "Yellow",
+      "value": "Sarı"
+    },
+    "Color_Green": {
+      "en": "Green",
+      "value": "Yeşil"
+    },
+    "Color_Blue": {
+      "en": "Blue",
+      "value": "Mavi"
+    },
+    "Color_Pink": {
+      "en": "Pink",
+      "value": "Pembe"
+    },
+    "Color_Orange": {
+      "en": "Orange",
+      "value": "Turuncu"
+    },
+    "Color_Red": {
+      "en": "Red",
+      "value": "Kırmızı"
+    },
+    "Color_Black": {
+      "en": "Black",
+      "value": "Siyah"
+    },
+    "Annot_Subtype_Highlight": {
+      "en": "Highlight",
+      "value": "Vurgu"
+    },
+    "Annot_Subtype_Underline": {
+      "en": "Underline",
+      "value": "Altı çizili"
+    },
+    "Annot_Subtype_Squiggly": {
+      "en": "Squiggly",
+      "value": "Dalgalı"
+    },
+    "Annot_Subtype_StrikeOut": {
+      "en": "Strikethrough",
+      "value": "Üstü çizili"
+    },
+    "Annot_Subtype_Text": {
+      "en": "Comment",
+      "value": "Yorum"
+    },
+    "Annot_Subtype_FreeText": {
+      "en": "Text Box",
+      "value": "Metin Kutusu"
+    },
+    "Annot_Subtype_Ink": {
+      "en": "Drawing (Ink)",
+      "value": "Çizim (Mürekkep)"
+    },
+    "Annot_Subtype_Square": {
+      "en": "Rectangle",
+      "value": "Dikdörtgen"
+    },
+    "Annot_Subtype_Circle": {
+      "en": "Circle",
+      "value": "Daire"
+    },
+    "Annot_Subtype_Line": {
+      "en": "Line",
+      "value": "Çizgi"
+    },
+    "Annot_Subtype_Polygon": {
+      "en": "Polygon",
+      "value": "Çokgen"
+    },
+    "Annot_Subtype_PolyLine": {
+      "en": "Polyline",
+      "value": "Çoklu çizgi"
+    },
+    "Annot_Subtype_Stamp": {
+      "en": "Stamp",
+      "value": "Damga"
+    },
+    "Annot_Subtype_Caret": {
+      "en": "Insertion",
+      "value": "Ekleme"
+    },
+    "Annot_Subtype_FileAttachment": {
+      "en": "Attachment",
+      "value": "Ek"
+    },
+    "Annot_Subtype_Redact": {
+      "en": "Redaction",
+      "value": "Sansürleme"
+    },
+    "Annot_Subtype_Signature": {
+      "en": "Digital Signature",
+      "value": "Dijital İmza"
+    },
+    "Annot_Subtype_Other": {
+      "en": "Annotation",
+      "value": "Açıklama"
+    },
+    "Annotations_FilterCommentsCheckBox.Content": {
+      "en": "Only with comments",
+      "value": "Yalnızca yorumlu olanlar"
+    },
+    "Annotations_FilterEmptyText.Text": {
+      "en": "No annotations with comments.",
+      "value": "Yorum içeren açıklama yok."
+    },
+    "Annotations_SignaturesHeader.Text": {
+      "en": "Digital Signatures",
+      "value": "Dijital İmzalar"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Delete annotation",
+      "value": "Açıklamayı sil"
+    },
+    "Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Delete annotation",
+      "value": "Açıklamayı sil"
+    },
+    "Sig_Banner_SingleFormat": {
+      "en": "Digitally signed by {0}",
+      "value": "{0} tarafından dijital olarak imzalandı"
+    },
+    "Sig_Banner_MultiFormat": {
+      "en": "Digitally signed ({0} signatures) — {1}",
+      "value": "Dijital olarak imzalandı ({0} imza) — {1}"
+    },
+    "Sig_Banner_ViewButton": {
+      "en": "View signatures",
+      "value": "İmzaları görüntüle"
+    },
+    "Sig_Dialog_Title": {
+      "en": "Digital Signatures",
+      "value": "Dijital İmzalar"
+    },
+    "Sig_Dialog_Signer": {
+      "en": "Signer",
+      "value": "İmzalayan"
+    },
+    "Sig_Dialog_Issuer": {
+      "en": "Issuer (CA)",
+      "value": "Veren (CA)"
+    },
+    "Sig_Dialog_Time": {
+      "en": "Signed on",
+      "value": "İmza tarihi"
+    },
+    "Sig_Dialog_Reason": {
+      "en": "Reason",
+      "value": "Neden"
+    },
+    "Sig_Dialog_Format": {
+      "en": "Signature format",
+      "value": "İmza biçimi"
+    },
+    "Sig_Dialog_Coverage": {
+      "en": "Document coverage",
+      "value": "Belge kapsamı"
+    },
+    "Sig_Dialog_CoverageWhole": {
+      "en": "Covers the entire document",
+      "value": "Tüm belgeyi kapsar"
+    },
+    "Sig_Dialog_CoverageModified": {
+      "en": "Incremental updates appended after signing",
+      "value": "İmzadan sonra artımlı güncellemeler eklendi"
+    },
+    "Sig_Dialog_Permission": {
+      "en": "Modification policy",
+      "value": "Değişiklik ilkesi"
+    },
+    "Sig_Dialog_CertValidity": {
+      "en": "Certificate validity",
+      "value": "Sertifika geçerliliği"
+    },
+    "Sig_Dialog_Thumbprint": {
+      "en": "Thumbprint (SHA-256)",
+      "value": "Parmak izi (SHA-256)"
+    },
+    "Sig_Status_Valid": {
+      "en": "Valid digital signature",
+      "value": "Geçerli dijital imza"
+    },
+    "Sig_Status_ValidUntrustedRoot": {
+      "en": "Valid signature (integrity verified)",
+      "value": "Geçerli imza (bütünlük doğrulandı)"
+    },
+    "Sig_Status_ModifiedAfterSigning": {
+      "en": "Document modified after signing",
+      "value": "İmzalandıktan sonra değiştirilmiş belge"
+    },
+    "Sig_Status_Invalid": {
+      "en": "Invalid signature (content altered)",
+      "value": "Geçersiz imza (içerik değiştirilmiş)"
+    },
+    "Sig_Status_Unknown": {
+      "en": "Unknown / unsupported signature",
+      "value": "Bilinmeyen / desteklenmeyen imza"
+    },
+    "Sig_DocMdp_NoChanges": {
+      "en": "No changes allowed",
+      "value": "Değişikliğe izin verilmiyor"
+    },
+    "Sig_DocMdp_FormFillAndSign": {
+      "en": "Form fill and signing allowed",
+      "value": "Form doldurma ve imzalamaya izin veriliyor"
+    },
+    "Sig_DocMdp_AnnotationsAllowed": {
+      "en": "Annotations, form fill and signing allowed",
+      "value": "Açıklamalar, form doldurma ve imzalamaya izin veriliyor"
+    },
+    "Sig_DocMdp_Unspecified": {
+      "en": "Standard",
+      "value": "Standart"
+    },
+    "StatusBar_SignedLabel": {
+      "en": "Digitally signed",
+      "value": "Dijital olarak imzalı"
+    },
+    "Annot_AddComment_ToolTip": {
+      "en": "Add comment",
+      "value": "Yorum ekle"
+    },
+    "Annot_Color_ToolTip": {
+      "en": "Change color",
+      "value": "Rengi değiştir"
+    },
+    "Annot_Copy_ToolTip": {
+      "en": "Copy annotation",
+      "value": "Açıklamayı kopyala"
+    },
+    "Annot_Cut_ToolTip": {
+      "en": "Cut annotation",
+      "value": "Açıklamayı kes"
+    },
+    "Context_CopyAnnotation.Text": {
+      "en": "Copy annotation",
+      "value": "Açıklamayı kopyala"
+    },
+    "Context_CutAnnotation.Text": {
+      "en": "Cut annotation",
+      "value": "Açıklamayı kes"
+    },
+    "Context_PasteAnnotation.Text": {
+      "en": "Paste annotation",
+      "value": "Açıklamayı yapıştır"
+    },
+    "TouchEmpty_Paste_Label": {
+      "en": "Paste",
+      "value": "Yapıştır"
+    },
+    "Sig_Detail_Valid": {
+      "en": "The cryptographic signature is valid, the document has not been altered, and the certificate chain is trusted by Windows.",
+      "value": "Şifreleme imzası geçerli, belge değiştirilmedi ve sertifika zincirine Windows tarafından güveniliyor."
+    },
+    "Sig_Detail_ValidUntrustedRoot": {
+      "en": "The cryptographic signature and document integrity are valid. Note: the issuer's root CA is not installed in the default Windows certificate store.",
+      "value": "Şifreleme imzası ve belge bütünlüğü geçerli. Not: Veren kuruluşun kök CA'sı varsayılan Windows sertifika deposunda yüklü değil."
+    },
+    "Sig_Detail_ModifiedAfterSigning": {
+      "en": "The signature is intact over its signed revision, but data or annotations were appended afterwards.",
+      "value": "İmza, imzalanan revizyonda sağlam; ancak sonrasında veri veya açıklama eklendi."
+    },
+    "Sig_Detail_Invalid": {
+      "en": "The cryptographic signature verification failed or the signed byte range was altered.",
+      "value": "Şifreleme imzası doğrulaması başarısız oldu veya imzalanan bayt aralığı değiştirildi."
+    },
+    "Sig_Detail_Unknown": {
+      "en": "The embedded signature format could not be verified offline.",
+      "value": "Gömülü imza biçimi çevrimdışı doğrulanamadı."
+    },
+    "Annot_Undo_ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "Geri al (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Undo (Ctrl+Z)",
+      "value": "Geri al (Ctrl+Z)"
+    },
+    "TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Undo",
+      "value": "Geri al"
+    },
+    "Context_UndoAnnotation.Text": {
+      "en": "Undo",
+      "value": "Geri al"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Redo (Ctrl+Y)",
+      "value": "Yinele (Ctrl+Y)"
+    },
+    "TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Redo",
+      "value": "Yinele"
+    },
+    "Context_RedoAnnotation.Text": {
+      "en": "Redo",
+      "value": "Yinele"
+    },
+    "Toolbar_Color_ToolTip": {
+      "en": "Default annotation color",
+      "value": "Varsayılan açıklama rengi"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Insert",
+      "value": "Ekle"
+    },
+    "InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Insert",
+      "value": "Ekle"
+    },
+    "InsertMenu_Comment.Text": {
+      "en": "Add comment",
+      "value": "Yorum ekle"
+    },
+    "InsertMenu_Text.Text": {
+      "en": "Add text",
+      "value": "Metin ekle"
+    },
+    "InsertMenu_Image.Text": {
+      "en": "Insert image",
+      "value": "Resim ekle"
+    },
+    "InsertMenu_Signature.Text": {
+      "en": "Insert signature",
+      "value": "İmza ekle"
+    },
+    "Insert_CommentHint": {
+      "en": "Click on the page to add a comment",
+      "value": "Yorum eklemek için sayfaya tıklayın"
+    },
+    "Insert_ImageHint": {
+      "en": "Click on the page to position the image",
+      "value": "Resmi yerleştirmek için sayfaya tıklayın"
+    },
+    "Insert_ImageTooLarge": {
+      "en": "The selected image exceeds the 20 MB maximum file size limit.",
+      "value": "Seçilen resim 20 MB maksimum dosya boyutu sınırını aşıyor."
+    },
+    "Insert_TextHint": {
+      "en": "Click on the page to add text",
+      "value": "Metin eklemek için sayfaya tıklayın"
+    },
+    "Annot_EditText_ToolTip": {
+      "en": "Edit text",
+      "value": "Metni düzenle"
+    },
+    "TextBar_Size_ToolTip": {
+      "en": "Font size",
+      "value": "Yazı tipi boyutu"
+    },
+    "TextBar_Bold_ToolTip": {
+      "en": "Bold (Ctrl+B)",
+      "value": "Kalın (Ctrl+B)"
+    },
+    "TextBar_Italic_ToolTip": {
+      "en": "Italic (Ctrl+I)",
+      "value": "İtalik (Ctrl+I)"
+    },
+    "TextBar_Underline_ToolTip": {
+      "en": "Underline (Ctrl+U)",
+      "value": "Altı çizili (Ctrl+U)"
+    },
+    "TextBar_Color_ToolTip": {
+      "en": "Text color",
+      "value": "Metin rengi"
+    },
+    "TextBar_Delete_ToolTip": {
+      "en": "Discard / Delete",
+      "value": "At / Sil"
+    },
+    "TextBar_Confirm_ToolTip": {
+      "en": "Confirm (Ctrl+Enter)",
+      "value": "Onayla (Ctrl+Enter)"
+    },
+    "Annot_Subtype_Arrow": {
+      "en": "Arrow",
+      "value": "Ok"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Line thickness",
+      "value": "Çizgi kalınlığı"
+    },
+    "ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Line thickness",
+      "value": "Çizgi kalınlığı"
+    },
+    "ToolbarThicknessHeader.Text": {
+      "en": "Line thickness",
+      "value": "Çizgi kalınlığı"
+    },
+    "ToolbarThickness_PtFormat": {
+      "en": "{0:0.#} pt",
+      "value": "{0:0.#} pt"
+    },
+    "ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Shapes",
+      "value": "Şekiller"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose shape",
+      "value": "Şekil seç"
+    },
+    "ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose shape",
+      "value": "Şekil seç"
+    },
+    "Tool_Shape_FormatToolTip": {
+      "en": "Insert {0} (Hold Shift to snap)",
+      "value": "{0} ekle (Hizalamak için Shift'i basılı tutun)"
+    },
+    "ShapeLineMenuItem.Text": {
+      "en": "Line",
+      "value": "Çizgi"
+    },
+    "ShapeArrowMenuItem.Text": {
+      "en": "Arrow",
+      "value": "Ok"
+    },
+    "ShapeRectangleMenuItem.Text": {
+      "en": "Rectangle",
+      "value": "Dikdörtgen"
+    },
+    "ShapeEllipseMenuItem.Text": {
+      "en": "Ellipse",
+      "value": "Elips"
+    },
+    "ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Eraser",
+      "value": "Silgi"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Choose eraser mode",
+      "value": "Silgi modunu seç"
+    },
+    "ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Choose eraser mode",
+      "value": "Silgi modunu seç"
+    },
+    "EraserModeStrokeMenuItem.Text": {
+      "en": "Object eraser",
+      "value": "Nesne silgisi"
+    },
+    "EraserModePointMenuItem.Text": {
+      "en": "Partial eraser",
+      "value": "Kısmi silgi"
+    },
+    "Tool_Eraser_StrokeToolTip": {
+      "en": "Object eraser",
+      "value": "Nesne silgisi"
+    },
+    "Tool_Eraser_PointToolTip": {
+      "en": "Partial eraser",
+      "value": "Kısmi silgi"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Stylus draws directly in reading mode",
+      "value": "Kalem okuma modunda doğrudan çizer"
+    },
+    "StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Stylus as pen",
+      "value": "Kalem olarak ekran kalemi"
+    },
+    "Settings_Annotations_StrokeTimeoutHeader.Text": {
+      "en": "Pen stroke grouping time",
+      "value": "Kalem darbesi gruplama süresi"
+    },
+    "Settings_Annotations_StrokeTimeoutDescription.Text": {
+      "en": "Combine consecutive pen strokes made within this interval into a single ink annotation.",
+      "value": "Bu aralıkta yapılan ardışık kalem darbelerini tek bir mürekkep açıklamasında birleştir."
+    },
+    "Settings_Annotations_StrokeTimeout_Off.Content": {
+      "en": "Off (separate strokes)",
+      "value": "Kapalı (ayrı darbeler)"
+    },
+    "Settings_Annotations_StrokeTimeout_05s.Content": {
+      "en": "0.5 seconds",
+      "value": "0,5 saniye"
+    },
+    "Settings_Annotations_StrokeTimeout_10s.Content": {
+      "en": "1 second",
+      "value": "1 saniye"
+    },
+    "Settings_Annotations_StrokeTimeout_15s.Content": {
+      "en": "1.5 seconds",
+      "value": "1,5 saniye"
+    },
+    "Settings_Annotations_StrokeTimeout_20s.Content": {
+      "en": "2 seconds",
+      "value": "2 saniye"
+    },
+    "Settings_Annotations_StrokeTimeout_30s.Content": {
+      "en": "3 seconds",
+      "value": "3 saniye"
+    },
+    "Settings_Annotations_AutoSaveHeader.Text": {
+      "en": "Auto-save edits",
+      "value": "Düzenlemeleri otomatik kaydet"
+    },
+    "Settings_Annotations_AutoSaveDescription.Text": {
+      "en": "Automatically save annotation and rotation changes to the open PDF file.",
+      "value": "Açıklama ve döndürme değişikliklerini açık PDF dosyasına otomatik olarak kaydet."
+    },
+    "Settings_Annotations_AutoSaveIntervalHeader.Text": {
+      "en": "Auto-save interval",
+      "value": "Otomatik kaydetme aralığı"
+    },
+    "Settings_Annotations_AutoSaveInterval_5s.Content": {
+      "en": "5 seconds",
+      "value": "5 saniye"
+    },
+    "Settings_Annotations_AutoSaveInterval_15s.Content": {
+      "en": "15 seconds",
+      "value": "15 saniye"
+    },
+    "Settings_Annotations_AutoSaveInterval_30s.Content": {
+      "en": "30 seconds",
+      "value": "30 saniye"
+    },
+    "Settings_Annotations_AutoSaveInterval_1m.Content": {
+      "en": "1 minute",
+      "value": "1 dakika"
+    },
+    "Settings_Annotations_AutoSaveInterval_2m.Content": {
+      "en": "2 minutes",
+      "value": "2 dakika"
+    },
+    "Settings_Annotations_AutoSaveInterval_5m.Content": {
+      "en": "5 minutes",
+      "value": "5 dakika"
+    },
+    "Insert_SignatureHint": {
+      "en": "Click or tap anywhere on the page to place the signature",
+      "value": "İmzayı yerleştirmek için sayfanın herhangi bir yerine tıklayın veya dokunun"
+    },
+    "SignatureDialog_Title": {
+      "en": "Signatures",
+      "value": "İmzalar"
+    },
+    "SignatureDialog_DrawButton": {
+      "en": "Draw signature",
+      "value": "İmza çiz"
+    },
+    "SignatureDialog_AddImageButton": {
+      "en": "Add image",
+      "value": "Resim ekle"
+    },
+    "SignatureDialog_CloseButton": {
+      "en": "Close",
+      "value": "Kapat"
+    },
+    "SignatureDialog_EmptyText": {
+      "en": "No saved signatures yet. Draw a signature or add an image below.",
+      "value": "Henüz kayıtlı imza yok. Aşağıdan bir imza çizin veya resim ekleyin."
+    },
+    "SignatureDialog_LimitReached": {
+      "en": "Maximum of {0} signatures reached. Delete one to add another.",
+      "value": "Maksimum {0} imza sınırına ulaşıldı. Başka eklemek için birini silin."
+    },
+    "SignatureDialog_CountFormat": {
+      "en": "{0} / {1}",
+      "value": "{0} / {1}"
+    },
+    "SignatureDialog_SelectHint": {
+      "en": "Click a signature to place it on the document",
+      "value": "Belgeye yerleştirmek için bir imzaya tıklayın"
+    },
+    "SignatureDialog_DeleteToolTip": {
+      "en": "Delete signature",
+      "value": "İmzayı sil"
+    },
+    "SignatureDialog_DeleteConfirmText": {
+      "en": "Delete this signature?",
+      "value": "Bu imza silinsin mi?"
+    },
+    "SignatureDialog_DeleteConfirmButton": {
+      "en": "Delete",
+      "value": "Sil"
+    },
+    "SignatureDialog_CancelButton": {
+      "en": "Cancel",
+      "value": "İptal"
+    },
+    "SignatureDialog_OpaqueWarningTitle": {
+      "en": "No transparent background detected",
+      "value": "Şeffaf arka plan algılanmadı"
+    },
+    "SignatureDialog_OpaqueWarningMessage": {
+      "en": "This image does not have a transparent background. You can still add it, but it may cover part of the document behind it.",
+      "value": "Bu resmin şeffaf arka planı yok. Yine de ekleyebilirsiniz ancak arkasındaki belgenin bir kısmını kapatabilir."
+    },
+    "SignatureDialog_AddAnywayButton": {
+      "en": "Add anyway",
+      "value": "Yine de ekle"
+    },
+    "SignatureDialog_DrawHint": {
+      "en": "Draw your signature on the line below",
+      "value": "İmzanızı aşağıdaki çizgiye çizin"
+    },
+    "SignatureDialog_ClearButton": {
+      "en": "Clear",
+      "value": "Temizle"
+    },
+    "SignatureDialog_BackButton": {
+      "en": "Back",
+      "value": "Geri"
+    },
+    "SignatureDialog_SaveButton": {
+      "en": "Save signature",
+      "value": "İmzayı kaydet"
+    },
+    "SignatureDialog_ColorBlack": {
+      "en": "Black ink",
+      "value": "Siyah mürekkep"
+    },
+    "SignatureDialog_ColorBlue": {
+      "en": "Blue ink",
+      "value": "Mavi mürekkep"
+    },
+    "SignatureDialog_ColorRed": {
+      "en": "Red ink",
+      "value": "Kırmızı mürekkep"
+    },
+    "SignatureDialog_OpaqueBadgeToolTip": {
+      "en": "No transparent background — this signature may cover part of the document behind it.",
+      "value": "Şeffaf arka plan yok — bu imza arkasındaki belgenin bir kısmını kapatabilir."
+    },
+    "JumpList_RecentCategory": {
+      "en": "Recent",
+      "value": "Son kullanılanlar"
+    },
+    "JumpList_NewWindowTask": {
+      "en": "New window",
+      "value": "Yeni pencere"
+    },
+    "Settings_Viewing_RememberWindowSizeHeader.Text": {
+      "en": "Remember window size per document",
+      "value": "Belge başına pencere boyutunu hatırla"
+    },
+    "Settings_Viewing_RememberWindowSizeDescription.Text": {
+      "en": "Save and restore the window size and maximized state separately for each PDF",
+      "value": "Her PDF için pencere boyutunu ve ekranı kaplama durumunu ayrı ayrı kaydet ve geri yükle"
+    }
+  }
+}

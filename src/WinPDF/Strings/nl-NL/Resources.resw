@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WinPDF - nl-NL localization.
+  Generated from translations/nl-NL.json via tools/Sync-Translations.ps1 -Mode Import.
+  Do not edit this XML directly if a matching translations/<lang>.json exists.
+-->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppDisplayName" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>Een moderne, lichte PDF-lezer en -annotator voor Windows.</value></data>
+  <data name="AppTitleBarText.Text" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="Window_TitleFormat" xml:space="preserve"><value>{0} – WinPDF</value></data>
+  <data name="Window_TitleModifiedFormat" xml:space="preserve"><value>• {0} – WinPDF</value></data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve"><value>Document openen</value></data>
+  <data name="EmptyStateSubtitle.Text" xml:space="preserve"><value>Sleep een PDF-bestand hierheen of gebruik de knop Openen om te beginnen.</value></data>
+  <data name="EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bestand openen</value></data>
+  <data name="EmptyStateOpenButtonText.Text" xml:space="preserve"><value>Bestand openen…</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zijbalk</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zijbalk tonen/verbergen (F9)</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Openen</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Een PDF-bestand openen (Ctrl+O)</value></data>
+  <data name="OpenFileButtonText.Text" xml:space="preserve"><value>Bestand openen</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zoeken</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zoeken in document (Ctrl+F)</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Annotatiehulpmiddelen</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Annotatiewerkbalk tonen/verbergen</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Documentopties</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Documentopties</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Terug naar document</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Terug naar document</value></data>
+  <data name="SettingsBackNavButton.Text" xml:space="preserve"><value>Terug naar document</value></data>
+  <data name="SettingsTitleText.Text" xml:space="preserve"><value>WinPDF – Instellingen</value></data>
+  <data name="Menu_Print.Text" xml:space="preserve"><value>Afdrukken…</value></data>
+  <data name="Menu_FullScreen.Text" xml:space="preserve"><value>Volledig scherm</value></data>
+  <data name="Menu_Presentation.Text" xml:space="preserve"><value>Presenteren als dia’s</value></data>
+  <data name="Menu_OpenCopy.Text" xml:space="preserve"><value>Kopie openen</value></data>
+  <data name="Menu_OpenWith.Text" xml:space="preserve"><value>Openen met…</value></data>
+  <data name="Menu_SaveAs.Text" xml:space="preserve"><value>Opslaan als…</value></data>
+  <data name="Menu_Continuous.Text" xml:space="preserve"><value>Doorlopend</value></data>
+  <data name="Menu_DualPage.Text" xml:space="preserve"><value>Dubbele pagina</value></data>
+  <data name="Menu_OddPagesLeft.Text" xml:space="preserve"><value>Oneven pagina’s links</value></data>
+  <data name="Menu_Rtl.Text" xml:space="preserve"><value>Document van rechts naar links</value></data>
+  <data name="Menu_Rotate.Text" xml:space="preserve"><value>Draaien</value></data>
+  <data name="Menu_NightMode.Text" xml:space="preserve"><value>Nachtmodus</value></data>
+  <data name="Menu_DocumentProperties.Text" xml:space="preserve"><value>Documenteigenschappen</value></data>
+  <data name="FilePicker_PdfFileType" xml:space="preserve"><value>PDF-document</value></data>
+  <data name="FilePicker_TextFileType" xml:space="preserve"><value>Tekstdocument</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pagina’s</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Paginaminiaturen</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Inhoudsopgave</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Documentoverzicht</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Annotaties</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Annotaties en opmerkingen</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bladwijzers</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pagina’s met bladwijzer</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bijlagen</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ingesloten bijlagen</value></data>
+  <data name="OutlineEmptyText.Text" xml:space="preserve"><value>Dit document heeft geen inhoudsopgave.</value></data>
+  <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>Dit document heeft geen annotaties.</value></data>
+  <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>Nog geen pagina’s met bladwijzer.</value></data>
+  <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>Dit document heeft geen ingesloten bijlagen.</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Bladwijzer toevoegen aan deze pagina</value></data>
+  <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>Bladwijzer verwijderen</value></data>
+  <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Huidige pagina</value></data>
+  <data name="Page_CountFormat" xml:space="preserve"><value>van {0}</value></data>
+  <data name="Bookmark_PageFormat" xml:space="preserve"><value>Pagina {0}</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Inzoomen</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Inzoomen (Ctrl++)</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Uitzoomen</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Uitzoomen (Ctrl+-)</value></data>
+  <data name="ZoomFitWidthButton.Text" xml:space="preserve"><value>Aan breedte aanpassen</value></data>
+  <data name="ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Paginabreedte aan venster aanpassen</value></data>
+  <data name="ZoomFitPageButton.Text" xml:space="preserve"><value>Aan pagina aanpassen</value></data>
+  <data name="ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hele pagina aan venster aanpassen</value></data>
+  <data name="ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zoomniveau</value></data>
+  <data name="Zoom_PercentFormat" xml:space="preserve"><value>{0}%</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pen</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Vrij tekenen (P)</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Markeerstift</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gebied markeren (H)</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gum</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Annotaties wissen (E)</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Notitie</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tekstnotitie toevoegen (N)</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tekenen met aanraking</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Indien uit, pannen en zoomen vingers terwijl alleen de pen tekent</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kleur</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lijnkleur</value></data>
+  <data name="StrokeThicknessSlider.Header" xml:space="preserve"><value>Dikte</value></data>
+  <data name="Note_Placeholder" xml:space="preserve"><value>Schrijf een notitie…</value></data>
+  <data name="Note_Delete" xml:space="preserve"><value>Notitie verwijderen</value></data>
+  <data name="SettingsDialog_Title" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="Settings_Page_Title.Text" xml:space="preserve"><value>Instellingen</value></data>
+  <data name="Settings_Theme_Header.Text" xml:space="preserve"><value>App-thema</value></data>
+  <data name="Settings_Theme_System.Content" xml:space="preserve"><value>Systeeminstelling gebruiken</value></data>
+  <data name="Settings_Theme_Light.Content" xml:space="preserve"><value>Licht</value></data>
+  <data name="Settings_Theme_Dark.Content" xml:space="preserve"><value>Donker</value></data>
+  <data name="Settings_Theme_Description.Text" xml:space="preserve"><value>Kies het thema voor de app</value></data>
+  <data name="Settings_Nav_PreferencesHeader.Text" xml:space="preserve"><value>VOORKEUREN</value></data>
+  <data name="Settings_Nav_Appearance.Text" xml:space="preserve"><value>Uiterlijk</value></data>
+  <data name="Settings_Nav_Viewing.Text" xml:space="preserve"><value>Weergave</value></data>
+  <data name="Settings_Nav_Annotations.Text" xml:space="preserve"><value>Annotaties</value></data>
+  <data name="Settings_Nav_About.Text" xml:space="preserve"><value>Over</value></data>
+  <data name="Settings_Viewing_ModeHeader.Text" xml:space="preserve"><value>Standaard weergavemodus</value></data>
+  <data name="Settings_Viewing_ModeDescription.Text" xml:space="preserve"><value>Kies hoe PDF-pagina’s bij openen worden weergegeven</value></data>
+  <data name="Settings_Viewing_ModeContinuous.Content" xml:space="preserve"><value>Doorlopend</value></data>
+  <data name="Settings_Viewing_ModePaged.Content" xml:space="preserve"><value>Gepagineerd / Dia’s</value></data>
+  <data name="Settings_Viewing_ZoomHeader.Text" xml:space="preserve"><value>Standaard zoomniveau</value></data>
+  <data name="Settings_Viewing_ZoomDescription.Text" xml:space="preserve"><value>Stel het initiële zoomniveau bij het openen van een document in</value></data>
+  <data name="Settings_Viewing_ZoomDefault.Content" xml:space="preserve"><value>100% (Werkelijke grootte)</value></data>
+  <data name="Settings_Viewing_ZoomFitWidth.Content" xml:space="preserve"><value>Aan breedte aanpassen</value></data>
+  <data name="Settings_Viewing_ZoomFitPage.Content" xml:space="preserve"><value>Aan pagina aanpassen</value></data>
+  <data name="Settings_Annotations_TouchHeader.Text" xml:space="preserve"><value>Tekenen met aanraking</value></data>
+  <data name="Settings_Annotations_TouchDescription.Text" xml:space="preserve"><value>Indien uitgeschakeld, pannen en zoomen vingers terwijl de pen tekent.</value></data>
+  <data name="Settings_About_AppHeader.Text" xml:space="preserve"><value>WinPDF Reader &amp; Annotator</value></data>
+  <data name="Settings_About_Description.Text" xml:space="preserve"><value>Een native, moderne en lichte PDF-lezer voor Windows 11.</value></data>
+  <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). Alle rechten voorbehouden.</value></data>
+  <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>GNU General Public License v3.0 (GPLv3)</value></data>
+  <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>Vermeldingen van software van derden</value></data>
+  <data name="Dialog_License_Title" xml:space="preserve"><value>Licentievoorwaarden (GNU GPLv3)</value></data>
+  <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>Vermeldingen van software van derden</value></data>
+  <data name="Dialog_CloseButton" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="DocProps_Title" xml:space="preserve"><value>Eigenschappen</value></data>
+  <data name="DocProps_FileName" xml:space="preserve"><value>Bestandsnaam:</value></data>
+  <data name="DocProps_FilePath" xml:space="preserve"><value>Locatie:</value></data>
+  <data name="DocProps_FileSize" xml:space="preserve"><value>Bestandsgrootte:</value></data>
+  <data name="DocProps_PageCount" xml:space="preserve"><value>Aantal pagina’s:</value></data>
+  <data name="DocProps_PageSize" xml:space="preserve"><value>Pagina-afmetingen:</value></data>
+  <data name="AboutMenuItem.Text" xml:space="preserve"><value>Over WinPDF</value></data>
+  <data name="Dialog_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="Dialog_Close" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="Dialog_UnsavedChanges_Title" xml:space="preserve"><value>Wijzigingen in ‘{0}’ opslaan?</value></data>
+  <data name="Dialog_UnsavedChanges_Content" xml:space="preserve"><value>Je annotaties gaan verloren als je ze niet opslaat.</value></data>
+  <data name="Dialog_UnsavedChanges_Save" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="Dialog_UnsavedChanges_DontSave" xml:space="preserve"><value>Niet opslaan</value></data>
+  <data name="Dialog_OpenError_Title" xml:space="preserve"><value>Kan document niet openen</value></data>
+  <data name="Dialog_OpenError_Content" xml:space="preserve"><value>Kan ‘{0}’ niet openen. {1}</value></data>
+  <data name="Dialog_SaveError_Title" xml:space="preserve"><value>Kan document niet opslaan</value></data>
+  <data name="Dialog_SaveError_Content" xml:space="preserve"><value>Kan ‘{0}’ niet opslaan. {1}</value></data>
+  <data name="Dialog_Password_Title" xml:space="preserve"><value>Wachtwoord vereist</value></data>
+  <data name="Dialog_Password_Content" xml:space="preserve"><value>‘{0}’ is met een wachtwoord beveiligd. Voer het wachtwoord in om te openen.</value></data>
+  <data name="Dialog_Password_Placeholder" xml:space="preserve"><value>Wachtwoord</value></data>
+  <data name="Dialog_Password_Unlock" xml:space="preserve"><value>Ontgrendelen</value></data>
+  <data name="Error_InvalidPassword" xml:space="preserve"><value>Het wachtwoord is onjuist.</value></data>
+  <data name="Error_FileNotFound" xml:space="preserve"><value>Het bestand is niet gevonden of kan niet worden gelezen.</value></data>
+  <data name="Error_InvalidFormat" xml:space="preserve"><value>Het bestand is geen geldig PDF-document of is beschadigd.</value></data>
+  <data name="Error_UnsupportedSecurity" xml:space="preserve"><value>Het document gebruikt een niet-ondersteunde beveiligingsmethode.</value></data>
+  <data name="Error_Page" xml:space="preserve"><value>Een pagina kon niet worden geladen.</value></data>
+  <data name="Error_WriteFailed" xml:space="preserve"><value>Het bestand kon niet worden geschreven. Controleer of het niet alleen-lezen of elders geopend is.</value></data>
+  <data name="Error_Unknown" xml:space="preserve"><value>Er is een onbekende fout opgetreden.</value></data>
+  <data name="Status_Loading" xml:space="preserve"><value>Document laden…</value></data>
+  <data name="Status_Saving" xml:space="preserve"><value>Opslaan…</value></data>
+  <data name="Status_Saved" xml:space="preserve"><value>Opgeslagen</value></data>
+  <data name="OpenFile_DragCaption" xml:space="preserve"><value>PDF openen</value></data>
+  <data name="StatusBar_PagePrefix" xml:space="preserve"><value>Pagina</value></data>
+  <data name="StatusBar_PageBoxToolTip" xml:space="preserve"><value>Huidige pagina</value></data>
+  <data name="StatusBar_FormatToolTip" xml:space="preserve"><value>Documentindeling</value></data>
+  <data name="StatusBar_PropertiesToolTip" xml:space="preserve"><value>Documenteigenschappen (Alt+Enter)</value></data>
+  <data name="StatusBar_DoublePageToolTip" xml:space="preserve"><value>Twee pagina’s</value></data>
+  <data name="StatusBar_ContinuousToolTip" xml:space="preserve"><value>Doorlopend scrollen</value></data>
+  <data name="StatusBar_FitVerticalToolTip" xml:space="preserve"><value>Aan pagina aanpassen</value></data>
+  <data name="StatusBar_FitHorizontalToolTip" xml:space="preserve"><value>Aan breedte aanpassen</value></data>
+  <data name="StatusBar_ZoomPresetToolTip" xml:space="preserve"><value>Zoomniveau</value></data>
+  <data name="StatusBar_ZoomOutToolTip" xml:space="preserve"><value>Uitzoomen</value></data>
+  <data name="StatusBar_ZoomSliderToolTip" xml:space="preserve"><value>Zoomschuifregelaar</value></data>
+  <data name="StatusBar_ZoomInToolTip" xml:space="preserve"><value>Inzoomen</value></data>
+  <data name="StatusBar_SlideshowToolTip" xml:space="preserve"><value>Diavoorstelling (F5)</value></data>
+  <data name="StatusBar_FullScreenToolTip" xml:space="preserve"><value>Volledig scherm (F11)</value></data>
+  <data name="Presentation_ExitButton" xml:space="preserve"><value>Presentatie sluiten (Esc)</value></data>
+  <data name="FullScreenInfoBar.Title" xml:space="preserve"><value>Volledig scherm</value></data>
+  <data name="FullScreenInfoBar.Message" xml:space="preserve"><value>Druk op Esc om volledig scherm te verlaten</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Title" xml:space="preserve"><value>Annotaties</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Message" xml:space="preserve"><value>Deze functie is nog niet geïmplementeerd.</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Volledig scherm sluiten</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Volledig scherm sluiten (F11)</value></data>
+  <data name="Menu_CloseDocument.Text" xml:space="preserve"><value>Document sluiten</value></data>
+  <data name="Context_Copy.Text" xml:space="preserve"><value>Kopiëren</value></data>
+  <data name="Context_PrevPage.Text" xml:space="preserve"><value>Vorige pagina</value></data>
+  <data name="Context_NextPage.Text" xml:space="preserve"><value>Volgende pagina</value></data>
+  <data name="Context_FitPage.Text" xml:space="preserve"><value>Aan pagina aanpassen</value></data>
+  <data name="Context_FitWidth.Text" xml:space="preserve"><value>Aan breedte aanpassen</value></data>
+  <data name="Context_RotateClockwise.Text" xml:space="preserve"><value>Rechtsom draaien</value></data>
+  <data name="Context_RotateCounterClockwise.Text" xml:space="preserve"><value>Linksom draaien</value></data>
+  <data name="Context_NightMode.Text" xml:space="preserve"><value>Nachtmodus</value></data>
+  <data name="Context_Presentation.Text" xml:space="preserve"><value>Presenteren als dia’s</value></data>
+  <data name="Context_FullScreen.Text" xml:space="preserve"><value>Volledig scherm</value></data>
+  <data name="Context_SaveAs.Text" xml:space="preserve"><value>Opslaan als…</value></data>
+  <data name="Context_Print.Text" xml:space="preserve"><value>Afdrukken…</value></data>
+  <data name="Context_Properties.Text" xml:space="preserve"><value>Documenteigenschappen</value></data>
+  <data name="Context_CloseDocument.Text" xml:space="preserve"><value>Document sluiten</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>Zoeken in document…</value></data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zoeken in document</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vorige overeenkomst</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Vorige overeenkomst (Shift+F3)</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Volgende overeenkomst</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Volgende overeenkomst (F3)</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Hoofdlettergevoelig</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Hoofdlettergevoelig</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zoeken sluiten</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zoeken sluiten (Esc)</value></data>
+  <data name="Search_MatchCountFormat" xml:space="preserve"><value>{0} van {1}</value></data>
+  <data name="Dialog_OpenExternalLink_Title" xml:space="preserve"><value>Externe koppeling openen?</value></data>
+  <data name="Dialog_OpenExternalLink_Content" xml:space="preserve"><value>Wil je de volgende koppeling openen in je webbrowser?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalLink_Confirm" xml:space="preserve"><value>Koppeling openen</value></data>
+  <data name="Dialog_SendEmail_Title" xml:space="preserve"><value>E-mail verzenden?</value></data>
+  <data name="Dialog_SendEmail_Content" xml:space="preserve"><value>Wil je een e-mail sturen naar het volgende adres?&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendEmail_Confirm" xml:space="preserve"><value>E-mail verzenden</value></data>
+  <data name="Dialog_CallPhone_Title" xml:space="preserve"><value>Bellen?</value></data>
+  <data name="Dialog_CallPhone_Content" xml:space="preserve"><value>Wil je het volgende nummer bellen met je standaardapp?&#10;&#10;{0}</value></data>
+  <data name="Dialog_CallPhone_Confirm" xml:space="preserve"><value>Bellen</value></data>
+  <data name="Dialog_SendSms_Title" xml:space="preserve"><value>Bericht verzenden?</value></data>
+  <data name="Dialog_SendSms_Content" xml:space="preserve"><value>Wil je een bericht sturen naar het volgende nummer?&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendSms_Confirm" xml:space="preserve"><value>Bericht verzenden</value></data>
+  <data name="Dialog_OpenLocation_Title" xml:space="preserve"><value>Locatie openen?</value></data>
+  <data name="Dialog_OpenLocation_Content" xml:space="preserve"><value>Wil je de volgende locatie openen in je kaartenapp?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenLocation_Confirm" xml:space="preserve"><value>Kaart openen</value></data>
+  <data name="Dialog_OpenFtp_Title" xml:space="preserve"><value>FTP-adres openen?</value></data>
+  <data name="Dialog_OpenFtp_Content" xml:space="preserve"><value>Wil je het volgende FTP-adres openen in je standaardapp?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenFtp_Confirm" xml:space="preserve"><value>FTP openen</value></data>
+  <data name="Dialog_OpenExternalApp_Title" xml:space="preserve"><value>Externe app openen?</value></data>
+  <data name="Dialog_OpenExternalApp_Content" xml:space="preserve"><value>Wil je de volgende koppeling openen in een externe app?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalApp_Confirm" xml:space="preserve"><value>App openen</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bladwijzer hernoemen</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bladwijzer hernoemen</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bladwijzer verwijderen</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bladwijzer verwijderen</value></data>
+  <data name="Settings_Viewing_ReopenHeader.Text" xml:space="preserve"><value>Laatste document opnieuw openen bij opstarten</value></data>
+  <data name="Settings_Viewing_ReopenDescription.Text" xml:space="preserve"><value>Herstel automatisch het laatst geopende PDF-bestand bij het starten van de app</value></data>
+  <data name="Settings_Viewing_RememberPageHeader.Text" xml:space="preserve"><value>Laatste pagina onthouden</value></data>
+  <data name="Settings_Viewing_RememberPageDescription.Text" xml:space="preserve"><value>Hervat het lezen op de laatst bekeken pagina bij heropenen</value></data>
+  <data name="Settings_Viewing_SaveViewHeader.Text" xml:space="preserve"><value>Weergave-instellingen per document opslaan</value></data>
+  <data name="Settings_Viewing_SaveViewDescription.Text" xml:space="preserve"><value>Bewaar en herstel het zoomniveau en de weergavemodus (doorlopend of gepagineerd) per document</value></data>
+  <data name="Settings_Nav_Advanced.Text" xml:space="preserve"><value>Geavanceerd</value></data>
+  <data name="Settings_Advanced_LanguageHeader.Text" xml:space="preserve"><value>Taal</value></data>
+  <data name="Settings_Advanced_LanguageDescription.Text" xml:space="preserve"><value>Kies de weergavetaal voor de app</value></data>
+  <data name="Settings_Advanced_LanguageSystem.Content" xml:space="preserve"><value>Systeemstandaard</value></data>
+  <data name="Settings_Advanced_LanguageSystem_Label" xml:space="preserve"><value>Systeemstandaard</value></data>
+  <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Bèta</value></data>
+  <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>AI-vertalingen inschakelen (Bèta)</value></data>
+  <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>Toon experimentele door AI vertaalde talen in de taallijst ter controle</value></data>
+  <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Herstart de app om de nieuwe taal volledig toe te passen</value></data>
+  <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>Vorige sessie is onverwacht gesloten</value></data>
+  <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Er is een anoniem foutenlogboek opgeslagen. Open Instellingen → Geavanceerd om het te bekijken of te exporteren.</value></data>
+  <data name="Settings_Advanced_LogsHeader.Text" xml:space="preserve"><value>Diagnoselogboeken</value></data>
+  <data name="Settings_Advanced_LogsDescription.Text" xml:space="preserve"><value>Fout- en crashlogboeken worden lokaal opgeslagen zonder bestandsnamen, paden of persoonlijke gegevens. Voeg ze toe bij bugmeldingen.</value></data>
+  <data name="Settings_Advanced_LogsSizeFormat" xml:space="preserve"><value>Huidige logboekgrootte: {0}</value></data>
+  <data name="Settings_Advanced_OpenLogsButton.Content" xml:space="preserve"><value>Logboekmap openen</value></data>
+  <data name="Settings_Advanced_ExportReportButton.Content" xml:space="preserve"><value>Rapport exporteren…</value></data>
+  <data name="Settings_Advanced_ReportBugButton.Content" xml:space="preserve"><value>Bug melden (GitHub)</value></data>
+  <data name="Settings_Advanced_ClearLogsButton.Content" xml:space="preserve"><value>Logboeken wissen</value></data>
+  <data name="Status_BugReportExported_Title" xml:space="preserve"><value>Bugrapport geëxporteerd</value></data>
+  <data name="Status_BugReportExported_Message" xml:space="preserve"><value>Opgeslagen zonder bestandsnamen of persoonlijke gegevens.</value></data>
+  <data name="Status_LogsCleared_Title" xml:space="preserve"><value>Logboeken gewist</value></data>
+  <data name="Status_LogsCleared_Message" xml:space="preserve"><value>Diagnoselogboeken zijn gereset.</value></data>
+  <data name="MissingLastDocInfoBar_Title" xml:space="preserve"><value>Document niet gevonden</value></data>
+  <data name="MissingLastDocInfoBar_MessageFormat" xml:space="preserve"><value>Kan ‘{0}’ niet opnieuw openen omdat het bestand is verplaatst of verwijderd.</value></data>
+  <data name="Properties_Title.Text" xml:space="preserve"><value>Informatie</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Informatie sluiten (Esc)</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Volledig pad naar klembord kopiëren</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pad kopiëren</value></data>
+  <data name="Properties_CopyPathLabel.Text" xml:space="preserve"><value>Pad kopiëren</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bovenliggende map openen in Verkenner</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bestandslocatie openen</value></data>
+  <data name="Properties_OpenFileLocationLabel.Text" xml:space="preserve"><value>Bestandslocatie openen</value></data>
+  <data name="Properties_FileNameHeading.Text" xml:space="preserve"><value>Bestandsnaam</value></data>
+  <data name="Properties_DateTimeHeading.Text" xml:space="preserve"><value>Gewijzigd op</value></data>
+  <data name="Properties_SizeHeading.Text" xml:space="preserve"><value>Bestandsgrootte</value></data>
+  <data name="Properties_PageSizeHeading.Text" xml:space="preserve"><value>Pagina-afmetingen</value></data>
+  <data name="Properties_PageCountHeading.Text" xml:space="preserve"><value>Pagina’s</value></data>
+  <data name="Properties_PagesCountLabel.Text" xml:space="preserve"><value>pagina’s</value></data>
+  <data name="Properties_FolderLocationHeading.Text" xml:space="preserve"><value>Bestandslocatie</value></data>
+  <data name="Properties_AdditionalInfoHeading.Text" xml:space="preserve"><value>Aanvullende informatie</value></data>
+  <data name="Properties_PdfVersionLabel.Text" xml:space="preserve"><value>PDF-versie</value></data>
+  <data name="Properties_DocTitleLabel.Text" xml:space="preserve"><value>Titel</value></data>
+  <data name="Properties_DocAuthorLabel.Text" xml:space="preserve"><value>Auteur</value></data>
+  <data name="Properties_DocSubjectLabel.Text" xml:space="preserve"><value>Onderwerp</value></data>
+  <data name="Properties_DocKeywordsLabel.Text" xml:space="preserve"><value>Trefwoorden</value></data>
+  <data name="Properties_DocCreatorLabel.Text" xml:space="preserve"><value>Gemaakt met</value></data>
+  <data name="Properties_DocProducerLabel.Text" xml:space="preserve"><value>PDF-producent</value></data>
+  <data name="Menu_Save.Text" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="Context_Save.Text" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="Context_Highlight.Text" xml:space="preserve"><value>Markeren</value></data>
+  <data name="Context_HighlightWithComment.Text" xml:space="preserve"><value>Opmerking toevoegen aan selectie…</value></data>
+  <data name="Context_MarkupSubMenu.Text" xml:space="preserve"><value>Tekstmarkering</value></data>
+  <data name="Context_Underline.Text" xml:space="preserve"><value>Onderstrepen</value></data>
+  <data name="Context_StrikeOut.Text" xml:space="preserve"><value>Doorhalen</value></data>
+  <data name="Context_Squiggly.Text" xml:space="preserve"><value>Golvend onderstrepen</value></data>
+  <data name="Context_AddComment.Text" xml:space="preserve"><value>Opmerkingsnotitie toevoegen…</value></data>
+  <data name="Context_AddTextBox.Text" xml:space="preserve"><value>Opmerking toevoegen…</value></data>
+  <data name="Context_EditAnnotation.Text" xml:space="preserve"><value>Opmerking bewerken…</value></data>
+  <data name="Context_DeleteAnnotation.Text" xml:space="preserve"><value>Annotatie verwijderen</value></data>
+  <data name="Context_InspectSignature.Text" xml:space="preserve"><value>Details digitale handtekening bekijken</value></data>
+  <data name="TouchSelection_Copy_ToolTip" xml:space="preserve"><value>Kopiëren</value></data>
+  <data name="TouchSelection_Highlight_ToolTip" xml:space="preserve"><value>Markeren</value></data>
+  <data name="TouchSelection_Comment_ToolTip" xml:space="preserve"><value>Markeren met opmerking</value></data>
+  <data name="TouchSelection_Underline.Text" xml:space="preserve"><value>Onderstrepen</value></data>
+  <data name="TouchSelection_StrikeOut.Text" xml:space="preserve"><value>Doorhalen</value></data>
+  <data name="TouchSelection_Squiggly.Text" xml:space="preserve"><value>Golvend onderstrepen</value></data>
+  <data name="Annot_Save" xml:space="preserve"><value>Opslaan</value></data>
+  <data name="Annot_Delete" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="Annot_Close" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="Annot_CommentPlaceholder" xml:space="preserve"><value>Schrijf een opmerking…</value></data>
+  <data name="Annot_TextBoxPlaceholder" xml:space="preserve"><value>Voer tekst in…</value></data>
+  <data name="Color_Yellow" xml:space="preserve"><value>Geel</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>Groen</value></data>
+  <data name="Color_Blue" xml:space="preserve"><value>Blauw</value></data>
+  <data name="Color_Pink" xml:space="preserve"><value>Roze</value></data>
+  <data name="Color_Orange" xml:space="preserve"><value>Oranje</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>Rood</value></data>
+  <data name="Color_Black" xml:space="preserve"><value>Zwart</value></data>
+  <data name="Annot_Subtype_Highlight" xml:space="preserve"><value>Markering</value></data>
+  <data name="Annot_Subtype_Underline" xml:space="preserve"><value>Onderstreping</value></data>
+  <data name="Annot_Subtype_Squiggly" xml:space="preserve"><value>Golvend</value></data>
+  <data name="Annot_Subtype_StrikeOut" xml:space="preserve"><value>Doorgehaald</value></data>
+  <data name="Annot_Subtype_Text" xml:space="preserve"><value>Opmerking</value></data>
+  <data name="Annot_Subtype_FreeText" xml:space="preserve"><value>Tekstvak</value></data>
+  <data name="Annot_Subtype_Ink" xml:space="preserve"><value>Tekening (Inkt)</value></data>
+  <data name="Annot_Subtype_Square" xml:space="preserve"><value>Rechthoek</value></data>
+  <data name="Annot_Subtype_Circle" xml:space="preserve"><value>Cirkel</value></data>
+  <data name="Annot_Subtype_Line" xml:space="preserve"><value>Lijn</value></data>
+  <data name="Annot_Subtype_Polygon" xml:space="preserve"><value>Veelhoek</value></data>
+  <data name="Annot_Subtype_PolyLine" xml:space="preserve"><value>Polylijn</value></data>
+  <data name="Annot_Subtype_Stamp" xml:space="preserve"><value>Stempel</value></data>
+  <data name="Annot_Subtype_Caret" xml:space="preserve"><value>Invoeging</value></data>
+  <data name="Annot_Subtype_FileAttachment" xml:space="preserve"><value>Bijlage</value></data>
+  <data name="Annot_Subtype_Redact" xml:space="preserve"><value>Redactie</value></data>
+  <data name="Annot_Subtype_Signature" xml:space="preserve"><value>Digitale handtekening</value></data>
+  <data name="Annot_Subtype_Other" xml:space="preserve"><value>Annotatie</value></data>
+  <data name="Annotations_FilterCommentsCheckBox.Content" xml:space="preserve"><value>Alleen met opmerkingen</value></data>
+  <data name="Annotations_FilterEmptyText.Text" xml:space="preserve"><value>Geen annotaties met opmerkingen.</value></data>
+  <data name="Annotations_SignaturesHeader.Text" xml:space="preserve"><value>Digitale handtekeningen</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Annotatie verwijderen</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Annotatie verwijderen</value></data>
+  <data name="Sig_Banner_SingleFormat" xml:space="preserve"><value>Digitaal ondertekend door {0}</value></data>
+  <data name="Sig_Banner_MultiFormat" xml:space="preserve"><value>Digitaal ondertekend ({0} handtekeningen) — {1}</value></data>
+  <data name="Sig_Banner_ViewButton" xml:space="preserve"><value>Handtekeningen bekijken</value></data>
+  <data name="Sig_Dialog_Title" xml:space="preserve"><value>Digitale handtekeningen</value></data>
+  <data name="Sig_Dialog_Signer" xml:space="preserve"><value>Ondertekenaar</value></data>
+  <data name="Sig_Dialog_Issuer" xml:space="preserve"><value>Uitgever (CA)</value></data>
+  <data name="Sig_Dialog_Time" xml:space="preserve"><value>Ondertekend op</value></data>
+  <data name="Sig_Dialog_Reason" xml:space="preserve"><value>Reden</value></data>
+  <data name="Sig_Dialog_Format" xml:space="preserve"><value>Handtekeningindeling</value></data>
+  <data name="Sig_Dialog_Coverage" xml:space="preserve"><value>Documentdekking</value></data>
+  <data name="Sig_Dialog_CoverageWhole" xml:space="preserve"><value>Dekt het hele document</value></data>
+  <data name="Sig_Dialog_CoverageModified" xml:space="preserve"><value>Incrementele updates toegevoegd na ondertekening</value></data>
+  <data name="Sig_Dialog_Permission" xml:space="preserve"><value>Wijzigingsbeleid</value></data>
+  <data name="Sig_Dialog_CertValidity" xml:space="preserve"><value>Certificaatgeldigheid</value></data>
+  <data name="Sig_Dialog_Thumbprint" xml:space="preserve"><value>Vingerafdruk (SHA-256)</value></data>
+  <data name="Sig_Status_Valid" xml:space="preserve"><value>Geldige digitale handtekening</value></data>
+  <data name="Sig_Status_ValidUntrustedRoot" xml:space="preserve"><value>Geldige handtekening (integriteit geverifieerd)</value></data>
+  <data name="Sig_Status_ModifiedAfterSigning" xml:space="preserve"><value>Document gewijzigd na ondertekening</value></data>
+  <data name="Sig_Status_Invalid" xml:space="preserve"><value>Ongeldige handtekening (inhoud gewijzigd)</value></data>
+  <data name="Sig_Status_Unknown" xml:space="preserve"><value>Onbekende / niet-ondersteunde handtekening</value></data>
+  <data name="Sig_DocMdp_NoChanges" xml:space="preserve"><value>Geen wijzigingen toegestaan</value></data>
+  <data name="Sig_DocMdp_FormFillAndSign" xml:space="preserve"><value>Formulieren invullen en ondertekenen toegestaan</value></data>
+  <data name="Sig_DocMdp_AnnotationsAllowed" xml:space="preserve"><value>Annotaties, formulieren en ondertekenen toegestaan</value></data>
+  <data name="Sig_DocMdp_Unspecified" xml:space="preserve"><value>Standaard</value></data>
+  <data name="StatusBar_SignedLabel" xml:space="preserve"><value>Digitaal ondertekend</value></data>
+  <data name="Annot_AddComment_ToolTip" xml:space="preserve"><value>Opmerking toevoegen</value></data>
+  <data name="Annot_Color_ToolTip" xml:space="preserve"><value>Kleur wijzigen</value></data>
+  <data name="Annot_Copy_ToolTip" xml:space="preserve"><value>Annotatie kopiëren</value></data>
+  <data name="Annot_Cut_ToolTip" xml:space="preserve"><value>Annotatie knippen</value></data>
+  <data name="Context_CopyAnnotation.Text" xml:space="preserve"><value>Annotatie kopiëren</value></data>
+  <data name="Context_CutAnnotation.Text" xml:space="preserve"><value>Annotatie knippen</value></data>
+  <data name="Context_PasteAnnotation.Text" xml:space="preserve"><value>Annotatie plakken</value></data>
+  <data name="TouchEmpty_Paste_Label" xml:space="preserve"><value>Plakken</value></data>
+  <data name="Sig_Detail_Valid" xml:space="preserve"><value>De cryptografische handtekening is geldig, het document is niet gewijzigd en de certificaatketen wordt vertrouwd door Windows.</value></data>
+  <data name="Sig_Detail_ValidUntrustedRoot" xml:space="preserve"><value>De cryptografische handtekening en documentintegriteit zijn geldig. Opmerking: de basis-CA van de uitgever is niet geïnstalleerd in het standaard Windows-certificaatarchief.</value></data>
+  <data name="Sig_Detail_ModifiedAfterSigning" xml:space="preserve"><value>De handtekening is intact voor de ondertekende revisie, maar er zijn later gegevens of annotaties toegevoegd.</value></data>
+  <data name="Sig_Detail_Invalid" xml:space="preserve"><value>Cryptografische handtekeningverificatie mislukt of het ondertekende bytebereik is gewijzigd.</value></data>
+  <data name="Sig_Detail_Unknown" xml:space="preserve"><value>De ingebedde handtekeningindeling kon offline niet worden geverifieerd.</value></data>
+  <data name="Annot_Undo_ToolTip" xml:space="preserve"><value>Ongedaan maken (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ongedaan maken (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ongedaan maken</value></data>
+  <data name="Context_UndoAnnotation.Text" xml:space="preserve"><value>Ongedaan maken</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opnieuw uitvoeren (Ctrl+Y)</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Opnieuw uitvoeren</value></data>
+  <data name="Context_RedoAnnotation.Text" xml:space="preserve"><value>Opnieuw uitvoeren</value></data>
+  <data name="Toolbar_Color_ToolTip" xml:space="preserve"><value>Standaard annotatiekleur</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Invoegen</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Invoegen</value></data>
+  <data name="InsertMenu_Comment.Text" xml:space="preserve"><value>Opmerking toevoegen</value></data>
+  <data name="InsertMenu_Text.Text" xml:space="preserve"><value>Tekst toevoegen</value></data>
+  <data name="InsertMenu_Image.Text" xml:space="preserve"><value>Afbeelding invoegen</value></data>
+  <data name="InsertMenu_Signature.Text" xml:space="preserve"><value>Handtekening invoegen</value></data>
+  <data name="Insert_CommentHint" xml:space="preserve"><value>Klik op de pagina om een opmerking toe te voegen</value></data>
+  <data name="Insert_ImageHint" xml:space="preserve"><value>Klik op de pagina om de afbeelding te plaatsen</value></data>
+  <data name="Insert_ImageTooLarge" xml:space="preserve"><value>De geselecteerde afbeelding overschrijdt de limiet van 20 MB.</value></data>
+  <data name="Insert_TextHint" xml:space="preserve"><value>Klik op de pagina om tekst toe te voegen</value></data>
+  <data name="Annot_EditText_ToolTip" xml:space="preserve"><value>Tekst bewerken</value></data>
+  <data name="TextBar_Size_ToolTip" xml:space="preserve"><value>Tekengrootte</value></data>
+  <data name="TextBar_Bold_ToolTip" xml:space="preserve"><value>Vet (Ctrl+B)</value></data>
+  <data name="TextBar_Italic_ToolTip" xml:space="preserve"><value>Cursief (Ctrl+I)</value></data>
+  <data name="TextBar_Underline_ToolTip" xml:space="preserve"><value>Onderstrepen (Ctrl+U)</value></data>
+  <data name="TextBar_Color_ToolTip" xml:space="preserve"><value>Tekstkleur</value></data>
+  <data name="TextBar_Delete_ToolTip" xml:space="preserve"><value>Verwerpen / Verwijderen</value></data>
+  <data name="TextBar_Confirm_ToolTip" xml:space="preserve"><value>Bevestigen (Ctrl+Enter)</value></data>
+  <data name="Annot_Subtype_Arrow" xml:space="preserve"><value>Pijl</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Lijndikte</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Lijndikte</value></data>
+  <data name="ToolbarThicknessHeader.Text" xml:space="preserve"><value>Lijndikte</value></data>
+  <data name="ToolbarThickness_PtFormat" xml:space="preserve"><value>{0:0.#} pt</value></data>
+  <data name="ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vormen</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Vorm kiezen</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vorm kiezen</value></data>
+  <data name="Tool_Shape_FormatToolTip" xml:space="preserve"><value>{0} invoegen (Shift ingedrukt houden voor uitlijnen)</value></data>
+  <data name="ShapeLineMenuItem.Text" xml:space="preserve"><value>Lijn</value></data>
+  <data name="ShapeArrowMenuItem.Text" xml:space="preserve"><value>Pijl</value></data>
+  <data name="ShapeRectangleMenuItem.Text" xml:space="preserve"><value>Rechthoek</value></data>
+  <data name="ShapeEllipseMenuItem.Text" xml:space="preserve"><value>Ellips</value></data>
+  <data name="ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gum</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Gummodus kiezen</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gummodus kiezen</value></data>
+  <data name="EraserModeStrokeMenuItem.Text" xml:space="preserve"><value>Objectgum</value></data>
+  <data name="EraserModePointMenuItem.Text" xml:space="preserve"><value>Gedeeltelijke gum</value></data>
+  <data name="Tool_Eraser_StrokeToolTip" xml:space="preserve"><value>Objectgum</value></data>
+  <data name="Tool_Eraser_PointToolTip" xml:space="preserve"><value>Gedeeltelijke gum</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Stylus tekent direct in leesmodus</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Stylus als pen</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutHeader.Text" xml:space="preserve"><value>Groeperingstijd voor penstreken</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutDescription.Text" xml:space="preserve"><value>Combineer opeenvolgende penstreken binnen dit interval tot één inktannotatie.</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_Off.Content" xml:space="preserve"><value>Uit (afzonderlijke streken)</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_05s.Content" xml:space="preserve"><value>0,5 seconden</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_10s.Content" xml:space="preserve"><value>1 seconde</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_15s.Content" xml:space="preserve"><value>1,5 seconden</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_20s.Content" xml:space="preserve"><value>2 seconden</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_30s.Content" xml:space="preserve"><value>3 seconden</value></data>
+  <data name="Settings_Annotations_AutoSaveHeader.Text" xml:space="preserve"><value>Wijzigingen automatisch opslaan</value></data>
+  <data name="Settings_Annotations_AutoSaveDescription.Text" xml:space="preserve"><value>Sla wijzigingen aan annotaties en rotatie automatisch op in het geopende PDF-bestand.</value></data>
+  <data name="Settings_Annotations_AutoSaveIntervalHeader.Text" xml:space="preserve"><value>Interval voor automatisch opslaan</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5s.Content" xml:space="preserve"><value>5 seconden</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_15s.Content" xml:space="preserve"><value>15 seconden</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_30s.Content" xml:space="preserve"><value>30 seconden</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_1m.Content" xml:space="preserve"><value>1 minuut</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_2m.Content" xml:space="preserve"><value>2 minuten</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5m.Content" xml:space="preserve"><value>5 minuten</value></data>
+  <data name="Insert_SignatureHint" xml:space="preserve"><value>Klik of tik ergens op de pagina om de handtekening te plaatsen</value></data>
+  <data name="SignatureDialog_Title" xml:space="preserve"><value>Handtekeningen</value></data>
+  <data name="SignatureDialog_DrawButton" xml:space="preserve"><value>Handtekening tekenen</value></data>
+  <data name="SignatureDialog_AddImageButton" xml:space="preserve"><value>Afbeelding toevoegen</value></data>
+  <data name="SignatureDialog_CloseButton" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="SignatureDialog_EmptyText" xml:space="preserve"><value>Nog geen opgeslagen handtekeningen. Teken een handtekening of voeg hieronder een afbeelding toe.</value></data>
+  <data name="SignatureDialog_LimitReached" xml:space="preserve"><value>Maximum van {0} handtekeningen bereikt. Verwijder er een om een andere toe te voegen.</value></data>
+  <data name="SignatureDialog_CountFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="SignatureDialog_SelectHint" xml:space="preserve"><value>Klik op een handtekening om deze op het document te plaatsen</value></data>
+  <data name="SignatureDialog_DeleteToolTip" xml:space="preserve"><value>Handtekening verwijderen</value></data>
+  <data name="SignatureDialog_DeleteConfirmText" xml:space="preserve"><value>Deze handtekening verwijderen?</value></data>
+  <data name="SignatureDialog_DeleteConfirmButton" xml:space="preserve"><value>Verwijderen</value></data>
+  <data name="SignatureDialog_CancelButton" xml:space="preserve"><value>Annuleren</value></data>
+  <data name="SignatureDialog_OpaqueWarningTitle" xml:space="preserve"><value>Geen transparante achtergrond gedetecteerd</value></data>
+  <data name="SignatureDialog_OpaqueWarningMessage" xml:space="preserve"><value>Deze afbeelding heeft geen transparante achtergrond. Je kunt hem toch toevoegen, maar hij kan een deel van het document bedekken.</value></data>
+  <data name="SignatureDialog_AddAnywayButton" xml:space="preserve"><value>Toch toevoegen</value></data>
+  <data name="SignatureDialog_DrawHint" xml:space="preserve"><value>Teken je handtekening op de onderstaande lijn</value></data>
+  <data name="SignatureDialog_ClearButton" xml:space="preserve"><value>Wissen</value></data>
+  <data name="SignatureDialog_BackButton" xml:space="preserve"><value>Terug</value></data>
+  <data name="SignatureDialog_SaveButton" xml:space="preserve"><value>Handtekening opslaan</value></data>
+  <data name="SignatureDialog_ColorBlack" xml:space="preserve"><value>Zwarte inkt</value></data>
+  <data name="SignatureDialog_ColorBlue" xml:space="preserve"><value>Blauwe inkt</value></data>
+  <data name="SignatureDialog_ColorRed" xml:space="preserve"><value>Rode inkt</value></data>
+  <data name="SignatureDialog_OpaqueBadgeToolTip" xml:space="preserve"><value>Geen transparante achtergrond — deze handtekening kan een deel van het document bedekken.</value></data>
+  <data name="JumpList_RecentCategory" xml:space="preserve"><value>Recent</value></data>
+  <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Nieuw venster</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Venstergrootte per document onthouden</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Sla de venstergrootte en gemaximaliseerde status voor elk PDF-bestand afzonderlijk op en herstel deze</value></data>
+</root>

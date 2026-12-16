@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WinPDF - es-419 localization.
+  Generated from translations/es-419.json via tools/Sync-Translations.ps1 -Mode Import.
+  Do not edit this XML directly if a matching translations/<lang>.json exists.
+-->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppDisplayName" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>Un lector y anotador de PDF moderno y ligero para Windows.</value></data>
+  <data name="AppTitleBarText.Text" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="Window_TitleFormat" xml:space="preserve"><value>{0} – WinPDF</value></data>
+  <data name="Window_TitleModifiedFormat" xml:space="preserve"><value>• {0} – WinPDF</value></data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve"><value>Abrir un documento</value></data>
+  <data name="EmptyStateSubtitle.Text" xml:space="preserve"><value>Arrastra un archivo PDF aquí o usa el botón Abrir para empezar.</value></data>
+  <data name="EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Abrir archivo</value></data>
+  <data name="EmptyStateOpenButtonText.Text" xml:space="preserve"><value>Abrir archivo…</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Barra lateral</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mostrar u ocultar barra lateral (F9)</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Abrir</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Abrir un archivo PDF (Ctrl+O)</value></data>
+  <data name="OpenFileButtonText.Text" xml:space="preserve"><value>Abrir archivo</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Buscar</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Buscar en el documento (Ctrl+F)</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Herramientas de anotación</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mostrar u ocultar barra de anotaciones</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Opciones del documento</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Opciones del documento</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Configuración</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Configuración</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Volver al documento</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Volver al documento</value></data>
+  <data name="SettingsBackNavButton.Text" xml:space="preserve"><value>Volver al documento</value></data>
+  <data name="SettingsTitleText.Text" xml:space="preserve"><value>WinPDF – Configuración</value></data>
+  <data name="Menu_Print.Text" xml:space="preserve"><value>Imprimir…</value></data>
+  <data name="Menu_FullScreen.Text" xml:space="preserve"><value>Pantalla completa</value></data>
+  <data name="Menu_Presentation.Text" xml:space="preserve"><value>Presentar como diapositivas</value></data>
+  <data name="Menu_OpenCopy.Text" xml:space="preserve"><value>Abrir una copia</value></data>
+  <data name="Menu_OpenWith.Text" xml:space="preserve"><value>Abrir con…</value></data>
+  <data name="Menu_SaveAs.Text" xml:space="preserve"><value>Guardar como…</value></data>
+  <data name="Menu_Continuous.Text" xml:space="preserve"><value>Continuo</value></data>
+  <data name="Menu_DualPage.Text" xml:space="preserve"><value>Doble página</value></data>
+  <data name="Menu_OddPagesLeft.Text" xml:space="preserve"><value>Páginas impares a la izquierda</value></data>
+  <data name="Menu_Rtl.Text" xml:space="preserve"><value>Documento de derecha a izquierda</value></data>
+  <data name="Menu_Rotate.Text" xml:space="preserve"><value>Girar</value></data>
+  <data name="Menu_NightMode.Text" xml:space="preserve"><value>Modo nocturno</value></data>
+  <data name="Menu_DocumentProperties.Text" xml:space="preserve"><value>Propiedades del documento</value></data>
+  <data name="FilePicker_PdfFileType" xml:space="preserve"><value>Documento PDF</value></data>
+  <data name="FilePicker_TextFileType" xml:space="preserve"><value>Documento de texto</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Páginas</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Miniaturas de páginas</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Índice</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Índice del documento</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Anotaciones</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Anotaciones y comentarios</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Marcadores</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Páginas marcadas</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Adjuntos</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Archivos adjuntos incrustados</value></data>
+  <data name="OutlineEmptyText.Text" xml:space="preserve"><value>Este documento no tiene índice.</value></data>
+  <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>Este documento no tiene anotaciones.</value></data>
+  <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>Aún no hay páginas marcadas.</value></data>
+  <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>Este documento no tiene archivos adjuntos incrustados.</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Marcar esta página</value></data>
+  <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>Quitar marcador</value></data>
+  <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Página actual</value></data>
+  <data name="Page_CountFormat" xml:space="preserve"><value>de {0}</value></data>
+  <data name="Bookmark_PageFormat" xml:space="preserve"><value>Página {0}</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Acercar</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Acercar (Ctrl++)</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alejar</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Alejar (Ctrl+-)</value></data>
+  <data name="ZoomFitWidthButton.Text" xml:space="preserve"><value>Ajustar al ancho</value></data>
+  <data name="ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ajustar el ancho de página a la ventana</value></data>
+  <data name="ZoomFitPageButton.Text" xml:space="preserve"><value>Ajustar a la página</value></data>
+  <data name="ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ajustar la página completa a la ventana</value></data>
+  <data name="ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nivel de zoom</value></data>
+  <data name="Zoom_PercentFormat" xml:space="preserve"><value>{0}%</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Lápiz</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Dibujo a mano alzada (P)</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Resaltador</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Resaltar un área (H)</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Borrador</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Borrar anotaciones (E)</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nota</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Agregar una nota de texto (N)</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dibujar con el dedo</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Si está desactivado, los dedos desplazan y hacen zoom mientras solo el lápiz dibuja</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Color</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Color del trazo</value></data>
+  <data name="StrokeThicknessSlider.Header" xml:space="preserve"><value>Grosor</value></data>
+  <data name="Note_Placeholder" xml:space="preserve"><value>Escribe una nota…</value></data>
+  <data name="Note_Delete" xml:space="preserve"><value>Eliminar nota</value></data>
+  <data name="SettingsDialog_Title" xml:space="preserve"><value>Configuración</value></data>
+  <data name="Settings_Page_Title.Text" xml:space="preserve"><value>Configuración</value></data>
+  <data name="Settings_Theme_Header.Text" xml:space="preserve"><value>Tema de la aplicación</value></data>
+  <data name="Settings_Theme_System.Content" xml:space="preserve"><value>Usar configuración del sistema</value></data>
+  <data name="Settings_Theme_Light.Content" xml:space="preserve"><value>Claro</value></data>
+  <data name="Settings_Theme_Dark.Content" xml:space="preserve"><value>Oscuro</value></data>
+  <data name="Settings_Theme_Description.Text" xml:space="preserve"><value>Elige qué tema visual mostrar</value></data>
+  <data name="Settings_Nav_PreferencesHeader.Text" xml:space="preserve"><value>PREFERENCIAS</value></data>
+  <data name="Settings_Nav_Appearance.Text" xml:space="preserve"><value>Apariencia</value></data>
+  <data name="Settings_Nav_Viewing.Text" xml:space="preserve"><value>Visualización</value></data>
+  <data name="Settings_Nav_Annotations.Text" xml:space="preserve"><value>Anotaciones</value></data>
+  <data name="Settings_Nav_About.Text" xml:space="preserve"><value>Acerca de</value></data>
+  <data name="Settings_Viewing_ModeHeader.Text" xml:space="preserve"><value>Modo de visualización predeterminado</value></data>
+  <data name="Settings_Viewing_ModeDescription.Text" xml:space="preserve"><value>Elige cómo se muestran las páginas PDF al abrir</value></data>
+  <data name="Settings_Viewing_ModeContinuous.Content" xml:space="preserve"><value>Continuo</value></data>
+  <data name="Settings_Viewing_ModePaged.Content" xml:space="preserve"><value>Paginado / Diapositivas</value></data>
+  <data name="Settings_Viewing_ZoomHeader.Text" xml:space="preserve"><value>Nivel de zoom predeterminado</value></data>
+  <data name="Settings_Viewing_ZoomDescription.Text" xml:space="preserve"><value>Define el nivel de zoom inicial al abrir un documento nuevo</value></data>
+  <data name="Settings_Viewing_ZoomDefault.Content" xml:space="preserve"><value>100% (Tamaño real)</value></data>
+  <data name="Settings_Viewing_ZoomFitWidth.Content" xml:space="preserve"><value>Ajustar al ancho</value></data>
+  <data name="Settings_Viewing_ZoomFitPage.Content" xml:space="preserve"><value>Ajustar a la página</value></data>
+  <data name="Settings_Annotations_TouchHeader.Text" xml:space="preserve"><value>Dibujo táctil</value></data>
+  <data name="Settings_Annotations_TouchDescription.Text" xml:space="preserve"><value>Si está desactivado, los dedos desplazan y hacen zoom mientras el lápiz dibuja.</value></data>
+  <data name="Settings_About_AppHeader.Text" xml:space="preserve"><value>WinPDF Reader &amp; Annotator</value></data>
+  <data name="Settings_About_Description.Text" xml:space="preserve"><value>Un lector y anotador de PDF nativo, moderno y ligero para Windows 11.</value></data>
+  <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). Todos los derechos reservados.</value></data>
+  <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>Licencia Pública General de GNU v3.0 (GPLv3)</value></data>
+  <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>Avisos de software de terceros</value></data>
+  <data name="Dialog_License_Title" xml:space="preserve"><value>Términos de la licencia (GNU GPLv3)</value></data>
+  <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>Avisos de software de terceros</value></data>
+  <data name="Dialog_CloseButton" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="DocProps_Title" xml:space="preserve"><value>Propiedades</value></data>
+  <data name="DocProps_FileName" xml:space="preserve"><value>Nombre del archivo:</value></data>
+  <data name="DocProps_FilePath" xml:space="preserve"><value>Ubicación:</value></data>
+  <data name="DocProps_FileSize" xml:space="preserve"><value>Tamaño del archivo:</value></data>
+  <data name="DocProps_PageCount" xml:space="preserve"><value>Número de páginas:</value></data>
+  <data name="DocProps_PageSize" xml:space="preserve"><value>Dimensiones de página:</value></data>
+  <data name="AboutMenuItem.Text" xml:space="preserve"><value>Acerca de WinPDF</value></data>
+  <data name="Dialog_Ok" xml:space="preserve"><value>Aceptar</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Dialog_Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Dialog_UnsavedChanges_Title" xml:space="preserve"><value>¿Guardar cambios en “{0}”?</value></data>
+  <data name="Dialog_UnsavedChanges_Content" xml:space="preserve"><value>Tus anotaciones se perderán si no las guardas.</value></data>
+  <data name="Dialog_UnsavedChanges_Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Dialog_UnsavedChanges_DontSave" xml:space="preserve"><value>No guardar</value></data>
+  <data name="Dialog_OpenError_Title" xml:space="preserve"><value>No se pudo abrir el documento</value></data>
+  <data name="Dialog_OpenError_Content" xml:space="preserve"><value>No se pudo abrir “{0}”. {1}</value></data>
+  <data name="Dialog_SaveError_Title" xml:space="preserve"><value>No se pudo guardar el documento</value></data>
+  <data name="Dialog_SaveError_Content" xml:space="preserve"><value>No se pudo guardar “{0}”. {1}</value></data>
+  <data name="Dialog_Password_Title" xml:space="preserve"><value>Se requiere contraseña</value></data>
+  <data name="Dialog_Password_Content" xml:space="preserve"><value>“{0}” está protegido con contraseña. Ingresa la contraseña para abrirlo.</value></data>
+  <data name="Dialog_Password_Placeholder" xml:space="preserve"><value>Contraseña</value></data>
+  <data name="Dialog_Password_Unlock" xml:space="preserve"><value>Desbloquear</value></data>
+  <data name="Error_InvalidPassword" xml:space="preserve"><value>La contraseña no es correcta.</value></data>
+  <data name="Error_FileNotFound" xml:space="preserve"><value>No se encontró el archivo o no se puede leer.</value></data>
+  <data name="Error_InvalidFormat" xml:space="preserve"><value>El archivo no es un documento PDF válido o está dañado.</value></data>
+  <data name="Error_UnsupportedSecurity" xml:space="preserve"><value>El documento utiliza un método de seguridad no compatible.</value></data>
+  <data name="Error_Page" xml:space="preserve"><value>No se pudo cargar una página.</value></data>
+  <data name="Error_WriteFailed" xml:space="preserve"><value>No se pudo escribir el archivo. Verifica que no sea de solo lectura ni esté abierto en otra aplicación.</value></data>
+  <data name="Error_Unknown" xml:space="preserve"><value>Se produjo un error desconocido.</value></data>
+  <data name="Status_Loading" xml:space="preserve"><value>Cargando documento…</value></data>
+  <data name="Status_Saving" xml:space="preserve"><value>Guardando…</value></data>
+  <data name="Status_Saved" xml:space="preserve"><value>Guardado</value></data>
+  <data name="OpenFile_DragCaption" xml:space="preserve"><value>Abrir PDF</value></data>
+  <data name="StatusBar_PagePrefix" xml:space="preserve"><value>Página</value></data>
+  <data name="StatusBar_PageBoxToolTip" xml:space="preserve"><value>Página actual</value></data>
+  <data name="StatusBar_FormatToolTip" xml:space="preserve"><value>Formato del documento</value></data>
+  <data name="StatusBar_PropertiesToolTip" xml:space="preserve"><value>Propiedades del documento (Alt+Enter)</value></data>
+  <data name="StatusBar_DoublePageToolTip" xml:space="preserve"><value>Dos páginas</value></data>
+  <data name="StatusBar_ContinuousToolTip" xml:space="preserve"><value>Desplazamiento continuo</value></data>
+  <data name="StatusBar_FitVerticalToolTip" xml:space="preserve"><value>Ajustar a la página</value></data>
+  <data name="StatusBar_FitHorizontalToolTip" xml:space="preserve"><value>Ajustar al ancho</value></data>
+  <data name="StatusBar_ZoomPresetToolTip" xml:space="preserve"><value>Nivel de zoom</value></data>
+  <data name="StatusBar_ZoomOutToolTip" xml:space="preserve"><value>Alejar</value></data>
+  <data name="StatusBar_ZoomSliderToolTip" xml:space="preserve"><value>Control deslizante de zoom</value></data>
+  <data name="StatusBar_ZoomInToolTip" xml:space="preserve"><value>Acercar</value></data>
+  <data name="StatusBar_SlideshowToolTip" xml:space="preserve"><value>Presentación de diapositivas (F5)</value></data>
+  <data name="StatusBar_FullScreenToolTip" xml:space="preserve"><value>Pantalla completa (F11)</value></data>
+  <data name="Presentation_ExitButton" xml:space="preserve"><value>Salir de la presentación (Esc)</value></data>
+  <data name="FullScreenInfoBar.Title" xml:space="preserve"><value>Pantalla completa</value></data>
+  <data name="FullScreenInfoBar.Message" xml:space="preserve"><value>Presiona Esc para salir de pantalla completa</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Title" xml:space="preserve"><value>Anotaciones</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Message" xml:space="preserve"><value>Esta función aún no está implementada.</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Salir de pantalla completa</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Salir de pantalla completa (F11)</value></data>
+  <data name="Menu_CloseDocument.Text" xml:space="preserve"><value>Cerrar documento</value></data>
+  <data name="Context_Copy.Text" xml:space="preserve"><value>Copiar</value></data>
+  <data name="Context_PrevPage.Text" xml:space="preserve"><value>Página anterior</value></data>
+  <data name="Context_NextPage.Text" xml:space="preserve"><value>Página siguiente</value></data>
+  <data name="Context_FitPage.Text" xml:space="preserve"><value>Ajustar a la página</value></data>
+  <data name="Context_FitWidth.Text" xml:space="preserve"><value>Ajustar al ancho</value></data>
+  <data name="Context_RotateClockwise.Text" xml:space="preserve"><value>Girar a la derecha</value></data>
+  <data name="Context_RotateCounterClockwise.Text" xml:space="preserve"><value>Girar a la izquierda</value></data>
+  <data name="Context_NightMode.Text" xml:space="preserve"><value>Modo nocturno</value></data>
+  <data name="Context_Presentation.Text" xml:space="preserve"><value>Presentar como diapositivas</value></data>
+  <data name="Context_FullScreen.Text" xml:space="preserve"><value>Pantalla completa</value></data>
+  <data name="Context_SaveAs.Text" xml:space="preserve"><value>Guardar como…</value></data>
+  <data name="Context_Print.Text" xml:space="preserve"><value>Imprimir…</value></data>
+  <data name="Context_Properties.Text" xml:space="preserve"><value>Propiedades del documento</value></data>
+  <data name="Context_CloseDocument.Text" xml:space="preserve"><value>Cerrar documento</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>Buscar en el documento…</value></data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Buscar en el documento</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Coincidencia anterior</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Coincidencia anterior (Shift+F3)</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Siguiente coincidencia</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Siguiente coincidencia (F3)</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Coincidir mayúsculas y minúsculas</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Coincidir mayúsculas y minúsculas</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cerrar búsqueda</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cerrar búsqueda (Esc)</value></data>
+  <data name="Search_MatchCountFormat" xml:space="preserve"><value>{0} de {1}</value></data>
+  <data name="Dialog_OpenExternalLink_Title" xml:space="preserve"><value>¿Abrir enlace externo?</value></data>
+  <data name="Dialog_OpenExternalLink_Content" xml:space="preserve"><value>¿Deseas abrir el siguiente enlace en tu navegador web?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalLink_Confirm" xml:space="preserve"><value>Abrir enlace</value></data>
+  <data name="Dialog_SendEmail_Title" xml:space="preserve"><value>¿Enviar correo electrónico?</value></data>
+  <data name="Dialog_SendEmail_Content" xml:space="preserve"><value>¿Deseas enviar un correo electrónico a la siguiente dirección?&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendEmail_Confirm" xml:space="preserve"><value>Enviar correo</value></data>
+  <data name="Dialog_CallPhone_Title" xml:space="preserve"><value>¿Realizar llamada?</value></data>
+  <data name="Dialog_CallPhone_Content" xml:space="preserve"><value>¿Deseas llamar al siguiente número con tu aplicación predeterminada?&#10;&#10;{0}</value></data>
+  <data name="Dialog_CallPhone_Confirm" xml:space="preserve"><value>Llamar</value></data>
+  <data name="Dialog_SendSms_Title" xml:space="preserve"><value>¿Enviar mensaje?</value></data>
+  <data name="Dialog_SendSms_Content" xml:space="preserve"><value>¿Deseas enviar un mensaje al siguiente número?&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendSms_Confirm" xml:space="preserve"><value>Enviar mensaje</value></data>
+  <data name="Dialog_OpenLocation_Title" xml:space="preserve"><value>¿Abrir ubicación?</value></data>
+  <data name="Dialog_OpenLocation_Content" xml:space="preserve"><value>¿Deseas abrir la siguiente ubicación en tu aplicación de mapas?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenLocation_Confirm" xml:space="preserve"><value>Abrir mapa</value></data>
+  <data name="Dialog_OpenFtp_Title" xml:space="preserve"><value>¿Abrir dirección FTP?</value></data>
+  <data name="Dialog_OpenFtp_Content" xml:space="preserve"><value>¿Deseas abrir la siguiente dirección FTP en tu aplicación predeterminada?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenFtp_Confirm" xml:space="preserve"><value>Abrir FTP</value></data>
+  <data name="Dialog_OpenExternalApp_Title" xml:space="preserve"><value>¿Abrir aplicación externa?</value></data>
+  <data name="Dialog_OpenExternalApp_Content" xml:space="preserve"><value>¿Deseas abrir el siguiente enlace en una aplicación externa?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalApp_Confirm" xml:space="preserve"><value>Abrir aplicación</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Renombrar marcador</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Renombrar marcador</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Quitar marcador</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Quitar marcador</value></data>
+  <data name="Settings_Viewing_ReopenHeader.Text" xml:space="preserve"><value>Volver a abrir el último documento al iniciar</value></data>
+  <data name="Settings_Viewing_ReopenDescription.Text" xml:space="preserve"><value>Restaurar automáticamente el último archivo PDF abierto al iniciar la aplicación</value></data>
+  <data name="Settings_Viewing_RememberPageHeader.Text" xml:space="preserve"><value>Recordar última página</value></data>
+  <data name="Settings_Viewing_RememberPageDescription.Text" xml:space="preserve"><value>Reanudar la lectura en la última página vista al volver a abrir un documento</value></data>
+  <data name="Settings_Viewing_SaveViewHeader.Text" xml:space="preserve"><value>Guardar configuración de vista por documento</value></data>
+  <data name="Settings_Viewing_SaveViewDescription.Text" xml:space="preserve"><value>Conservar y restaurar el nivel de zoom y el modo de visualización (continuo o paginado) de cada documento</value></data>
+  <data name="Settings_Nav_Advanced.Text" xml:space="preserve"><value>Avanzado</value></data>
+  <data name="Settings_Advanced_LanguageHeader.Text" xml:space="preserve"><value>Idioma</value></data>
+  <data name="Settings_Advanced_LanguageDescription.Text" xml:space="preserve"><value>Elige el idioma de visualización de la aplicación</value></data>
+  <data name="Settings_Advanced_LanguageSystem.Content" xml:space="preserve"><value>Predeterminado del sistema</value></data>
+  <data name="Settings_Advanced_LanguageSystem_Label" xml:space="preserve"><value>Predeterminado del sistema</value></data>
+  <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
+  <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>Activar traducciones por IA (Beta)</value></data>
+  <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>Mostrar idiomas experimentales traducidos por IA en la lista de idiomas para su revisión</value></data>
+  <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Reinicia la aplicación para aplicar por completo el nuevo idioma</value></data>
+  <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>La sesión anterior se cerró de forma inesperada</value></data>
+  <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>Se guardó un registro de errores anónimo. Abre Configuración → Avanzado para acceder a él o exportarlo.</value></data>
+  <data name="Settings_Advanced_LogsHeader.Text" xml:space="preserve"><value>Registros de diagnóstico</value></data>
+  <data name="Settings_Advanced_LogsDescription.Text" xml:space="preserve"><value>Los registros de errores y fallos se guardan localmente sin nombres de archivos, rutas ni datos personales. Adjúntalos al reportar errores.</value></data>
+  <data name="Settings_Advanced_LogsSizeFormat" xml:space="preserve"><value>Tamaño actual de registros: {0}</value></data>
+  <data name="Settings_Advanced_OpenLogsButton.Content" xml:space="preserve"><value>Abrir carpeta de registros</value></data>
+  <data name="Settings_Advanced_ExportReportButton.Content" xml:space="preserve"><value>Exportar informe…</value></data>
+  <data name="Settings_Advanced_ReportBugButton.Content" xml:space="preserve"><value>Reportar error (GitHub)</value></data>
+  <data name="Settings_Advanced_ClearLogsButton.Content" xml:space="preserve"><value>Borrar registros</value></data>
+  <data name="Status_BugReportExported_Title" xml:space="preserve"><value>Informe de error exportado</value></data>
+  <data name="Status_BugReportExported_Message" xml:space="preserve"><value>Guardado sin nombres de archivos ni datos personales.</value></data>
+  <data name="Status_LogsCleared_Title" xml:space="preserve"><value>Registros borrados</value></data>
+  <data name="Status_LogsCleared_Message" xml:space="preserve"><value>Los registros de diagnóstico se han restablecido.</value></data>
+  <data name="MissingLastDocInfoBar_Title" xml:space="preserve"><value>Documento no encontrado</value></data>
+  <data name="MissingLastDocInfoBar_MessageFormat" xml:space="preserve"><value>No se pudo volver a abrir “{0}” porque el archivo se movió o se eliminó.</value></data>
+  <data name="Properties_Title.Text" xml:space="preserve"><value>Información</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Cerrar información (Esc)</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Copiar ruta completa al portapapeles</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Copiar ruta</value></data>
+  <data name="Properties_CopyPathLabel.Text" xml:space="preserve"><value>Copiar ruta</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Abrir carpeta contenedora en el Explorador de archivos</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Abrir ubicación del archivo</value></data>
+  <data name="Properties_OpenFileLocationLabel.Text" xml:space="preserve"><value>Abrir ubicación del archivo</value></data>
+  <data name="Properties_FileNameHeading.Text" xml:space="preserve"><value>Nombre del archivo</value></data>
+  <data name="Properties_DateTimeHeading.Text" xml:space="preserve"><value>Fecha de modificación</value></data>
+  <data name="Properties_SizeHeading.Text" xml:space="preserve"><value>Tamaño del archivo</value></data>
+  <data name="Properties_PageSizeHeading.Text" xml:space="preserve"><value>Dimensiones de página</value></data>
+  <data name="Properties_PageCountHeading.Text" xml:space="preserve"><value>Páginas</value></data>
+  <data name="Properties_PagesCountLabel.Text" xml:space="preserve"><value>páginas</value></data>
+  <data name="Properties_FolderLocationHeading.Text" xml:space="preserve"><value>Ubicación del archivo</value></data>
+  <data name="Properties_AdditionalInfoHeading.Text" xml:space="preserve"><value>Información adicional</value></data>
+  <data name="Properties_PdfVersionLabel.Text" xml:space="preserve"><value>Versión de PDF</value></data>
+  <data name="Properties_DocTitleLabel.Text" xml:space="preserve"><value>Título</value></data>
+  <data name="Properties_DocAuthorLabel.Text" xml:space="preserve"><value>Autor</value></data>
+  <data name="Properties_DocSubjectLabel.Text" xml:space="preserve"><value>Asunto</value></data>
+  <data name="Properties_DocKeywordsLabel.Text" xml:space="preserve"><value>Palabras clave</value></data>
+  <data name="Properties_DocCreatorLabel.Text" xml:space="preserve"><value>Aplicación de creación</value></data>
+  <data name="Properties_DocProducerLabel.Text" xml:space="preserve"><value>Productor de PDF</value></data>
+  <data name="Menu_Save.Text" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Context_Save.Text" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Context_Highlight.Text" xml:space="preserve"><value>Resaltar</value></data>
+  <data name="Context_HighlightWithComment.Text" xml:space="preserve"><value>Agregar comentario a la selección…</value></data>
+  <data name="Context_MarkupSubMenu.Text" xml:space="preserve"><value>Marcado de texto</value></data>
+  <data name="Context_Underline.Text" xml:space="preserve"><value>Subrayado</value></data>
+  <data name="Context_StrikeOut.Text" xml:space="preserve"><value>Tachado</value></data>
+  <data name="Context_Squiggly.Text" xml:space="preserve"><value>Subrayado ondulado</value></data>
+  <data name="Context_AddComment.Text" xml:space="preserve"><value>Agregar nota de comentario…</value></data>
+  <data name="Context_AddTextBox.Text" xml:space="preserve"><value>Agregar comentario…</value></data>
+  <data name="Context_EditAnnotation.Text" xml:space="preserve"><value>Editar comentario…</value></data>
+  <data name="Context_DeleteAnnotation.Text" xml:space="preserve"><value>Eliminar anotación</value></data>
+  <data name="Context_InspectSignature.Text" xml:space="preserve"><value>Ver detalles de la firma digital</value></data>
+  <data name="TouchSelection_Copy_ToolTip" xml:space="preserve"><value>Copiar</value></data>
+  <data name="TouchSelection_Highlight_ToolTip" xml:space="preserve"><value>Resaltar</value></data>
+  <data name="TouchSelection_Comment_ToolTip" xml:space="preserve"><value>Resaltar con comentario</value></data>
+  <data name="TouchSelection_Underline.Text" xml:space="preserve"><value>Subrayado</value></data>
+  <data name="TouchSelection_StrikeOut.Text" xml:space="preserve"><value>Tachado</value></data>
+  <data name="TouchSelection_Squiggly.Text" xml:space="preserve"><value>Subrayado ondulado</value></data>
+  <data name="Annot_Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Annot_Delete" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="Annot_Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Annot_CommentPlaceholder" xml:space="preserve"><value>Escribe un comentario…</value></data>
+  <data name="Annot_TextBoxPlaceholder" xml:space="preserve"><value>Ingresa texto…</value></data>
+  <data name="Color_Yellow" xml:space="preserve"><value>Amarillo</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>Verde</value></data>
+  <data name="Color_Blue" xml:space="preserve"><value>Azul</value></data>
+  <data name="Color_Pink" xml:space="preserve"><value>Rosa</value></data>
+  <data name="Color_Orange" xml:space="preserve"><value>Naranja</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>Rojo</value></data>
+  <data name="Color_Black" xml:space="preserve"><value>Negro</value></data>
+  <data name="Annot_Subtype_Highlight" xml:space="preserve"><value>Resaltado</value></data>
+  <data name="Annot_Subtype_Underline" xml:space="preserve"><value>Subrayado</value></data>
+  <data name="Annot_Subtype_Squiggly" xml:space="preserve"><value>Ondulado</value></data>
+  <data name="Annot_Subtype_StrikeOut" xml:space="preserve"><value>Tachado</value></data>
+  <data name="Annot_Subtype_Text" xml:space="preserve"><value>Comentario</value></data>
+  <data name="Annot_Subtype_FreeText" xml:space="preserve"><value>Cuadro de texto</value></data>
+  <data name="Annot_Subtype_Ink" xml:space="preserve"><value>Dibujo (Tinta)</value></data>
+  <data name="Annot_Subtype_Square" xml:space="preserve"><value>Rectángulo</value></data>
+  <data name="Annot_Subtype_Circle" xml:space="preserve"><value>Círculo</value></data>
+  <data name="Annot_Subtype_Line" xml:space="preserve"><value>Línea</value></data>
+  <data name="Annot_Subtype_Polygon" xml:space="preserve"><value>Polígono</value></data>
+  <data name="Annot_Subtype_PolyLine" xml:space="preserve"><value>Polilínea</value></data>
+  <data name="Annot_Subtype_Stamp" xml:space="preserve"><value>Sello</value></data>
+  <data name="Annot_Subtype_Caret" xml:space="preserve"><value>Inserción</value></data>
+  <data name="Annot_Subtype_FileAttachment" xml:space="preserve"><value>Adjunto</value></data>
+  <data name="Annot_Subtype_Redact" xml:space="preserve"><value>Censura</value></data>
+  <data name="Annot_Subtype_Signature" xml:space="preserve"><value>Firma digital</value></data>
+  <data name="Annot_Subtype_Other" xml:space="preserve"><value>Anotación</value></data>
+  <data name="Annotations_FilterCommentsCheckBox.Content" xml:space="preserve"><value>Solo con comentarios</value></data>
+  <data name="Annotations_FilterEmptyText.Text" xml:space="preserve"><value>No hay anotaciones con comentarios.</value></data>
+  <data name="Annotations_SignaturesHeader.Text" xml:space="preserve"><value>Firmas digitales</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Eliminar anotación</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Eliminar anotación</value></data>
+  <data name="Sig_Banner_SingleFormat" xml:space="preserve"><value>Firmado digitalmente por {0}</value></data>
+  <data name="Sig_Banner_MultiFormat" xml:space="preserve"><value>Firmado digitalmente ({0} firmas) — {1}</value></data>
+  <data name="Sig_Banner_ViewButton" xml:space="preserve"><value>Ver firmas</value></data>
+  <data name="Sig_Dialog_Title" xml:space="preserve"><value>Firmas digitales</value></data>
+  <data name="Sig_Dialog_Signer" xml:space="preserve"><value>Firmante</value></data>
+  <data name="Sig_Dialog_Issuer" xml:space="preserve"><value>Emisor (CA)</value></data>
+  <data name="Sig_Dialog_Time" xml:space="preserve"><value>Firmado el</value></data>
+  <data name="Sig_Dialog_Reason" xml:space="preserve"><value>Motivo</value></data>
+  <data name="Sig_Dialog_Format" xml:space="preserve"><value>Formato de firma</value></data>
+  <data name="Sig_Dialog_Coverage" xml:space="preserve"><value>Cobertura del documento</value></data>
+  <data name="Sig_Dialog_CoverageWhole" xml:space="preserve"><value>Cubre todo el documento</value></data>
+  <data name="Sig_Dialog_CoverageModified" xml:space="preserve"><value>Actualizaciones incrementales agregadas después de firmar</value></data>
+  <data name="Sig_Dialog_Permission" xml:space="preserve"><value>Política de modificación</value></data>
+  <data name="Sig_Dialog_CertValidity" xml:space="preserve"><value>Validez del certificado</value></data>
+  <data name="Sig_Dialog_Thumbprint" xml:space="preserve"><value>Huella digital (SHA-256)</value></data>
+  <data name="Sig_Status_Valid" xml:space="preserve"><value>Firma digital válida</value></data>
+  <data name="Sig_Status_ValidUntrustedRoot" xml:space="preserve"><value>Firma válida (integridad verificada)</value></data>
+  <data name="Sig_Status_ModifiedAfterSigning" xml:space="preserve"><value>Documento modificado tras la firma</value></data>
+  <data name="Sig_Status_Invalid" xml:space="preserve"><value>Firma no válida (contenido alterado)</value></data>
+  <data name="Sig_Status_Unknown" xml:space="preserve"><value>Firma desconocida o no compatible</value></data>
+  <data name="Sig_DocMdp_NoChanges" xml:space="preserve"><value>No se permiten cambios</value></data>
+  <data name="Sig_DocMdp_FormFillAndSign" xml:space="preserve"><value>Se permite rellenar formularios y firmar</value></data>
+  <data name="Sig_DocMdp_AnnotationsAllowed" xml:space="preserve"><value>Se permiten anotaciones, formularios y firma</value></data>
+  <data name="Sig_DocMdp_Unspecified" xml:space="preserve"><value>Estándar</value></data>
+  <data name="StatusBar_SignedLabel" xml:space="preserve"><value>Firmado digitalmente</value></data>
+  <data name="Annot_AddComment_ToolTip" xml:space="preserve"><value>Agregar comentario</value></data>
+  <data name="Annot_Color_ToolTip" xml:space="preserve"><value>Cambiar color</value></data>
+  <data name="Annot_Copy_ToolTip" xml:space="preserve"><value>Copiar anotación</value></data>
+  <data name="Annot_Cut_ToolTip" xml:space="preserve"><value>Cortar anotación</value></data>
+  <data name="Context_CopyAnnotation.Text" xml:space="preserve"><value>Copiar anotación</value></data>
+  <data name="Context_CutAnnotation.Text" xml:space="preserve"><value>Cortar anotación</value></data>
+  <data name="Context_PasteAnnotation.Text" xml:space="preserve"><value>Pegar anotación</value></data>
+  <data name="TouchEmpty_Paste_Label" xml:space="preserve"><value>Pegar</value></data>
+  <data name="Sig_Detail_Valid" xml:space="preserve"><value>La firma criptográfica es válida, el documento no ha sido alterado y Windows confía en la cadena de certificados.</value></data>
+  <data name="Sig_Detail_ValidUntrustedRoot" xml:space="preserve"><value>La firma criptográfica y la integridad del documento son válidas. Nota: la CA raíz del emisor no está instalada en el almacén de certificados predeterminado de Windows.</value></data>
+  <data name="Sig_Detail_ModifiedAfterSigning" xml:space="preserve"><value>La firma está intacta sobre la revisión firmada, pero se agregaron datos o anotaciones posteriormente.</value></data>
+  <data name="Sig_Detail_Invalid" xml:space="preserve"><value>Error al verificar la firma criptográfica o se alteró el rango de bytes firmado.</value></data>
+  <data name="Sig_Detail_Unknown" xml:space="preserve"><value>No se pudo verificar sin conexión el formato de firma incrustado.</value></data>
+  <data name="Annot_Undo_ToolTip" xml:space="preserve"><value>Deshacer (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Deshacer (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Deshacer</value></data>
+  <data name="Context_UndoAnnotation.Text" xml:space="preserve"><value>Deshacer</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rehacer (Ctrl+Y)</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rehacer</value></data>
+  <data name="Context_RedoAnnotation.Text" xml:space="preserve"><value>Rehacer</value></data>
+  <data name="Toolbar_Color_ToolTip" xml:space="preserve"><value>Color predeterminado de anotación</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Insertar</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Insertar</value></data>
+  <data name="InsertMenu_Comment.Text" xml:space="preserve"><value>Agregar comentario</value></data>
+  <data name="InsertMenu_Text.Text" xml:space="preserve"><value>Agregar texto</value></data>
+  <data name="InsertMenu_Image.Text" xml:space="preserve"><value>Insertar imagen</value></data>
+  <data name="InsertMenu_Signature.Text" xml:space="preserve"><value>Insertar firma</value></data>
+  <data name="Insert_CommentHint" xml:space="preserve"><value>Haz clic en la página para agregar un comentario</value></data>
+  <data name="Insert_ImageHint" xml:space="preserve"><value>Haz clic en la página para colocar la imagen</value></data>
+  <data name="Insert_ImageTooLarge" xml:space="preserve"><value>La imagen seleccionada supera el límite máximo de 20 MB.</value></data>
+  <data name="Insert_TextHint" xml:space="preserve"><value>Haz clic en la página para agregar texto</value></data>
+  <data name="Annot_EditText_ToolTip" xml:space="preserve"><value>Editar texto</value></data>
+  <data name="TextBar_Size_ToolTip" xml:space="preserve"><value>Tamaño de fuente</value></data>
+  <data name="TextBar_Bold_ToolTip" xml:space="preserve"><value>Negrita (Ctrl+B)</value></data>
+  <data name="TextBar_Italic_ToolTip" xml:space="preserve"><value>Cursiva (Ctrl+I)</value></data>
+  <data name="TextBar_Underline_ToolTip" xml:space="preserve"><value>Subrayado (Ctrl+U)</value></data>
+  <data name="TextBar_Color_ToolTip" xml:space="preserve"><value>Color del texto</value></data>
+  <data name="TextBar_Delete_ToolTip" xml:space="preserve"><value>Descartar / Eliminar</value></data>
+  <data name="TextBar_Confirm_ToolTip" xml:space="preserve"><value>Confirmar (Ctrl+Enter)</value></data>
+  <data name="Annot_Subtype_Arrow" xml:space="preserve"><value>Flecha</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Grosor de línea</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Grosor de línea</value></data>
+  <data name="ToolbarThicknessHeader.Text" xml:space="preserve"><value>Grosor de línea</value></data>
+  <data name="ToolbarThickness_PtFormat" xml:space="preserve"><value>{0:0.#} pt</value></data>
+  <data name="ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Formas</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Elegir forma</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Elegir forma</value></data>
+  <data name="Tool_Shape_FormatToolTip" xml:space="preserve"><value>Insertar {0} (mantén Shift para ajustar)</value></data>
+  <data name="ShapeLineMenuItem.Text" xml:space="preserve"><value>Línea</value></data>
+  <data name="ShapeArrowMenuItem.Text" xml:space="preserve"><value>Flecha</value></data>
+  <data name="ShapeRectangleMenuItem.Text" xml:space="preserve"><value>Rectángulo</value></data>
+  <data name="ShapeEllipseMenuItem.Text" xml:space="preserve"><value>Elipse</value></data>
+  <data name="ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Borrador</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Elegir modo de borrador</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Elegir modo de borrador</value></data>
+  <data name="EraserModeStrokeMenuItem.Text" xml:space="preserve"><value>Borrador de objetos</value></data>
+  <data name="EraserModePointMenuItem.Text" xml:space="preserve"><value>Borrador parcial</value></data>
+  <data name="Tool_Eraser_StrokeToolTip" xml:space="preserve"><value>Borrador de objetos</value></data>
+  <data name="Tool_Eraser_PointToolTip" xml:space="preserve"><value>Borrador parcial</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>El lápiz óptico dibuja directamente en modo lectura</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Lápiz óptico como pluma</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutHeader.Text" xml:space="preserve"><value>Tiempo de agrupación de trazos</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutDescription.Text" xml:space="preserve"><value>Combinar trazos consecutivos realizados dentro de este intervalo en una sola anotación de tinta.</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_Off.Content" xml:space="preserve"><value>Desactivado (trazos separados)</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_05s.Content" xml:space="preserve"><value>0.5 segundos</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_10s.Content" xml:space="preserve"><value>1 segundo</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_15s.Content" xml:space="preserve"><value>1.5 segundos</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_20s.Content" xml:space="preserve"><value>2 segundos</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_30s.Content" xml:space="preserve"><value>3 segundos</value></data>
+  <data name="Settings_Annotations_AutoSaveHeader.Text" xml:space="preserve"><value>Guardado automático de cambios</value></data>
+  <data name="Settings_Annotations_AutoSaveDescription.Text" xml:space="preserve"><value>Guardar automáticamente los cambios de anotaciones y rotación en el archivo PDF abierto.</value></data>
+  <data name="Settings_Annotations_AutoSaveIntervalHeader.Text" xml:space="preserve"><value>Intervalo de guardado automático</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5s.Content" xml:space="preserve"><value>5 segundos</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_15s.Content" xml:space="preserve"><value>15 segundos</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_30s.Content" xml:space="preserve"><value>30 segundos</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_1m.Content" xml:space="preserve"><value>1 minuto</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_2m.Content" xml:space="preserve"><value>2 minutos</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5m.Content" xml:space="preserve"><value>5 minutos</value></data>
+  <data name="Insert_SignatureHint" xml:space="preserve"><value>Haz clic o toca en cualquier parte de la página para colocar la firma</value></data>
+  <data name="SignatureDialog_Title" xml:space="preserve"><value>Firmas</value></data>
+  <data name="SignatureDialog_DrawButton" xml:space="preserve"><value>Dibujar firma</value></data>
+  <data name="SignatureDialog_AddImageButton" xml:space="preserve"><value>Agregar imagen</value></data>
+  <data name="SignatureDialog_CloseButton" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="SignatureDialog_EmptyText" xml:space="preserve"><value>Aún no hay firmas guardadas. Dibuja una firma o agrega una imagen abajo.</value></data>
+  <data name="SignatureDialog_LimitReached" xml:space="preserve"><value>Se alcanzó el máximo de {0} firmas. Elimina una para agregar otra.</value></data>
+  <data name="SignatureDialog_CountFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="SignatureDialog_SelectHint" xml:space="preserve"><value>Haz clic en una firma para colocarla en el documento</value></data>
+  <data name="SignatureDialog_DeleteToolTip" xml:space="preserve"><value>Eliminar firma</value></data>
+  <data name="SignatureDialog_DeleteConfirmText" xml:space="preserve"><value>¿Eliminar esta firma?</value></data>
+  <data name="SignatureDialog_DeleteConfirmButton" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="SignatureDialog_CancelButton" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="SignatureDialog_OpaqueWarningTitle" xml:space="preserve"><value>No se detectó fondo transparente</value></data>
+  <data name="SignatureDialog_OpaqueWarningMessage" xml:space="preserve"><value>Esta imagen no tiene fondo transparente. Puedes agregarla de todas formas, pero podría cubrir parte del documento.</value></data>
+  <data name="SignatureDialog_AddAnywayButton" xml:space="preserve"><value>Agregar de todas formas</value></data>
+  <data name="SignatureDialog_DrawHint" xml:space="preserve"><value>Dibuja tu firma sobre la línea de abajo</value></data>
+  <data name="SignatureDialog_ClearButton" xml:space="preserve"><value>Limpiar</value></data>
+  <data name="SignatureDialog_BackButton" xml:space="preserve"><value>Atrás</value></data>
+  <data name="SignatureDialog_SaveButton" xml:space="preserve"><value>Guardar firma</value></data>
+  <data name="SignatureDialog_ColorBlack" xml:space="preserve"><value>Tinta negra</value></data>
+  <data name="SignatureDialog_ColorBlue" xml:space="preserve"><value>Tinta azul</value></data>
+  <data name="SignatureDialog_ColorRed" xml:space="preserve"><value>Tinta roja</value></data>
+  <data name="SignatureDialog_OpaqueBadgeToolTip" xml:space="preserve"><value>Sin fondo transparente: esta firma podría cubrir parte del documento.</value></data>
+  <data name="JumpList_RecentCategory" xml:space="preserve"><value>Recientes</value></data>
+  <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Nueva ventana</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Recordar tamaño de ventana por documento</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Guardar y restaurar el tamaño y el estado maximizado de la ventana por separado para cada PDF</value></data>
+</root>

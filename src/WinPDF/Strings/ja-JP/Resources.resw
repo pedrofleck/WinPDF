@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WinPDF - ja-JP localization.
+  Generated from translations/ja-JP.json via tools/Sync-Translations.ps1 -Mode Import.
+  Do not edit this XML directly if a matching translations/<lang>.json exists.
+-->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppDisplayName" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="AppDescription" xml:space="preserve"><value>Windows 向けのモダンで軽量な PDF リーダー＆注釈アプリ。</value></data>
+  <data name="AppTitleBarText.Text" xml:space="preserve"><value>WinPDF</value></data>
+  <data name="Window_TitleFormat" xml:space="preserve"><value>{0} – WinPDF</value></data>
+  <data name="Window_TitleModifiedFormat" xml:space="preserve"><value>• {0} – WinPDF</value></data>
+  <data name="EmptyStateTitle.Text" xml:space="preserve"><value>ドキュメントを開く</value></data>
+  <data name="EmptyStateSubtitle.Text" xml:space="preserve"><value>PDF ファイルをここにドラッグするか、「開く」ボタンから始めます。</value></data>
+  <data name="EmptyStateOpenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ファイルを開く</value></data>
+  <data name="EmptyStateOpenButtonText.Text" xml:space="preserve"><value>ファイルを開く…</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>サイドバー</value></data>
+  <data name="SidebarToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>サイドバーの表示/非表示 (F9)</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>開く</value></data>
+  <data name="OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>PDF ファイルを開く (Ctrl+O)</value></data>
+  <data name="OpenFileButtonText.Text" xml:space="preserve"><value>ファイルを開く</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>検索</value></data>
+  <data name="SearchButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ドキュメント内を検索 (Ctrl+F)</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>注釈ツール</value></data>
+  <data name="AnnotationToolsToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>注釈ツールバーの表示/非表示</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ドキュメント オプション</value></data>
+  <data name="DocumentMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ドキュメント オプション</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>設定</value></data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>設定</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ドキュメントに戻る</value></data>
+  <data name="SettingsBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ドキュメントに戻る</value></data>
+  <data name="SettingsBackNavButton.Text" xml:space="preserve"><value>ドキュメントに戻る</value></data>
+  <data name="SettingsTitleText.Text" xml:space="preserve"><value>WinPDF – 設定</value></data>
+  <data name="Menu_Print.Text" xml:space="preserve"><value>印刷…</value></data>
+  <data name="Menu_FullScreen.Text" xml:space="preserve"><value>全画面表示</value></data>
+  <data name="Menu_Presentation.Text" xml:space="preserve"><value>スライドショー</value></data>
+  <data name="Menu_OpenCopy.Text" xml:space="preserve"><value>コピーを開く</value></data>
+  <data name="Menu_OpenWith.Text" xml:space="preserve"><value>プログラムから開く…</value></data>
+  <data name="Menu_SaveAs.Text" xml:space="preserve"><value>名前を付けて保存…</value></data>
+  <data name="Menu_Continuous.Text" xml:space="preserve"><value>連続</value></data>
+  <data name="Menu_DualPage.Text" xml:space="preserve"><value>見開き</value></data>
+  <data name="Menu_OddPagesLeft.Text" xml:space="preserve"><value>奇数ページを左側に表示</value></data>
+  <data name="Menu_Rtl.Text" xml:space="preserve"><value>右から左へのドキュメント</value></data>
+  <data name="Menu_Rotate.Text" xml:space="preserve"><value>回転</value></data>
+  <data name="Menu_NightMode.Text" xml:space="preserve"><value>ナイトモード</value></data>
+  <data name="Menu_DocumentProperties.Text" xml:space="preserve"><value>ドキュメントのプロパティ</value></data>
+  <data name="FilePicker_PdfFileType" xml:space="preserve"><value>PDF ドキュメント</value></data>
+  <data name="FilePicker_TextFileType" xml:space="preserve"><value>テキスト ドキュメント</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ページ</value></data>
+  <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ページ サムネイル</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>目次</value></data>
+  <data name="Sidebar_Outline.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ドキュメントの目次</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>注釈</value></data>
+  <data name="Sidebar_Annotations.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>注釈とコメント</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ブックマーク</value></data>
+  <data name="Sidebar_Bookmarks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ブックマークしたページ</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>添付ファイル</value></data>
+  <data name="Sidebar_Attachments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>埋め込み添付ファイル</value></data>
+  <data name="OutlineEmptyText.Text" xml:space="preserve"><value>このドキュメントには目次がありません。</value></data>
+  <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>このドキュメントには注釈がありません。</value></data>
+  <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>ブックマークされたページはまだありません。</value></data>
+  <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>このドキュメントには埋め込み添付ファイルがありません。</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>このページをブックマーク</value></data>
+  <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>ブックマークを削除</value></data>
+  <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>現在のページ</value></data>
+  <data name="Page_CountFormat" xml:space="preserve"><value>/ {0}</value></data>
+  <data name="Bookmark_PageFormat" xml:space="preserve"><value>ページ {0}</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>拡大</value></data>
+  <data name="ZoomInButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>拡大 (Ctrl++)</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>縮小</value></data>
+  <data name="ZoomOutButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>縮小 (Ctrl+-)</value></data>
+  <data name="ZoomFitWidthButton.Text" xml:space="preserve"><value>幅に合わせる</value></data>
+  <data name="ZoomFitWidthButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ページ幅をウィンドウに合わせる</value></data>
+  <data name="ZoomFitPageButton.Text" xml:space="preserve"><value>ページに合わせる</value></data>
+  <data name="ZoomFitPageButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ページ全体をウィンドウに合わせる</value></data>
+  <data name="ZoomLevelBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ズーム レベル</value></data>
+  <data name="Zoom_PercentFormat" xml:space="preserve"><value>{0}%</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ペン</value></data>
+  <data name="ToolPenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>フリーハンド描画 (P)</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>蛍光ペン</value></data>
+  <data name="ToolHighlighterButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>範囲をハイライト (H)</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>消しゴム</value></data>
+  <data name="ToolEraserButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>注釈を消去 (E)</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>メモ</value></data>
+  <data name="ToolTextNoteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>テキスト メモを追加 (N)</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>タッチで描画</value></data>
+  <data name="TouchDrawingToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>オフの場合、指でスクロールやズームを行い、ペンのみで描画します</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>色</value></data>
+  <data name="StrokeColorButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>線の色</value></data>
+  <data name="StrokeThicknessSlider.Header" xml:space="preserve"><value>太さ</value></data>
+  <data name="Note_Placeholder" xml:space="preserve"><value>メモを入力…</value></data>
+  <data name="Note_Delete" xml:space="preserve"><value>メモを削除</value></data>
+  <data name="SettingsDialog_Title" xml:space="preserve"><value>設定</value></data>
+  <data name="Settings_Page_Title.Text" xml:space="preserve"><value>設定</value></data>
+  <data name="Settings_Theme_Header.Text" xml:space="preserve"><value>アプリ テーマ</value></data>
+  <data name="Settings_Theme_System.Content" xml:space="preserve"><value>システム設定を使用</value></data>
+  <data name="Settings_Theme_Light.Content" xml:space="preserve"><value>ライト</value></data>
+  <data name="Settings_Theme_Dark.Content" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Settings_Theme_Description.Text" xml:space="preserve"><value>表示するアプリ テーマを選択</value></data>
+  <data name="Settings_Nav_PreferencesHeader.Text" xml:space="preserve"><value>基本設定</value></data>
+  <data name="Settings_Nav_Appearance.Text" xml:space="preserve"><value>外観</value></data>
+  <data name="Settings_Nav_Viewing.Text" xml:space="preserve"><value>表示</value></data>
+  <data name="Settings_Nav_Annotations.Text" xml:space="preserve"><value>注釈</value></data>
+  <data name="Settings_Nav_About.Text" xml:space="preserve"><value>バージョン情報</value></data>
+  <data name="Settings_Viewing_ModeHeader.Text" xml:space="preserve"><value>既定の表示モード</value></data>
+  <data name="Settings_Viewing_ModeDescription.Text" xml:space="preserve"><value>PDF を開いたときのページ表示方法を選択</value></data>
+  <data name="Settings_Viewing_ModeContinuous.Content" xml:space="preserve"><value>連続</value></data>
+  <data name="Settings_Viewing_ModePaged.Content" xml:space="preserve"><value>ページ単位 / スライド</value></data>
+  <data name="Settings_Viewing_ZoomHeader.Text" xml:space="preserve"><value>既定のズーム レベル</value></data>
+  <data name="Settings_Viewing_ZoomDescription.Text" xml:space="preserve"><value>新しいドキュメントを開いたときの初期ズームを設定</value></data>
+  <data name="Settings_Viewing_ZoomDefault.Content" xml:space="preserve"><value>100%（実際のサイズ）</value></data>
+  <data name="Settings_Viewing_ZoomFitWidth.Content" xml:space="preserve"><value>幅に合わせる</value></data>
+  <data name="Settings_Viewing_ZoomFitPage.Content" xml:space="preserve"><value>ページに合わせる</value></data>
+  <data name="Settings_Annotations_TouchHeader.Text" xml:space="preserve"><value>タッチ描画</value></data>
+  <data name="Settings_Annotations_TouchDescription.Text" xml:space="preserve"><value>オフの場合、指で移動・ズームし、ペンで描画します。</value></data>
+  <data name="Settings_About_AppHeader.Text" xml:space="preserve"><value>WinPDF Reader &amp; Annotator</value></data>
+  <data name="Settings_About_Description.Text" xml:space="preserve"><value>Windows 11 向けのネイティブでモダンな軽量 PDF リーダー＆注釈アプリ。</value></data>
+  <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.</value></data>
+  <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>GNU 一般公衆利用許諾書 v3.0 (GPLv3)</value></data>
+  <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>サードパーティ製ソフトウェアに関する通知</value></data>
+  <data name="Dialog_License_Title" xml:space="preserve"><value>ライセンス条項 (GNU GPLv3)</value></data>
+  <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>サードパーティ製ソフトウェアに関する通知</value></data>
+  <data name="Dialog_CloseButton" xml:space="preserve"><value>閉じる</value></data>
+  <data name="DocProps_Title" xml:space="preserve"><value>プロパティ</value></data>
+  <data name="DocProps_FileName" xml:space="preserve"><value>ファイル名:</value></data>
+  <data name="DocProps_FilePath" xml:space="preserve"><value>場所:</value></data>
+  <data name="DocProps_FileSize" xml:space="preserve"><value>ファイル サイズ:</value></data>
+  <data name="DocProps_PageCount" xml:space="preserve"><value>ページ数:</value></data>
+  <data name="DocProps_PageSize" xml:space="preserve"><value>ページ サイズ:</value></data>
+  <data name="AboutMenuItem.Text" xml:space="preserve"><value>WinPDF について</value></data>
+  <data name="Dialog_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Dialog_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Dialog_UnsavedChanges_Title" xml:space="preserve"><value>「{0}」への変更を保存しますか？</value></data>
+  <data name="Dialog_UnsavedChanges_Content" xml:space="preserve"><value>保存しない場合、注釈は失われます。</value></data>
+  <data name="Dialog_UnsavedChanges_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Dialog_UnsavedChanges_DontSave" xml:space="preserve"><value>保存しない</value></data>
+  <data name="Dialog_OpenError_Title" xml:space="preserve"><value>ドキュメントを開けません</value></data>
+  <data name="Dialog_OpenError_Content" xml:space="preserve"><value>「{0}」を開けませんでした。{1}</value></data>
+  <data name="Dialog_SaveError_Title" xml:space="preserve"><value>ドキュメントを保存できません</value></data>
+  <data name="Dialog_SaveError_Content" xml:space="preserve"><value>「{0}」を保存できませんでした。{1}</value></data>
+  <data name="Dialog_Password_Title" xml:space="preserve"><value>パスワードが必要です</value></data>
+  <data name="Dialog_Password_Content" xml:space="preserve"><value>「{0}」はパスワードで保護されています。開くにはパスワードを入力してください。</value></data>
+  <data name="Dialog_Password_Placeholder" xml:space="preserve"><value>パスワード</value></data>
+  <data name="Dialog_Password_Unlock" xml:space="preserve"><value>ロック解除</value></data>
+  <data name="Error_InvalidPassword" xml:space="preserve"><value>パスワードが正しくありません。</value></data>
+  <data name="Error_FileNotFound" xml:space="preserve"><value>ファイルが見つからないか、読み取れません。</value></data>
+  <data name="Error_InvalidFormat" xml:space="preserve"><value>有効な PDF ファイルではないか、破損しています。</value></data>
+  <data name="Error_UnsupportedSecurity" xml:space="preserve"><value>サポートされていないセキュリティ方式が使用されています。</value></data>
+  <data name="Error_Page" xml:space="preserve"><value>ページを読み込めませんでした。</value></data>
+  <data name="Error_WriteFailed" xml:space="preserve"><value>ファイルに書き込めませんでした。読み取り専用でないか、他のアプリで開かれていないか確認してください。</value></data>
+  <data name="Error_Unknown" xml:space="preserve"><value>不明なエラーが発生しました。</value></data>
+  <data name="Status_Loading" xml:space="preserve"><value>ドキュメントを読み込み中…</value></data>
+  <data name="Status_Saving" xml:space="preserve"><value>保存中…</value></data>
+  <data name="Status_Saved" xml:space="preserve"><value>保存しました</value></data>
+  <data name="OpenFile_DragCaption" xml:space="preserve"><value>PDF を開く</value></data>
+  <data name="StatusBar_PagePrefix" xml:space="preserve"><value>ページ</value></data>
+  <data name="StatusBar_PageBoxToolTip" xml:space="preserve"><value>現在のページ</value></data>
+  <data name="StatusBar_FormatToolTip" xml:space="preserve"><value>ドキュメント形式</value></data>
+  <data name="StatusBar_PropertiesToolTip" xml:space="preserve"><value>ドキュメントのプロパティ (Alt+Enter)</value></data>
+  <data name="StatusBar_DoublePageToolTip" xml:space="preserve"><value>見開き</value></data>
+  <data name="StatusBar_ContinuousToolTip" xml:space="preserve"><value>連続スクロール</value></data>
+  <data name="StatusBar_FitVerticalToolTip" xml:space="preserve"><value>ページに合わせる</value></data>
+  <data name="StatusBar_FitHorizontalToolTip" xml:space="preserve"><value>幅に合わせる</value></data>
+  <data name="StatusBar_ZoomPresetToolTip" xml:space="preserve"><value>ズーム レベル</value></data>
+  <data name="StatusBar_ZoomOutToolTip" xml:space="preserve"><value>縮小</value></data>
+  <data name="StatusBar_ZoomSliderToolTip" xml:space="preserve"><value>ズーム スライダー</value></data>
+  <data name="StatusBar_ZoomInToolTip" xml:space="preserve"><value>拡大</value></data>
+  <data name="StatusBar_SlideshowToolTip" xml:space="preserve"><value>スライドショー (F5)</value></data>
+  <data name="StatusBar_FullScreenToolTip" xml:space="preserve"><value>全画面表示 (F11)</value></data>
+  <data name="Presentation_ExitButton" xml:space="preserve"><value>プレゼンテーションを終了 (Esc)</value></data>
+  <data name="FullScreenInfoBar.Title" xml:space="preserve"><value>全画面表示</value></data>
+  <data name="FullScreenInfoBar.Message" xml:space="preserve"><value>Esc キーで全画面表示を終了します</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Title" xml:space="preserve"><value>注釈</value></data>
+  <data name="AnnotationNotImplementedInfoBar.Message" xml:space="preserve"><value>この機能はまだ実装されていません。</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>全画面表示を終了</value></data>
+  <data name="ExitFullScreenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>全画面表示を終了 (F11)</value></data>
+  <data name="Menu_CloseDocument.Text" xml:space="preserve"><value>ドキュメントを閉じる</value></data>
+  <data name="Context_Copy.Text" xml:space="preserve"><value>コピー</value></data>
+  <data name="Context_PrevPage.Text" xml:space="preserve"><value>前のページ</value></data>
+  <data name="Context_NextPage.Text" xml:space="preserve"><value>次のページ</value></data>
+  <data name="Context_FitPage.Text" xml:space="preserve"><value>ページに合わせる</value></data>
+  <data name="Context_FitWidth.Text" xml:space="preserve"><value>幅に合わせる</value></data>
+  <data name="Context_RotateClockwise.Text" xml:space="preserve"><value>右に回転</value></data>
+  <data name="Context_RotateCounterClockwise.Text" xml:space="preserve"><value>左に回転</value></data>
+  <data name="Context_NightMode.Text" xml:space="preserve"><value>ナイトモード</value></data>
+  <data name="Context_Presentation.Text" xml:space="preserve"><value>スライドショー</value></data>
+  <data name="Context_FullScreen.Text" xml:space="preserve"><value>全画面表示</value></data>
+  <data name="Context_SaveAs.Text" xml:space="preserve"><value>名前を付けて保存…</value></data>
+  <data name="Context_Print.Text" xml:space="preserve"><value>印刷…</value></data>
+  <data name="Context_Properties.Text" xml:space="preserve"><value>ドキュメントのプロパティ</value></data>
+  <data name="Context_CloseDocument.Text" xml:space="preserve"><value>ドキュメントを閉じる</value></data>
+  <data name="SearchBox.PlaceholderText" xml:space="preserve"><value>ドキュメント内を検索…</value></data>
+  <data name="SearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ドキュメント内を検索</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>前の一致</value></data>
+  <data name="SearchPrevButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>前の一致 (Shift+F3)</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>次の一致</value></data>
+  <data name="SearchNextButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>次の一致 (F3)</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>大文字と小文字を区別</value></data>
+  <data name="SearchMatchCaseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>大文字と小文字を区別</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>検索を閉じる</value></data>
+  <data name="SearchCloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>検索を閉じる (Esc)</value></data>
+  <data name="Search_MatchCountFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Dialog_OpenExternalLink_Title" xml:space="preserve"><value>外部リンクを開きますか？</value></data>
+  <data name="Dialog_OpenExternalLink_Content" xml:space="preserve"><value>次のリンクを Web ブラウザーで開きますか？&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalLink_Confirm" xml:space="preserve"><value>リンクを開く</value></data>
+  <data name="Dialog_SendEmail_Title" xml:space="preserve"><value>メールを送信しますか？</value></data>
+  <data name="Dialog_SendEmail_Content" xml:space="preserve"><value>次のアドレスにメールを送信しますか？&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendEmail_Confirm" xml:space="preserve"><value>メールを送信</value></data>
+  <data name="Dialog_CallPhone_Title" xml:space="preserve"><value>電話をかけますか？</value></data>
+  <data name="Dialog_CallPhone_Content" xml:space="preserve"><value>既定のアプリで次の番号に発信しますか？&#10;&#10;{0}</value></data>
+  <data name="Dialog_CallPhone_Confirm" xml:space="preserve"><value>発信</value></data>
+  <data name="Dialog_SendSms_Title" xml:space="preserve"><value>メッセージを送信しますか？</value></data>
+  <data name="Dialog_SendSms_Content" xml:space="preserve"><value>次の番号にメッセージを送信しますか？&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendSms_Confirm" xml:space="preserve"><value>メッセージを送信</value></data>
+  <data name="Dialog_OpenLocation_Title" xml:space="preserve"><value>場所を開きますか？</value></data>
+  <data name="Dialog_OpenLocation_Content" xml:space="preserve"><value>マップ アプリで次の場所を開きますか？&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenLocation_Confirm" xml:space="preserve"><value>マップを開く</value></data>
+  <data name="Dialog_OpenFtp_Title" xml:space="preserve"><value>FTP アドレスを開きますか？</value></data>
+  <data name="Dialog_OpenFtp_Content" xml:space="preserve"><value>既定のアプリで次の FTP アドレスを開きますか？&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenFtp_Confirm" xml:space="preserve"><value>FTP を開く</value></data>
+  <data name="Dialog_OpenExternalApp_Title" xml:space="preserve"><value>外部アプリを開きますか？</value></data>
+  <data name="Dialog_OpenExternalApp_Content" xml:space="preserve"><value>外部アプリで次のリンクを開きますか？&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalApp_Confirm" xml:space="preserve"><value>アプリを開く</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ブックマーク名を変更</value></data>
+  <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ブックマーク名を変更</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ブックマークを削除</value></data>
+  <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ブックマークを削除</value></data>
+  <data name="Settings_Viewing_ReopenHeader.Text" xml:space="preserve"><value>起動時に前回のドキュメントを再度開く</value></data>
+  <data name="Settings_Viewing_ReopenDescription.Text" xml:space="preserve"><value>アプリ起動時に前回開いていた PDF ファイルを自動的に復元します</value></data>
+  <data name="Settings_Viewing_RememberPageHeader.Text" xml:space="preserve"><value>最後のページを記憶</value></data>
+  <data name="Settings_Viewing_RememberPageDescription.Text" xml:space="preserve"><value>ドキュメントを再度開いたときに前回見ていたページから再開します</value></data>
+  <data name="Settings_Viewing_SaveViewHeader.Text" xml:space="preserve"><value>ドキュメントごとに表示設定を保存</value></data>
+  <data name="Settings_Viewing_SaveViewDescription.Text" xml:space="preserve"><value>ドキュメントごとのズーム レベルと表示モード（連続またはページ単位）を保持して復元します</value></data>
+  <data name="Settings_Nav_Advanced.Text" xml:space="preserve"><value>詳細設定</value></data>
+  <data name="Settings_Advanced_LanguageHeader.Text" xml:space="preserve"><value>言語</value></data>
+  <data name="Settings_Advanced_LanguageDescription.Text" xml:space="preserve"><value>アプリの表示言語を選択</value></data>
+  <data name="Settings_Advanced_LanguageSystem.Content" xml:space="preserve"><value>システム既定</value></data>
+  <data name="Settings_Advanced_LanguageSystem_Label" xml:space="preserve"><value>システム既定</value></data>
+  <data name="Settings_Advanced_BetaBadge" xml:space="preserve"><value>Beta</value></data>
+  <data name="Settings_Advanced_AiTranslationsHeader.Text" xml:space="preserve"><value>AI 翻訳を有効にする (Beta)</value></data>
+  <data name="Settings_Advanced_AiTranslationsDescription.Text" xml:space="preserve"><value>コミュニティ レビュー用に AI 翻訳された実験的な言語をリストに表示します</value></data>
+  <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>新しい言語を完全に適用するにはアプリを再起動してください</value></data>
+  <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>前回のセッションが予期せず終了しました</value></data>
+  <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>匿名のエラー ログが保存されました。アクセスまたはエクスポートするには「設定 → 詳細設定」を開いてください。</value></data>
+  <data name="Settings_Advanced_LogsHeader.Text" xml:space="preserve"><value>診断ログ</value></data>
+  <data name="Settings_Advanced_LogsDescription.Text" xml:space="preserve"><value>エラーおよびクラッシュ ログは、ファイル名・パス・個人情報なしでローカルに保存されます。バグ報告時に添付してください。</value></data>
+  <data name="Settings_Advanced_LogsSizeFormat" xml:space="preserve"><value>現在のログ サイズ: {0}</value></data>
+  <data name="Settings_Advanced_OpenLogsButton.Content" xml:space="preserve"><value>ログ フォルダーを開く</value></data>
+  <data name="Settings_Advanced_ExportReportButton.Content" xml:space="preserve"><value>レポートをエクスポート…</value></data>
+  <data name="Settings_Advanced_ReportBugButton.Content" xml:space="preserve"><value>バグを報告 (GitHub)</value></data>
+  <data name="Settings_Advanced_ClearLogsButton.Content" xml:space="preserve"><value>ログを消去</value></data>
+  <data name="Status_BugReportExported_Title" xml:space="preserve"><value>バグ レポートをエクスポートしました</value></data>
+  <data name="Status_BugReportExported_Message" xml:space="preserve"><value>ファイル名や個人情報なしで保存されました。</value></data>
+  <data name="Status_LogsCleared_Title" xml:space="preserve"><value>ログを消去しました</value></data>
+  <data name="Status_LogsCleared_Message" xml:space="preserve"><value>診断ログをリセットしました。</value></data>
+  <data name="MissingLastDocInfoBar_Title" xml:space="preserve"><value>ドキュメントが見つかりません</value></data>
+  <data name="MissingLastDocInfoBar_MessageFormat" xml:space="preserve"><value>ファイルが移動または削除されたため、「{0}」を再度開けませんでした。</value></data>
+  <data name="Properties_Title.Text" xml:space="preserve"><value>情報</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>情報を閉じる (Esc)</value></data>
+  <data name="Properties_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>完全なファイル パスをクリップボードにコピー</value></data>
+  <data name="Properties_CopyPathButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>パスをコピー</value></data>
+  <data name="Properties_CopyPathLabel.Text" xml:space="preserve"><value>パスをコピー</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>エクスプローラーでフォルダーを開く</value></data>
+  <data name="Properties_OpenFileLocationButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ファイルの場所を開く</value></data>
+  <data name="Properties_OpenFileLocationLabel.Text" xml:space="preserve"><value>ファイルの場所を開く</value></data>
+  <data name="Properties_FileNameHeading.Text" xml:space="preserve"><value>ファイル名</value></data>
+  <data name="Properties_DateTimeHeading.Text" xml:space="preserve"><value>更新日時</value></data>
+  <data name="Properties_SizeHeading.Text" xml:space="preserve"><value>ファイル サイズ</value></data>
+  <data name="Properties_PageSizeHeading.Text" xml:space="preserve"><value>ページ サイズ</value></data>
+  <data name="Properties_PageCountHeading.Text" xml:space="preserve"><value>ページ</value></data>
+  <data name="Properties_PagesCountLabel.Text" xml:space="preserve"><value>ページ</value></data>
+  <data name="Properties_FolderLocationHeading.Text" xml:space="preserve"><value>ファイルの場所</value></data>
+  <data name="Properties_AdditionalInfoHeading.Text" xml:space="preserve"><value>追加情報</value></data>
+  <data name="Properties_PdfVersionLabel.Text" xml:space="preserve"><value>PDF バージョン</value></data>
+  <data name="Properties_DocTitleLabel.Text" xml:space="preserve"><value>タイトル</value></data>
+  <data name="Properties_DocAuthorLabel.Text" xml:space="preserve"><value>作成者</value></data>
+  <data name="Properties_DocSubjectLabel.Text" xml:space="preserve"><value>サブタイトル</value></data>
+  <data name="Properties_DocKeywordsLabel.Text" xml:space="preserve"><value>キーワード</value></data>
+  <data name="Properties_DocCreatorLabel.Text" xml:space="preserve"><value>作成アプリケーション</value></data>
+  <data name="Properties_DocProducerLabel.Text" xml:space="preserve"><value>PDF 変換</value></data>
+  <data name="Menu_Save.Text" xml:space="preserve"><value>保存</value></data>
+  <data name="Context_Save.Text" xml:space="preserve"><value>保存</value></data>
+  <data name="Context_Highlight.Text" xml:space="preserve"><value>ハイライト</value></data>
+  <data name="Context_HighlightWithComment.Text" xml:space="preserve"><value>選択範囲にコメントを追加…</value></data>
+  <data name="Context_MarkupSubMenu.Text" xml:space="preserve"><value>テキスト マークアップ</value></data>
+  <data name="Context_Underline.Text" xml:space="preserve"><value>下線</value></data>
+  <data name="Context_StrikeOut.Text" xml:space="preserve"><value>取り消し線</value></data>
+  <data name="Context_Squiggly.Text" xml:space="preserve"><value>波線</value></data>
+  <data name="Context_AddComment.Text" xml:space="preserve"><value>コメント メモを追加…</value></data>
+  <data name="Context_AddTextBox.Text" xml:space="preserve"><value>コメントを追加…</value></data>
+  <data name="Context_EditAnnotation.Text" xml:space="preserve"><value>コメントを編集…</value></data>
+  <data name="Context_DeleteAnnotation.Text" xml:space="preserve"><value>注釈を削除</value></data>
+  <data name="Context_InspectSignature.Text" xml:space="preserve"><value>デジタル署名の詳細を表示</value></data>
+  <data name="TouchSelection_Copy_ToolTip" xml:space="preserve"><value>コピー</value></data>
+  <data name="TouchSelection_Highlight_ToolTip" xml:space="preserve"><value>ハイライト</value></data>
+  <data name="TouchSelection_Comment_ToolTip" xml:space="preserve"><value>コメント付きハイライト</value></data>
+  <data name="TouchSelection_Underline.Text" xml:space="preserve"><value>下線</value></data>
+  <data name="TouchSelection_StrikeOut.Text" xml:space="preserve"><value>取り消し線</value></data>
+  <data name="TouchSelection_Squiggly.Text" xml:space="preserve"><value>波線</value></data>
+  <data name="Annot_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Annot_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Annot_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Annot_CommentPlaceholder" xml:space="preserve"><value>コメントを入力…</value></data>
+  <data name="Annot_TextBoxPlaceholder" xml:space="preserve"><value>テキストを入力…</value></data>
+  <data name="Color_Yellow" xml:space="preserve"><value>黄色</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>緑</value></data>
+  <data name="Color_Blue" xml:space="preserve"><value>青</value></data>
+  <data name="Color_Pink" xml:space="preserve"><value>ピンク</value></data>
+  <data name="Color_Orange" xml:space="preserve"><value>オレンジ</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>赤</value></data>
+  <data name="Color_Black" xml:space="preserve"><value>黒</value></data>
+  <data name="Annot_Subtype_Highlight" xml:space="preserve"><value>ハイライト</value></data>
+  <data name="Annot_Subtype_Underline" xml:space="preserve"><value>下線</value></data>
+  <data name="Annot_Subtype_Squiggly" xml:space="preserve"><value>波線</value></data>
+  <data name="Annot_Subtype_StrikeOut" xml:space="preserve"><value>取り消し線</value></data>
+  <data name="Annot_Subtype_Text" xml:space="preserve"><value>コメント</value></data>
+  <data name="Annot_Subtype_FreeText" xml:space="preserve"><value>テキスト ボックス</value></data>
+  <data name="Annot_Subtype_Ink" xml:space="preserve"><value>手書き（インク）</value></data>
+  <data name="Annot_Subtype_Square" xml:space="preserve"><value>四角形</value></data>
+  <data name="Annot_Subtype_Circle" xml:space="preserve"><value>円</value></data>
+  <data name="Annot_Subtype_Line" xml:space="preserve"><value>直線</value></data>
+  <data name="Annot_Subtype_Polygon" xml:space="preserve"><value>多角形</value></data>
+  <data name="Annot_Subtype_PolyLine" xml:space="preserve"><value>折れ線</value></data>
+  <data name="Annot_Subtype_Stamp" xml:space="preserve"><value>スタンプ</value></data>
+  <data name="Annot_Subtype_Caret" xml:space="preserve"><value>挿入</value></data>
+  <data name="Annot_Subtype_FileAttachment" xml:space="preserve"><value>添付ファイル</value></data>
+  <data name="Annot_Subtype_Redact" xml:space="preserve"><value>墨消し</value></data>
+  <data name="Annot_Subtype_Signature" xml:space="preserve"><value>デジタル署名</value></data>
+  <data name="Annot_Subtype_Other" xml:space="preserve"><value>注釈</value></data>
+  <data name="Annotations_FilterCommentsCheckBox.Content" xml:space="preserve"><value>コメントありのみ</value></data>
+  <data name="Annotations_FilterEmptyText.Text" xml:space="preserve"><value>コメント付きの注釈はありません。</value></data>
+  <data name="Annotations_SignaturesHeader.Text" xml:space="preserve"><value>デジタル署名</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>注釈を削除</value></data>
+  <data name="Annotations_DeleteButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>注釈を削除</value></data>
+  <data name="Sig_Banner_SingleFormat" xml:space="preserve"><value>{0} によるデジタル署名</value></data>
+  <data name="Sig_Banner_MultiFormat" xml:space="preserve"><value>デジタル署名済み（{0} 件の署名）— {1}</value></data>
+  <data name="Sig_Banner_ViewButton" xml:space="preserve"><value>署名を表示</value></data>
+  <data name="Sig_Dialog_Title" xml:space="preserve"><value>デジタル署名</value></data>
+  <data name="Sig_Dialog_Signer" xml:space="preserve"><value>署名者</value></data>
+  <data name="Sig_Dialog_Issuer" xml:space="preserve"><value>発行者 (CA)</value></data>
+  <data name="Sig_Dialog_Time" xml:space="preserve"><value>署名日時</value></data>
+  <data name="Sig_Dialog_Reason" xml:space="preserve"><value>理由</value></data>
+  <data name="Sig_Dialog_Format" xml:space="preserve"><value>署名形式</value></data>
+  <data name="Sig_Dialog_Coverage" xml:space="preserve"><value>ドキュメントの適用範囲</value></data>
+  <data name="Sig_Dialog_CoverageWhole" xml:space="preserve"><value>ドキュメント全体を保護</value></data>
+  <data name="Sig_Dialog_CoverageModified" xml:space="preserve"><value>署名後に増分更新が追加されました</value></data>
+  <data name="Sig_Dialog_Permission" xml:space="preserve"><value>変更ポリシー</value></data>
+  <data name="Sig_Dialog_CertValidity" xml:space="preserve"><value>証明書の有効性</value></data>
+  <data name="Sig_Dialog_Thumbprint" xml:space="preserve"><value>拇印 (SHA-256)</value></data>
+  <data name="Sig_Status_Valid" xml:space="preserve"><value>有効なデジタル署名</value></data>
+  <data name="Sig_Status_ValidUntrustedRoot" xml:space="preserve"><value>有効な署名（整合性を確認済み）</value></data>
+  <data name="Sig_Status_ModifiedAfterSigning" xml:space="preserve"><value>署名後にドキュメントが変更されました</value></data>
+  <data name="Sig_Status_Invalid" xml:space="preserve"><value>無効な署名（内容が改ざんされています）</value></data>
+  <data name="Sig_Status_Unknown" xml:space="preserve"><value>不明または未対応の署名</value></data>
+  <data name="Sig_DocMdp_NoChanges" xml:space="preserve"><value>変更不可</value></data>
+  <data name="Sig_DocMdp_FormFillAndSign" xml:space="preserve"><value>フォーム入力と署名のみ許可</value></data>
+  <data name="Sig_DocMdp_AnnotationsAllowed" xml:space="preserve"><value>注釈・フォーム入力・署名を許可</value></data>
+  <data name="Sig_DocMdp_Unspecified" xml:space="preserve"><value>標準</value></data>
+  <data name="StatusBar_SignedLabel" xml:space="preserve"><value>デジタル署名済み</value></data>
+  <data name="Annot_AddComment_ToolTip" xml:space="preserve"><value>コメントを追加</value></data>
+  <data name="Annot_Color_ToolTip" xml:space="preserve"><value>色を変更</value></data>
+  <data name="Annot_Copy_ToolTip" xml:space="preserve"><value>注釈をコピー</value></data>
+  <data name="Annot_Cut_ToolTip" xml:space="preserve"><value>注釈を切り取り</value></data>
+  <data name="Context_CopyAnnotation.Text" xml:space="preserve"><value>注釈をコピー</value></data>
+  <data name="Context_CutAnnotation.Text" xml:space="preserve"><value>注釈を切り取り</value></data>
+  <data name="Context_PasteAnnotation.Text" xml:space="preserve"><value>注釈を貼り付け</value></data>
+  <data name="TouchEmpty_Paste_Label" xml:space="preserve"><value>貼り付け</value></data>
+  <data name="Sig_Detail_Valid" xml:space="preserve"><value>暗号署名は有効で、ドキュメントは改ざんされておらず、証明書チェーンは Windows によって信頼されています。</value></data>
+  <data name="Sig_Detail_ValidUntrustedRoot" xml:space="preserve"><value>暗号署名とドキュメントの整合性は有効です。注：発行元のルート CA は既定の Windows 証明書ストアにインストールされていません。</value></data>
+  <data name="Sig_Detail_ModifiedAfterSigning" xml:space="preserve"><value>署名されたリビジョンでは署名は有効ですが、その後にデータまたは注釈が追加されています。</value></data>
+  <data name="Sig_Detail_Invalid" xml:space="preserve"><value>暗号署名の検証に失敗したか、署名済みのバイト範囲が変更されました。</value></data>
+  <data name="Sig_Detail_Unknown" xml:space="preserve"><value>埋め込まれた署名形式をオフラインで検証できませんでした。</value></data>
+  <data name="Annot_Undo_ToolTip" xml:space="preserve"><value>元に戻す (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>元に戻す (Ctrl+Z)</value></data>
+  <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="Context_UndoAnnotation.Text" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>やり直す (Ctrl+Y)</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>やり直す</value></data>
+  <data name="Context_RedoAnnotation.Text" xml:space="preserve"><value>やり直す</value></data>
+  <data name="Toolbar_Color_ToolTip" xml:space="preserve"><value>既定の注釈の色</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>挿入</value></data>
+  <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>挿入</value></data>
+  <data name="InsertMenu_Comment.Text" xml:space="preserve"><value>コメントを追加</value></data>
+  <data name="InsertMenu_Text.Text" xml:space="preserve"><value>テキストを追加</value></data>
+  <data name="InsertMenu_Image.Text" xml:space="preserve"><value>画像を挿入</value></data>
+  <data name="InsertMenu_Signature.Text" xml:space="preserve"><value>署名を挿入</value></data>
+  <data name="Insert_CommentHint" xml:space="preserve"><value>ページをクリックしてコメントを追加</value></data>
+  <data name="Insert_ImageHint" xml:space="preserve"><value>ページをクリックして画像を配置</value></data>
+  <data name="Insert_ImageTooLarge" xml:space="preserve"><value>選択した画像は最大ファイル サイズ制限の 20 MB を超えています。</value></data>
+  <data name="Insert_TextHint" xml:space="preserve"><value>ページをクリックしてテキストを追加</value></data>
+  <data name="Annot_EditText_ToolTip" xml:space="preserve"><value>テキストを編集</value></data>
+  <data name="TextBar_Size_ToolTip" xml:space="preserve"><value>フォント サイズ</value></data>
+  <data name="TextBar_Bold_ToolTip" xml:space="preserve"><value>太字 (Ctrl+B)</value></data>
+  <data name="TextBar_Italic_ToolTip" xml:space="preserve"><value>斜体 (Ctrl+I)</value></data>
+  <data name="TextBar_Underline_ToolTip" xml:space="preserve"><value>下線 (Ctrl+U)</value></data>
+  <data name="TextBar_Color_ToolTip" xml:space="preserve"><value>テキストの色</value></data>
+  <data name="TextBar_Delete_ToolTip" xml:space="preserve"><value>破棄 / 削除</value></data>
+  <data name="TextBar_Confirm_ToolTip" xml:space="preserve"><value>確定 (Ctrl+Enter)</value></data>
+  <data name="Annot_Subtype_Arrow" xml:space="preserve"><value>矢印</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>線の太さ</value></data>
+  <data name="ToolbarThicknessButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>線の太さ</value></data>
+  <data name="ToolbarThicknessHeader.Text" xml:space="preserve"><value>線の太さ</value></data>
+  <data name="ToolbarThickness_PtFormat" xml:space="preserve"><value>{0:0.#} pt</value></data>
+  <data name="ToolbarShapeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>図形</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>図形を選択</value></data>
+  <data name="ToolbarShapePickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>図形を選択</value></data>
+  <data name="Tool_Shape_FormatToolTip" xml:space="preserve"><value>{0} を挿入（Shift キーを押しながらでスナップ）</value></data>
+  <data name="ShapeLineMenuItem.Text" xml:space="preserve"><value>直線</value></data>
+  <data name="ShapeArrowMenuItem.Text" xml:space="preserve"><value>矢印</value></data>
+  <data name="ShapeRectangleMenuItem.Text" xml:space="preserve"><value>四角形</value></data>
+  <data name="ShapeEllipseMenuItem.Text" xml:space="preserve"><value>楕円</value></data>
+  <data name="ToolbarEraserButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>消しゴム</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>消しゴム モードを選択</value></data>
+  <data name="ToolbarEraserPickerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>消しゴム モードを選択</value></data>
+  <data name="EraserModeStrokeMenuItem.Text" xml:space="preserve"><value>オブジェクト消しゴム</value></data>
+  <data name="EraserModePointMenuItem.Text" xml:space="preserve"><value>部分消しゴム</value></data>
+  <data name="Tool_Eraser_StrokeToolTip" xml:space="preserve"><value>オブジェクト消しゴム</value></data>
+  <data name="Tool_Eraser_PointToolTip" xml:space="preserve"><value>部分消しゴム</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>閲覧モードでスタイラスで直接描画</value></data>
+  <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>スタイラスをペンとして使用</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutHeader.Text" xml:space="preserve"><value>ペン ストロークのグループ化時間</value></data>
+  <data name="Settings_Annotations_StrokeTimeoutDescription.Text" xml:space="preserve"><value>この間隔内に描かれた連続ストロークを 1 つのインク注釈にまとめます。</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_Off.Content" xml:space="preserve"><value>オフ（個別のストローク）</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_05s.Content" xml:space="preserve"><value>0.5 秒</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_10s.Content" xml:space="preserve"><value>1 秒</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_15s.Content" xml:space="preserve"><value>1.5 秒</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_20s.Content" xml:space="preserve"><value>2 秒</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_30s.Content" xml:space="preserve"><value>3 秒</value></data>
+  <data name="Settings_Annotations_AutoSaveHeader.Text" xml:space="preserve"><value>編集を自動保存</value></data>
+  <data name="Settings_Annotations_AutoSaveDescription.Text" xml:space="preserve"><value>注釈や回転の変更を開いている PDF ファイルに自動保存します。</value></data>
+  <data name="Settings_Annotations_AutoSaveIntervalHeader.Text" xml:space="preserve"><value>自動保存間隔</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5s.Content" xml:space="preserve"><value>5 秒</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_15s.Content" xml:space="preserve"><value>15 秒</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_30s.Content" xml:space="preserve"><value>30 秒</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_1m.Content" xml:space="preserve"><value>1 分</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_2m.Content" xml:space="preserve"><value>2 分</value></data>
+  <data name="Settings_Annotations_AutoSaveInterval_5m.Content" xml:space="preserve"><value>5 分</value></data>
+  <data name="Insert_SignatureHint" xml:space="preserve"><value>ページの任意の場所をクリックまたはタップして署名を配置</value></data>
+  <data name="SignatureDialog_Title" xml:space="preserve"><value>署名</value></data>
+  <data name="SignatureDialog_DrawButton" xml:space="preserve"><value>署名を描く</value></data>
+  <data name="SignatureDialog_AddImageButton" xml:space="preserve"><value>画像を追加</value></data>
+  <data name="SignatureDialog_CloseButton" xml:space="preserve"><value>閉じる</value></data>
+  <data name="SignatureDialog_EmptyText" xml:space="preserve"><value>保存された署名はまだありません。下で署名を描くか画像を追加してください。</value></data>
+  <data name="SignatureDialog_LimitReached" xml:space="preserve"><value>署名の上限（{0} 件）に達しました。追加するには 1 つ削除してください。</value></data>
+  <data name="SignatureDialog_CountFormat" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="SignatureDialog_SelectHint" xml:space="preserve"><value>署名をクリックしてドキュメントに配置</value></data>
+  <data name="SignatureDialog_DeleteToolTip" xml:space="preserve"><value>署名を削除</value></data>
+  <data name="SignatureDialog_DeleteConfirmText" xml:space="preserve"><value>この署名を削除しますか？</value></data>
+  <data name="SignatureDialog_DeleteConfirmButton" xml:space="preserve"><value>削除</value></data>
+  <data name="SignatureDialog_CancelButton" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="SignatureDialog_OpaqueWarningTitle" xml:space="preserve"><value>透明な背景が検出されませんでした</value></data>
+  <data name="SignatureDialog_OpaqueWarningMessage" xml:space="preserve"><value>この画像には透明な背景がありません。追加は可能ですが、背後のドキュメントの一部が隠れる場合があります。</value></data>
+  <data name="SignatureDialog_AddAnywayButton" xml:space="preserve"><value>そのまま追加</value></data>
+  <data name="SignatureDialog_DrawHint" xml:space="preserve"><value>下の線の上に署名を描いてください</value></data>
+  <data name="SignatureDialog_ClearButton" xml:space="preserve"><value>消去</value></data>
+  <data name="SignatureDialog_BackButton" xml:space="preserve"><value>戻る</value></data>
+  <data name="SignatureDialog_SaveButton" xml:space="preserve"><value>署名を保存</value></data>
+  <data name="SignatureDialog_ColorBlack" xml:space="preserve"><value>黒インク</value></data>
+  <data name="SignatureDialog_ColorBlue" xml:space="preserve"><value>青インク</value></data>
+  <data name="SignatureDialog_ColorRed" xml:space="preserve"><value>赤インク</value></data>
+  <data name="SignatureDialog_OpaqueBadgeToolTip" xml:space="preserve"><value>透明な背景がありません — この署名はドキュメントの一部を隠す可能性があります。</value></data>
+  <data name="JumpList_RecentCategory" xml:space="preserve"><value>最近使ったファイル</value></data>
+  <data name="JumpList_NewWindowTask" xml:space="preserve"><value>新しいウィンドウ</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>ドキュメントごとにウィンドウ サイズを記憶</value></data>
+  <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>PDF ごとにウィンドウ サイズと最大化状態を個別に保存・復元します</value></data>
+</root>
