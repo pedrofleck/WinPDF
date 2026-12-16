@@ -713,8 +713,6 @@ public sealed partial class PdfPageCanvas : Grid
         _detailCts?.Cancel();
         _detailCts?.Dispose();
         _detailCts = null;
-        _isDetailPatchStale = false;
-        _isDetailRenderInFlight = false;
         _isDetailRenderInFlight = false;
 
         _tileCache.RemovePage(EffectiveDocumentId, PageInfo.Index);
@@ -1512,11 +1510,12 @@ public sealed partial class PdfPageCanvas : Grid
         bool keepLeft = _activeResizeHandle is AnnotationResizeHandle.TopLeft or AnnotationResizeHandle.BottomLeft;
         bool keepTop = _activeResizeHandle is AnnotationResizeHandle.TopLeft or AnnotationResizeHandle.TopRight;
 
-        double maxW = keepLeft ? anchorX : Math.Max(20.0, pageW - anchorX);
-        double maxH = keepTop ? anchorY : Math.Max(20.0, pageH - anchorY);
+        double minDimDip = _resizingAnnotation?.Subtype is PdfAnnotationSubtype.Ink or PdfAnnotationSubtype.Line ? 12.0 : 20.0;
+        double maxW = keepLeft ? anchorX : Math.Max(minDimDip, pageW - anchorX);
+        double maxH = keepTop ? anchorY : Math.Max(minDimDip, pageH - anchorY);
 
-        double rawW = Math.Clamp(keepLeft ? (anchorX - posDip.X) : (posDip.X - anchorX), 20.0, Math.Max(20.0, maxW));
-        double rawH = Math.Clamp(keepTop ? (anchorY - posDip.Y) : (posDip.Y - anchorY), 20.0, Math.Max(20.0, maxH));
+        double rawW = Math.Clamp(keepLeft ? (anchorX - posDip.X) : (posDip.X - anchorX), minDimDip, Math.Max(minDimDip, maxW));
+        double rawH = Math.Clamp(keepTop ? (anchorY - posDip.Y) : (posDip.Y - anchorY), minDimDip, Math.Max(minDimDip, maxH));
 
         bool shiftDown = (Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.Shift) &
                           Windows.UI.Core.CoreVirtualKeyStates.Down) != 0;

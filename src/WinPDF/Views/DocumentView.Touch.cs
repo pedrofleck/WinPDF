@@ -84,6 +84,11 @@ public sealed partial class DocumentView
     private bool _hasTouchAnnotPanLastRootPos;
     private bool _isTouchSelectionFlyoutOpen;
     private bool _isLastPointerInputTouch;
+    private bool _isLastPointerInputPen;
+    private bool _isPenPointerDown;
+    private uint _activePenScrollBlockPointerId;
+
+    private bool UseNonModalAnnotationOverlay => _isLastPointerInputTouch || _isLastPointerInputPen;
     private long _lastTouchSelectionCompletedTick;
     private bool _isTouchSelectionHandlesActive;
     private bool _isDraggingSelectionHandle;
@@ -1419,7 +1424,7 @@ public sealed partial class DocumentView
             return;
         }
 
-        if ((!_isLastPointerInputTouch && !_isDraggingAnnotationMoveHandle && !_isDraggingAnnotationResizeHandle) ||
+        if ((!UseNonModalAnnotationOverlay && !_isDraggingAnnotationMoveHandle && !_isDraggingAnnotationResizeHandle) ||
             ViewModel?.IsPresentationMode == true ||
             ViewModel?.ActiveTool != AnnotationTool.Select ||
             ViewModel?.CurrentDocument?.SelectedAnnotation is not { } selAnnot ||
@@ -1528,7 +1533,7 @@ public sealed partial class DocumentView
                 bool isActivelyDragging = _hasTouchMoveHandleMoved ||
                                           _isDraggingAnnotationResizeHandle ||
                                           (_activeTouchDraggingAnnotCanvas is { IsTouchDraggingAnnotation: true } && !_isDraggingAnnotationMoveHandle);
-                bool showTouchQuickBar = _isLastPointerInputTouch &&
+                bool showTouchQuickBar = UseNonModalAnnotationOverlay &&
                                          !isActivelyDragging &&
                                          !_isInlineTextEditorOpen &&
                                          AnnotationEditorFlyout?.IsOpen != true;
@@ -1650,6 +1655,7 @@ public sealed partial class DocumentView
 
         e.Handled = true;
         _isLastPointerInputTouch = e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Touch;
+        _isLastPointerInputPen = e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen;
         _isDraggingAnnotationMoveHandle = true;
         _annotMoveHandlePointerId = e.Pointer.PointerId;
         _annotMoveTargetCanvas = canvas;
@@ -1849,6 +1855,7 @@ public sealed partial class DocumentView
 
         e.Handled = true;
         _isLastPointerInputTouch = e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Touch;
+        _isLastPointerInputPen = e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen;
         _isDraggingAnnotationResizeHandle = true;
         _annotResizeHandlePointerId = e.Pointer.PointerId;
         _annotResizeHandleElement = handleElem;

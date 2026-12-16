@@ -82,8 +82,35 @@ public sealed partial class PdfPageCanvas
     }
 
 
+    private bool _isPenManipulationLocked;
+
+    private void LockManipulationForPenPress()
+    {
+        _isPenManipulationLocked = true;
+        SetHierarchyManipulationMode(ManipulationModes.None);
+        try
+        {
+            (_cachedScrollViewer ??= FindAncestor<ScrollViewer>(this))?.CancelDirectManipulations();
+        }
+        catch
+        {
+        }
+    }
+
+    private void UnlockManipulationForPenPress()
+    {
+        if (!_isPenManipulationLocked)
+        {
+            return;
+        }
+
+        _isPenManipulationLocked = false;
+        SyncTouchManipulationMode();
+    }
+
     private void ResetPointerSelectionState()
     {
+        UnlockManipulationForPenPress();
         bool wasSelecting = _hasDraggedSelection || _isTouchSelecting;
         _selectionSessionId++;
         _isPointerDown = false;
@@ -429,6 +456,11 @@ public sealed partial class PdfPageCanvas
 
             if (pt.Properties.IsLeftButtonPressed)
             {
+                if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen)
+                {
+                    LockManipulationForPenPress();
+                }
+
                 SubscribeToActiveDocument();
                 _observedDocument?.ClearSelection();
                 if (_observedDocument is not null)
@@ -555,6 +587,11 @@ public sealed partial class PdfPageCanvas
             _observedDocument is not null)
         {
             bool isPenInput = e.Pointer.PointerDeviceType == PointerDeviceType.Pen;
+            if (isPenInput)
+            {
+                LockManipulationForPenPress();
+            }
+
             if (_observedDocument.SelectedAnnotation is { IsResizable: true } selectedResizable &&
                 selectedResizable.PageIndex == PageInfo.Index)
             {
@@ -723,6 +760,11 @@ public sealed partial class PdfPageCanvas
         _selectionAnchorCharIndex = -1;
         _lastDragEndCharIndex = -2;
         _pressedLink = PdfLinkTarget.None;
+
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen)
+        {
+            LockManipulationForPenPress();
+        }
 
         // Capture the pointer immediately on PointerPressed so ScrollViewer does not steal the mouse drag gesture.
         try
@@ -980,6 +1022,11 @@ public sealed partial class PdfPageCanvas
 
     private void OnCanvasPointerReleased(object sender, PointerRoutedEventArgs e)
     {
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen)
+        {
+            UnlockManipulationForPenPress();
+        }
+
         if (TryHandleDirectStylusReleasedOrCanceled(e, commit: true))
         {
             return;
@@ -1205,6 +1252,11 @@ public sealed partial class PdfPageCanvas
 
     private void OnCanvasPointerCanceled(object sender, PointerRoutedEventArgs e)
     {
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen)
+        {
+            UnlockManipulationForPenPress();
+        }
+
         if (TryHandleDirectStylusReleasedOrCanceled(e, commit: true))
         {
             return;

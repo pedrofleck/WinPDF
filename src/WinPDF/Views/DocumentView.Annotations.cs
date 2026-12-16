@@ -916,10 +916,10 @@ public sealed partial class DocumentView
     /// </summary>
     private void OpenAnnotationUi(PdfAnnotationInfo annot, PdfPageCanvas? canvas, Point canvasDipPt)
     {
-        if (_isLastPointerInputTouch)
+        if (UseNonModalAnnotationOverlay)
         {
-            // Keep touch interaction 100% non-modal: selecting shows TouchAnnotationMoveBodyHandle + resize corners +
-            // TouchAnnotationQuickBarBorder above ScrollViewer so dragging/resizing works on the very first touch.
+            // Keep touch and S Pen interaction 100% non-modal: selecting shows TouchAnnotationMoveBodyHandle +
+            // resize corners + TouchAnnotationQuickBarBorder above ScrollViewer so dragging/resizing works on the very first touch/pen drag.
             _touchQuickBarBoundAnnotPage = -1;
             _touchQuickBarBoundAnnotIndex = -1;
             UpdateTouchAnnotationResizeHandlesLayout();
@@ -1374,7 +1374,7 @@ public sealed partial class DocumentView
             if (!isSpuriousTouchDismiss && ViewModel.CurrentDocument is { SelectedAnnotation: { } sel } doc)
             {
                 bool keepForMouseResize = !_isLastPointerInputTouch &&
-                    sel.IsResizable &&
+                    (sel.IsResizable || sel.IsMovable) &&
                     IsCursorNearAnnotationBounds(sel, marginDip: 14.0);
                 if (!keepForMouseResize)
                 {

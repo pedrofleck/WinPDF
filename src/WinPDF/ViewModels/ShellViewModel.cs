@@ -2259,7 +2259,7 @@ public sealed partial class ShellViewModel : ObservableObject
     /// Undoes the most recent annotation edit, move, creation, or deletion in the active document.
     /// </summary>
     /// <returns>A task representing the asynchronous undo operation.</returns>
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(CanUndoAnnotation))]
     private async Task UndoAnnotationAsync()
     {
         if (CurrentDocument is { CanUndoAnnotation: true } doc)

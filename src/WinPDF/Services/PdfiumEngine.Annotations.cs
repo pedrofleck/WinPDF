@@ -681,9 +681,36 @@ internal sealed unsafe partial class PdfiumEngine
                         }
                     }
 
+                    IReadOnlyList<IReadOnlyList<float>>? inkPressures = strokes.Count > 0
+                        ? WinPDF.Rendering.InkStrokeProcessor.TryParsePressureMetadata(ReadAnnotString(annot, "WinPDFInk"), strokes.Count)
+                        : null;
+                    string subj = ReadAnnotString(annot, "Subj");
+                    bool isFreehand = !string.Equals(subj, "Line", StringComparison.OrdinalIgnoreCase) &&
+                                      !string.Equals(subj, "Arrow", StringComparison.OrdinalIgnoreCase);
+
                     bool hasFilledContour = existingPathsForRecolor is { Count: > 0 } &&
                                             HasFilledCapturedPath(existingPathsForRecolor);
-                    if (hasFilledContour && existingPathsForRecolor is not null)
+                    if (strokes.Count > 0 && (inkPressures is not null || isFreehand))
+                    {
+                        List<PdfInkStrokeData> inkData = new(strokes.Count);
+                        for (int s = 0; s < strokes.Count; s++)
+                        {
+                            FsPointF[] pts = strokes[s];
+                            IReadOnlyList<float>? pList = inkPressures is not null && s < inkPressures.Count ? inkPressures[s] : null;
+                            bool hasPressure = pList is not null && pList.Count == pts.Length;
+                            List<PdfInkSample> samples = new(pts.Length);
+                            for (int p = 0; p < pts.Length; p++)
+                            {
+                                samples.Add(new PdfInkSample(pts[p].X, pts[p].Y, hasPressure ? pList![p] : 0.5f));
+                            }
+
+                            inkData.Add(new PdfInkStrokeData(samples, hasPressure));
+                        }
+
+                        string apStream = WinPDF.Rendering.InkStrokeProcessor.BuildPdfAppearanceStream(inkData, inkColor, bw);
+                        SetAnnotApStream(annot, PdfiumConstants.AnnotAppearanceNormal, apStream);
+                    }
+                    else if (hasFilledContour && existingPathsForRecolor is not null)
                     {
                         FsRectF rect = default;
                         if (PdfiumNative.FPDFAnnot_GetRect(annot, &rect) != 0)
@@ -826,8 +853,33 @@ internal sealed unsafe partial class PdfiumEngine
                         float bw = PdfiumNative.FPDFAnnot_GetBorder(annot, out _, out _, out float borderVal) != 0 && borderVal > 0.1f
                             ? Math.Clamp(borderVal, 0.5f, 32f)
                             : 2.0f;
+                        IReadOnlyList<IReadOnlyList<float>>? inkPressures = WinPDF.Rendering.InkStrokeProcessor.TryParsePressureMetadata(
+                            ReadAnnotString(annot, "WinPDFInk"),
+                            translatedStrokes.Count);
+                        string subj = ReadAnnotString(annot, "Subj");
+                        bool isFreehand = !string.Equals(subj, "Line", StringComparison.OrdinalIgnoreCase) &&
+                                          !string.Equals(subj, "Arrow", StringComparison.OrdinalIgnoreCase);
                         string apStream;
-                        if (preMoveInkPaths is { Count: > 0 } && HasFilledCapturedPath(preMoveInkPaths))
+                        if (inkPressures is not null || isFreehand)
+                        {
+                            List<PdfInkStrokeData> inkData = new(translatedStrokes.Count);
+                            for (int s = 0; s < translatedStrokes.Count; s++)
+                            {
+                                FsPointF[] pts = translatedStrokes[s];
+                                IReadOnlyList<float>? pList = inkPressures is not null && s < inkPressures.Count ? inkPressures[s] : null;
+                                bool hasPressure = pList is not null && pList.Count == pts.Length;
+                                List<PdfInkSample> samples = new(pts.Length);
+                                for (int p = 0; p < pts.Length; p++)
+                                {
+                                    samples.Add(new PdfInkSample(pts[p].X, pts[p].Y, hasPressure ? pList![p] : 0.5f));
+                                }
+
+                                inkData.Add(new PdfInkStrokeData(samples, hasPressure));
+                            }
+
+                            apStream = WinPDF.Rendering.InkStrokeProcessor.BuildPdfAppearanceStream(inkData, existingColor, bw);
+                        }
+                        else if (preMoveInkPaths is { Count: > 0 } && HasFilledCapturedPath(preMoveInkPaths))
                         {
                             PdfRect oldBounds = new(rLeft, rBottom, rRight, rTop);
                             apStream = BuildCapturedPathsAppearanceStream(preMoveInkPaths, oldBounds, newRect, bw, existingColor);
@@ -910,11 +962,22 @@ internal sealed unsafe partial class PdfiumEngine
             }
 
             PdfAnnotationSubtype subtype = (PdfAnnotationSubtype)PdfiumNative.FPDFAnnot_GetSubtype(annot);
+            FsRectF oldRawRect = default;
+            _ = PdfiumNative.FPDFAnnot_GetRect(annot, &oldRawRect);
+            float oldLeft = Math.Min(oldRawRect.Left, oldRawRect.Right);
+            float oldRight = Math.Max(oldRawRect.Left, oldRawRect.Right);
+            float oldBottom = Math.Min(oldRawRect.Bottom, oldRawRect.Top);
+            float oldTop = Math.Max(oldRawRect.Bottom, oldRawRect.Top);
+            IReadOnlyList<PdfCapturedPath>? preResizeCaptured = subtype is PdfAnnotationSubtype.Ink or PdfAnnotationSubtype.Line
+                ? ReadAnnotCapturedPaths(annot)
+                : null;
+
             Box pageBox = ReadVisiblePageBox(document, page, request.PageIndex);
-            float left = Math.Clamp(request.NewBounds.Left, pageBox.Left, Math.Max(pageBox.Left, pageBox.Right - 16f));
-            float right = Math.Clamp(request.NewBounds.Right, Math.Min(pageBox.Right, left + 16f), pageBox.Right);
-            float bottom = Math.Clamp(request.NewBounds.Bottom, pageBox.Bottom, Math.Max(pageBox.Bottom, pageBox.Top - 16f));
-            float top = Math.Clamp(request.NewBounds.Top, Math.Min(pageBox.Top, bottom + 16f), pageBox.Top);
+            float minDim = subtype is PdfAnnotationSubtype.Ink or PdfAnnotationSubtype.Line ? 8f : 16f;
+            float left = Math.Clamp(request.NewBounds.Left, pageBox.Left, Math.Max(pageBox.Left, pageBox.Right - minDim));
+            float right = Math.Clamp(request.NewBounds.Right, Math.Min(pageBox.Right, left + minDim), pageBox.Right);
+            float bottom = Math.Clamp(request.NewBounds.Bottom, pageBox.Bottom, Math.Max(pageBox.Bottom, pageBox.Top - minDim));
+            float top = Math.Clamp(request.NewBounds.Top, Math.Min(pageBox.Top, bottom + minDim), pageBox.Top);
 
             FsRectF newRect = new()
             {
@@ -934,6 +997,131 @@ internal sealed unsafe partial class PdfiumEngine
                     ? Math.Clamp(borderVal, 0.5f, 32f)
                     : 2.0f;
                 string apStream = BuildShapeAppearanceStream(subtype, newRect, strokeColor, interior, bw);
+                SetAnnotApStream(annot, PdfiumConstants.AnnotAppearanceNormal, apStream);
+            }
+            else if (subtype == PdfAnnotationSubtype.Ink)
+            {
+                PdfAnnotationColor strokeColor = ReadAnnotColor(annot, subtype, preResizeCaptured);
+                float bw = PdfiumNative.FPDFAnnot_GetBorder(annot, out _, out _, out float borderVal) != 0 && borderVal > 0.1f
+                    ? Math.Clamp(borderVal, 0.5f, 32f)
+                    : 2.0f;
+                string subj = ReadAnnotString(annot, "Subj");
+                uint strokeCount = PdfiumNative.FPDFAnnot_GetInkListCount(annot);
+                float oldW = Math.Max(1f, oldRight - oldLeft);
+                float oldH = Math.Max(1f, oldTop - oldBottom);
+                float newW = Math.Max(1f, newRect.Right - newRect.Left);
+                float newH = Math.Max(1f, newRect.Top - newRect.Bottom);
+                float sx = newW / oldW;
+                float sy = newH / oldH;
+
+                if (strokeCount > 0)
+                {
+                    List<FsPointF[]> rawStrokes = new((int)Math.Min(strokeCount, 1024u));
+                    for (uint s = 0; s < strokeCount; s++)
+                    {
+                        uint ptCount = PdfiumNative.FPDFAnnot_GetInkListPath(annot, s, null, 0);
+                        if (ptCount == 0 || ptCount > 65536)
+                        {
+                            continue;
+                        }
+
+                        FsPointF[] pts = new FsPointF[ptCount];
+                        fixed (FsPointF* ptr = pts)
+                        {
+                            uint copied = PdfiumNative.FPDFAnnot_GetInkListPath(annot, s, ptr, ptCount);
+                            if (copied > 0 && copied < ptCount)
+                            {
+                                pts = pts[..(int)copied];
+                            }
+                        }
+
+                        if (pts.Length > 0)
+                        {
+                            rawStrokes.Add(pts);
+                        }
+                    }
+
+                    bool isArrow = string.Equals(subj, "Arrow", StringComparison.OrdinalIgnoreCase);
+                    bool isLine = string.Equals(subj, "Line", StringComparison.OrdinalIgnoreCase);
+                    if ((isArrow || isLine) && rawStrokes.Count > 0 && rawStrokes[0].Length >= 2)
+                    {
+                        FsPointF[] shaft = rawStrokes[0];
+                        float sX = newRect.Left + ((shaft[0].X - oldLeft) * sx);
+                        float sY = newRect.Bottom + ((shaft[0].Y - oldBottom) * sy);
+                        float eX = newRect.Left + ((shaft[^1].X - oldLeft) * sx);
+                        float eY = newRect.Bottom + ((shaft[^1].Y - oldBottom) * sy);
+                        List<FsPointF[]> rebuilt = BuildLineOrArrowStrokes(isArrow, sX, sY, eX, eY, bw);
+                        if (PdfiumNative.FPDFAnnot_RemoveInkList(annot) != 0)
+                        {
+                            foreach (FsPointF[] pts in rebuilt)
+                            {
+                                fixed (FsPointF* ptr = pts)
+                                {
+                                    _ = PdfiumNative.FPDFAnnot_AddInkStroke(annot, ptr, (nuint)pts.Length);
+                                }
+                            }
+                        }
+
+                        string apStream = BuildInkAppearanceStream(rebuilt, strokeColor, bw);
+                        SetAnnotApStream(annot, PdfiumConstants.AnnotAppearanceNormal, apStream);
+                    }
+                    else if (rawStrokes.Count > 0)
+                    {
+                        IReadOnlyList<IReadOnlyList<float>>? inkPressures = WinPDF.Rendering.InkStrokeProcessor.TryParsePressureMetadata(
+                            ReadAnnotString(annot, "WinPDFInk"),
+                            rawStrokes.Count);
+
+                        List<FsPointF[]> scaledFs = new(rawStrokes.Count);
+                        List<PdfInkStrokeData> scaledData = new(rawStrokes.Count);
+                        for (int s = 0; s < rawStrokes.Count; s++)
+                        {
+                            FsPointF[] src = rawStrokes[s];
+                            FsPointF[] dst = new FsPointF[src.Length];
+                            IReadOnlyList<float>? pList = inkPressures is not null && s < inkPressures.Count ? inkPressures[s] : null;
+                            bool hasPressure = pList is not null && pList.Count == src.Length;
+                            List<PdfInkSample> samples = new(src.Length);
+                            for (int p = 0; p < src.Length; p++)
+                            {
+                                float nx = newRect.Left + ((src[p].X - oldLeft) * sx);
+                                float ny = newRect.Bottom + ((src[p].Y - oldBottom) * sy);
+                                dst[p] = new FsPointF { X = nx, Y = ny };
+                                samples.Add(new PdfInkSample(nx, ny, hasPressure ? pList![p] : 0.5f));
+                            }
+
+                            scaledFs.Add(dst);
+                            scaledData.Add(new PdfInkStrokeData(samples, hasPressure));
+                        }
+
+                        if (PdfiumNative.FPDFAnnot_RemoveInkList(annot) != 0)
+                        {
+                            foreach (FsPointF[] pts in scaledFs)
+                            {
+                                fixed (FsPointF* ptr = pts)
+                                {
+                                    _ = PdfiumNative.FPDFAnnot_AddInkStroke(annot, ptr, (nuint)pts.Length);
+                                }
+                            }
+                        }
+
+                        string apStream = WinPDF.Rendering.InkStrokeProcessor.BuildPdfAppearanceStream(scaledData, strokeColor, bw);
+                        SetAnnotApStream(annot, PdfiumConstants.AnnotAppearanceNormal, apStream);
+                    }
+                }
+                else if (preResizeCaptured is { Count: > 0 })
+                {
+                    PdfRect oldBounds = new(oldLeft, oldBottom, oldRight, oldTop);
+                    string apStream = BuildCapturedPathsAppearanceStream(preResizeCaptured, oldBounds, newRect, bw, strokeColor);
+                    SetAnnotApStream(annot, PdfiumConstants.AnnotAppearanceNormal, apStream);
+                }
+            }
+            else if (subtype == PdfAnnotationSubtype.Line && preResizeCaptured is { Count: > 0 })
+            {
+                PdfAnnotationColor strokeColor = ReadAnnotColor(annot, subtype, preResizeCaptured);
+                float bw = PdfiumNative.FPDFAnnot_GetBorder(annot, out _, out _, out float borderVal) != 0 && borderVal > 0.1f
+                    ? Math.Clamp(borderVal, 0.5f, 32f)
+                    : 2.0f;
+                PdfRect oldBounds = new(oldLeft, oldBottom, oldRight, oldTop);
+                string apStream = BuildCapturedPathsAppearanceStream(preResizeCaptured, oldBounds, newRect, bw, strokeColor);
                 SetAnnotApStream(annot, PdfiumConstants.AnnotAppearanceNormal, apStream);
             }
         }
@@ -1109,13 +1297,11 @@ internal sealed unsafe partial class PdfiumEngine
                 }
             }
 
-            List<PdfInkSample> smoothed = clamped.Count >= 3
-                ? WinPDF.Rendering.InkStrokeProcessor.SmoothSamples(clamped)
-                : clamped;
-            List<PdfInkSample> simplified = smoothed.Count > 2
-                ? WinPDF.Rendering.InkStrokeProcessor.SimplifySamples(smoothed, epsilon: 0.35f, preservePressure: raw.HasPressureVariation)
-                : smoothed;
-            preparedStrokes.Add(new PdfInkStrokeData(simplified, raw.HasPressureVariation));
+            List<PdfInkSample> prepared = WinPDF.Rendering.InkStrokeProcessor.PrepareStrokeSamples(
+                clamped,
+                raw.HasPressureVariation,
+                unitScale: 1.0f);
+            preparedStrokes.Add(new PdfInkStrokeData(prepared, raw.HasPressureVariation));
         }
 
         if (preparedStrokes.Count == 0)

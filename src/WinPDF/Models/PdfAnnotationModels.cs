@@ -360,7 +360,7 @@ public sealed record PdfAnnotationInfo(
     public bool CanCopyOrCut => !IsSignatureWidget && !IsTextMarkup;
 
     /// <summary>Gets a value indicating whether this annotation supports interactive corner-handle resizing.</summary>
-    public bool IsResizable => !IsSignatureWidget && TextStyle is null && Subtype is PdfAnnotationSubtype.Stamp or PdfAnnotationSubtype.Square or PdfAnnotationSubtype.Circle;
+    public bool IsResizable => !IsSignatureWidget && TextStyle is null && Subtype is PdfAnnotationSubtype.Stamp or PdfAnnotationSubtype.Square or PdfAnnotationSubtype.Circle or PdfAnnotationSubtype.Ink or PdfAnnotationSubtype.Line;
 
     /// <summary>
     /// Determines whether the specified PDF user-space point lies inside this annotation's hit area.

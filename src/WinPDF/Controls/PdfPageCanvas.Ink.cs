@@ -3,6 +3,7 @@ using Microsoft.Graphics.Canvas;
 using Microsoft.UI.Input;
 using Microsoft.UI.Xaml.Input;
 using Windows.Foundation;
+using WinPDF.Helpers;
 using WinPDF.Models;
 using WinPDF.Rendering;
 using WinPDF.ViewModels;
@@ -467,6 +468,22 @@ public sealed partial class PdfPageCanvas
         }
 
         PointerPoint pt = e.GetCurrentPoint(this);
+        bool isEraser = PenEraserStateResolver.ResolveIsEraser(pt);
+        if (!pt.IsInContact)
+        {
+            UpdatePenHoverCursor(
+                pt.Position,
+                isEraser,
+                shell.StrokeThicknessPt,
+                doc.ActiveAnnotationColor,
+                shell.ActiveEraserMode,
+                doc.ZoomFactor);
+            e.Handled = true;
+            return true;
+        }
+
+        doc.SelectedAnnotation = null;
+        LockManipulationForPenPress();
         _directStylusPointerId = e.Pointer.PointerId;
         try
         {
@@ -476,7 +493,6 @@ public sealed partial class PdfPageCanvas
         {
         }
 
-        bool isEraser = pt.Properties.IsEraser || pt.Properties.IsBarrelButtonPressed;
         if (isEraser)
         {
             _isDirectStylusErasing = true;
@@ -611,7 +627,7 @@ public sealed partial class PdfPageCanvas
 
         if (!pt.IsInContact)
         {
-            bool isEraser = pt.Properties.IsEraser || pt.Properties.IsBarrelButtonPressed;
+            bool isEraser = PenEraserStateResolver.ResolveIsEraser(pt);
             UpdatePenHoverCursor(
                 pt.Position,
                 isEraser,
@@ -648,6 +664,7 @@ public sealed partial class PdfPageCanvas
         _isDirectStylusErasing = false;
         _directStylusPointerId = 0;
         _hasDirectStylusLastEraseDip = false;
+        UnlockManipulationForPenPress();
 
         _isReleasingCapture = true;
         try

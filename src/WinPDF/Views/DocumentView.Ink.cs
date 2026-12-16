@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Input;
 using Windows.Foundation;
 using WinPDF.Controls;
+using WinPDF.Helpers;
 using WinPDF.Models;
 using WinPDF.Rendering;
 using WinPDF.ViewModels;
@@ -75,6 +76,11 @@ public sealed partial class DocumentView
 
         if (shouldShow)
         {
+            if (ViewModel?.CurrentDocument is { SelectedAnnotation: not null } doc)
+            {
+                doc.SelectedAnnotation = null;
+            }
+
             if (TouchInkDrawOverlay.Visibility != Visibility.Visible)
             {
                 TouchInkDrawOverlay.Visibility = Visibility.Visible;
@@ -151,8 +157,42 @@ public sealed partial class DocumentView
             return true;
         }
 
-        return pt.PointerDeviceType == PointerDeviceType.Pen &&
-               (pt.Properties.IsEraser || pt.Properties.IsBarrelButtonPressed);
+        return PenEraserStateResolver.ResolveIsEraser(pt);
+    }
+
+    private void OnRawPenHidEraserStateChanged()
+    {
+        if (TouchInkDrawOverlay is null ||
+            TouchInkDrawOverlay.Visibility != Visibility.Visible ||
+            _isPenInContact ||
+            _isInkOverlayDrawing ||
+            _isInkOverlayErasing ||
+            !_hasLastPenOverlayPos ||
+            ViewModel?.CurrentDocument is not { } doc)
+        {
+            return;
+        }
+
+        bool isEraser = ViewModel.ActiveTool == AnnotationTool.Eraser ||
+                        PenEraserStateResolver.SharedRawHidState.IsAnyEraserSwitchDown;
+        if (TryFindRealizedCanvasAtVisualPoint(TouchInkDrawOverlay, _lastPenOverlayPos, out PdfPageCanvas? hitCanvas, out Point localPt) &&
+            hitCanvas is not null)
+        {
+            if (_inkOverlayHoverCanvas is not null && !ReferenceEquals(_inkOverlayHoverCanvas, hitCanvas))
+            {
+                _inkOverlayHoverCanvas.ClearPenHoverCursor();
+            }
+
+            _inkOverlayHoverCanvas = hitCanvas;
+            double? svZoom = ContinuousScrollViewer is { ZoomFactor: > 0.05f } sv ? sv.ZoomFactor : null;
+            hitCanvas.UpdatePenHoverCursor(
+                localPt,
+                isEraser,
+                ViewModel.StrokeThicknessPt,
+                doc.ActiveAnnotationColor,
+                ViewModel.ActiveEraserMode,
+                svZoom);
+        }
     }
 
     private void UpdateInkOverlayHoverVisual(Point overlayPos, PointerPoint pt)
@@ -388,11 +428,19 @@ public sealed partial class DocumentView
         else if (devType == PointerDeviceType.Pen)
         {
             ViewModel.NotifyPenDetected();
-            _isPenInContact = true;
-            _activePenPointerId = pid;
             _lastPenActivityTick = nowTick;
             _lastPenOverlayPos = pt.Position;
             _hasLastPenOverlayPos = true;
+
+            if (!pt.IsInContact)
+            {
+                UpdateInkOverlayHoverVisual(pt.Position, pt);
+                e.Handled = true;
+                return;
+            }
+
+            _isPenInContact = true;
+            _activePenPointerId = pid;
 
             // If a resting touch accidentally began a touch stroke just milliseconds before the pen touched down, cancel it immediately.
             if ((_isInkOverlayDrawing || _isInkOverlayErasing) && _inkOverlayDrawDeviceType == PointerDeviceType.Touch)
@@ -449,6 +497,7 @@ public sealed partial class DocumentView
         _inkOverlayDrawPointerId = pointerId;
         _inkOverlayDrawDeviceType = deviceType;
         _inkOverlayDrawCanvas = targetCanvas;
+        doc.SelectedAnnotation = null;
 
         if (isEraser)
         {

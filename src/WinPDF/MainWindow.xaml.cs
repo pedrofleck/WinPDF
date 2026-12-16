@@ -558,8 +558,9 @@ public sealed partial class MainWindow : Window
                 }
 
                 ApplySidebarToggleStateImmediate(collapse: !ViewModel.HasDocument || !initialSidebarAllowed);
-                ApplyTitleBarUndoStateImmediate(ViewModel.CanUndoAnnotation);
-                ApplyTitleBarRedoStateImmediate(ViewModel.CanRedoAnnotation);
+                bool showUndoRedo = ShowTitleBarUndoRedoCluster;
+                ApplyTitleBarUndoStateImmediate(showUndoRedo);
+                ApplyTitleBarRedoStateImmediate(showUndoRedo);
 
                 bool initialCompact = initialWidthDip < CompactBreakpoint;
                 ViewModel.IsCompactChrome = initialCompact;
@@ -1460,6 +1461,8 @@ public sealed partial class MainWindow : Window
         sb.Begin();
     }
 
+    private bool ShowTitleBarUndoRedoCluster => ViewModel.CanUndoAnnotation || ViewModel.CanRedoAnnotation;
+
     private void ApplyTitleBarUndoStateImmediate(bool show)
     {
         if (TitleBarUndoClipContainer is null || TitleBarUndoBtn is null || TitleBarUndoTransform is null)
@@ -1593,7 +1596,7 @@ public sealed partial class MainWindow : Window
 
         sb.Completed += (_, _) =>
         {
-            ApplyTitleBarUndoStateImmediate(ViewModel.CanUndoAnnotation);
+            ApplyTitleBarUndoStateImmediate(ShowTitleBarUndoRedoCluster);
         };
 
         _titleBarUndoStoryboard = sb;
@@ -1733,7 +1736,7 @@ public sealed partial class MainWindow : Window
 
         sb.Completed += (_, _) =>
         {
-            ApplyTitleBarRedoStateImmediate(ViewModel.CanRedoAnnotation);
+            ApplyTitleBarRedoStateImmediate(ShowTitleBarUndoRedoCluster);
         };
 
         _titleBarRedoStoryboard = sb;
@@ -2647,16 +2650,14 @@ public sealed partial class MainWindow : Window
             TryAddPassthrough(SettingsBackBtn);
             if (TitleBarUndoClipContainer is not null &&
                 TitleBarUndoClipContainer.Visibility == Visibility.Visible &&
-                TitleBarUndoClipContainer.ActualWidth >= 4.0 &&
-                ViewModel.CanUndoAnnotation)
+                TitleBarUndoClipContainer.ActualWidth >= 4.0)
             {
                 TryAddPassthrough(TitleBarUndoBtn);
             }
 
             if (TitleBarRedoClipContainer is not null &&
                 TitleBarRedoClipContainer.Visibility == Visibility.Visible &&
-                TitleBarRedoClipContainer.ActualWidth >= 4.0 &&
-                ViewModel.CanRedoAnnotation)
+                TitleBarRedoClipContainer.ActualWidth >= 4.0)
             {
                 TryAddPassthrough(TitleBarRedoBtn);
             }
@@ -2755,21 +2756,20 @@ public sealed partial class MainWindow : Window
             }
 
             ApplySidebarToggleStateImmediate(collapse: !ViewModel.HasDocument || !sidebarAllowed);
-            ApplyTitleBarUndoStateImmediate(ViewModel.CanUndoAnnotation);
-            ApplyTitleBarRedoStateImmediate(ViewModel.CanRedoAnnotation);
+            bool showUndoRedo = ShowTitleBarUndoRedoCluster;
+            ApplyTitleBarUndoStateImmediate(showUndoRedo);
+            ApplyTitleBarRedoStateImmediate(showUndoRedo);
             UpdateSidebarLayout();
             UpdateMainContainerStyle();
             UpdateDocumentAreaNarrowState();
             SelectSidebarTab(ViewModel.SidebarTab);
             DispatcherQueue.TryEnqueue(UpdateTitleBarNonClientRegions);
         }
-        else if (e.PropertyName == nameof(ShellViewModel.CanUndoAnnotation))
+        else if (e.PropertyName is nameof(ShellViewModel.CanUndoAnnotation) or nameof(ShellViewModel.CanRedoAnnotation))
         {
-            AnimateTitleBarUndoButton(ViewModel.CanUndoAnnotation);
-        }
-        else if (e.PropertyName == nameof(ShellViewModel.CanRedoAnnotation))
-        {
-            AnimateTitleBarRedoButton(ViewModel.CanRedoAnnotation);
+            bool showUndoRedo = ShowTitleBarUndoRedoCluster;
+            AnimateTitleBarUndoButton(showUndoRedo);
+            AnimateTitleBarRedoButton(showUndoRedo);
         }
         else if (e.PropertyName == nameof(ShellViewModel.IsAnnotationToolbarOpen))
         {

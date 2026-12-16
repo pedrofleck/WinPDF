@@ -2034,6 +2034,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
 
         if (undone && !_isDisposed)
         {
+            SelectedAnnotation = null;
             CanRedoAnnotation = _annotationRedoStack.Count > 0;
             HasUnsavedChanges = _savedUndoDepth < 0 || _annotationUndoStack.Count != _savedUndoDepth;
         }
@@ -2060,6 +2061,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
 
         if (redone && !_isDisposed)
         {
+            SelectedAnnotation = null;
             CanUndoAnnotation = _annotationUndoStack.Count > 0;
             HasUnsavedChanges = _savedUndoDepth < 0 || _annotationUndoStack.Count != _savedUndoDepth;
         }
@@ -2259,7 +2261,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
                 ApplyPageAnnotationMutation(res.PageIndex, res.Annotations);
                 restored = FindAnnotationByIndex(res.PageIndex, res.TargetAnnotIndex);
                 HasUnsavedChanges = true;
-                SelectedAnnotation = restored;
+                SelectedAnnotation = null;
             }
         }
         else if (snapshot.Subtype == PdfAnnotationSubtype.Text)
@@ -2293,7 +2295,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
                 ApplyPageAnnotationMutation(res.PageIndex, res.Annotations);
                 restored = FindAnnotationByIndex(res.PageIndex, res.TargetAnnotIndex);
                 HasUnsavedChanges = true;
-                SelectedAnnotation = restored;
+                SelectedAnnotation = null;
             }
         }
 

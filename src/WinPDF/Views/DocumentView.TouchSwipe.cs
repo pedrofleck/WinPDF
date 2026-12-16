@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
 using WinPDF.Controls;
+using WinPDF.Helpers;
 using WinPDF.Models;
 using WinPDF.ViewModels;
 
@@ -37,10 +38,16 @@ public sealed partial class DocumentView
     private const uint RIM_TYPEHID = 2;
     private const uint RIDEV_INPUTSINK = 0x00000100;
     private const ushort HID_USAGE_PAGE_DIGITIZER = 0x000D;
+    private const ushort HID_USAGE_DIGITIZER_PEN = 0x0002;
     private const ushort HID_USAGE_DIGITIZER_TOUCH_PAD = 0x0005;
+    private const ushort HID_USAGE_DIGITIZER_IN_RANGE = 0x0032;
+    private const ushort HID_USAGE_DIGITIZER_INVERT = 0x003C;
     private const ushort HID_USAGE_DIGITIZER_TIP_SWITCH = 0x0042;
+    private const ushort HID_USAGE_DIGITIZER_BARREL_SWITCH = 0x0044;
+    private const ushort HID_USAGE_DIGITIZER_ERASER = 0x0045;
     private const ushort HID_USAGE_DIGITIZER_CONTACT_ID = 0x0051;
     private const ushort HID_USAGE_DIGITIZER_CONTACT_COUNT = 0x0054;
+    private const ushort HID_USAGE_DIGITIZER_SECONDARY_BARREL = 0x005A;
     private const int HIDP_STATUS_SUCCESS = 0x00110000;
     private static readonly UIntPtr TouchpadRawInputSubclassId = new(0x57505450);
 
@@ -89,6 +96,8 @@ public sealed partial class DocumentView
     {
         public required byte[] PreparsedData { get; init; }
         public required ushort MaxLinkCollection { get; init; }
+        public required ushort UsagePage { get; init; }
+        public required ushort Usage { get; init; }
     }
 
     [DllImport("comctl32.dll", SetLastError = true)]
@@ -107,7 +116,7 @@ public sealed partial class DocumentView
 
     [DllImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool RegisterRawInputDevices(in RAWINPUTDEVICE pRawInputDevices, uint uiNumDevices, uint cbSize);
+    private static extern bool RegisterRawInputDevices(RAWINPUTDEVICE[] pRawInputDevices, uint uiNumDevices, uint cbSize);
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern uint GetRawInputData(IntPtr hRawInput, uint uiCommand, IntPtr pData, ref uint pcbSize, uint cbSizeHeader);
@@ -442,6 +451,7 @@ public sealed partial class DocumentView
         if (e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Mouse)
         {
             _isLastPointerInputTouch = false;
+            _isLastPointerInputPen = false;
             UpdateTouchAnnotationResizeHandlesLayout();
             _isMouseButtonDown = pt.Properties.IsLeftButtonPressed || pt.Properties.IsRightButtonPressed || pt.Properties.IsMiddleButtonPressed;
             _lastMousePointerPosition = pt.Position;
@@ -475,6 +485,46 @@ public sealed partial class DocumentView
             return;
         }
 
+        if (e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen)
+        {
+            _isLastPointerInputTouch = false;
+            _isLastPointerInputPen = true;
+            if (pt.IsInContact)
+            {
+                _isPenPointerDown = true;
+                _activePenScrollBlockPointerId = e.Pointer.PointerId;
+                if (ContinuousScrollViewer is not null)
+                {
+                    ContinuousScrollViewer.ManipulationMode = ManipulationModes.None;
+                    try
+                    {
+                        _ = ContinuousScrollViewer.CancelDirectManipulations();
+                    }
+                    catch
+                    {
+                    }
+                }
+
+                if (ViewModel.CurrentDocument is { } penDoc)
+                {
+                    if (penDoc.ActiveSelection is { HasContent: true })
+                    {
+                        penDoc.ClearSelection();
+                    }
+
+                    if (!IsDescendantOfPageCanvas(e.OriginalSource as DependencyObject) &&
+                        !IsDescendantOfTouchResizeHandle(e.OriginalSource as DependencyObject) &&
+                        penDoc.SelectedAnnotation is not null)
+                    {
+                        penDoc.SelectedAnnotation = null;
+                    }
+                }
+            }
+
+            UpdateTouchAnnotationResizeHandlesLayout();
+            return;
+        }
+
         if (e.Pointer.PointerDeviceType != Microsoft.UI.Input.PointerDeviceType.Touch)
         {
             _isLastPointerInputTouch = false;
@@ -484,6 +534,7 @@ public sealed partial class DocumentView
 
         long nowTick = Environment.TickCount64;
         _isLastPointerInputTouch = true;
+        _isLastPointerInputPen = false;
         _activeTouchpadFingerCount = 0;
         _isMouseButtonDown = false;
         PruneStaleTouchPointers(nowTick);
@@ -885,6 +936,21 @@ public sealed partial class DocumentView
             return;
         }
 
+        if (e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen)
+        {
+            if (_isPenPointerDown && e.Pointer.PointerId == _activePenScrollBlockPointerId)
+            {
+                _isPenPointerDown = false;
+                _activePenScrollBlockPointerId = 0;
+                if (ContinuousScrollViewer is not null && ContinuousScrollViewer.ManipulationMode != ManipulationModes.System)
+                {
+                    ContinuousScrollViewer.ManipulationMode = ManipulationModes.System;
+                }
+            }
+
+            return;
+        }
+
         if (e.Pointer.PointerDeviceType != Microsoft.UI.Input.PointerDeviceType.Touch)
         {
             return;
@@ -1045,6 +1111,18 @@ public sealed partial class DocumentView
         {
             _isMouseButtonDown = false;
         }
+        else if (e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen)
+        {
+            if (_isPenPointerDown && e.Pointer.PointerId == _activePenScrollBlockPointerId)
+            {
+                _isPenPointerDown = false;
+                _activePenScrollBlockPointerId = 0;
+                if (ContinuousScrollViewer is not null && ContinuousScrollViewer.ManipulationMode != ManipulationModes.System)
+                {
+                    ContinuousScrollViewer.ManipulationMode = ManipulationModes.System;
+                }
+            }
+        }
     }
 
     private void OnSlideSwipePointerCaptureLost(object sender, PointerRoutedEventArgs e)
@@ -1055,7 +1133,8 @@ public sealed partial class DocumentView
 
     private void OnSlideSwipeManipulationStarting(object sender, ManipulationStartingRoutedEventArgs e)
     {
-        if (IsInkOrShapeOverlayActiveForEvent(e.OriginalSource) ||
+        if (_isPenPointerDown ||
+            IsInkOrShapeOverlayActiveForEvent(e.OriginalSource) ||
             _isDraggingSelectionHandle ||
             _isDraggingAnnotationMoveHandle ||
             _isDraggingAnnotationResizeHandle ||
@@ -1090,6 +1169,13 @@ public sealed partial class DocumentView
 
     private void OnSlideSwipeManipulationStarted(object sender, ManipulationStartedRoutedEventArgs e)
     {
+        if (e.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen || _isPenPointerDown)
+        {
+            _isManipulatingSlideSwipe = false;
+            e.Complete();
+            return;
+        }
+
         if (IsInkOrShapeOverlayActiveForEvent(e.OriginalSource) ||
             _isMouseButtonDown ||
             _isDraggingSelectionHandle ||
@@ -1150,6 +1236,13 @@ public sealed partial class DocumentView
 
     private void OnSlideSwipeManipulationDelta(object sender, ManipulationDeltaRoutedEventArgs e)
     {
+        if (e.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen || _isPenPointerDown)
+        {
+            _isManipulatingSlideSwipe = false;
+            e.Complete();
+            return;
+        }
+
         if (!_isManipulatingSlideSwipe ||
             IsInkOrShapeOverlayActiveForEvent(e.OriginalSource) ||
             _isDraggingSelectionHandle ||
@@ -1335,6 +1428,12 @@ public sealed partial class DocumentView
 
     private void OnSlideSwipeManipulationCompleted(object sender, ManipulationCompletedRoutedEventArgs e)
     {
+        if (e.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen || _isPenPointerDown)
+        {
+            _isManipulatingSlideSwipe = false;
+            return;
+        }
+
         if (!_isManipulatingSlideSwipe)
         {
             return;
@@ -1486,14 +1585,24 @@ public sealed partial class DocumentView
             _touchpadSubclassPtr = Marshal.GetFunctionPointerForDelegate(_touchpadSubclassDelegate);
             _ = SetWindowSubclass(hwnd, _touchpadSubclassPtr, TouchpadRawInputSubclassId, UIntPtr.Zero);
 
-            RAWINPUTDEVICE rid = new()
-            {
-                usUsagePage = HID_USAGE_PAGE_DIGITIZER,
-                usUsage = HID_USAGE_DIGITIZER_TOUCH_PAD,
-                dwFlags = RIDEV_INPUTSINK,
-                hwndTarget = hwnd,
-            };
-            _ = RegisterRawInputDevices(in rid, 1, (uint)Marshal.SizeOf<RAWINPUTDEVICE>());
+            RAWINPUTDEVICE[] devices =
+            [
+                new RAWINPUTDEVICE
+                {
+                    usUsagePage = HID_USAGE_PAGE_DIGITIZER,
+                    usUsage = HID_USAGE_DIGITIZER_TOUCH_PAD,
+                    dwFlags = RIDEV_INPUTSINK,
+                    hwndTarget = hwnd,
+                },
+                new RAWINPUTDEVICE
+                {
+                    usUsagePage = HID_USAGE_PAGE_DIGITIZER,
+                    usUsage = HID_USAGE_DIGITIZER_PEN,
+                    dwFlags = 0,
+                    hwndTarget = hwnd,
+                },
+            ];
+            _ = RegisterRawInputDevices(devices, (uint)devices.Length, (uint)Marshal.SizeOf<RAWINPUTDEVICE>());
         }
         catch
         {
@@ -1524,6 +1633,7 @@ public sealed partial class DocumentView
                 _activeTouchpadFingerCount = 0;
                 _tpFrameExpectedContacts = 0;
                 _activeHybridTouchpadContacts.Clear();
+                PenEraserStateResolver.SharedRawHidState.Reset();
                 if (_isTouchpadWheelSwipeActive && _isSlideSwipeActive && !_isSlideSwipeAnimating)
                 {
                     CompleteInteractiveSlideSwipe(fromTouchpad: true);
@@ -1574,6 +1684,8 @@ public sealed partial class DocumentView
                 {
                     PreparsedData = preparsedBytes,
                     MaxLinkCollection = maxLc,
+                    UsagePage = caps.UsagePage,
+                    Usage = caps.Usage,
                 };
                 _touchpadHidDevices[hDevice] = info;
                 return true;
@@ -1633,6 +1745,74 @@ public sealed partial class DocumentView
                     IntPtr preparsedIntPtr = (IntPtr)preparsedPtr;
                     byte* reportsBase = bufPtr + headerSize + 8;
                     ushort maxLc = devInfo.MaxLinkCollection;
+
+                    if (devInfo.UsagePage == HID_USAGE_PAGE_DIGITIZER && devInfo.Usage == HID_USAGE_DIGITIZER_PEN)
+                    {
+                        for (uint r = 0; r < dwCount; r++)
+                        {
+                            IntPtr reportPtr = (IntPtr)(reportsBase + (r * dwSizeHid));
+                            bool inRange = false;
+                            bool tipDown = false;
+                            bool barrelDown = false;
+                            bool invertDown = false;
+                            bool eraserDown = false;
+
+                            for (ushort lc = 0; lc <= maxLc; lc++)
+                            {
+                                uint usageLen = (uint)_hidUsageBuffer.Length;
+                                int status = HidP_GetUsages(
+                                    0,
+                                    HID_USAGE_PAGE_DIGITIZER,
+                                    lc,
+                                    usageBufPtr,
+                                    ref usageLen,
+                                    preparsedIntPtr,
+                                    reportPtr,
+                                    dwSizeHid);
+
+                                if (status != HIDP_STATUS_SUCCESS)
+                                {
+                                    continue;
+                                }
+
+                                for (uint u = 0; u < usageLen; u++)
+                                {
+                                    switch (usageBufPtr[u])
+                                    {
+                                        case HID_USAGE_DIGITIZER_IN_RANGE:
+                                            inRange = true;
+                                            break;
+                                        case HID_USAGE_DIGITIZER_TIP_SWITCH:
+                                            tipDown = true;
+                                            break;
+                                        case HID_USAGE_DIGITIZER_BARREL_SWITCH:
+                                        case HID_USAGE_DIGITIZER_SECONDARY_BARREL:
+                                            barrelDown = true;
+                                            break;
+                                        case HID_USAGE_DIGITIZER_INVERT:
+                                            invertDown = true;
+                                            break;
+                                        case HID_USAGE_DIGITIZER_ERASER:
+                                            eraserDown = true;
+                                            break;
+                                    }
+                                }
+                            }
+
+                            if (PenEraserStateResolver.SharedRawHidState.UpdateFromHidUsages(
+                                    inRange,
+                                    tipDown,
+                                    barrelDown,
+                                    invertDown,
+                                    eraserDown,
+                                    nowTick))
+                            {
+                                OnRawPenHidEraserStateChanged();
+                            }
+                        }
+
+                        return;
+                    }
 
                     for (uint r = 0; r < dwCount; r++)
                     {
