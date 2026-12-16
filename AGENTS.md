@@ -332,7 +332,7 @@ When preparing a release package (via `tools\Package-Release.ps1` for both `x64`
 
 1. **Inspect the latest GitHub Release first (`gh release view <latest-tag>`):** Always check the most recent published release before writing a new draft so the formatting stays 100% consistent.
 2. **Draft a temporary editable Markdown file first** in the gitignored local workspace (`local\release-notes-draft.md` or `local\RELEASE_NOTES_<version>.md`, gitignored via `local/` and `RELEASE_NOTES_*.md`) so the user can review and edit the text before publishing the GitHub Release (and remove it once published).
-3. **Scope notes & binaries strictly to the target release:** If `main` has already moved on to the next version (e.g. `main` is `0.6.4-beta.1` while releasing `0.6.3-alpha.6`), **never** change `Directory.Build.props` on `main` or package `main` for the older version — write the release notes strictly from commits up to that version's cut point and build its `x64` / `ARM64` packages from an isolated worktree of that frozen commit.
+3. **Scope notes & binaries strictly to the target release:** If `main` has already moved on to the next version (e.g. `main` is `0.6.4-beta` while releasing `0.6.3-alpha.6`), **never** change `Directory.Build.props` on `main` or package `main` for the older version — write the release notes strictly from commits up to that version's cut point and build its `x64` / `ARM64` packages from an isolated worktree of that frozen commit.
 4. **Standard Release Body Format (matching `v0.6.2-alpha.6`):**
    - Start directly with a concise opening summary paragraph (`WinPDF **<version>** ...`) — **no** `# Title` heading or `## Highlights` wrapper inside the release body.
    - Group changes into `###` sections separated by `---` horizontal rules, with short bullet points focused on end-user impact (avoid internal method names, line counts, or file splits).
@@ -348,4 +348,13 @@ When preparing a release package (via `tools\Package-Release.ps1` for both `x64`
      | **`WinPDF-Setup-<version>-win-ARM64.exe`** | ARM64 | **Installer** — Automatic file association, Start Menu shortcut, and uninstaller. |
      | **`WinPDF-<version>-win-ARM64.zip`** | ARM64 | **Portable Standalone** — Unzip and run `WinPDF.exe` directly without installation. |
      ```
+
+### Versioning Convention (GitHub + Microsoft Store MSIX)
+
+`<Version>` in `Directory.Build.props` is the single source of truth across the app UI, Git tags, GitHub Releases, Inno Setup, portable ZIPs, and MSIX builds:
+
+- **Alphas (GitHub-only rapid testing):** `Major.Minor.Patch-alpha.1`, `Major.Minor.Patch-alpha.2`, … (e.g., `0.7.0-alpha.1`, `0.7.0-alpha.2`). Alphas are not uploaded to the Microsoft Store, preserving the clean base `Major.Minor.Patch` for Beta.
+- **Betas (GitHub Pre-release + Microsoft Store direct-link):** `Major.Minor.Patch-beta` with **no trailing `.1`** (e.g., `0.6.4-beta`, `0.6.5-beta`, `0.7.0-beta`, `0.7.1-beta`). Bump the patch number for each Store submission so Store versions always increase strictly.
+- **Stable (GitHub Latest + Microsoft Store public):** `Major.Minor.Patch` (e.g., `1.0.0`).
+- **Microsoft Store MSIX (`Package.appxmanifest`) mapping:** Strip any `-beta` / `-alpha.*` suffix and append `.0` (`0.6.4-beta` → `0.6.4.0`, `0.7.0-beta` → `0.7.0.0`, `1.0.0` → `1.0.0.0`). The 4th digit (`Revision`) always stays `0` as required by the Microsoft Store.
 
