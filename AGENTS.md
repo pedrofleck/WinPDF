@@ -322,7 +322,18 @@ dotnet build WinPDF.sln -c Debug -p:Platform=x64
 
 # Resource key parity check
 pwsh .\tools\Check-Resources.ps1
+
+# Dual-build MSIX / Microsoft Store .msixbundle (x64 + ARM64, requires Assets\Store\ PNGs)
+pwsh .\tools\Package-Msix.ps1 -ForStore        # unsigned bundle for Partner Center
+pwsh .\tools\Package-Msix.ps1 -DevSign         # self-signed bundle for local sideload testing
 ```
+
+### Dual-Build & MSIX Runtime Readiness (`0.6.4-beta+`)
+
+- **Dual-build (`src/WinPDF/WinPDF.csproj`):** Unpackaged (`WindowsPackageType=None`) remains the default for local Debug, Release, portable ZIP, and Inno Setup builds (`BuildMsix=false`). Passing `-p:BuildMsix=true` switches to `WindowsPackageType=MSIX` and activates `src/WinPDF/Package.appxmanifest` without affecting unpackaged builds.
+- **Package identity detection (`src/WinPDF/Helpers/PackageIdentityHelper.cs`):** `PackageIdentityHelper.IsPackaged` queries `GetCurrentPackageFullName` once so runtime shell integration adapts cleanly between unpackaged and MSIX execution.
+- **Taskbar & Jump List (`src/WinPDF/Interop/Shell/TaskbarShellIntegration.cs`):** Unpackaged builds register explicit `AppUserModelID`, window relaunch properties, and `ICustomDestinationList` Jump Lists; packaged MSIX builds skip manual AUMID/window property overrides and update Jump Lists via `Windows.UI.StartScreen.JumpList`.
+- **MSIX File Activation (`src/WinPDF/App.xaml.cs`):** `OnLaunched` checks `AppInstance.GetCurrent().GetActivatedEventArgs()` (`ExtendedActivationKind.File`) before falling back to command-line arguments, and respects `--new-window` from `args.Arguments`.
 
 ---
 

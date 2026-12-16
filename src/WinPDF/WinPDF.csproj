@@ -19,10 +19,13 @@
     <UseWinUI>true</UseWinUI>
     <EnableMsixTooling>true</EnableMsixTooling>
 
-    <!-- Unpackaged: runs directly from bin\ without MSIX registration (easy debugging). -->
-    <WindowsPackageType>None</WindowsPackageType>
-    <!-- Ship the Windows App SDK runtime next to the exe so no runtime installer is required. -->
-    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- Dual-build: unpackaged by default (Debug, Release, ZIP, Inno Setup); pass -p:BuildMsix=true for MSIX/Store. -->
+    <BuildMsix Condition="'$(BuildMsix)' == ''">false</BuildMsix>
+    <WindowsPackageType Condition="'$(BuildMsix)' != 'true'">None</WindowsPackageType>
+    <WindowsPackageType Condition="'$(BuildMsix)' == 'true'">MSIX</WindowsPackageType>
+    <!-- Ship the Windows App SDK runtime next to the exe in unpackaged builds; MSIX uses framework/self-contained packaging. -->
+    <WindowsAppSDKSelfContained Condition="'$(BuildMsix)' != 'true'">true</WindowsAppSDKSelfContained>
+    <WindowsAppSDKSelfContained Condition="'$(BuildMsix)' == 'true'">true</WindowsAppSDKSelfContained>
 
     <!-- Fallback language for MRT Core resource lookup (Strings\en-US). -->
     <DefaultLanguage>en-US</DefaultLanguage>
@@ -38,6 +41,20 @@
   </PropertyGroup>
 
   
+  <!-- MSIX / Microsoft Store packaging settings (active only when -p:BuildMsix=true). -->
+  <PropertyGroup Condition="'$(BuildMsix)' == 'true'">
+    <GenerateAppInstallerFile>false</GenerateAppInstallerFile>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <AppxAutoIncrementPackageRevision>false</AppxAutoIncrementPackageRevision>
+    <GenerateTemporaryStoreCertificate>false</GenerateTemporaryStoreCertificate>
+    <AppxSymbolPackageEnabled>false</AppxSymbolPackageEnabled>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(BuildMsix)' != 'true'">
+    <AppxManifest Remove="Package.appxmanifest" />
+    <None Include="Package.appxmanifest" />
+  </ItemGroup>
+
   <!-- Default to x64 when no platform is supplied (WinUI cannot build as AnyCPU). -->
   <PropertyGroup Condition="'$(Platform)' == '' Or '$(Platform)' == 'AnyCPU'">
     <Platform>x64</Platform>

@@ -147,7 +147,8 @@ public partial class App : Application
         string? autoTestPdf = null;
         bool isRamBenchmark = false;
         string? ramBenchmarkPdf = null;
-        bool isNewBlankWindow = false;
+        bool isNewBlankWindow = !string.IsNullOrWhiteSpace(args.Arguments) &&
+            args.Arguments.Contains(TaskbarShellIntegration.NewWindowArgument, StringComparison.OrdinalIgnoreCase);
         for (int i = 1; i < cmdArgs.Length; i++)
         {
             string trimmedArg = cmdArgs[i].Trim('\"', ' ');
@@ -178,9 +179,14 @@ public partial class App : Application
             }
         }
 
-        // Check command-line activation for file paths before creating main window
+        // Check MSIX file activation or command-line activation for file paths before creating main window
         string? startupPdf = null;
-        if (!isAutoTest && !isRamBenchmark && !string.IsNullOrWhiteSpace(args.Arguments))
+        if (!isAutoTest && !isRamBenchmark)
+        {
+            startupPdf = TryGetFileActivationPath();
+        }
+
+        if (startupPdf is null && !isAutoTest && !isRamBenchmark && !string.IsNullOrWhiteSpace(args.Arguments))
         {
             try
             {
@@ -302,5 +308,32 @@ public partial class App : Application
                     initialPageIndex: pageToRestore);
             });
         }
+    }
+
+    private static string? TryGetFileActivationPath()
+    {
+        try
+        {
+            var activatedArgs = Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().GetActivatedEventArgs();
+            if (activatedArgs.Kind == Microsoft.Windows.AppLifecycle.ExtendedActivationKind.File &&
+                activatedArgs.Data is Windows.ApplicationModel.Activation.IFileActivatedEventArgs fileArgs &&
+                fileArgs.Files.Count > 0)
+            {
+                foreach (Windows.Storage.IStorageItem item in fileArgs.Files)
+                {
+                    if (!string.IsNullOrWhiteSpace(item.Path) &&
+                        string.Equals(System.IO.Path.GetExtension(item.Path), ".pdf", StringComparison.OrdinalIgnoreCase) &&
+                        System.IO.File.Exists(item.Path))
+                    {
+                        return System.IO.Path.GetFullPath(item.Path);
+                    }
+                }
+            }
+        }
+        catch
+        {
+        }
+
+        return null;
     }
 }

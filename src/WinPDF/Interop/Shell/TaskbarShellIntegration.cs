@@ -1,5 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
+using Windows.UI.StartScreen;
+using WinPDF.Helpers;
 
 namespace WinPDF.Interop.Shell;
 
@@ -173,6 +175,11 @@ internal static partial class TaskbarShellIntegration
     /// </summary>
     public static void ApplyProcessAppUserModelId()
     {
+        if (PackageIdentityHelper.IsPackaged)
+        {
+            return;
+        }
+
         try
         {
             _ = SetCurrentProcessExplicitAppUserModelID(AppUserModelId);
@@ -189,7 +196,7 @@ internal static partial class TaskbarShellIntegration
     /// <param name="hwnd">Native window handle.</param>
     public static void ConfigureWindowProperties(IntPtr hwnd)
     {
-        if (hwnd == IntPtr.Zero)
+        if (hwnd == IntPtr.Zero || PackageIdentityHelper.IsPackaged)
         {
             return;
         }
@@ -276,6 +283,12 @@ internal static partial class TaskbarShellIntegration
         Action<string>? onUserRemovedPath = null)
     {
         List<string> snapshot = [.. recentFilePaths];
+        if (PackageIdentityHelper.IsPackaged)
+        {
+            _ = RefreshPackagedJumpListAsync(snapshot, recentCategoryTitle, newWindowTaskTitle);
+            return;
+        }
+
         Thread thread = new(() =>
         {
             RefreshJumpListCore(snapshot, recentCategoryTitle, newWindowTaskTitle, onUserRemovedPath);
@@ -286,6 +299,63 @@ internal static partial class TaskbarShellIntegration
         };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
+    }
+
+    private static async Task RefreshPackagedJumpListAsync(
+        IReadOnlyList<string> recentFilePaths,
+        string recentCategoryTitle,
+        string newWindowTaskTitle)
+    {
+        try
+        {
+            if (!JumpList.IsSupported())
+            {
+                return;
+            }
+
+            JumpList jumpList = await JumpList.LoadCurrentAsync();
+            jumpList.SystemGroupKind = JumpListSystemGroupKind.Recent;
+            jumpList.Items.Clear();
+
+            string groupName = string.IsNullOrWhiteSpace(recentCategoryTitle) ? "Recent" : recentCategoryTitle;
+            int added = 0;
+            foreach (string path in recentFilePaths)
+            {
+                if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+                {
+                    continue;
+                }
+
+                string title = Path.GetFileNameWithoutExtension(path);
+                if (string.IsNullOrWhiteSpace(title))
+                {
+                    title = Path.GetFileName(path);
+                }
+
+                JumpListItem recentItem = JumpListItem.CreateWithArguments($"\"{path}\"", title);
+                recentItem.GroupName = groupName;
+                recentItem.Description = path;
+                jumpList.Items.Add(recentItem);
+
+                added++;
+                if (added >= 10)
+                {
+                    break;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(newWindowTaskTitle))
+            {
+                JumpListItem newWindowItem = JumpListItem.CreateWithArguments(NewWindowArgument, newWindowTaskTitle);
+                newWindowItem.Description = newWindowTaskTitle;
+                jumpList.Items.Add(newWindowItem);
+            }
+
+            await jumpList.SaveAsync();
+        }
+        catch
+        {
+        }
     }
 
     private static void RefreshJumpListCore(
