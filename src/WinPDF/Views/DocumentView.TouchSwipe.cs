@@ -269,10 +269,10 @@ public sealed partial class DocumentView
         double zoom = _hasInteractiveViewportState && _interactiveZoomFactor > 0.05
             ? _interactiveZoomFactor
             : (ContinuousScrollViewer.ZoomFactor > 0.05 ? ContinuousScrollViewer.ZoomFactor : doc.ZoomFactor);
-        double rowWidthDip = GetDisplayedRowContentWidthDip(doc, doc.CurrentPageIndex);
         double rawViewerW = ContinuousScrollViewer.ActualWidth > 0 ? ContinuousScrollViewer.ActualWidth : ContinuousScrollViewer.ViewportWidth;
         double availW = GetAvailableDocumentWidthDip(rawViewerW);
-        return (rowWidthDip * zoom) > (availW + 4.0);
+        double unzoomedW = GetUnzoomedScrollContentWidthDip(doc, zoom, availW);
+        return (unzoomedW * zoom) > (availW + 4.0);
     }
 
     private bool CanPanVerticallyInPagedMode()
@@ -300,10 +300,13 @@ public sealed partial class DocumentView
         double zoom = _hasInteractiveViewportState && _interactiveZoomFactor > 0.05
             ? _interactiveZoomFactor
             : (ContinuousScrollViewer.ZoomFactor > 0.05 ? ContinuousScrollViewer.ZoomFactor : doc.ZoomFactor);
-        double rowHeightDip = GetDisplayedRowContentHeightDip(doc, doc.CurrentPageIndex);
         double rawViewerH = ContinuousScrollViewer.ActualHeight > 0 ? ContinuousScrollViewer.ActualHeight : ContinuousScrollViewer.ViewportHeight;
-        return (rowHeightDip * zoom) > (rawViewerH + 4.0);
+        double unzoomedH = GetUnzoomedScrollContentHeightDip(doc, zoom, rawViewerH);
+        return (unzoomedH * zoom) > (rawViewerH + 4.0);
     }
+
+    private bool ShouldUseNativeDirectManipulationInPagedMode()
+        => CanPanHorizontallyInPagedMode() || CanPanVerticallyInPagedMode();
 
     private bool CanStartSwipeInDirection(bool swipingRight)
     {
@@ -644,7 +647,7 @@ public sealed partial class DocumentView
 
         _firstTouchPointer = e.Pointer;
 
-        if (!CanUseInteractiveSlideSwipe())
+        if (!CanUseInteractiveSlideSwipe() || ShouldUseNativeDirectManipulationInPagedMode())
         {
             EnsureScrollModesEnabledForViewChange();
             _touchSwipePointerId = e.Pointer.PointerId;
@@ -1149,10 +1152,11 @@ public sealed partial class DocumentView
         bool isTouchDrawingShape = _activeTouchShapeCanvas is { IsTouchDrawingShape: true } ||
                                    ViewModel?.ActiveTool == AnnotationTool.Shape;
 
-        // In Continuous Mode (when not touching/dragging a movable annotation, touch text selection, or shape drawing),
+        // In Continuous Mode or zoomed Paged Mode (when not touching/dragging a movable annotation, touch text selection, or shape drawing),
         // leave e.Mode untouched as ManipulationModes.System so ContinuousScrollViewer DirectManipulation handles
-        // vertical scrolling, 2D zoomed panning, and pinch-to-zoom natively on the compositor thread.
-        if (!CanUseInteractiveSlideSwipe() && _activeTouchSelectingCanvas is null && !waitingOrDraggingMovableAnnot && !isTouchDrawingShape)
+        // scrolling, 2D zoomed panning, and pinch-to-zoom natively on the compositor thread.
+        bool useCustomSwipe = CanUseInteractiveSlideSwipe() && !ShouldUseNativeDirectManipulationInPagedMode();
+        if (!useCustomSwipe && _activeTouchSelectingCanvas is null && !waitingOrDraggingMovableAnnot && !isTouchDrawingShape)
         {
             return;
         }
@@ -1190,7 +1194,8 @@ public sealed partial class DocumentView
                                              FindCanvasWaitingOnMovableAnnotation() is not null;
         bool isTouchDrawingShape = _activeTouchShapeCanvas is { IsTouchDrawingShape: true } ||
                                    ViewModel?.ActiveTool == AnnotationTool.Shape;
-        if (!CanUseInteractiveSlideSwipe() && _activeTouchSelectingCanvas is null && !waitingOrDraggingMovableAnnot && !isTouchDrawingShape)
+        bool useCustomSwipe = CanUseInteractiveSlideSwipe() && !ShouldUseNativeDirectManipulationInPagedMode();
+        if (!useCustomSwipe && _activeTouchSelectingCanvas is null && !waitingOrDraggingMovableAnnot && !isTouchDrawingShape)
         {
             return;
         }
@@ -2510,9 +2515,13 @@ public sealed partial class DocumentView
                 }
             }
 
-            double availW = Math.Max(100.0, GetAvailableDocumentWidthDip(rawW) - (ViewModel.IsPresentationMode ? 0.0 : 32.0));
-            double availH = Math.Max(100.0, rawH - (ViewModel.IsPresentationMode ? 0.0 : 32.0));
-            double adjTargetZoom = Math.Clamp(Math.Min(availH / adjH, availW / adjW), DocumentViewModel.MinZoom, DocumentViewModel.MaxZoom);
+            double baseMarginW = ViewModel.IsPresentationMode ? 0.0 : (DocumentRepeaterMarginDip * 2.0);
+            double baseMarginH = ViewModel.IsPresentationMode ? 0.0 : (DocumentRepeaterMarginDip * 2.0);
+            double safetyW = ViewModel.IsPresentationMode ? 0.0 : 2.0;
+            double safetyH = ViewModel.IsPresentationMode ? 0.0 : 2.0;
+            double availW = Math.Max(100.0, GetAvailableDocumentWidthDip(rawW) - safetyW);
+            double availH = Math.Max(100.0, rawH - safetyH);
+            double adjTargetZoom = Math.Clamp(Math.Min(availH / (adjH + baseMarginH), availW / (adjW + baseMarginW)), DocumentViewModel.MinZoom, DocumentViewModel.MaxZoom);
             _swipeAdjScaleRatio = adjTargetZoom / Math.Max(0.05, curZoom);
         }
 

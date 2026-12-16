@@ -171,7 +171,7 @@ public static class UiHelpers
 
     /// <summary>Returns page repeater margin depending on presentation mode and continuous scrolling.</summary>
     public static Thickness RepeaterMargin(bool isPresentation, bool isContinuous) =>
-        (isPresentation || !isContinuous) ? new Thickness(0) : new Thickness(24);
+        isPresentation ? new Thickness(0) : new Thickness(16);
 
     /// <summary>Returns border thickness for thumbnail card depending on current page state.</summary>
     public static Thickness ThumbnailBorderThickness(bool isCurrent) =>

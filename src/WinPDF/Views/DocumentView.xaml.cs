@@ -33,6 +33,7 @@ public sealed partial class DocumentView : Page
 {
 
 
+    private const double DocumentRepeaterMarginDip = 16.0;
     private static readonly TimeSpan ViewportDebounceInterval = TimeSpan.FromMilliseconds(85);
     private static readonly TimeSpan IntermediateScrollSettleInterval = TimeSpan.FromMilliseconds(400);
 
@@ -1158,6 +1159,7 @@ public sealed partial class DocumentView : Page
 
         _isSwitchingMode = true;
         _isApplyingZoom = true;
+        _isFittedVertically = false;
         _pendingFitHorizontalOnLayout = false;
         _pendingFitVerticalOnLayout = false;
         try
@@ -1170,7 +1172,7 @@ public sealed partial class DocumentView : Page
 
             if (doc.IsContinuous)
             {
-                double targetY = 24.0;
+                double targetY = DocumentRepeaterMarginDip;
                 int step = doc.IsDoublePage ? 2 : 1;
                 int targetRow = targetPage / step;
                 for (int r = 0; r < targetRow && r * step < doc.Pages.Count; r++)
@@ -1728,7 +1730,7 @@ public sealed partial class DocumentView : Page
         double zoom = Math.Max(0.1, ContinuousScrollViewer.ZoomFactor);
         double centerY = (vOffset + (ContinuousScrollViewer.ViewportHeight / 2.0)) / zoom;
 
-        double currentY = 24.0;
+        double currentY = DocumentRepeaterMarginDip;
         var pages = doc.Pages;
         int step = doc.IsDoublePage ? 2 : 1;
         int targetIndex = pages.Count - 1;
@@ -1817,7 +1819,7 @@ public sealed partial class DocumentView : Page
         double zoom = Math.Max(0.1, ContinuousScrollViewer.ZoomFactor);
         double centerY = (vOffset + (ContinuousScrollViewer.ViewportHeight / 2.0)) / zoom;
 
-        double currentY = 24.0; // Margin.Top
+        double currentY = DocumentRepeaterMarginDip; // Margin.Top
         var pages = ViewModel.CurrentDocument.Pages;
         int step = ViewModel.CurrentDocument.IsDoublePage ? 2 : 1;
         for (int i = 0; i < pages.Count; i += step)
@@ -1849,7 +1851,7 @@ public sealed partial class DocumentView : Page
         double zoom = Math.Max(0.1, ContinuousScrollViewer.ZoomFactor);
         double centerY = (vOffset + (ContinuousScrollViewer.ViewportHeight / 2.0)) / zoom;
 
-        double currentY = 24.0;
+        double currentY = DocumentRepeaterMarginDip;
         int step = doc.IsDoublePage ? 2 : 1;
         for (int i = 0; i < doc.Pages.Count; i += step)
         {
@@ -1888,7 +1890,7 @@ public sealed partial class DocumentView : Page
         if (doc.IsContinuous)
         {
             double zoom = Math.Max(0.1, ContinuousScrollViewer.ZoomFactor);
-            double targetY = 24.0;
+            double targetY = DocumentRepeaterMarginDip;
             var pages = doc.Pages;
             int step = doc.IsDoublePage ? 2 : 1;
             int targetRow = pageIndex / step;
@@ -1942,6 +1944,7 @@ public sealed partial class DocumentView : Page
         }
 
         _isApplyingZoom = true;
+        _isFittedVertically = false;
         _pendingFitHorizontalOnLayout = false;
         _pendingFitVerticalOnLayout = false;
         try
@@ -2019,10 +2022,14 @@ public sealed partial class DocumentView : Page
             bool isContinuous = doc.IsContinuous && !isPres;
             bool isDoublePage = doc.IsDoublePage && !isPres;
 
-            // RepeaterMargin in continuous mode is 24 on left and 24 on right (48 total).
-            // Add safety margin so page fits comfortably with clean padding and never triggers horizontal scrollbar.
-            double marginW = isPres ? 0.0 : (!isContinuous ? 32.0 : 64.0);
-            double marginH = isPres ? 0.0 : (!isContinuous ? 32.0 : 48.0);
+            // RepeaterMargin in non-presentation modes is 16 on all sides (32 horizontal, 32 vertical).
+            // Include page borders and a small viewport safety slack so Fit Page never triggers scrollbars.
+            double baseMarginW = isPres ? 0.0 : (DocumentRepeaterMarginDip * 2.0);
+            double baseMarginH = isPres ? 0.0 : (DocumentRepeaterMarginDip * 2.0);
+            double borderW = isPres ? 0.0 : (isDoublePage ? 4.0 : 2.0);
+            double borderH = isPres ? 0.0 : 2.0;
+            double safetyW = isPres ? 0.0 : 2.0;
+            double safetyH = isPres ? 0.0 : 2.0;
 
             double rawWidth = ContinuousScrollViewer.ActualWidth > 0
                 ? ContinuousScrollViewer.ActualWidth
@@ -2064,18 +2071,20 @@ public sealed partial class DocumentView : Page
             _pendingFitVerticalOnLayout = false;
             _pendingFitHorizontalOnLayout = false;
 
-            double availW = Math.Max(100.0, vWidth - marginW);
-            double availH = Math.Max(100.0, vHeight - marginH);
-            double targetW = isDoublePage ? (page.DisplayWidthDip * 2.0 + 16.0) : page.DisplayWidthDip;
-            double targetH = page.DisplayHeightDip;
-            double targetZoom = Math.Clamp(Math.Min(availH / targetH, availW / targetW), DocumentViewModel.MinZoom, DocumentViewModel.MaxZoom);
+            double availW = Math.Max(100.0, vWidth - safetyW);
+            double availH = Math.Max(100.0, vHeight - safetyH);
+            double pageW = isDoublePage ? (page.DisplayWidthDip * 2.0 + 16.0) : page.DisplayWidthDip;
+            double pageH = page.DisplayHeightDip;
+            double contentW = pageW + borderW + baseMarginW;
+            double contentH = pageH + borderH + baseMarginH;
+            double targetZoom = Math.Clamp(Math.Min(availH / contentH, availW / contentW), DocumentViewModel.MinZoom, DocumentViewModel.MaxZoom);
 
             double hOffset = 0.0;
             double vOffset = 0.0;
 
             if (isContinuous)
             {
-                double targetY = 24.0;
+                double targetY = DocumentRepeaterMarginDip;
                 int step = isDoublePage ? 2 : 1;
                 int targetRow = cur / step;
                 for (int r = 0; r < targetRow && r * step < doc.Pages.Count; r++)
@@ -2083,9 +2092,9 @@ public sealed partial class DocumentView : Page
                     targetY += doc.Pages[r * step].DisplayHeightDip + 16.0;
                 }
 
-                double remainingY = Math.Max(0, vHeight - (targetH * targetZoom));
+                double remainingY = Math.Max(0, vHeight - (pageH * targetZoom));
                 vOffset = Math.Max(0, (targetY * targetZoom) - (remainingY / 2.0));
-                hOffset = Math.Max(0, ((targetW * targetZoom) - vWidth) / 2.0);
+                hOffset = Math.Max(0, ((contentW * targetZoom) - vWidth) / 2.0);
                 ContinuousScrollViewer.ChangeView(hOffset, vOffset, (float)targetZoom, disableAnimation: true);
             }
             else
@@ -2177,13 +2186,14 @@ public sealed partial class DocumentView : Page
             bool isContinuous = doc.IsContinuous && !isPres;
             bool isDoublePage = doc.IsDoublePage && !isPres;
 
-            // Continuous mode has RepeaterMargin of 24 on left and 24 on right = 48 DIPs.
-            // We include the margin in base content width plus extra breathing room so horizontal scrollbar never appears.
-            double baseMargin = (isPres || !isContinuous) ? 0.0 : 48.0;
-            double targetW = (isDoublePage ? (page.DisplayWidthDip * 2.0 + 16.0) : page.DisplayWidthDip) + baseMargin;
+            // RepeaterMargin in non-presentation modes is 16 on left and 16 on right = 32 DIPs.
+            // Include the margin and page border in base content width plus extra safety slack so horizontal scrollbar never appears.
+            double baseMargin = isPres ? 0.0 : (DocumentRepeaterMarginDip * 2.0);
+            double borderW = isPres ? 0.0 : (isDoublePage ? 4.0 : 2.0);
+            double targetW = (isDoublePage ? (page.DisplayWidthDip * 2.0 + 16.0) : page.DisplayWidthDip) + borderW + baseMargin;
 
-            // Extra safety margin (at least 32 DIPs total: 16 on each side) to guarantee ExtentWidth < ViewportWidth
-            double safetyPadding = isPres ? 0.0 : 32.0;
+            // Extra safety slack (4 DIPs) to guarantee ExtentWidth < ViewportWidth
+            double safetyPadding = isPres ? 0.0 : 4.0;
 
             double rawWidth = ContinuousScrollViewer.ActualWidth > 0
                 ? ContinuousScrollViewer.ActualWidth
@@ -2218,7 +2228,7 @@ public sealed partial class DocumentView : Page
             double? targetVOffset = null;
             if (isContinuous)
             {
-                double targetY = 24.0;
+                double targetY = DocumentRepeaterMarginDip;
                 int step = doc.IsDoublePage ? 2 : 1;
                 int targetRow = cur / step;
                 for (int r = 0; r < targetRow && r * step < doc.Pages.Count; r++)
@@ -2336,6 +2346,11 @@ public sealed partial class DocumentView : Page
         bool isTouchpadHorizontalWheel = props.IsHorizontalMouseWheel && !isShiftKeyHeld;
         bool isShiftPressed = isShiftKeyHeld || props.IsHorizontalMouseWheel;
 
+        bool isZoomedInPagedMode = (!doc.IsContinuous || ViewModel.IsPresentationMode) &&
+            ShouldUseNativeDirectManipulationInPagedMode();
+        bool isOverlayActive = TouchShapeDrawOverlay?.Visibility == Visibility.Visible ||
+            TouchInkDrawOverlay?.Visibility == Visibility.Visible;
+
         if (!isShiftPressed || isCtrlPressed)
         {
             if (doc.IsContinuous && !ViewModel.IsPresentationMode && ContinuousScrollViewer.VerticalScrollMode != ScrollMode.Enabled)
@@ -2355,6 +2370,15 @@ public sealed partial class DocumentView : Page
             _isFittedVertically = false;
             if (!doc.IsContinuous || ViewModel.IsPresentationMode)
             {
+                if (isZoomedInPagedMode &&
+                    !_isSmoothZoomRenderingSubscribed &&
+                    !isOverlayActive &&
+                    ScrollViewerInnerGrid?.ManipulationMode == ManipulationModes.System &&
+                    Math.Abs(props.MouseWheelDelta) < 120)
+                {
+                    return;
+                }
+
                 e.Handled = true;
                 int zoomDelta = props.MouseWheelDelta;
                 if (zoomDelta != 0)
@@ -2365,8 +2389,7 @@ public sealed partial class DocumentView : Page
                 return;
             }
 
-            if (TouchShapeDrawOverlay?.Visibility == Visibility.Visible ||
-                TouchInkDrawOverlay?.Visibility == Visibility.Visible)
+            if (isOverlayActive)
             {
                 e.Handled = true;
                 int zoomDelta = props.MouseWheelDelta;
@@ -2381,25 +2404,41 @@ public sealed partial class DocumentView : Page
             return;
         }
 
-        // Precision Touchpad 2-finger horizontal swipe in Paged / Presentation mode:
+        // Precision Touchpad 2-finger horizontal swipe in unzoomed Paged / Presentation mode:
         // In Windows (WM_MOUSEHWHEEL), MouseWheelDelta > 0 means scroll right (content moves left -> swiping 2 fingers left -> Next slide),
         // and MouseWheelDelta < 0 means scroll left (content moves right -> swiping 2 fingers right -> Previous slide).
-        if (isTouchpadHorizontalWheel && CanUseInteractiveSlideSwipe())
+        if (isTouchpadHorizontalWheel)
         {
             int tpDelta = props.MouseWheelDelta;
             if (tpDelta != 0)
             {
-                bool swipingContentRight = tpDelta < 0;
-                if (_isSlideSwipeActive || _isSlideSwipeAnimating || _isDrainingTouchpadInertia || CanStartSwipeInDirection(swipingRight: swipingContentRight))
+                if (CanUseInteractiveSlideSwipe())
+                {
+                    bool swipingContentRight = tpDelta < 0;
+                    if (_isSlideSwipeActive ||
+                        _isSlideSwipeAnimating ||
+                        _isDrainingTouchpadInertia ||
+                        (!isZoomedInPagedMode && CanStartSwipeInDirection(swipingRight: swipingContentRight)))
+                    {
+                        e.Handled = true;
+                        HandleTouchpadHorizontalSlideSwipe(tpDelta);
+                        return;
+                    }
+                }
+
+                if (isOverlayActive)
                 {
                     e.Handled = true;
-                    HandleTouchpadHorizontalSlideSwipe(tpDelta);
+                    PanPagedScrollViewerBy(-tpDelta * 0.9, 0.0);
                     return;
                 }
             }
+
+            // Let ContinuousScrollViewer handle native Precision Touchpad horizontal/2D scrolling & inertia.
+            return;
         }
 
-        if (isShiftPressed)
+        if (isShiftKeyHeld)
         {
             e.Handled = true;
             int delta = props.MouseWheelDelta;
@@ -2453,21 +2492,35 @@ public sealed partial class DocumentView : Page
                     ContinuousScrollViewer.ScrollableHeight,
                     (GetUnzoomedScrollContentHeightDip(doc, _interactiveZoomFactor, vh) * _interactiveZoomFactor) - vh);
                 double curV = _hasInteractiveViewportState ? _interactiveOffsetY : ContinuousScrollViewer.VerticalOffset;
-                bool canScrollVertically = maxScrollY > 4.0 && !_isFittedVertically && !ViewModel.IsPresentationMode;
+                bool canScrollVertically = maxScrollY > 4.0 && !_isFittedVertically;
                 bool atTop = curV <= 4.0;
                 bool atBottom = curV >= maxScrollY - 4.0;
 
-                if (!canScrollVertically || (delta > 0 && atTop) || (delta < 0 && atBottom))
+                bool isDiscreteMouseWheel = Math.Abs(delta) >= 120 && (Math.Abs(delta) % 120 == 0);
+                if (!isDiscreteMouseWheel && isZoomedInPagedMode)
+                {
+                    if (isOverlayActive && canScrollVertically)
+                    {
+                        e.Handled = true;
+                        PanPagedScrollViewerBy(0.0, delta * 0.85);
+                    }
+
+                    // Let ContinuousScrollViewer handle native Precision Touchpad 2D scrolling & inertia.
+                    return;
+                }
+                else if (!canScrollVertically || (delta > 0 && atTop) || (delta < 0 && atBottom))
                 {
                     e.Handled = true;
 
                     // Distinguish discrete physical mouse wheel detents (multiples of 120) from continuous Precision Touchpad
                     // sub-detent packets so diagonal 2-finger horizontal touchpad swipes are never hijacked by tiny vertical drift.
-                    bool isDiscreteMouseWheel = Math.Abs(delta) >= 120 && (Math.Abs(delta) % 120 == 0);
                     if (!isDiscreteMouseWheel)
                     {
+                        const double TouchpadVerticalSlideStep = 60.0;
+                        const long TouchpadVerticalMinFlipIntervalMs = 35;
+
                         long nowTick = Environment.TickCount64;
-                        if (nowTick < _ignoreTouchpadVerticalFlipUntilTick || (nowTick - _lastTouchpadHorizontalPacketTick < 360))
+                        if (nowTick - _lastTouchpadHorizontalPacketTick < 220)
                         {
                             return;
                         }
@@ -2477,18 +2530,26 @@ public sealed partial class DocumentView : Page
                             _touchpadVerticalWheelAccum = 0.0;
                             _touchpadHorizontalWheelAccum = 0.0;
                         }
+                        else if (_touchpadVerticalWheelAccum != 0.0 && Math.Sign(delta) != Math.Sign(_touchpadVerticalWheelAccum))
+                        {
+                            _touchpadVerticalWheelAccum = 0.0;
+                        }
 
                         _lastTouchpadVerticalPacketTick = nowTick;
-                        _touchpadVerticalWheelAccum += delta;
+                        _touchpadVerticalWheelAccum = Math.Clamp(
+                            _touchpadVerticalWheelAccum + delta,
+                            -TouchpadVerticalSlideStep * 2.0,
+                            TouchpadVerticalSlideStep * 2.0);
 
-                        if (Math.Abs(_touchpadVerticalWheelAccum) < 105.0 ||
+                        if (nowTick < _ignoreTouchpadVerticalFlipUntilTick ||
+                            Math.Abs(_touchpadVerticalWheelAccum) < TouchpadVerticalSlideStep ||
                             Math.Abs(_touchpadHorizontalWheelAccum) >= Math.Abs(_touchpadVerticalWheelAccum))
                         {
                             return;
                         }
 
-                        _touchpadVerticalWheelAccum = 0.0;
-                        _ignoreTouchpadVerticalFlipUntilTick = nowTick + 240;
+                        _touchpadVerticalWheelAccum -= Math.Sign(_touchpadVerticalWheelAccum) * TouchpadVerticalSlideStep;
+                        _ignoreTouchpadVerticalFlipUntilTick = nowTick + TouchpadVerticalMinFlipIntervalMs;
                     }
 
                     CancelInteractiveSlideSwipeImmediate();
@@ -2618,7 +2679,7 @@ public sealed partial class DocumentView : Page
         double? targetVOffset = null;
         if (doc.IsContinuous)
         {
-            double targetY = 24.0;
+            double targetY = DocumentRepeaterMarginDip;
             var pages = doc.Pages;
             int step = doc.IsDoublePage ? 2 : 1;
             int targetRow = doc.CurrentPageIndex / step;
@@ -3813,7 +3874,8 @@ public sealed partial class DocumentView : Page
         }
 
         double leftW = (ViewModel.IsSidebarOpen && !ViewModel.IsPresentationMode) ? _currentSidebarWidthDip : 0.0;
-        return leftW / 2.0;
+        double appliedMarginLeft = ContinuousScrollViewer?.Margin.Left ?? 0.0;
+        return Math.Max(0.0, leftW - appliedMarginLeft) / 2.0;
     }
 
     private double GetTargetFloatingTopOffsetDip()
@@ -3847,13 +3909,15 @@ public sealed partial class DocumentView : Page
         _horizontalPushStoryboard?.Stop();
         _isHorizontalPushAnimating = false;
 
-        // Keep ContinuousScrollViewer.Margin permanently at 0 so the ScrollViewer never shifts or triggers a second layout push.
-        if (ContinuousScrollViewer is not null && ContinuousScrollViewer.Margin.Left != 0.0)
+        double leftW = (ViewModel.HasDocument && ViewModel.IsSidebarOpen && !ViewModel.IsPresentationMode) ? _currentSidebarWidthDip : 0.0;
+
+        // Reserve the sidebar width in ScrollViewer.Margin.Left so zoomed content extents and horizontal scrollbars
+        // span strictly the visible document viewport without clipping behind the sidebar or right window edge.
+        if (ContinuousScrollViewer is not null && Math.Abs(ContinuousScrollViewer.Margin.Left - leftW) > 0.5)
         {
-            ContinuousScrollViewer.Margin = new Thickness(0);
+            ContinuousScrollViewer.Margin = new Thickness(leftW, 0, 0, 0);
         }
 
-        double leftW = (ViewModel.HasDocument && ViewModel.IsSidebarOpen && !ViewModel.IsPresentationMode) ? _currentSidebarWidthDip : 0.0;
         double zoom = ContinuousScrollViewer?.ZoomFactor > 0.05 ? ContinuousScrollViewer.ZoomFactor : (ViewModel.CurrentDocument?.ZoomFactor ?? 1.0);
         double targetDocOffsetDip = GetTargetDocumentOffsetDip(zoom);
 
@@ -3920,13 +3984,17 @@ public sealed partial class DocumentView : Page
         _horizontalPushStoryboard?.Stop();
         _isHorizontalPushAnimating = true;
 
-        if (ContinuousScrollViewer is not null && ContinuousScrollViewer.Margin.Left != 0.0)
-        {
-            ContinuousScrollViewer.Margin = new Thickness(0);
-        }
-
         double leftW = (ViewModel.HasDocument && ViewModel.IsSidebarOpen && !ViewModel.IsPresentationMode) ? _currentSidebarWidthDip : 0.0;
         double zoom = (ContinuousScrollViewer?.ZoomFactor > 0.05) ? ContinuousScrollViewer.ZoomFactor : (ViewModel.CurrentDocument?.ZoomFactor ?? 1.0);
+
+        double oldMarginLeft = ContinuousScrollViewer?.Margin.Left ?? 0.0;
+        if (ContinuousScrollViewer is not null && Math.Abs(oldMarginLeft - leftW) > 0.5)
+        {
+            ContinuousScrollViewer.Margin = new Thickness(leftW, 0, 0, 0);
+            double deltaMargin = leftW - oldMarginLeft;
+            double layoutShiftDip = ContinuousScrollViewer.ScrollableWidth > 1.0 ? deltaMargin : (deltaMargin * 0.5);
+            startRepeaterX -= layoutShiftDip / Math.Max(0.05, zoom);
+        }
 
         double targetDocOffsetDip = GetTargetDocumentOffsetDip(zoom);
         double targetRepeaterX = targetDocOffsetDip / Math.Max(0.05, zoom);
@@ -4549,7 +4617,8 @@ public sealed partial class DocumentView : Page
             return;
         }
 
-        if (_activeTouchSelectingCanvas is { IsTouchSelecting: true } ||
+        if (_isManipulatingSlideSwipe ||
+            _activeTouchSelectingCanvas is { IsTouchSelecting: true } ||
             _activeTouchShapeCanvas is { IsTouchDrawingShape: true } ||
             _activeTouchDraggingAnnotCanvas is { IsTouchDraggingAnnotation: true } ||
             _isDraggingSelectionHandle ||
@@ -4587,7 +4656,8 @@ public sealed partial class DocumentView : Page
             _isFittedVertically = true;
         }
 
-        bool useCustomSwipeManip = isPagedOrPres;
+        bool isZoomedInPagedMode = isPagedOrPres && ShouldUseNativeDirectManipulationInPagedMode();
+        bool useCustomSwipeManip = isPagedOrPres && !isZoomedInPagedMode;
         ApplyManipulationModeToViewerContent(useCustomSwipeManip);
     }
 
@@ -4616,7 +4686,7 @@ public sealed partial class DocumentView : Page
         bool isPagedOrPres = !doc.IsContinuous || ViewModel.IsPresentationMode;
         if (isPagedOrPres)
         {
-            double marginW = ViewModel.IsPresentationMode ? 0.0 : 32.0;
+            double marginW = ViewModel.IsPresentationMode ? 0.0 : (DocumentRepeaterMarginDip * 2.0);
             return GetDisplayedRowContentWidthDip(doc, doc.CurrentPageIndex) + marginW;
         }
 
@@ -4634,7 +4704,7 @@ public sealed partial class DocumentView : Page
         bool isPagedOrPres = !doc.IsContinuous || ViewModel.IsPresentationMode;
         if (isPagedOrPres)
         {
-            double marginH = ViewModel.IsPresentationMode ? 0.0 : 32.0;
+            double marginH = ViewModel.IsPresentationMode ? 0.0 : (DocumentRepeaterMarginDip * 2.0);
             return GetDisplayedRowContentHeightDip(doc, doc.CurrentPageIndex) + marginH;
         }
 
@@ -4680,6 +4750,7 @@ public sealed partial class DocumentView : Page
         }
 
         _isApplyingZoom = true;
+        _isFittedVertically = false;
         _pendingFitHorizontalOnLayout = false;
         _pendingFitVerticalOnLayout = false;
         try
@@ -4744,8 +4815,12 @@ public sealed partial class DocumentView : Page
         bool isContinuous = doc.IsContinuous && !isPres;
         bool isDoublePage = doc.IsDoublePage && !isPres;
 
-        double marginW = isPres ? 0.0 : (!isContinuous ? 32.0 : 64.0);
-        double marginH = isPres ? 0.0 : (!isContinuous ? 32.0 : 48.0);
+        double baseMarginW = isPres ? 0.0 : (DocumentRepeaterMarginDip * 2.0);
+        double baseMarginH = isPres ? 0.0 : (DocumentRepeaterMarginDip * 2.0);
+        double borderW = isPres ? 0.0 : (isDoublePage ? 4.0 : 2.0);
+        double borderH = isPres ? 0.0 : 2.0;
+        double safetyW = isPres ? 0.0 : 2.0;
+        double safetyH = isPres ? 0.0 : 2.0;
 
         double rawWidth = ContinuousScrollViewer.ActualWidth > 0
             ? ContinuousScrollViewer.ActualWidth
@@ -4755,11 +4830,11 @@ public sealed partial class DocumentView : Page
             ? ContinuousScrollViewer.ActualHeight
             : (_lastHandledScrollViewerSize.Height > 0 ? _lastHandledScrollViewerSize.Height : ContinuousScrollViewer.ViewportHeight);
 
-        double availW = Math.Max(100.0, vWidth - marginW);
-        double availH = Math.Max(100.0, vHeight - marginH);
-        double targetW = isDoublePage ? (page.DisplayWidthDip * 2.0 + 16.0) : page.DisplayWidthDip;
-        double targetH = page.DisplayHeightDip;
-        return Math.Clamp(Math.Min(availH / targetH, availW / targetW), DocumentViewModel.MinZoom, DocumentViewModel.MaxZoom);
+        double availW = Math.Max(100.0, vWidth - safetyW);
+        double availH = Math.Max(100.0, vHeight - safetyH);
+        double contentW = (isDoublePage ? (page.DisplayWidthDip * 2.0 + 16.0) : page.DisplayWidthDip) + borderW + baseMarginW;
+        double contentH = page.DisplayHeightDip + borderH + baseMarginH;
+        return Math.Clamp(Math.Min(availH / contentH, availW / contentW), DocumentViewModel.MinZoom, DocumentViewModel.MaxZoom);
     }
 
 
