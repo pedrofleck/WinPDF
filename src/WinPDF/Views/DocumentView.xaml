@@ -231,7 +231,7 @@
                 <MenuFlyoutItem.Icon>
                     <FontIcon Glyph="&#xE9A6;" RenderTransformOrigin="0.5,0.5">
                         <FontIcon.RenderTransform>
-                            <CompositeTransform TranslateY="1.5" />
+                            <CompositeTransform Rotation="90" TranslateY="1.5" />
                         </FontIcon.RenderTransform>
                     </FontIcon>
                 </MenuFlyoutItem.Icon>
@@ -242,9 +242,9 @@
                 Click="OnFitWidthClick"
                 KeyboardAcceleratorTextOverride="Ctrl+2">
                 <MenuFlyoutItem.Icon>
-                    <FontIcon Glyph="&#xF58A;" RenderTransformOrigin="0.5,0.5">
+                    <FontIcon Glyph="&#xE9A6;" RenderTransformOrigin="0.5,0.5">
                         <FontIcon.RenderTransform>
-                            <CompositeTransform ScaleX="1.02" ScaleY="1.02" TranslateY="1.5" />
+                            <CompositeTransform TranslateY="1.5" />
                         </FontIcon.RenderTransform>
                     </FontIcon>
                 </MenuFlyoutItem.Icon>
@@ -2913,7 +2913,12 @@
                                 Glyph="&#xE9A6;"
                                 FontSize="13"
                                 HorizontalAlignment="Center"
-                                VerticalAlignment="Center" />
+                                VerticalAlignment="Center"
+                                RenderTransformOrigin="0.5,0.5">
+                                <FontIcon.RenderTransform>
+                                    <CompositeTransform Rotation="90" />
+                                </FontIcon.RenderTransform>
+                            </FontIcon>
                         </Button>
 
                         <!-- Fit Horizontal button (Fit to width) -->
@@ -2928,15 +2933,10 @@
                             Click="OnFitWidthClick"
                             ToolTipService.ToolTip="{x:Bind FitHorizontalToolTipText, Mode=OneTime}">
                             <FontIcon
-                                Glyph="&#xF58A;"
+                                Glyph="&#xE9A6;"
                                 FontSize="13"
                                 HorizontalAlignment="Center"
-                                VerticalAlignment="Center"
-                                RenderTransformOrigin="0.5,0.5">
-                                <FontIcon.RenderTransform>
-                                    <CompositeTransform ScaleX="1.04" ScaleY="1.04" TranslateY="0.5" />
-                                </FontIcon.RenderTransform>
-                            </FontIcon>
+                                VerticalAlignment="Center" />
                         </Button>
 
                         <!-- Zoom preset dropdown (100% ▾) -->
