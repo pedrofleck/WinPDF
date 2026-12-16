@@ -53,6 +53,8 @@ public sealed partial class DocumentView : Page
     private bool _isFittedVertically;
     private Size _lastHandledScrollViewerSize;
     private bool _isApplyingFitZoom;
+    private bool _pendingFitHorizontalOnLayout;
+    private bool _pendingFitVerticalOnLayout;
     private bool _isSwitchingMode;
     private bool _isRestoringFromPresentation;
     private bool _wasInPresentationMode;
@@ -719,6 +721,8 @@ public sealed partial class DocumentView : Page
     {
         if (e.PropertyName == nameof(ShellViewModel.CurrentDocument))
         {
+            _pendingFitHorizontalOnLayout = false;
+            _pendingFitVerticalOnLayout = false;
             CancelTouchHoldOnAllCanvases();
             if (_activeTouchSelectingCanvas is { } activeSelCanvas)
             {
@@ -1154,6 +1158,8 @@ public sealed partial class DocumentView : Page
 
         _isSwitchingMode = true;
         _isApplyingZoom = true;
+        _pendingFitHorizontalOnLayout = false;
+        _pendingFitVerticalOnLayout = false;
         try
         {
             EnsureScrollModesEnabledForViewChange();
@@ -1634,6 +1640,20 @@ public sealed partial class DocumentView : Page
 
         _lastHandledScrollViewerSize = e.NewSize;
 
+        if (_pendingFitHorizontalOnLayout)
+        {
+            _pendingFitHorizontalOnLayout = false;
+            DispatcherQueue.TryEnqueue(() => ExecuteFitHorizontal(GetAvailableDocumentWidthDip(e.NewSize.Width), force: true));
+            return;
+        }
+
+        if (_pendingFitVerticalOnLayout)
+        {
+            _pendingFitVerticalOnLayout = false;
+            DispatcherQueue.TryEnqueue(() => ExecuteFitVertical(GetAvailableDocumentWidthDip(e.NewSize.Width), e.NewSize.Height, force: true));
+            return;
+        }
+
         if (_isRestoringFromPresentation)
         {
             DispatcherQueue.TryEnqueue(() =>
@@ -1922,6 +1942,8 @@ public sealed partial class DocumentView : Page
         }
 
         _isApplyingZoom = true;
+        _pendingFitHorizontalOnLayout = false;
+        _pendingFitVerticalOnLayout = false;
         try
         {
             double oldZoom = Math.Max(0.1, ContinuousScrollViewer.ZoomFactor);
@@ -2032,6 +2054,16 @@ public sealed partial class DocumentView : Page
                 }
             }
 
+            if (!isPres && ((!viewportW.HasValue && rawWidth <= 1.0) || (!viewportH.HasValue && vHeight <= 1.0)))
+            {
+                _pendingFitVerticalOnLayout = true;
+                _pendingFitHorizontalOnLayout = false;
+                return;
+            }
+
+            _pendingFitVerticalOnLayout = false;
+            _pendingFitHorizontalOnLayout = false;
+
             double availW = Math.Max(100.0, vWidth - marginW);
             double availH = Math.Max(100.0, vHeight - marginH);
             double targetW = isDoublePage ? (page.DisplayWidthDip * 2.0 + 16.0) : page.DisplayWidthDip;
@@ -2080,7 +2112,10 @@ public sealed partial class DocumentView : Page
                 {
                     if (isContinuous)
                     {
-                        ContinuousScrollViewer.ChangeView(hOffset, vOffset, null, disableAnimation: true);
+                        float? deferredZoom = Math.Abs(ContinuousScrollViewer.ZoomFactor - targetZoom) > 0.005
+                            ? (float)targetZoom
+                            : null;
+                        ContinuousScrollViewer.ChangeView(hOffset, vOffset, deferredZoom, disableAnimation: true);
                     }
                     else
                     {
@@ -2167,6 +2202,16 @@ public sealed partial class DocumentView : Page
                 }
             }
 
+            if (!isPres && !viewportW.HasValue && rawWidth <= 1.0)
+            {
+                _pendingFitHorizontalOnLayout = true;
+                _pendingFitVerticalOnLayout = false;
+                return;
+            }
+
+            _pendingFitHorizontalOnLayout = false;
+            _pendingFitVerticalOnLayout = false;
+
             double availW = Math.Max(100.0, vWidth - safetyPadding);
             double targetZoom = Math.Clamp(availW / targetW, DocumentViewModel.MinZoom, DocumentViewModel.MaxZoom);
 
@@ -2206,7 +2251,10 @@ public sealed partial class DocumentView : Page
                 {
                     if (doc.IsContinuous)
                     {
-                        ContinuousScrollViewer.ChangeView(0, targetVOffset, null, disableAnimation: true);
+                        float? deferredZoom = Math.Abs(ContinuousScrollViewer.ZoomFactor - targetZoom) > 0.005
+                            ? (float)targetZoom
+                            : null;
+                        ContinuousScrollViewer.ChangeView(0, targetVOffset, deferredZoom, disableAnimation: true);
                     }
                     else
                     {
@@ -2565,6 +2613,8 @@ public sealed partial class DocumentView : Page
     private void ApplyCustomRestoredZoom(DocumentViewModel doc, double restoredZoom)
     {
         _isFittedVertically = false;
+        _pendingFitHorizontalOnLayout = false;
+        _pendingFitVerticalOnLayout = false;
         double? targetVOffset = null;
         if (doc.IsContinuous)
         {
@@ -4630,6 +4680,8 @@ public sealed partial class DocumentView : Page
         }
 
         _isApplyingZoom = true;
+        _pendingFitHorizontalOnLayout = false;
+        _pendingFitVerticalOnLayout = false;
         try
         {
             EnsureScrollModesEnabledForViewChange();

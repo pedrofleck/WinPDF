@@ -1649,6 +1649,18 @@ public sealed partial class PdfPageCanvas : Grid
     /// <param name="currentZoom">The current zoom factor.</param>
     public void UpdateViewport(double currentZoom) => UpdateViewportCore(currentZoom, forceRefresh: false);
 
+    private bool TryGetRasterizationScale(out double scale)
+    {
+        if (XamlRoot is { RasterizationScale: > 0.05 } root)
+        {
+            scale = root.RasterizationScale;
+            return true;
+        }
+
+        scale = 1.0;
+        return false;
+    }
+
     private void UpdateViewportCore(double currentZoom, bool forceRefresh)
     {
         if (PageInfo is null || EffectiveDocumentId <= 0 || _isUnloaded)
@@ -1659,6 +1671,12 @@ public sealed partial class PdfPageCanvas : Grid
         if (Math.Abs(ZoomFactor - currentZoom) > 0.0005)
         {
             SetValue(ZoomFactorProperty, currentZoom);
+        }
+
+        if (!TryGetRasterizationScale(out double rasterScale))
+        {
+            _needsLevel0Render = true;
+            return;
         }
 
         // Ensure Level 0 base bitmap is loaded or requested.
@@ -1687,9 +1705,17 @@ public sealed partial class PdfPageCanvas : Grid
             ReleaseHighResPatch();
             return;
         }
-        double rasterScale = XamlRoot?.RasterizationScale ?? 1.0;
 
         (Rect candidatePatchDip, double targetPixelScale) = ComputePatchAndPixelScale(visibleDip, pageW, pageH, currentZoom, rasterScale);
+
+        // If zooming in from a < 100% detail patch, drop the smaller patch immediately so the sharper 1.0x base bitmap shows instead of stretching low-res pixels.
+        if (_detailBitmap is not null &&
+            _detailCanvas.Visibility == Visibility.Visible &&
+            _renderedZoom < 1.0 - DetailZoomTolerance &&
+            currentZoom > _renderedZoom + 0.02)
+        {
+            ReleaseHighResPatch();
+        }
 
         // Case 2 — Page visible on screen and scaled/rotated: check if current patch already covers viewport at target resolution.
         bool sameZoom = Math.Abs(_renderedZoom - currentZoom) < 0.002;
@@ -1711,7 +1737,8 @@ public sealed partial class PdfPageCanvas : Grid
             return;
         }
 
-        bool shouldDebounce = !forceRefresh && !_isDetailPatchStale && _detailBitmap is not null && _detailCanvas.Visibility == Visibility.Visible;
+        bool isSeverelyUnderResolved = _renderedPixelScale < targetPixelScale * 0.75;
+        bool shouldDebounce = !forceRefresh && !_isDetailPatchStale && !isSeverelyUnderResolved && _detailBitmap is not null && _detailCanvas.Visibility == Visibility.Visible;
         if (!shouldDebounce)
         {
             _detailDebounceCts?.Cancel();
@@ -1887,6 +1914,12 @@ public sealed partial class PdfPageCanvas : Grid
             return;
         }
 
+        if (!TryGetRasterizationScale(out _))
+        {
+            _needsLevel0Render = true;
+            return;
+        }
+
         if (_isBaseRenderInFlight &&
             _baseCts is { IsCancellationRequested: false } &&
             _inFlightBaseDocId == EffectiveDocumentId &&
@@ -1922,7 +1955,16 @@ public sealed partial class PdfPageCanvas : Grid
         long targetDocId = EffectiveDocumentId;
         long renderGeneration = _contentRefreshGeneration;
 
-        double rasterizationScale = XamlRoot?.RasterizationScale ?? 1.0;
+        if (!TryGetRasterizationScale(out double rasterizationScale))
+        {
+            if (ReferenceEquals(_baseCts, cts))
+            {
+                _isBaseRenderInFlight = false;
+            }
+
+            _needsLevel0Render = true;
+            return;
+        }
         int scalePercent = (int)Math.Round(rasterizationScale * 100);
 
         TileKey baseKey = new(
@@ -2041,6 +2083,14 @@ public sealed partial class PdfPageCanvas : Grid
                 {
                     _needsLevel0Render = true;
                     lease.Dispose();
+                    return;
+                }
+
+                if (TryGetRasterizationScale(out double currentRasterScale) &&
+                    Math.Abs(currentRasterScale - rasterizationScale) > 0.01)
+                {
+                    lease.Dispose();
+                    EnsureBaseBitmapRenderStarted();
                     return;
                 }
 
@@ -2209,6 +2259,32 @@ public sealed partial class PdfPageCanvas : Grid
                 }
 
                 double activeRasterScale = XamlRoot?.RasterizationScale ?? rasterScale;
+                double activeEffectiveZoom = EffectiveZoom;
+                if (!NeedsDetailPatch(activeEffectiveZoom))
+                {
+                    lease.Dispose();
+                    ReleaseHighResPatch();
+                    return;
+                }
+
+                if (_cachedScrollViewer is { ViewportWidth: > 0 } sv &&
+                    Math.Abs(sv.ZoomFactor - 1.0) <= DetailZoomTolerance &&
+                    Math.Abs(ZoomFactor - 1.0) <= DetailZoomTolerance &&
+                    currentZoom < 1.0 - DetailZoomTolerance)
+                {
+                    lease.Dispose();
+                    ReleaseHighResPatch();
+                    return;
+                }
+
+                if (Math.Abs(activeRasterScale - rasterScale) > 0.01 ||
+                    Math.Abs(activeEffectiveZoom - currentZoom) > 0.02)
+                {
+                    lease.Dispose();
+                    UpdateViewport(activeEffectiveZoom);
+                    return;
+                }
+
                 float targetDpiScale = (float)Math.Clamp(pixelScale / Math.Max(0.1, activeRasterScale), 0.1, 16.0);
                 float targetDpi = (float)(96.0 * activeRasterScale * targetDpiScale);
 
