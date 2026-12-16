@@ -330,10 +330,22 @@ pwsh .\tools\Check-Resources.ps1
 
 When preparing a release package (via `tools\Package-Release.ps1` for both `x64` and `ARM64`):
 
-1. **Draft a temporary editable Markdown file first** in the gitignored local workspace (`local\RELEASE_NOTES_<version>.md`, gitignored via `local/` and `RELEASE_NOTES_*.md`) so the user can review and edit the text before publishing the GitHub Release (and remove it once published).
-2. **Scope notes & binaries strictly to the target release:** If `main` has already moved on to the next version (e.g. `main` is `0.6.2-alpha.6` while releasing `0.6.1`), **never** change `Directory.Build.props` on `main` or package `main` for the older version — write the release notes strictly from commits up to that version's cut point and build its `x64` / `ARM64` packages from an isolated worktree of that frozen commit.
-3. **Match recent release style (`v0.5.5-alpha.5`, `v0.6.0-alpha.6`):**
-   - Write in English with a concise opening summary, grouped `###` sections, and short bullet points.
-   - **Focus on end-user impact:** Avoid granular implementation details (internal method names, line counts, file splits); briefly mention only major backend/architecture milestones relevant to performance, reliability, or compatibility.
-   - End with the standard `### Downloads` Markdown table listing the `Setup` `.exe` and portable `.zip` packages for both `x64` and `ARM64`.
+1. **Inspect the latest GitHub Release first (`gh release view <latest-tag>`):** Always check the most recent published release before writing a new draft so the formatting stays 100% consistent.
+2. **Draft a temporary editable Markdown file first** in the gitignored local workspace (`local\release-notes-draft.md` or `local\RELEASE_NOTES_<version>.md`, gitignored via `local/` and `RELEASE_NOTES_*.md`) so the user can review and edit the text before publishing the GitHub Release (and remove it once published).
+3. **Scope notes & binaries strictly to the target release:** If `main` has already moved on to the next version (e.g. `main` is `0.6.4-beta.1` while releasing `0.6.3-alpha.6`), **never** change `Directory.Build.props` on `main` or package `main` for the older version — write the release notes strictly from commits up to that version's cut point and build its `x64` / `ARM64` packages from an isolated worktree of that frozen commit.
+4. **Standard Release Body Format (matching `v0.6.2-alpha.6`):**
+   - Start directly with a concise opening summary paragraph (`WinPDF **<version>** ...`) — **no** `# Title` heading or `## Highlights` wrapper inside the release body.
+   - Group changes into `###` sections separated by `---` horizontal rules, with short bullet points focused on end-user impact (avoid internal method names, line counts, or file splits).
+   - Always end with `---` and the standard 3-column `### Downloads` Markdown table:
+
+     ```markdown
+     ### Downloads
+
+     | Package | Architecture | Description |
+     |---|---|---|
+     | **`WinPDF-Setup-<version>-win-x64.exe`** | x64 | **Installer** — Automatic file association, Start Menu shortcut, and uninstaller. |
+     | **`WinPDF-<version>-win-x64.zip`** | x64 | **Portable Standalone** — Unzip and run `WinPDF.exe` directly without installation. |
+     | **`WinPDF-Setup-<version>-win-ARM64.exe`** | ARM64 | **Installer** — Automatic file association, Start Menu shortcut, and uninstaller. |
+     | **`WinPDF-<version>-win-ARM64.zip`** | ARM64 | **Portable Standalone** — Unzip and run `WinPDF.exe` directly without installation. |
+     ```
 
