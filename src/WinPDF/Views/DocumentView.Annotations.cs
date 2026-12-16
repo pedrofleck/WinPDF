@@ -348,6 +348,7 @@ public sealed partial class DocumentView
         bool canCopyOrCutAnnot = onAnnotation && _contextTargetAnnotation is { CanCopyOrCut: true };
         bool onEmptyPage = !hasSel && !onSignature && !onAnnotation && canAnnotatePage;
         bool canUndo = doc is { CanUndoAnnotation: true } && !ViewModel.IsPresentationMode;
+        bool canRedo = doc is { CanRedoAnnotation: true } && !ViewModel.IsPresentationMode;
 
         SetVisible(ContextCopyMenuItem, false);
         SetVisible(ContextHighlightMenuItem, false);
@@ -361,7 +362,8 @@ public sealed partial class DocumentView
         SetVisible(ContextAddTextBoxMenuItem, onEmptyPage);
         SetVisible(ContextPasteAnnotationMenuItem, onEmptyPage && _copiedAnnotation is not null);
         SetVisible(ContextUndoAnnotationMenuItem, canUndo);
-        SetVisible(ContextAnnotSeparator, onSignature || onAnnotation || onEmptyPage || canUndo);
+        SetVisible(ContextRedoAnnotationMenuItem, canRedo);
+        SetVisible(ContextAnnotSeparator, onSignature || onAnnotation || onEmptyPage || canUndo || canRedo);
 
         HideAnnotationPopupsImmediate();
 
@@ -514,6 +516,14 @@ public sealed partial class DocumentView
         if (ViewModel.CurrentDocument is { CanUndoAnnotation: true } doc)
         {
             _ = doc.UndoAnnotationAsync();
+        }
+    }
+
+    private void OnContextRedoAnnotationClick(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.CurrentDocument is { CanRedoAnnotation: true } doc)
+        {
+            _ = doc.RedoAnnotationAsync();
         }
     }
 

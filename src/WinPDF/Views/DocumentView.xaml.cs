@@ -3024,6 +3024,16 @@ public sealed partial class DocumentView : Page
                     }
                     return;
 
+                case Windows.System.VirtualKey.Z when isShift:
+                case Windows.System.VirtualKey.Y when !isShift:
+                    if (doc.CanRedoAnnotation)
+                    {
+                        e.Handled = true;
+                        HideAnnotationPopupsImmediate();
+                        _ = doc.RedoAnnotationAsync();
+                    }
+                    return;
+
                 case Windows.System.VirtualKey.S:
                     e.Handled = true;
                     if (isShift)

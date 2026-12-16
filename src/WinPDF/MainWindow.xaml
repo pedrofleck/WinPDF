@@ -175,15 +175,8 @@
                         CornerRadius="4"
                         IsChecked="{x:Bind ViewModel.IsSearchOpen, Mode=OneWay}"
                         IsEnabled="{x:Bind ViewModel.HasDocument, Mode=OneWay}"
-                        IsTabStop="False">
-                        <ToggleButton.Resources>
-                            <StaticResource x:Key="ToggleButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
-                            <StaticResource x:Key="ToggleButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
-                            <StaticResource x:Key="ToggleButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
-                            <StaticResource x:Key="ToggleButtonBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
-                            <StaticResource x:Key="ToggleButtonBorderBrushPointerOver" ResourceKey="SubtleFillColorTransparentBrush" />
-                            <StaticResource x:Key="ToggleButtonBorderBrushPressed" ResourceKey="SubtleFillColorTransparentBrush" />
-                        </ToggleButton.Resources>
+                        IsTabStop="False"
+                        Style="{StaticResource SubtleToggleButtonStyle}">
                         <AnimatedIcon
                             x:Name="SearchAnimatedIcon"
                             Width="16"
@@ -324,6 +317,33 @@
                         </Button>
                     </Grid>
 
+                    <Grid
+                        x:Name="TitleBarRedoClipContainer"
+                        Width="0"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed">
+                        <Grid.Clip>
+                            <RectangleGeometry x:Name="TitleBarRedoClip" Rect="0,0,40,36" />
+                        </Grid.Clip>
+                        <Button
+                            x:Name="TitleBarRedoBtn"
+                            x:Uid="TitleBarRedoButton"
+                            Width="36"
+                            Height="32"
+                            Margin="0,0,4,0"
+                            Padding="0"
+                            CornerRadius="4"
+                            IsTabStop="False"
+                            RenderTransformOrigin="0.5,0.5"
+                            Style="{StaticResource SubtleButtonStyle}"
+                            Command="{x:Bind ViewModel.RedoAnnotationCommand}">
+                            <Button.RenderTransform>
+                                <CompositeTransform x:Name="TitleBarRedoTransform" />
+                            </Button.RenderTransform>
+                            <FontIcon FontSize="16" Glyph="&#xE7A6;" />
+                        </Button>
+                    </Grid>
+
                     <!-- Floating annotation toolbar toggle -->
                     <ToggleButton
                         x:Name="AnnotationToolsToggleBtn"
@@ -337,15 +357,8 @@
                         CornerRadius="4"
                         IsTabStop="False"
                         IsChecked="{x:Bind ViewModel.IsAnnotationToolbarOpen, Mode=TwoWay}"
+                        Style="{StaticResource SubtleToggleButtonStyle}"
                         Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.HasDocument), Mode=OneWay}">
-                        <ToggleButton.Resources>
-                            <StaticResource x:Key="ToggleButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
-                            <StaticResource x:Key="ToggleButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
-                            <StaticResource x:Key="ToggleButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
-                            <StaticResource x:Key="ToggleButtonBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
-                            <StaticResource x:Key="ToggleButtonBorderBrushPointerOver" ResourceKey="SubtleFillColorTransparentBrush" />
-                            <StaticResource x:Key="ToggleButtonBorderBrushPressed" ResourceKey="SubtleFillColorTransparentBrush" />
-                        </ToggleButton.Resources>
                         <FontIcon FontSize="16" Glyph="&#xED63;" />
                     </ToggleButton>
                 </StackPanel>

@@ -25,6 +25,9 @@ public static class ResourceKeys
     /// <summary>File type description shown in file pickers for *.pdf.</summary>
     public const string FilePickerPdfFileType = "FilePicker_PdfFileType";
 
+    /// <summary>File type description shown in file pickers for *.txt.</summary>
+    public const string FilePickerTextFileType = "FilePicker_TextFileType";
+
     /// <summary>"of {0}" suffix next to the page number box. {0} = page count.</summary>
     public const string PageCountFormat = "Page_CountFormat";
 
@@ -193,6 +196,27 @@ public static class ResourceKeys
     /// <summary>Message format for the top InfoBar notification when the last document is missing on startup. {0} = file name.</summary>
     public const string MissingLastDocInfoBarMessageFormat = "MissingLastDocInfoBar_MessageFormat";
 
+    /// <summary>Title for the top InfoBar notification when the previous session crashed on a pre-release build.</summary>
+    public const string PreviousCrashInfoBarTitle = "PreviousCrashInfoBar_Title";
+
+    /// <summary>Body text for the top InfoBar notification when the previous session crashed on a pre-release build.</summary>
+    public const string PreviousCrashInfoBarMessage = "PreviousCrashInfoBar_Message";
+
+    /// <summary>Formatted log size caption in Settings Advanced card. {0} = formatted size.</summary>
+    public const string SettingsAdvancedLogsSizeFormat = "Settings_Advanced_LogsSizeFormat";
+
+    /// <summary>InfoBar title when a sanitized bug report has been exported.</summary>
+    public const string StatusBugReportExportedTitle = "Status_BugReportExported_Title";
+
+    /// <summary>InfoBar message when a sanitized bug report has been exported.</summary>
+    public const string StatusBugReportExportedMessage = "Status_BugReportExported_Message";
+
+    /// <summary>InfoBar title when diagnostic logs have been cleared.</summary>
+    public const string StatusLogsClearedTitle = "Status_LogsCleared_Title";
+
+    /// <summary>InfoBar message when diagnostic logs have been cleared.</summary>
+    public const string StatusLogsClearedMessage = "Status_LogsCleared_Message";
+
     /// <summary>Search match counter format in the floating search bar. {0} = current match (1-based), {1} = total matches.</summary>
     public const string SearchMatchCountFormat = "Search_MatchCountFormat";
 
@@ -204,6 +228,60 @@ public static class ResourceKeys
 
     /// <summary>Primary button text to confirm opening an external URI link.</summary>
     public const string DialogOpenExternalLinkConfirm = "Dialog_OpenExternalLink_Confirm";
+
+    /// <summary>Confirmation dialog title when clicking a mailto link inside a PDF.</summary>
+    public const string DialogSendEmailTitle = "Dialog_SendEmail_Title";
+
+    /// <summary>Confirmation dialog body when clicking a mailto link inside a PDF. {0} = email address.</summary>
+    public const string DialogSendEmailContent = "Dialog_SendEmail_Content";
+
+    /// <summary>Primary button text to confirm sending an email.</summary>
+    public const string DialogSendEmailConfirm = "Dialog_SendEmail_Confirm";
+
+    /// <summary>Confirmation dialog title when clicking a phone call link inside a PDF.</summary>
+    public const string DialogCallPhoneTitle = "Dialog_CallPhone_Title";
+
+    /// <summary>Confirmation dialog body when clicking a phone call link inside a PDF. {0} = phone number.</summary>
+    public const string DialogCallPhoneContent = "Dialog_CallPhone_Content";
+
+    /// <summary>Primary button text to confirm placing a phone call.</summary>
+    public const string DialogCallPhoneConfirm = "Dialog_CallPhone_Confirm";
+
+    /// <summary>Confirmation dialog title when clicking an SMS link inside a PDF.</summary>
+    public const string DialogSendSmsTitle = "Dialog_SendSms_Title";
+
+    /// <summary>Confirmation dialog body when clicking an SMS link inside a PDF. {0} = phone number.</summary>
+    public const string DialogSendSmsContent = "Dialog_SendSms_Content";
+
+    /// <summary>Primary button text to confirm sending an SMS message.</summary>
+    public const string DialogSendSmsConfirm = "Dialog_SendSms_Confirm";
+
+    /// <summary>Confirmation dialog title when clicking a map or location link inside a PDF.</summary>
+    public const string DialogOpenLocationTitle = "Dialog_OpenLocation_Title";
+
+    /// <summary>Confirmation dialog body when clicking a map or location link inside a PDF. {0} = location target.</summary>
+    public const string DialogOpenLocationContent = "Dialog_OpenLocation_Content";
+
+    /// <summary>Primary button text to confirm opening a map or location link.</summary>
+    public const string DialogOpenLocationConfirm = "Dialog_OpenLocation_Confirm";
+
+    /// <summary>Confirmation dialog title when clicking an FTP link inside a PDF.</summary>
+    public const string DialogOpenFtpTitle = "Dialog_OpenFtp_Title";
+
+    /// <summary>Confirmation dialog body when clicking an FTP link inside a PDF. {0} = FTP address.</summary>
+    public const string DialogOpenFtpContent = "Dialog_OpenFtp_Content";
+
+    /// <summary>Primary button text to confirm opening an FTP address.</summary>
+    public const string DialogOpenFtpConfirm = "Dialog_OpenFtp_Confirm";
+
+    /// <summary>Confirmation dialog title when clicking an external app protocol link inside a PDF.</summary>
+    public const string DialogOpenExternalAppTitle = "Dialog_OpenExternalApp_Title";
+
+    /// <summary>Confirmation dialog body when clicking an external app protocol link inside a PDF. {0} = target URI.</summary>
+    public const string DialogOpenExternalAppContent = "Dialog_OpenExternalApp_Content";
+
+    /// <summary>Primary button text to confirm opening an external app link.</summary>
+    public const string DialogOpenExternalAppConfirm = "Dialog_OpenExternalApp_Confirm";
 
     /// <summary>Dialog title for GNU GPLv3 license terms.</summary>
     public const string DialogLicenseTitle = "Dialog_License_Title";
@@ -423,6 +501,9 @@ public static class ResourceKeys
 
     /// <summary>Context menu item for undoing the last annotation edit.</summary>
     public const string ContextUndoAnnotation = "Context_UndoAnnotation";
+
+    /// <summary>Context menu item for redoing the last undone annotation edit.</summary>
+    public const string ContextRedoAnnotation = "Context_RedoAnnotation";
 
     /// <summary>Tooltip for the top annotation toolbar default color picker.</summary>
     public const string ToolbarColorToolTip = "Toolbar_Color_ToolTip";

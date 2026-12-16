@@ -26,4 +26,12 @@ public interface IFilePickerService
     /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
     /// <returns>The path to the selected image file, or <c>null</c> if cancelled.</returns>
     Task<string?> PickOpenImageAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Prompts the user to select a destination <c>.txt</c> path for exporting a plain-text file (such as a diagnostic bug report).
+    /// </summary>
+    /// <param name="suggestedFileName">Initial file name suggestion.</param>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    /// <returns>The path chosen by the user, or <c>null</c> if cancelled.</returns>
+    Task<string?> PickSaveTextAsync(string suggestedFileName, CancellationToken cancellationToken = default);
 }

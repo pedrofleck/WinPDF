@@ -16,7 +16,6 @@ namespace WinPDF;
 /// </summary>
 public partial class App : Application
 {
-    private static readonly object s_logLock = new();
     private readonly IServiceProvider _services;
     private MainWindow? _mainWindow;
 
@@ -80,49 +79,23 @@ public partial class App : Application
 
     private void OnAppUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
     {
-        LogException("XamlUnhandledException", e.Exception, e.Message);
+        DiagnosticLogService.Instance.LogCrash("XamlUnhandledException", e.Exception, e.Message, isTerminating: false);
         e.Handled = true;
     }
 
     private void OnCurrentDomainUnhandledException(object sender, System.UnhandledExceptionEventArgs e)
     {
-        LogException("AppDomainUnhandledException", e.ExceptionObject as Exception);
+        DiagnosticLogService.Instance.LogCrash(
+            "AppDomainUnhandledException",
+            e.ExceptionObject as Exception,
+            e.ExceptionObject is Exception ? null : e.ExceptionObject?.ToString(),
+            isTerminating: e.IsTerminating);
     }
 
     private void OnTaskSchedulerUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
     {
-        LogException("UnobservedTaskException", e.Exception);
+        DiagnosticLogService.Instance.LogCrash("UnobservedTaskException", e.Exception, isTerminating: false);
         e.SetObserved();
-    }
-
-    private static void LogException(string source, Exception? ex, string? message = null)
-    {
-        try
-        {
-            string appData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            string logDir = System.IO.Path.Combine(appData, "WinPDF", "logs");
-            System.IO.Directory.CreateDirectory(logDir);
-            string logPath = System.IO.Path.Combine(logDir, "crash.log");
-
-            lock (s_logLock)
-            {
-                if (System.IO.File.Exists(logPath))
-                {
-                    System.IO.FileInfo fileInfo = new(logPath);
-                    if (fileInfo.Length > 2 * 1024 * 1024)
-                    {
-                        string oldLog = System.IO.Path.Combine(logDir, "crash.old.log");
-                        System.IO.File.Move(logPath, oldLog, overwrite: true);
-                    }
-                }
-
-                string logEntry = $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] [{source}] {message}\n{ex}\n{new string('-', 60)}\n";
-                System.IO.File.AppendAllText(logPath, logEntry);
-            }
-        }
-        catch
-        {
-        }
     }
 
     private static IServiceProvider ConfigureServices()
@@ -130,6 +103,7 @@ public partial class App : Application
         ServiceCollection services = new();
 
         // UI, Configuration & Window Context Services
+        services.AddSingleton<IDiagnosticLogService>(DiagnosticLogService.Instance);
         services.AddSingleton<ISettingsService, SettingsService>();
         services.AddSingleton<ISignatureStoreService, SignatureStoreService>();
         services.AddSingleton<IWindowContext, WindowContext>();
@@ -213,7 +187,7 @@ public partial class App : Application
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Failed to parse launch arguments: {ex.Message}");
+                DiagnosticLogService.Instance.LogWarning("App.OnLaunched", "Failed to parse launch arguments", ex);
             }
         }
         else if (!isAutoTest && !isRamBenchmark && cmdArgs.Length > 1)
@@ -238,6 +212,7 @@ public partial class App : Application
         }
 
         ShellViewModel shellViewModel = _services.GetRequiredService<ShellViewModel>();
+        DiagnosticLogService.Instance.InitializeSession(shellViewModel.HasTouchDigitizer, shellViewModel.HasPenDigitizer);
         bool isSessionRestore = false;
         int initialPageIndex = 0;
 
@@ -300,6 +275,11 @@ public partial class App : Application
 
         _mainWindow.Activate();
         shellViewModel.RefreshTaskbarJumpList();
+
+        if (DiagnosticLogService.Instance.ConsumePreviousCrashFlag())
+        {
+            _mainWindow.DispatcherQueue.TryEnqueue(shellViewModel.ShowPreviousCrashNotification);
+        }
 
         if (startupPdf is not null)
         {

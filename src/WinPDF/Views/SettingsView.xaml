@@ -503,6 +503,60 @@
                             </ComboBox>
                         </Grid>
                     </Border>
+
+                    <!-- Card: Diagnostic logs (visible in Alpha/Beta builds, or in stable builds when a crash occurred) -->
+                    <Border
+                        Padding="16"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.ShowDiagnosticLogsCard), Mode=OneWay}">
+                        <StackPanel Spacing="12">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                                <FontIcon
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    FontSize="20"
+                                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                    Glyph="&#xE9D9;" />
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                                    <TextBlock
+                                        x:Uid="Settings_Advanced_LogsHeader"
+                                        Style="{StaticResource BodyTextBlockStyle}" />
+                                    <TextBlock
+                                        x:Uid="Settings_Advanced_LogsDescription"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                        Style="{StaticResource CaptionTextBlockStyle}"
+                                        Text="{x:Bind ViewModel.FormattedLogSize, Mode=OneWay}" />
+                                </StackPanel>
+                                <Button
+                                    Grid.Column="2"
+                                    x:Uid="Settings_Advanced_OpenLogsButton"
+                                    VerticalAlignment="Center"
+                                    Command="{x:Bind ViewModel.OpenLogsFolderCommand}" />
+                            </Grid>
+
+                            <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button
+                                    x:Uid="Settings_Advanced_ExportReportButton"
+                                    Command="{x:Bind ViewModel.ExportBugReportCommand}" />
+                                <Button
+                                    x:Uid="Settings_Advanced_ReportBugButton"
+                                    Command="{x:Bind ViewModel.ReportBugOnGitHubCommand}" />
+                                <Button
+                                    x:Uid="Settings_Advanced_ClearLogsButton"
+                                    Style="{StaticResource SubtleButtonStyle}"
+                                    Command="{x:Bind ViewModel.ClearLogsCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </StackPanel>
 

@@ -37,6 +37,7 @@ public sealed partial class SettingsView : Page
     private void OnSettingsViewLoaded(object sender, RoutedEventArgs e)
     {
         UpdateLayoutForWidth(ActualWidth);
+        ViewModel.RefreshLogSize();
     }
 
     private void OnSettingsViewSizeChanged(object sender, SizeChangedEventArgs e)
@@ -171,6 +172,8 @@ public sealed partial class SettingsView : Page
         {
             ViewModel = App.CurrentApp.Services.GetRequiredService<SettingsViewModel>();
         }
+
+        ViewModel.RefreshLogSize();
     }
 
     private async void OnLicenseLinkClick(object sender, RoutedEventArgs e)

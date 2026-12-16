@@ -752,6 +752,7 @@ public sealed class PdfiumService : IPdfService, IPdfiumBitmapOwner
         catch (Exception ex)
         {
             _fatalError = ex;
+            DiagnosticLogService.Instance.LogError("PdfiumService", "Fatal failure initializing PDFium engine", ex);
             _highPriorityChannel.Writer.TryComplete();
             _lowPriorityChannel.Writer.TryComplete();
         }

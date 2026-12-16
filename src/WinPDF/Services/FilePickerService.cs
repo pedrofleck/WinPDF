@@ -74,4 +74,21 @@ public sealed class FilePickerService : IFilePickerService
         StorageFile? file = await picker.PickSingleFileAsync().AsTask(cancellationToken);
         return file?.Path;
     }
+
+    /// <inheritdoc/>
+    public async Task<string?> PickSaveTextAsync(string suggestedFileName, CancellationToken cancellationToken = default)
+    {
+        FileSavePicker picker = new()
+        {
+            SuggestedStartLocation = PickerLocationId.DocumentsLibrary,
+            SuggestedFileName = string.IsNullOrWhiteSpace(suggestedFileName) ? "report.txt" : suggestedFileName
+        };
+
+        InitializeWithWindow.Initialize(picker, _windowContext.WindowHandle);
+        string fileTypeDesc = ResourceStrings.Get(ResourceKeys.FilePickerTextFileType);
+        picker.FileTypeChoices.Add(fileTypeDesc, new List<string> { ".txt" });
+
+        StorageFile? file = await picker.PickSaveFileAsync().AsTask(cancellationToken);
+        return file?.Path;
+    }
 }

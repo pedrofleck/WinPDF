@@ -559,6 +559,7 @@ public sealed partial class MainWindow : Window
 
                 ApplySidebarToggleStateImmediate(collapse: !ViewModel.HasDocument || !initialSidebarAllowed);
                 ApplyTitleBarUndoStateImmediate(ViewModel.CanUndoAnnotation);
+                ApplyTitleBarRedoStateImmediate(ViewModel.CanRedoAnnotation);
 
                 bool initialCompact = initialWidthDip < CompactBreakpoint;
                 ViewModel.IsCompactChrome = initialCompact;
@@ -1357,6 +1358,7 @@ public sealed partial class MainWindow : Window
     private Storyboard? _sidebarStoryboard;
     private Storyboard? _sidebarToggleStoryboard;
     private Storyboard? _titleBarUndoStoryboard;
+    private Storyboard? _titleBarRedoStoryboard;
     private Storyboard? _titleBarCompactStoryboard;
     private double _cachedAppTitleTextWidth = 56.0;
     private double _cachedOpenFileTextWidth = 88.0;
@@ -1595,6 +1597,146 @@ public sealed partial class MainWindow : Window
         };
 
         _titleBarUndoStoryboard = sb;
+        sb.Begin();
+    }
+
+    private void ApplyTitleBarRedoStateImmediate(bool show)
+    {
+        if (TitleBarRedoClipContainer is null || TitleBarRedoBtn is null || TitleBarRedoTransform is null)
+        {
+            return;
+        }
+
+        _titleBarRedoStoryboard?.Stop();
+        if (show)
+        {
+            TitleBarRedoClipContainer.Visibility = Visibility.Visible;
+            TitleBarRedoClipContainer.Width = TitleBarUndoSlotWidthDip;
+            TitleBarRedoTransform.TranslateX = 0.0;
+            TitleBarRedoTransform.ScaleX = 1.0;
+            TitleBarRedoTransform.ScaleY = 1.0;
+            TitleBarRedoBtn.Opacity = 1.0;
+            TitleBarRedoBtn.IsHitTestVisible = true;
+        }
+        else
+        {
+            TitleBarRedoBtn.IsHitTestVisible = false;
+            TitleBarRedoBtn.Opacity = 0.0;
+            TitleBarRedoTransform.TranslateX = 8.0;
+            TitleBarRedoTransform.ScaleX = 0.84;
+            TitleBarRedoTransform.ScaleY = 0.84;
+            TitleBarRedoClipContainer.Width = 0.0;
+            TitleBarRedoClipContainer.Visibility = Visibility.Collapsed;
+        }
+
+        DispatcherQueue.TryEnqueue(UpdateTitleBarNonClientRegions);
+    }
+
+    private void AnimateTitleBarRedoButton(bool show)
+    {
+        if (TitleBarRedoClipContainer is null || TitleBarRedoBtn is null || TitleBarRedoTransform is null)
+        {
+            return;
+        }
+
+        if (!_isWindowLoaded)
+        {
+            ApplyTitleBarRedoStateImmediate(show);
+            return;
+        }
+
+        if (!show && TitleBarRedoClipContainer.Visibility == Visibility.Collapsed)
+        {
+            ApplyTitleBarRedoStateImmediate(false);
+            return;
+        }
+
+        _titleBarRedoStoryboard?.Stop();
+        TitleBarRedoClipContainer.Visibility = Visibility.Visible;
+        TitleBarRedoBtn.IsHitTestVisible = show;
+
+        double startW = TitleBarRedoClipContainer.ActualWidth > 0.5
+            ? TitleBarRedoClipContainer.ActualWidth
+            : (double.IsNaN(TitleBarRedoClipContainer.Width) ? (show ? 0.0 : TitleBarUndoSlotWidthDip) : TitleBarRedoClipContainer.Width);
+        double targetW = show ? TitleBarUndoSlotWidthDip : 0.0;
+
+        double startX = show ? (startW < 1.0 ? 8.0 : TitleBarRedoTransform.TranslateX) : TitleBarRedoTransform.TranslateX;
+        double targetX = show ? 0.0 : 8.0;
+
+        double startScale = show ? (startW < 1.0 ? 0.84 : TitleBarRedoTransform.ScaleX) : TitleBarRedoTransform.ScaleX;
+        double targetScale = show ? 1.0 : 0.84;
+
+        double startOpacity = show ? (startW < 1.0 ? 0.0 : TitleBarRedoBtn.Opacity) : TitleBarRedoBtn.Opacity;
+        double targetOpacity = show ? 1.0 : 0.0;
+
+        var sb = new Storyboard();
+        var layoutEase = new ExponentialEase { Exponent = 4.5, EasingMode = EasingMode.EaseOut };
+        var fadeEase = new CubicEase { EasingMode = show ? EasingMode.EaseOut : EasingMode.EaseIn };
+        var layoutDuration = new Duration(TimeSpan.FromMilliseconds(show ? 240 : 200));
+        var fadeDuration = new Duration(TimeSpan.FromMilliseconds(show ? 180 : 140));
+
+        var widthAnim = new DoubleAnimation
+        {
+            From = startW,
+            To = targetW,
+            Duration = layoutDuration,
+            EasingFunction = layoutEase,
+            EnableDependentAnimation = true
+        };
+        Storyboard.SetTarget(widthAnim, TitleBarRedoClipContainer);
+        Storyboard.SetTargetProperty(widthAnim, "Width");
+        sb.Children.Add(widthAnim);
+
+        var translateAnim = new DoubleAnimation
+        {
+            From = startX,
+            To = targetX,
+            Duration = layoutDuration,
+            EasingFunction = layoutEase
+        };
+        Storyboard.SetTarget(translateAnim, TitleBarRedoTransform);
+        Storyboard.SetTargetProperty(translateAnim, "TranslateX");
+        sb.Children.Add(translateAnim);
+
+        var scaleXAnim = new DoubleAnimation
+        {
+            From = startScale,
+            To = targetScale,
+            Duration = fadeDuration,
+            EasingFunction = fadeEase
+        };
+        Storyboard.SetTarget(scaleXAnim, TitleBarRedoTransform);
+        Storyboard.SetTargetProperty(scaleXAnim, "ScaleX");
+        sb.Children.Add(scaleXAnim);
+
+        var scaleYAnim = new DoubleAnimation
+        {
+            From = startScale,
+            To = targetScale,
+            Duration = fadeDuration,
+            EasingFunction = fadeEase
+        };
+        Storyboard.SetTarget(scaleYAnim, TitleBarRedoTransform);
+        Storyboard.SetTargetProperty(scaleYAnim, "ScaleY");
+        sb.Children.Add(scaleYAnim);
+
+        var opacityAnim = new DoubleAnimation
+        {
+            From = startOpacity,
+            To = targetOpacity,
+            Duration = fadeDuration,
+            EasingFunction = fadeEase
+        };
+        Storyboard.SetTarget(opacityAnim, TitleBarRedoBtn);
+        Storyboard.SetTargetProperty(opacityAnim, "Opacity");
+        sb.Children.Add(opacityAnim);
+
+        sb.Completed += (_, _) =>
+        {
+            ApplyTitleBarRedoStateImmediate(ViewModel.CanRedoAnnotation);
+        };
+
+        _titleBarRedoStoryboard = sb;
         sb.Begin();
     }
 
@@ -2511,6 +2653,14 @@ public sealed partial class MainWindow : Window
                 TryAddPassthrough(TitleBarUndoBtn);
             }
 
+            if (TitleBarRedoClipContainer is not null &&
+                TitleBarRedoClipContainer.Visibility == Visibility.Visible &&
+                TitleBarRedoClipContainer.ActualWidth >= 4.0 &&
+                ViewModel.CanRedoAnnotation)
+            {
+                TryAddPassthrough(TitleBarRedoBtn);
+            }
+
             TryAddPassthrough(AnnotationToolsToggleBtn);
             TryAddPassthrough(InsertMenuBtn);
             TryAddPassthrough(DocumentMenuBtn);
@@ -2606,6 +2756,7 @@ public sealed partial class MainWindow : Window
 
             ApplySidebarToggleStateImmediate(collapse: !ViewModel.HasDocument || !sidebarAllowed);
             ApplyTitleBarUndoStateImmediate(ViewModel.CanUndoAnnotation);
+            ApplyTitleBarRedoStateImmediate(ViewModel.CanRedoAnnotation);
             UpdateSidebarLayout();
             UpdateMainContainerStyle();
             UpdateDocumentAreaNarrowState();
@@ -2615,6 +2766,10 @@ public sealed partial class MainWindow : Window
         else if (e.PropertyName == nameof(ShellViewModel.CanUndoAnnotation))
         {
             AnimateTitleBarUndoButton(ViewModel.CanUndoAnnotation);
+        }
+        else if (e.PropertyName == nameof(ShellViewModel.CanRedoAnnotation))
+        {
+            AnimateTitleBarRedoButton(ViewModel.CanRedoAnnotation);
         }
         else if (e.PropertyName == nameof(ShellViewModel.IsAnnotationToolbarOpen))
         {

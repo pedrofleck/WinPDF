@@ -191,6 +191,17 @@
                 </MenuFlyoutItem.Icon>
             </MenuFlyoutItem>
 
+            <MenuFlyoutItem
+                x:Name="ContextRedoAnnotationMenuItem"
+                x:Uid="Context_RedoAnnotation"
+                Click="OnContextRedoAnnotationClick"
+                KeyboardAcceleratorTextOverride="Ctrl+Y"
+                Visibility="Collapsed">
+                <MenuFlyoutItem.Icon>
+                    <FontIcon Glyph="&#xE7A6;" />
+                </MenuFlyoutItem.Icon>
+            </MenuFlyoutItem>
+
             <MenuFlyoutSeparator />
 
             <MenuFlyoutItem
@@ -2211,16 +2222,9 @@
                                 CornerRadius="4"
                                 IsTabStop="False"
                                 BorderThickness="0"
+                                Style="{StaticResource SubtleToggleButtonStyle}"
                                 IsChecked="{x:Bind ViewModel.IsSearchMatchCase, Mode=TwoWay}"
                                 Click="OnSearchMatchCaseToggleClick">
-                                <ToggleButton.Resources>
-                                    <StaticResource x:Key="ToggleButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
-                                    <StaticResource x:Key="ToggleButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
-                                    <StaticResource x:Key="ToggleButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
-                                    <StaticResource x:Key="ToggleButtonBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
-                                    <StaticResource x:Key="ToggleButtonBorderBrushPointerOver" ResourceKey="SubtleFillColorTransparentBrush" />
-                                    <StaticResource x:Key="ToggleButtonBorderBrushPressed" ResourceKey="SubtleFillColorTransparentBrush" />
-                                </ToggleButton.Resources>
                                 <TextBlock
                                     Text="Aa"
                                     FontSize="12"
@@ -2849,15 +2853,8 @@
                             CornerRadius="4"
                             IsChecked="{x:Bind ViewModel.CurrentDocument.IsDoublePage, Mode=TwoWay}"
                             BorderThickness="0"
+                            Style="{StaticResource SubtleToggleButtonStyle}"
                             ToolTipService.ToolTip="{x:Bind DoublePageToolTipText, Mode=OneTime}">
-                            <ToggleButton.Resources>
-                                <StaticResource x:Key="ToggleButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
-                                <StaticResource x:Key="ToggleButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
-                                <StaticResource x:Key="ToggleButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
-                                <StaticResource x:Key="ToggleButtonBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
-                                <StaticResource x:Key="ToggleButtonBorderBrushPointerOver" ResourceKey="SubtleFillColorTransparentBrush" />
-                                <StaticResource x:Key="ToggleButtonBorderBrushPressed" ResourceKey="SubtleFillColorTransparentBrush" />
-                            </ToggleButton.Resources>
                             <FontIcon
                                 Glyph="&#xE89A;"
                                 FontSize="12"
@@ -2883,15 +2880,8 @@
                             CornerRadius="4"
                             IsChecked="{x:Bind ViewModel.CurrentDocument.IsContinuous, Mode=TwoWay}"
                             BorderThickness="0"
+                            Style="{StaticResource SubtleToggleButtonStyle}"
                             ToolTipService.ToolTip="{x:Bind ContinuousToolTipText, Mode=OneTime}">
-                            <ToggleButton.Resources>
-                                <StaticResource x:Key="ToggleButtonBackground" ResourceKey="SubtleFillColorTransparentBrush" />
-                                <StaticResource x:Key="ToggleButtonBackgroundPointerOver" ResourceKey="SubtleFillColorSecondaryBrush" />
-                                <StaticResource x:Key="ToggleButtonBackgroundPressed" ResourceKey="SubtleFillColorTertiaryBrush" />
-                                <StaticResource x:Key="ToggleButtonBorderBrush" ResourceKey="SubtleFillColorTransparentBrush" />
-                                <StaticResource x:Key="ToggleButtonBorderBrushPointerOver" ResourceKey="SubtleFillColorTransparentBrush" />
-                                <StaticResource x:Key="ToggleButtonBorderBrushPressed" ResourceKey="SubtleFillColorTransparentBrush" />
-                            </ToggleButton.Resources>
                             <FontIcon
                                 Glyph="&#xEC8F;"
                                 FontSize="11"

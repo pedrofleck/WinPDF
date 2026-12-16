@@ -337,7 +337,7 @@ public sealed class SettingsService : ISettingsService
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Failed to load settings.json: {ex.Message}");
+                DiagnosticLogService.Instance.LogWarning("SettingsService", "Failed to load settings.json; resetting to defaults", ex);
                 Settings = new AppSettings();
             }
         }
@@ -449,7 +449,7 @@ public sealed class SettingsService : ISettingsService
             }
             catch
             {
-                System.Diagnostics.Debug.WriteLine($"Failed to save settings.json: {ex.Message}");
+                DiagnosticLogService.Instance.LogWarning("SettingsService", "Failed to save settings.json", ex);
             }
         }
     }

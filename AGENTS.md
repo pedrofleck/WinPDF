@@ -256,15 +256,15 @@ priority channels. Every public `IPdfService` method enqueues a job and returns 
 
 ### 4.6 Remaining Roadmap for `v0.6.x` and `v0.7.x` **(design)**
 
-#### Remaining for `v0.6.x` (`v0.6.2+` — Redo, In-Place Save & Annotation Settings)
-- **Undo/Redo & Pen Polish:**
-  - Redo stack (`Ctrl+Y`) + Undo/Redo toolbar buttons.
-  - Optional multi-stroke pen grouping timeout, ink smoothing toggle, and Stylus mode preference in Settings.
-- **In-Place Save & Annotation Preferences (`local-todo.md`):**
-  - Direct save (`Ctrl+S`) + unsaved-changes confirmation prompt (`HasUnsavedChanges`) on close, plus optional auto-save setting.
+#### Remaining for `v0.6.x` (`v0.6.2+` — Annotation Settings & Polish)
+- **Pen & Annotation Settings (`local-todo.md`):**
   - Settings toggles: *"Keep annotation tool active after creation"*, pen multi-stroke grouping timeout, ink smoothing, and Stylus mode (Pen vs. Hand).
-- **Insert Menu Phase 2 (`v0.6.1+` — completing remaining `InsertMenuBtn` item):**
-  - **Insert Signature (visual rubric):** modal dialog to draw a signature with mouse/stylus or import a transparent `.png`, persist saved signatures locally (`%LOCALAPPDATA%\WinPDF\signatures\`), stamp them onto the page as `FPDF_ANNOT_STAMP`, and add interactive corner resize handles for inserted images and signatures.
+- **Completed in `v0.6.3+`:**
+  - **Redo (`Ctrl+Y` / `Ctrl+Shift+Z`) & TitleBar/Context Menu UI:** Symmetric `_annotationRedoStack` in `DocumentViewModel` supporting all annotation mutations, rotations, and multi-annotation batches, plus animated `TitleBarRedoBtn` in `MainWindow` and `ContextRedoAnnotationMenuItem` in `DocumentView`.
+  - **Direct In-Place Save Hardening (`Ctrl+S`):** Serialized `_saveGate` across `SaveAsync`, `SaveAsAsync`, and `TryAutoSaveAsync`, with automatic `SaveAsAsync` fallback when the target file is read-only or locked.
+  - **Double Page Toggle Hover Fix (`App.xaml`):** Replaced inline `<StaticResource>` `ToggleButton.Resources` overrides with `SubtleToggleButtonStyle` (`ThemeResource` visual states) across `DocumentView.xaml` and `MainWindow.xaml`.
+  - **Scheme-Aware Non-Web Link Dialogs (`ShellViewModel.cs`):** Dedicated localized confirmation dialogs for `mailto:`, `tel:`/`callto:`, `sms:`, `geo:`/`bingmaps:`, `ftp:`/`ftps:`, and common external app protocols (`webcal:`, `irc:`, `skype:`, `msteams:`, `whatsapp:`, `tg:`, `zoommtg:`).
+  - **Privacy-Preserving Diagnostic & Crash Logging (`IDiagnosticLogService` / `DiagnosticLogService.cs`):** Always-on local logging under `%LocalAppData%\WinPDF\logs\winpdf.log` with bounded storage (`512 KB` per file, up to `3` rotated archives, `14`-day retention, `2 MB` total cap), strict PII redaction (file paths, usernames, machine names, emails, URLs, and legacy `crash.log` cleanup), in-memory anonymous breadcrumbs, post-crash recovery `InfoBar` notice, and a **Diagnostic logs** card in `SettingsView` (`Open logs folder`, `Export report…`, `Report bug (GitHub)`, `Clear logs`) visible in Alpha/Beta builds and on stable builds whenever a crash is recorded.
 - **Completed in `v0.6.1`:**
   - Square active-page thumbnail border in `ThumbnailsTabPage.xaml` (`CornerRadius="0"`, `Margin="-1"`) matching exact page bounds without rounded corner bleed.
   - Full-titlebar drag & double-click maximize/restore (`SetTitleBar(AppTitleBar)` + `InputNonClientPointerSource` passthrough rects for interactive buttons only) so the WinPDF icon & title area supports native window drag and double-click.

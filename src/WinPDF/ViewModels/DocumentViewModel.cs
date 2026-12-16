@@ -1066,7 +1066,14 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial bool CanUndoAnnotation { get; set; }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether at least one previously undone annotation action can be redone.
+    /// </summary>
+    [ObservableProperty]
+    public partial bool CanRedoAnnotation { get; set; }
+
     private readonly List<AnnotationUndoEntry> _annotationUndoStack = new();
+    private readonly List<AnnotationUndoEntry> _annotationRedoStack = new();
     private const int MaxAnnotationUndoDepth = 40;
     private int _savedUndoDepth;
 
@@ -2023,159 +2030,283 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
         _annotationUndoStack.RemoveAt(_annotationUndoStack.Count - 1);
         CanUndoAnnotation = _annotationUndoStack.Count > 0;
 
-        bool undone = false;
+        bool undone = await ExecuteHistoryEntryAsync(entry, _annotationRedoStack);
+
+        if (undone && !_isDisposed)
+        {
+            CanRedoAnnotation = _annotationRedoStack.Count > 0;
+            HasUnsavedChanges = _savedUndoDepth < 0 || _annotationUndoStack.Count != _savedUndoDepth;
+        }
+
+        return undone;
+    }
+
+    /// <summary>
+    /// Redoes the most recently undone annotation creation, edit, move, or deletion.
+    /// </summary>
+    /// <returns><see langword="true"/> if an action was redone; otherwise <see langword="false"/>.</returns>
+    public async Task<bool> RedoAnnotationAsync()
+    {
+        if (_isDisposed || _annotationRedoStack.Count == 0)
+        {
+            return false;
+        }
+
+        AnnotationUndoEntry entry = _annotationRedoStack[^1];
+        _annotationRedoStack.RemoveAt(_annotationRedoStack.Count - 1);
+        CanRedoAnnotation = _annotationRedoStack.Count > 0;
+
+        bool redone = await ExecuteHistoryEntryAsync(entry, _annotationUndoStack);
+
+        if (redone && !_isDisposed)
+        {
+            CanUndoAnnotation = _annotationUndoStack.Count > 0;
+            HasUnsavedChanges = _savedUndoDepth < 0 || _annotationUndoStack.Count != _savedUndoDepth;
+        }
+
+        return redone;
+    }
+
+    private async Task<bool> ExecuteHistoryEntryAsync(AnnotationUndoEntry entry, List<AnnotationUndoEntry> oppositeStack)
+    {
         switch (entry)
         {
             case UndoCreatedAnnotationsEntry created:
+            {
+                List<PdfAnnotationInfo> deletedSnapshots = new(created.Locations.Count);
                 for (int i = created.Locations.Count - 1; i >= 0; i--)
                 {
                     AnnotationLocation loc = created.Locations[i];
                     if (loc.IsValid)
                     {
+                        PdfAnnotationInfo? snap = FindExactAnnotation(loc.PageIndex, loc.AnnotIndex);
+                        if (snap is not null)
+                        {
+                            deletedSnapshots.Insert(0, snap);
+                        }
+
                         await DeleteAnnotationAsync(loc.PageIndex, loc.AnnotIndex, recordUndo: false);
                     }
                 }
 
-                undone = true;
-                break;
+                if (deletedSnapshots.Count > 0 && !_isDisposed)
+                {
+                    PushOppositeEntry(oppositeStack, new UndoDeletedAnnotationsEntry(deletedSnapshots));
+                }
+
+                return true;
+            }
 
             case UndoUpdatedAnnotationEntry updated:
                 if (updated.Location.IsValid)
                 {
-                    _ = await UpdateAnnotationAsync(
+                    PdfAnnotationInfo? current = FindExactAnnotation(updated.Location.PageIndex, updated.Location.AnnotIndex);
+                    PdfAnnotationInfo? after = await UpdateAnnotationAsync(
                         updated.Location.PageIndex,
                         updated.Location.AnnotIndex,
                         updated.PreviousContents,
                         updated.PreviousColor,
                         newTextStyle: updated.PreviousTextStyle,
                         recordUndo: false);
+                    if (current is not null && after is not null && !_isDisposed)
+                    {
+                        PushOppositeEntry(oppositeStack, new UndoUpdatedAnnotationEntry(
+                            after.PageIndex,
+                            after.AnnotIndex,
+                            current.Contents,
+                            current.Color,
+                            current.TextStyle));
+                    }
                 }
 
-                undone = true;
-                break;
+                return true;
 
             case UndoMovedAnnotationEntry moved:
                 if (moved.Location.IsValid)
                 {
-                    _ = await MoveAnnotationAsync(
+                    PdfAnnotationInfo? after = await MoveAnnotationAsync(
                         moved.Location.PageIndex,
                         moved.Location.AnnotIndex,
                         -moved.ActualDeltaPdfX,
                         -moved.ActualDeltaPdfY,
                         recordUndo: false);
+                    if (after is not null && !_isDisposed)
+                    {
+                        PushOppositeEntry(oppositeStack, new UndoMovedAnnotationEntry(
+                            after.PageIndex,
+                            after.AnnotIndex,
+                            -moved.ActualDeltaPdfX,
+                            -moved.ActualDeltaPdfY));
+                    }
                 }
 
-                undone = true;
-                break;
+                return true;
 
             case UndoResizedAnnotationEntry resized:
                 if (resized.Location.IsValid)
                 {
-                    _ = await ResizeAnnotationAsync(
+                    PdfAnnotationInfo? current = FindExactAnnotation(resized.Location.PageIndex, resized.Location.AnnotIndex);
+                    PdfAnnotationInfo? after = await ResizeAnnotationAsync(
                         resized.Location.PageIndex,
                         resized.Location.AnnotIndex,
                         resized.OldBounds,
                         recordUndo: false);
+                    if (current is not null && after is not null && !_isDisposed)
+                    {
+                        PushOppositeEntry(oppositeStack, new UndoResizedAnnotationEntry(
+                            after.PageIndex,
+                            after.AnnotIndex,
+                            current.Bounds));
+                    }
                 }
 
-                undone = true;
-                break;
+                return true;
 
             case UndoReplacedInkEntry replacedInk:
                 if (replacedInk.Location.IsValid)
                 {
-                    _ = await ReplaceInkStrokesAsync(
+                    PdfAnnotationInfo? current = FindExactAnnotation(replacedInk.Location.PageIndex, replacedInk.Location.AnnotIndex);
+                    List<PdfInkStrokeData>? currentStrokes = current is not null
+                        ? WinPDF.Rendering.InkStrokeProcessor.ExtractInkStrokeData(current)
+                        : null;
+                    PdfAnnotationInfo? after = await ReplaceInkStrokesAsync(
                         replacedInk.Location.PageIndex,
                         replacedInk.Location.AnnotIndex,
                         replacedInk.PreviousStrokes,
                         recordUndo: false);
+                    if (currentStrokes is { Count: > 0 } && after is not null && !_isDisposed)
+                    {
+                        PushOppositeEntry(oppositeStack, new UndoReplacedInkEntry(
+                            after.PageIndex,
+                            after.AnnotIndex,
+                            currentStrokes,
+                            gestureSessionId: 0));
+                    }
                 }
 
-                undone = true;
-                break;
+                return true;
 
             case UndoRotationEntry rotationEntry:
+            {
+                int currentRot = Rotation;
+                bool currentUnsaved = HasUnsavedChanges;
                 Rotation = rotationEntry.PreviousRotation;
-                undone = true;
-                break;
+                if (!_isDisposed)
+                {
+                    PushOppositeEntry(oppositeStack, new UndoRotationEntry(currentRot, currentUnsaved));
+                }
+
+                return true;
+            }
 
             case UndoDeletedAnnotationEntry deleted:
-                PdfAnnotationInfo snapshot = deleted.Snapshot;
-                PdfAnnotationInfo? restored = null;
-                if (snapshot.IsTextMarkup)
+            {
+                PdfAnnotationInfo? restored = await RestoreAnnotationSnapshotAsync(deleted.Snapshot);
+                if (restored is not null && !_isDisposed)
                 {
-                    IReadOnlyList<PdfRect> rects = snapshot.QuadRects.Count > 0 ? snapshot.QuadRects : [snapshot.Bounds];
-                    PdfCreateMarkupRequest req = new(
-                        PageIndex: snapshot.PageIndex,
-                        Subtype: snapshot.Subtype,
-                        Rects: rects,
-                        Color: snapshot.Color,
-                        Contents: snapshot.Contents,
-                        Author: snapshot.Author,
-                        Subject: snapshot.Subject,
-                        SkipPadding: true);
-                    PdfPageAnnotationMutationResult res = await _pdfService.AddMarkupAnnotationAsync(DocumentId, req, _lifetime.Token);
-                    if (!_isDisposed)
+                    RemapRestoredAnnotationIndex(deleted.Snapshot.PageIndex, deleted.Snapshot.AnnotIndex, restored.AnnotIndex);
+                    PushOppositeEntry(oppositeStack, new UndoCreatedAnnotationsEntry([new AnnotationLocation(restored.PageIndex, restored.AnnotIndex)]));
+                }
+
+                return restored is not null;
+            }
+
+            case UndoDeletedAnnotationsEntry deletedBatch:
+            {
+                List<AnnotationLocation> restoredLocations = new(deletedBatch.Snapshots.Count);
+                for (int i = 0; i < deletedBatch.Snapshots.Count; i++)
+                {
+                    PdfAnnotationInfo snap = deletedBatch.Snapshots[i];
+                    PdfAnnotationInfo? restored = await RestoreAnnotationSnapshotAsync(snap);
+                    if (restored is not null && !_isDisposed)
                     {
-                        ApplyPageAnnotationMutation(res.PageIndex, res.Annotations);
-                        restored = FindAnnotationByIndex(res.PageIndex, res.TargetAnnotIndex);
-                        HasUnsavedChanges = true;
-                        SelectedAnnotation = restored;
-                    }
-                }
-                else if (snapshot.Subtype == PdfAnnotationSubtype.Text)
-                {
-                    double cx = (snapshot.Bounds.Left + snapshot.Bounds.Right) * 0.5;
-                    double cy = (snapshot.Bounds.Bottom + snapshot.Bounds.Top) * 0.5;
-                    restored = await AddTextNoteAsync(snapshot.PageIndex, cx, cy, snapshot.Color, snapshot.Contents, snapshot.Author, recordUndo: false);
-                }
-                else if (snapshot.IsTextBox)
-                {
-                    double maxW = snapshot.TextStyle?.MaxWidthPt is > 60.0 and double sw
-                        ? sw
-                        : Math.Max(110.0, snapshot.Bounds.Width);
-                    restored = await AddFreeTextAsync(
-                        snapshot.PageIndex,
-                        snapshot.Bounds.Left,
-                        snapshot.Bounds.Top,
-                        snapshot.TextStyle?.Color ?? snapshot.Color,
-                        snapshot.Contents,
-                        snapshot.Author,
-                        maxW,
-                        style: snapshot.TextStyle,
-                        recordUndo: false);
-                }
-                else
-                {
-                    PdfPasteAnnotationRequest req = new(snapshot, snapshot.PageIndex, snapshot.Bounds.Left, snapshot.Bounds.Top);
-                    PdfPageAnnotationMutationResult res = await _pdfService.PasteAnnotationAsync(DocumentId, req, _lifetime.Token);
-                    if (!_isDisposed)
-                    {
-                        ApplyPageAnnotationMutation(res.PageIndex, res.Annotations);
-                        restored = FindAnnotationByIndex(res.PageIndex, res.TargetAnnotIndex);
-                        HasUnsavedChanges = true;
-                        SelectedAnnotation = restored;
+                        RemapRestoredAnnotationIndex(snap.PageIndex, snap.AnnotIndex, restored.AnnotIndex);
+                        restoredLocations.Add(new AnnotationLocation(restored.PageIndex, restored.AnnotIndex));
                     }
                 }
 
-                if (restored is not null)
+                if (restoredLocations.Count > 0 && !_isDisposed)
                 {
-                    RemapRestoredAnnotationIndex(snapshot.PageIndex, snapshot.AnnotIndex, restored.AnnotIndex);
+                    PushOppositeEntry(oppositeStack, new UndoCreatedAnnotationsEntry(restoredLocations));
                 }
 
-                undone = restored is not null;
-                break;
+                return restoredLocations.Count > 0;
+            }
 
             default:
                 return false;
         }
+    }
 
-        if (undone && !_isDisposed)
+    private async Task<PdfAnnotationInfo?> RestoreAnnotationSnapshotAsync(PdfAnnotationInfo snapshot)
+    {
+        PdfAnnotationInfo? restored = null;
+        if (snapshot.IsTextMarkup)
         {
-            HasUnsavedChanges = _savedUndoDepth < 0 || _annotationUndoStack.Count != _savedUndoDepth;
+            IReadOnlyList<PdfRect> rects = snapshot.QuadRects.Count > 0 ? snapshot.QuadRects : [snapshot.Bounds];
+            PdfCreateMarkupRequest req = new(
+                PageIndex: snapshot.PageIndex,
+                Subtype: snapshot.Subtype,
+                Rects: rects,
+                Color: snapshot.Color,
+                Contents: snapshot.Contents,
+                Author: snapshot.Author,
+                Subject: snapshot.Subject,
+                SkipPadding: true);
+            PdfPageAnnotationMutationResult res = await _pdfService.AddMarkupAnnotationAsync(DocumentId, req, _lifetime.Token);
+            if (!_isDisposed)
+            {
+                ApplyPageAnnotationMutation(res.PageIndex, res.Annotations);
+                restored = FindAnnotationByIndex(res.PageIndex, res.TargetAnnotIndex);
+                HasUnsavedChanges = true;
+                SelectedAnnotation = restored;
+            }
+        }
+        else if (snapshot.Subtype == PdfAnnotationSubtype.Text)
+        {
+            double cx = (snapshot.Bounds.Left + snapshot.Bounds.Right) * 0.5;
+            double cy = (snapshot.Bounds.Bottom + snapshot.Bounds.Top) * 0.5;
+            restored = await AddTextNoteAsync(snapshot.PageIndex, cx, cy, snapshot.Color, snapshot.Contents, snapshot.Author, recordUndo: false);
+        }
+        else if (snapshot.IsTextBox)
+        {
+            double maxW = snapshot.TextStyle?.MaxWidthPt is > 60.0 and double sw
+                ? sw
+                : Math.Max(110.0, snapshot.Bounds.Width);
+            restored = await AddFreeTextAsync(
+                snapshot.PageIndex,
+                snapshot.Bounds.Left,
+                snapshot.Bounds.Top,
+                snapshot.TextStyle?.Color ?? snapshot.Color,
+                snapshot.Contents,
+                snapshot.Author,
+                maxW,
+                style: snapshot.TextStyle,
+                recordUndo: false);
+        }
+        else
+        {
+            PdfPasteAnnotationRequest req = new(snapshot, snapshot.PageIndex, snapshot.Bounds.Left, snapshot.Bounds.Top);
+            PdfPageAnnotationMutationResult res = await _pdfService.PasteAnnotationAsync(DocumentId, req, _lifetime.Token);
+            if (!_isDisposed)
+            {
+                ApplyPageAnnotationMutation(res.PageIndex, res.Annotations);
+                restored = FindAnnotationByIndex(res.PageIndex, res.TargetAnnotIndex);
+                HasUnsavedChanges = true;
+                SelectedAnnotation = restored;
+            }
         }
 
-        return undone;
+        return restored;
+    }
+
+    private static void PushOppositeEntry(List<AnnotationUndoEntry> stack, AnnotationUndoEntry entry)
+    {
+        stack.Add(entry);
+        if (stack.Count > MaxAnnotationUndoDepth)
+        {
+            stack.RemoveAt(0);
+        }
     }
 
     private void PushUndoEntry(AnnotationUndoEntry entry)
@@ -2184,6 +2315,9 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
         {
             _savedUndoDepth = -1;
         }
+
+        _annotationRedoStack.Clear();
+        CanRedoAnnotation = false;
 
         _annotationUndoStack.Add(entry);
         if (_annotationUndoStack.Count > MaxAnnotationUndoDepth)
@@ -2204,6 +2338,11 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
         {
             _annotationUndoStack[i].OnAnnotationDeleted(pageIndex, removedAnnotIndex);
         }
+
+        for (int i = 0; i < _annotationRedoStack.Count; i++)
+        {
+            _annotationRedoStack[i].OnAnnotationDeleted(pageIndex, removedAnnotIndex);
+        }
     }
 
     private void RemapRestoredAnnotationIndex(int pageIndex, int originalAnnotIndex, int restoredAnnotIndex)
@@ -2211,6 +2350,11 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
         for (int i = 0; i < _annotationUndoStack.Count; i++)
         {
             _annotationUndoStack[i].OnAnnotationRestored(pageIndex, originalAnnotIndex, restoredAnnotIndex);
+        }
+
+        for (int i = 0; i < _annotationRedoStack.Count; i++)
+        {
+            _annotationRedoStack[i].OnAnnotationRestored(pageIndex, originalAnnotIndex, restoredAnnotIndex);
         }
     }
 
@@ -2337,6 +2481,19 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
     private sealed class UndoDeletedAnnotationEntry(PdfAnnotationInfo snapshot) : AnnotationUndoEntry
     {
         public PdfAnnotationInfo Snapshot { get; } = snapshot;
+
+        public override void OnAnnotationDeleted(int pageIndex, int removedAnnotIndex)
+        {
+        }
+
+        public override void OnAnnotationRestored(int pageIndex, int originalAnnotIndex, int restoredAnnotIndex)
+        {
+        }
+    }
+
+    private sealed class UndoDeletedAnnotationsEntry(List<PdfAnnotationInfo> snapshots) : AnnotationUndoEntry
+    {
+        public List<PdfAnnotationInfo> Snapshots { get; } = snapshots;
 
         public override void OnAnnotationDeleted(int pageIndex, int removedAnnotIndex)
         {
@@ -3534,6 +3691,8 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
         AnnotationsSummary.Clear();
         Signatures.Clear();
         _annotationsByPage.Clear();
+        _annotationUndoStack.Clear();
+        _annotationRedoStack.Clear();
         SelectedAnnotation = null;
 
         _tileCache.RemoveDocument(DocumentId);

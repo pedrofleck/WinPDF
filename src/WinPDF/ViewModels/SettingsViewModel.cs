@@ -1,7 +1,10 @@
+using System.Diagnostics;
+using System.Globalization;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using WinPDF.Helpers;
 using WinPDF.Models;
 using WinPDF.Services;
 
@@ -14,6 +17,8 @@ public sealed partial class SettingsViewModel : ObservableObject
 {
     private readonly ShellViewModel _shellViewModel;
     private readonly ISettingsService _settingsService;
+    private readonly IDiagnosticLogService _diagnosticLogService;
+    private readonly IFilePickerService _filePickerService;
     private readonly bool _isInitializing;
 
     /// <summary>
@@ -377,14 +382,39 @@ public sealed partial class SettingsViewModel : ObservableObject
     public string AppArchitecture => RuntimeInformation.ProcessArchitecture.ToString();
 
     /// <summary>
+    /// Gets a value indicating whether the current build is an alpha or beta pre-release.
+    /// </summary>
+    public bool IsPreReleaseBuild => _diagnosticLogService.IsPreReleaseBuild;
+
+    /// <summary>
+    /// Gets a value indicating whether the Diagnostic Logs card should be visible in Settings
+    /// (always visible on Alpha/Beta builds, and also visible on stable builds if a crash was recorded).
+    /// </summary>
+    public bool ShowDiagnosticLogsCard => _diagnosticLogService.IsPreReleaseBuild || _diagnosticLogService.HasRecordedCrash;
+
+    /// <summary>
+    /// Gets or sets the formatted total size of local diagnostic log files.
+    /// </summary>
+    [ObservableProperty]
+    public partial string FormattedLogSize { get; set; } = string.Empty;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="SettingsViewModel"/> class.
     /// </summary>
     /// <param name="shellViewModel">The parent shell view model.</param>
     /// <param name="settingsService">The disk settings persistence service.</param>
-    public SettingsViewModel(ShellViewModel shellViewModel, ISettingsService settingsService)
+    /// <param name="diagnosticLogService">The local diagnostic logging service.</param>
+    /// <param name="filePickerService">The file picker service for exporting bug reports.</param>
+    public SettingsViewModel(
+        ShellViewModel shellViewModel,
+        ISettingsService settingsService,
+        IDiagnosticLogService diagnosticLogService,
+        IFilePickerService filePickerService)
     {
         _shellViewModel = shellViewModel;
         _settingsService = settingsService;
+        _diagnosticLogService = diagnosticLogService;
+        _filePickerService = filePickerService;
 
         _isInitializing = true;
         _defaultViewMode = _settingsService.Settings.DefaultViewMode;
@@ -435,5 +465,104 @@ public sealed partial class SettingsViewModel : ObservableObject
     public void SelectCategory(SettingsCategory category)
     {
         SelectedCategory = category;
+    }
+
+    /// <summary>
+    /// Refreshes the displayed local diagnostic log directory size.
+    /// </summary>
+    public void RefreshLogSize()
+    {
+        long bytes = _diagnosticLogService.GetLogDirectorySizeBytes();
+        string formatted = bytes switch
+        {
+            < 1024 => string.Format(CultureInfo.CurrentUICulture, "{0} B", bytes),
+            < 1024 * 1024 => string.Format(CultureInfo.CurrentUICulture, "{0:F1} KB", bytes / 1024.0),
+            _ => string.Format(CultureInfo.CurrentUICulture, "{0:F2} MB", bytes / (1024.0 * 1024.0))
+        };
+        FormattedLogSize = ResourceStrings.Format(ResourceKeys.SettingsAdvancedLogsSizeFormat, formatted);
+        OnPropertyChanged(nameof(ShowDiagnosticLogsCard));
+    }
+
+    /// <summary>
+    /// Opens the local diagnostic logs folder in Windows File Explorer.
+    /// </summary>
+    [RelayCommand]
+    public void OpenLogsFolder()
+    {
+        try
+        {
+            Directory.CreateDirectory(_diagnosticLogService.LogDirectoryPath);
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = "explorer.exe",
+                Arguments = $"\"{_diagnosticLogService.LogDirectoryPath}\"",
+                UseShellExecute = true
+            });
+        }
+        catch (Exception ex)
+        {
+            _diagnosticLogService.LogWarning("SettingsViewModel", "Failed to open logs folder", ex);
+        }
+    }
+
+    /// <summary>
+    /// Exports a single privacy-sanitized diagnostic bug report (<c>.txt</c>) to a user-chosen path.
+    /// </summary>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    [RelayCommand]
+    public async Task ExportBugReportAsync(CancellationToken cancellationToken = default)
+    {
+        string suggested = $"WinPDF-report-{DateTime.Now:yyyyMMdd-HHmm}.txt";
+        string? targetPath = await _filePickerService.PickSaveTextAsync(suggested, cancellationToken);
+        if (string.IsNullOrWhiteSpace(targetPath))
+        {
+            return;
+        }
+
+        try
+        {
+            await _diagnosticLogService.ExportBugReportAsync(targetPath, cancellationToken);
+            RefreshLogSize();
+            _shellViewModel.ShowNotification(
+                ResourceStrings.Get(ResourceKeys.StatusBugReportExportedTitle),
+                ResourceStrings.Get(ResourceKeys.StatusBugReportExportedMessage));
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception ex)
+        {
+            _diagnosticLogService.LogError("SettingsViewModel", "Failed to export bug report", ex);
+        }
+    }
+
+    /// <summary>
+    /// Clears rotated logs and resets the active local log file.
+    /// </summary>
+    [RelayCommand]
+    public void ClearLogs()
+    {
+        _diagnosticLogService.ClearLogs();
+        RefreshLogSize();
+        _shellViewModel.ShowNotification(
+            ResourceStrings.Get(ResourceKeys.StatusLogsClearedTitle),
+            ResourceStrings.Get(ResourceKeys.StatusLogsClearedMessage));
+    }
+
+    /// <summary>
+    /// Opens a pre-populated WinPDF GitHub issue page (with anonymous environment details only).
+    /// </summary>
+    [RelayCommand]
+    public async Task ReportBugOnGitHubAsync()
+    {
+        try
+        {
+            Uri issueUri = new(_diagnosticLogService.BuildGitHubIssueUrl());
+            _ = await Windows.System.Launcher.LaunchUriAsync(issueUri);
+        }
+        catch (Exception ex)
+        {
+            _diagnosticLogService.LogWarning("SettingsViewModel", "Failed to open GitHub issue URL", ex);
+        }
     }
 }

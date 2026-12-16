@@ -125,9 +125,9 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
   - Capturar eventos de ponteiro (`PointerPressed`, `PointerMoved`, `PointerReleased`) no `PdfPageCanvas` respeitando `IsTouchDrawingEnabled` (separando pan/zoom com dedo de escrita com Stylus/mouse).
   - Desenhar o traço em tempo real na camada Win2D com latência zero durante o movimento e persistir `FPDF_ANNOT_INK` (`FPDFAnnot_AddInkStroke` + `/AP` stream) ao soltar o ponteiro.
   - Implementar a ferramenta **Borracha (`AnnotationTool.Eraser`)** para remover traços de tinta ou anotações tocadas/arrastadas.
-- [ ] **Redo (`Ctrl + Y`), Salvamento Direto (`Ctrl + S`) e Aviso de Alterações Não Salvas:**
-  - Complementar a pilha de Undo (`Ctrl + Z`) com **Redo (`Ctrl + Y` / `Ctrl + Shift + Z`)** e botões de Desfazer/Refazer na barra de ferramentas.
-  - Implementar salvamento direto no arquivo atual (`Ctrl + S`), opção de salvamento automático de anotações e diálogo de confirmação ao fechar documento com `HasUnsavedChanges == true`.
+- [x] **Redo (`Ctrl + Y` / `Ctrl + Shift + Z`), Salvamento Direto (`Ctrl + S`) e Aviso de Alterações Não Salvas:**
+  - Complementada a pilha de Undo (`Ctrl + Z`) com **Redo (`Ctrl + Y` / `Ctrl + Shift + Z`)**, botão animado na barra superior (`TitleBarRedoBtn`) e item no menu de contexto (`ContextRedoAnnotationMenuItem`).
+  - Salvamento direto no arquivo atual (`Ctrl + S`) serializado com `_saveGate` (com fallback automático para *Salvar como* em arquivos somente leitura ou bloqueados), opção de salvamento automático e diálogo de confirmação ao fechar com `HasUnsavedChanges == true`.
 - [ ] **Configurações de Anotação (`v0.6.1+`):**
   - Opção nas Configurações: *"Continuar editando anotações"* (manter ferramenta ativa após criar uma anotação em vez de voltar para a ferramenta de seleção/mão).
   - Opções nas Configurações para caneta/tinta: tempo de agrupamento entre traços (tinta multi-traço), suavização de tinta e comportamento da Stylus (caneta vs. mão).
@@ -162,5 +162,5 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
   - Exportação de anexos embutidos (`FPDFAttachment_GetFile` em `AttachmentsTabPage.xaml`).
   - Marcadores de usuário persistentes (`%LOCALAPPDATA%\WinPDF\bookmarks.json` em `BookmarksTabPage.xaml`).
   - Preenchimento interativo básico de formulários AcroForms.
-  - Botão de acesso aos arquivos de log nas Configurações, traduções adicionais com seletor de idiomas em fase Beta, `UpdateService` via GitHub Releases e empacotamento `.msix` para a Microsoft Store.
+  - Botão de acesso aos arquivos de log nas Configurações (concluído em `v0.6.3+` via `DiagnosticLogService` com sanitização de PII, rotação limitada a `2 MB`, exportação de relatório, abertura de issue pré-preenchida no GitHub e aviso pós-crash visíveis apenas em builds Alpha/Beta), traduções adicionais com seletor de idiomas em fase Beta, `UpdateService` via GitHub Releases e empacotamento `.msix` para a Microsoft Store.
   - Expansão contínua do `AutoTestRunner.cs` (`tools/Run-AutoTest.ps1`) cobrindo múltiplas abas e novos fluxos com zero vazamento de handles nativos.

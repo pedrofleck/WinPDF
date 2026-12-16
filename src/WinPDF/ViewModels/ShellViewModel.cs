@@ -24,6 +24,7 @@ public sealed partial class ShellViewModel : ObservableObject
     private readonly ISettingsService _settingsService;
     private readonly ISignatureStoreService _signatureStoreService;
     private readonly Microsoft.UI.Dispatching.DispatcherQueue? _uiDispatcherQueue;
+    private readonly SemaphoreSlim _saveGate = new(1, 1);
     private readonly bool _isInitializingSettings;
     private string? _pendingNotificationTitle;
     private string? _pendingNotificationMessage;
@@ -188,6 +189,11 @@ public sealed partial class ShellViewModel : ObservableObject
     /// Gets a value indicating whether at least one annotation edit, move, creation, or deletion in the active document can be undone.
     /// </summary>
     public bool CanUndoAnnotation => CurrentDocument?.CanUndoAnnotation == true;
+
+    /// <summary>
+    /// Gets a value indicating whether at least one previously undone annotation action in the active document can be redone.
+    /// </summary>
+    public bool CanRedoAnnotation => CurrentDocument?.CanRedoAnnotation == true;
 
     /// <summary>
     /// Gets or sets the active interaction tool on the document canvas.
@@ -922,6 +928,28 @@ public sealed partial class ShellViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Raises a non-intrusive top InfoBar notification.
+    /// </summary>
+    /// <param name="title">The notification title.</param>
+    /// <param name="message">The notification body text.</param>
+    public void ShowNotification(string title, string message)
+    {
+        NotificationRequested?.Invoke(title, message);
+    }
+
+    /// <summary>
+    /// Queues and raises a non-intrusive InfoBar notice when the previous session crashed on a pre-release build.
+    /// </summary>
+    public void ShowPreviousCrashNotification()
+    {
+        string title = ResourceStrings.Get(ResourceKeys.PreviousCrashInfoBarTitle);
+        string message = ResourceStrings.Get(ResourceKeys.PreviousCrashInfoBarMessage);
+        _pendingNotificationTitle = title;
+        _pendingNotificationMessage = message;
+        NotificationRequested?.Invoke(title, message);
+    }
+
+    /// <summary>
     /// Attempts to consume any pending startup notification so it is displayed once when the document view loads.
     /// </summary>
     /// <param name="title">The notification title.</param>
@@ -1012,9 +1040,11 @@ public sealed partial class ShellViewModel : ObservableObject
         OnPropertyChanged(nameof(HasDocument));
         OnPropertyChanged(nameof(HasTextSelection));
         OnPropertyChanged(nameof(CanUndoAnnotation));
+        OnPropertyChanged(nameof(CanRedoAnnotation));
         OnPropertyChanged(nameof(SearchStatusText));
         CopySelectedTextCommand.NotifyCanExecuteChanged();
         UndoAnnotationCommand.NotifyCanExecuteChanged();
+        RedoAnnotationCommand.NotifyCanExecuteChanged();
         SyncAutoSaveTimer();
     }
 
@@ -1066,6 +1096,11 @@ public sealed partial class ShellViewModel : ObservableObject
         {
             OnPropertyChanged(nameof(CanUndoAnnotation));
             UndoAnnotationCommand.NotifyCanExecuteChanged();
+        }
+        else if (e.PropertyName == nameof(DocumentViewModel.CanRedoAnnotation))
+        {
+            OnPropertyChanged(nameof(CanRedoAnnotation));
+            RedoAnnotationCommand.NotifyCanExecuteChanged();
         }
         else if (e.PropertyName == nameof(DocumentViewModel.SearchStatusText))
         {
@@ -1261,6 +1296,10 @@ public sealed partial class ShellViewModel : ObservableObject
                 targetViewMode = savedMode;
             }
 
+            DiagnosticLogService.Instance.RecordBreadcrumb(
+                "Document",
+                $"Opened (pages={doc.PageCount}, size={DiagnosticLogService.FormatAnonymousSizeBucket(doc.FileSizeBytes)}, sigs={doc.HasSignatures})");
+
             if (_windowContext.DispatcherQueue.HasThreadAccess)
             {
                 ViewMode = targetViewMode;
@@ -1293,6 +1332,15 @@ public sealed partial class ShellViewModel : ObservableObject
                 return;
             }
 
+            if (ex.ErrorCode is PdfiumErrorCode.Password or PdfiumErrorCode.File)
+            {
+                DiagnosticLogService.Instance.LogWarning("OpenDocument", $"PDFium {ex.ErrorCode} opening document", ex);
+            }
+            else
+            {
+                DiagnosticLogService.Instance.LogError("OpenDocument", $"PDFium {ex.ErrorCode} opening document", ex);
+            }
+
             string errorReason = ex.ErrorCode switch
             {
                 PdfiumErrorCode.Password => ResourceStrings.Get(ResourceKeys.ErrorInvalidPassword),
@@ -1303,6 +1351,7 @@ public sealed partial class ShellViewModel : ObservableObject
                 _ => ResourceStrings.Get(ResourceKeys.ErrorUnknown)
             };
 
+            DiagnosticLogService.Instance.LogError("OpenDocument", "Unexpected failure opening PDF", ex);
             string title = ResourceStrings.Get(ResourceKeys.DialogOpenErrorTitle);
             string content = ResourceStrings.Format(ResourceKeys.DialogOpenErrorContent, System.IO.Path.GetFileName(filePath), errorReason);
             string close = ResourceStrings.Get(ResourceKeys.DialogClose);
@@ -1322,6 +1371,7 @@ public sealed partial class ShellViewModel : ObservableObject
                 return;
             }
 
+            DiagnosticLogService.Instance.LogError("OpenDocument", "Unexpected failure opening PDF", ex);
             string title = ResourceStrings.Get(ResourceKeys.DialogOpenErrorTitle);
             string content = ResourceStrings.Format(ResourceKeys.DialogOpenErrorContent, System.IO.Path.GetFileName(filePath), ex.Message);
             string close = ResourceStrings.Get(ResourceKeys.DialogClose);
@@ -1410,14 +1460,35 @@ public sealed partial class ShellViewModel : ObservableObject
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(CurrentDocument.FilePath) || !System.IO.File.Exists(CurrentDocument.FilePath))
+        string? filePath = CurrentDocument.FilePath;
+        bool isReadOnly = false;
+        if (!string.IsNullOrWhiteSpace(filePath) && System.IO.File.Exists(filePath))
+        {
+            try
+            {
+                isReadOnly = (System.IO.File.GetAttributes(filePath) & System.IO.FileAttributes.ReadOnly) != 0;
+            }
+            catch
+            {
+                isReadOnly = true;
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(filePath) || !System.IO.File.Exists(filePath) || isReadOnly)
         {
             await SaveAsAsync(cancellationToken);
             return;
         }
 
+        bool fallbackToSaveAs = false;
+        await _saveGate.WaitAsync(cancellationToken);
         try
         {
+            if (CurrentDocument is null || string.IsNullOrWhiteSpace(CurrentDocument.FilePath))
+            {
+                return;
+            }
+
             uint saveFlags = CurrentDocument.HasSignatures ? 1u : 0u;
             PdfSaveOptions options = new(
                 UserRotationDegrees: CurrentDocument.Rotation,
@@ -1442,17 +1513,51 @@ public sealed partial class ShellViewModel : ObservableObject
 
             string savedTitle = ResourceStrings.Get(ResourceKeys.StatusSaved);
             NotificationRequested?.Invoke(savedTitle, CurrentDocument.FileName);
+            DiagnosticLogService.Instance.RecordBreadcrumb("Save", "Saved in-place");
         }
         catch (OperationCanceledException)
         {
         }
+        catch (Exception ex) when (IsDirectSaveAccessFailure(ex))
+        {
+            DiagnosticLogService.Instance.LogWarning("Save", "Direct save blocked or read-only; falling back to Save As", ex);
+            fallbackToSaveAs = true;
+        }
         catch (Exception ex)
         {
+            DiagnosticLogService.Instance.LogError("Save", "Failed to save PDF in-place", ex);
             string title = ResourceStrings.Get(ResourceKeys.DialogSaveErrorTitle);
             string content = ResourceStrings.Format(ResourceKeys.DialogSaveErrorContent, CurrentDocument.FileName, ex.Message);
             string close = ResourceStrings.Get(ResourceKeys.DialogClose);
             await _dialogService.ShowMessageAsync(title, content, close, cancellationToken);
         }
+        finally
+        {
+            _saveGate.Release();
+        }
+
+        if (fallbackToSaveAs)
+        {
+            await SaveAsAsync(cancellationToken);
+        }
+    }
+
+    private static bool IsDirectSaveAccessFailure(Exception ex)
+    {
+        for (Exception? cur = ex; cur is not null; cur = cur.InnerException)
+        {
+            if (cur is UnauthorizedAccessException or System.IO.IOException)
+            {
+                return true;
+            }
+        }
+
+        return ex is PdfiumException pdfEx &&
+               pdfEx.ErrorCode == PdfiumErrorCode.File &&
+               (pdfEx.Message.Contains("Access", StringComparison.OrdinalIgnoreCase) ||
+                pdfEx.Message.Contains("denied", StringComparison.OrdinalIgnoreCase) ||
+                pdfEx.Message.Contains("being used by another process", StringComparison.OrdinalIgnoreCase) ||
+                pdfEx.Message.Contains("read-only", StringComparison.OrdinalIgnoreCase));
     }
 
     private void SyncAutoSaveTimer(bool restartIfRunning = false)
@@ -1498,8 +1603,17 @@ public sealed partial class ShellViewModel : ObservableObject
         }
 
         _isAutoSaveInFlight = true;
+        await _saveGate.WaitAsync();
         try
         {
+            if (CurrentDocument is not { HasUnsavedChanges: true } activeDoc ||
+                !ReferenceEquals(activeDoc, doc) ||
+                string.IsNullOrWhiteSpace(activeDoc.FilePath) ||
+                !System.IO.File.Exists(activeDoc.FilePath))
+            {
+                return;
+            }
+
             uint saveFlags = doc.HasSignatures ? 1u : 0u;
             PdfSaveOptions options = new(
                 UserRotationDegrees: doc.Rotation,
@@ -1529,6 +1643,7 @@ public sealed partial class ShellViewModel : ObservableObject
         }
         finally
         {
+            _saveGate.Release();
             _isAutoSaveInFlight = false;
             if (AutoSaveEnabled && CurrentDocument is { HasUnsavedChanges: true })
             {
@@ -1556,8 +1671,14 @@ public sealed partial class ShellViewModel : ObservableObject
             return;
         }
 
+        await _saveGate.WaitAsync(cancellationToken);
         try
         {
+            if (CurrentDocument is null)
+            {
+                return;
+            }
+
             uint saveFlags = CurrentDocument.HasSignatures ? 1u : 0u;
             PdfSaveOptions options = new(
                 UserRotationDegrees: CurrentDocument.Rotation,
@@ -1591,16 +1712,22 @@ public sealed partial class ShellViewModel : ObservableObject
 
             string savedTitle = ResourceStrings.Get(ResourceKeys.StatusSaved);
             NotificationRequested?.Invoke(savedTitle, CurrentDocument.FileName);
+            DiagnosticLogService.Instance.RecordBreadcrumb("Save", "Saved as copy");
         }
         catch (OperationCanceledException)
         {
         }
         catch (Exception ex)
         {
+            DiagnosticLogService.Instance.LogError("SaveAs", "Failed to save PDF copy", ex);
             string title = ResourceStrings.Get(ResourceKeys.DialogSaveErrorTitle);
             string content = ResourceStrings.Format(ResourceKeys.DialogSaveErrorContent, System.IO.Path.GetFileName(targetPath), ex.Message);
             string close = ResourceStrings.Get(ResourceKeys.DialogClose);
             await _dialogService.ShowMessageAsync(title, content, close, cancellationToken);
+        }
+        finally
+        {
+            _saveGate.Release();
         }
     }
 
@@ -1650,6 +1777,7 @@ public sealed partial class ShellViewModel : ObservableObject
                 return;
             }
 
+            DiagnosticLogService.Instance.RecordBreadcrumb("Print", $"Started (pages={doc.PageCount})");
             await _pdfService.PrintDocumentAsync(doc.DocumentId, jobOptions, cancellationToken);
         }
         catch (OperationCanceledException)
@@ -1657,7 +1785,7 @@ public sealed partial class ShellViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Print failed: {ex.Message}");
+            DiagnosticLogService.Instance.LogError("Print", "Print operation failed", ex);
         }
         finally
         {
@@ -1695,7 +1823,7 @@ public sealed partial class ShellViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"Failed to spawn new window for OpenCopy: {ex.Message}");
+            DiagnosticLogService.Instance.LogWarning("OpenCopy", "Failed to spawn new window for OpenCopy", ex);
         }
 
         return OpenFilePathAsync(CurrentDocument.FilePath, cancellationToken);
@@ -1999,6 +2127,7 @@ public sealed partial class ShellViewModel : ObservableObject
         }
         catch (Exception ex)
         {
+            DiagnosticLogService.Instance.LogError("InsertImage", "Failed to decode or prepare inserted image", ex);
             NotificationRequested?.Invoke(string.Empty, ex.Message);
         }
     }
@@ -2032,6 +2161,7 @@ public sealed partial class ShellViewModel : ObservableObject
         }
         catch (Exception ex)
         {
+            DiagnosticLogService.Instance.LogError("InsertSignature", "Failed to insert signature", ex);
             NotificationRequested?.Invoke(string.Empty, ex.Message);
         }
     }
@@ -2135,6 +2265,19 @@ public sealed partial class ShellViewModel : ObservableObject
         if (CurrentDocument is { CanUndoAnnotation: true } doc)
         {
             _ = await doc.UndoAnnotationAsync();
+        }
+    }
+
+    /// <summary>
+    /// Redoes the most recently undone annotation edit, move, creation, or deletion in the active document.
+    /// </summary>
+    /// <returns>A task representing the asynchronous redo operation.</returns>
+    [RelayCommand(CanExecute = nameof(CanRedoAnnotation))]
+    private async Task RedoAnnotationAsync()
+    {
+        if (CurrentDocument is { CanRedoAnnotation: true } doc)
+        {
+            _ = await doc.RedoAnnotationAsync();
         }
     }
 
@@ -2308,16 +2451,11 @@ public sealed partial class ShellViewModel : ObservableObject
             }
 
             if (!Uri.TryCreate(rawUri, UriKind.Absolute, out Uri? parsedUri) ||
-                (parsedUri.Scheme != Uri.UriSchemeHttp &&
-                 parsedUri.Scheme != Uri.UriSchemeHttps &&
-                 parsedUri.Scheme != Uri.UriSchemeMailto))
+                !TryGetExternalLinkPrompt(parsedUri, out string title, out string content, out string confirm))
             {
                 return;
             }
 
-            string title = ResourceStrings.Get(ResourceKeys.DialogOpenExternalLinkTitle);
-            string content = ResourceStrings.Format(ResourceKeys.DialogOpenExternalLinkContent, parsedUri.AbsoluteUri);
-            string confirm = ResourceStrings.Get(ResourceKeys.DialogOpenExternalLinkConfirm);
             string cancel = ResourceStrings.Get(ResourceKeys.DialogCancel);
 
             bool confirmed = await _dialogService.ShowConfirmationAsync(title, content, confirm, cancel);
@@ -2332,6 +2470,90 @@ public sealed partial class ShellViewModel : ObservableObject
                 }
             }
         }
+    }
+
+    private static bool TryGetExternalLinkPrompt(
+        Uri parsedUri,
+        out string title,
+        out string content,
+        out string confirm)
+    {
+        string scheme = parsedUri.Scheme.ToLowerInvariant();
+        switch (scheme)
+        {
+            case "http":
+            case "https":
+                title = ResourceStrings.Get(ResourceKeys.DialogOpenExternalLinkTitle);
+                content = ResourceStrings.Format(ResourceKeys.DialogOpenExternalLinkContent, parsedUri.AbsoluteUri);
+                confirm = ResourceStrings.Get(ResourceKeys.DialogOpenExternalLinkConfirm);
+                return true;
+
+            case "mailto":
+                title = ResourceStrings.Get(ResourceKeys.DialogSendEmailTitle);
+                content = ResourceStrings.Format(ResourceKeys.DialogSendEmailContent, FormatSchemeTarget(parsedUri, "mailto:"));
+                confirm = ResourceStrings.Get(ResourceKeys.DialogSendEmailConfirm);
+                return true;
+
+            case "tel":
+            case "callto":
+                title = ResourceStrings.Get(ResourceKeys.DialogCallPhoneTitle);
+                content = ResourceStrings.Format(ResourceKeys.DialogCallPhoneContent, FormatSchemeTarget(parsedUri, scheme + ":"));
+                confirm = ResourceStrings.Get(ResourceKeys.DialogCallPhoneConfirm);
+                return true;
+
+            case "sms":
+                title = ResourceStrings.Get(ResourceKeys.DialogSendSmsTitle);
+                content = ResourceStrings.Format(ResourceKeys.DialogSendSmsContent, FormatSchemeTarget(parsedUri, "sms:"));
+                confirm = ResourceStrings.Get(ResourceKeys.DialogSendSmsConfirm);
+                return true;
+
+            case "geo":
+            case "bingmaps":
+                title = ResourceStrings.Get(ResourceKeys.DialogOpenLocationTitle);
+                content = ResourceStrings.Format(ResourceKeys.DialogOpenLocationContent, FormatSchemeTarget(parsedUri, scheme + ":"));
+                confirm = ResourceStrings.Get(ResourceKeys.DialogOpenLocationConfirm);
+                return true;
+
+            case "ftp":
+            case "ftps":
+                title = ResourceStrings.Get(ResourceKeys.DialogOpenFtpTitle);
+                content = ResourceStrings.Format(ResourceKeys.DialogOpenFtpContent, parsedUri.AbsoluteUri);
+                confirm = ResourceStrings.Get(ResourceKeys.DialogOpenFtpConfirm);
+                return true;
+
+            case "webcal":
+            case "irc":
+            case "ircs":
+            case "news":
+            case "nntp":
+            case "skype":
+            case "msteams":
+            case "whatsapp":
+            case "tg":
+            case "zoommtg":
+                title = ResourceStrings.Get(ResourceKeys.DialogOpenExternalAppTitle);
+                content = ResourceStrings.Format(ResourceKeys.DialogOpenExternalAppContent, parsedUri.AbsoluteUri);
+                confirm = ResourceStrings.Get(ResourceKeys.DialogOpenExternalAppConfirm);
+                return true;
+
+            default:
+                title = string.Empty;
+                content = string.Empty;
+                confirm = string.Empty;
+                return false;
+        }
+    }
+
+    private static string FormatSchemeTarget(Uri uri, string prefix)
+    {
+        string raw = uri.OriginalString.Trim();
+        if (raw.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+        {
+            raw = raw[prefix.Length..].TrimStart('/');
+        }
+
+        string unescaped = Uri.UnescapeDataString(raw);
+        return string.IsNullOrWhiteSpace(unescaped) ? uri.AbsoluteUri : unescaped;
     }
 
     /// <summary>
@@ -2370,6 +2592,7 @@ public sealed partial class ShellViewModel : ObservableObject
         CurrentDocument = null;
         if (doc is not null)
         {
+            DiagnosticLogService.Instance.RecordBreadcrumb("Document", "Closed");
             long oldId = doc.DocumentId;
             doc.Dispose();
             _tileCache.RemoveDocument(oldId);

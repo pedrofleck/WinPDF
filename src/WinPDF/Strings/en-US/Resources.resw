@@ -60,6 +60,7 @@
   <data name="Menu_NightMode.Text" xml:space="preserve"><value>Night mode</value></data>
   <data name="Menu_DocumentProperties.Text" xml:space="preserve"><value>Document properties</value></data>
   <data name="FilePicker_PdfFileType" xml:space="preserve"><value>PDF document</value></data>
+  <data name="FilePicker_TextFileType" xml:space="preserve"><value>Text document</value></data>
 
   <!-- ===================== 5 Sidebar Footer Tabs ===================== -->
   <data name="Sidebar_Thumbnails.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pages</value></data>
@@ -241,6 +242,24 @@
   <data name="Dialog_OpenExternalLink_Title" xml:space="preserve"><value>Open external link?</value></data>
   <data name="Dialog_OpenExternalLink_Content" xml:space="preserve"><value>Do you want to open the following link in your web browser?&#10;&#10;{0}</value></data>
   <data name="Dialog_OpenExternalLink_Confirm" xml:space="preserve"><value>Open link</value></data>
+  <data name="Dialog_SendEmail_Title" xml:space="preserve"><value>Send email?</value></data>
+  <data name="Dialog_SendEmail_Content" xml:space="preserve"><value>Do you want to send an email to the following address?&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendEmail_Confirm" xml:space="preserve"><value>Send email</value></data>
+  <data name="Dialog_CallPhone_Title" xml:space="preserve"><value>Place a call?</value></data>
+  <data name="Dialog_CallPhone_Content" xml:space="preserve"><value>Do you want to call the following number using your default app?&#10;&#10;{0}</value></data>
+  <data name="Dialog_CallPhone_Confirm" xml:space="preserve"><value>Call</value></data>
+  <data name="Dialog_SendSms_Title" xml:space="preserve"><value>Send message?</value></data>
+  <data name="Dialog_SendSms_Content" xml:space="preserve"><value>Do you want to send a message to the following number?&#10;&#10;{0}</value></data>
+  <data name="Dialog_SendSms_Confirm" xml:space="preserve"><value>Send message</value></data>
+  <data name="Dialog_OpenLocation_Title" xml:space="preserve"><value>Open location?</value></data>
+  <data name="Dialog_OpenLocation_Content" xml:space="preserve"><value>Do you want to open the following location in your maps app?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenLocation_Confirm" xml:space="preserve"><value>Open map</value></data>
+  <data name="Dialog_OpenFtp_Title" xml:space="preserve"><value>Open FTP address?</value></data>
+  <data name="Dialog_OpenFtp_Content" xml:space="preserve"><value>Do you want to open the following FTP address in your default app?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenFtp_Confirm" xml:space="preserve"><value>Open FTP</value></data>
+  <data name="Dialog_OpenExternalApp_Title" xml:space="preserve"><value>Open external app?</value></data>
+  <data name="Dialog_OpenExternalApp_Content" xml:space="preserve"><value>Do you want to open the following link in an external app?&#10;&#10;{0}</value></data>
+  <data name="Dialog_OpenExternalApp_Confirm" xml:space="preserve"><value>Open app</value></data>
   <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rename bookmark</value></data>
   <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rename bookmark</value></data>
   <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Remove bookmark</value></data>
@@ -256,6 +275,19 @@
   <data name="Settings_Advanced_LanguageDescription.Text" xml:space="preserve"><value>Choose the display language for the application</value></data>
   <data name="Settings_Advanced_LanguageSystem.Content" xml:space="preserve"><value>System default</value></data>
   <data name="Settings_Advanced_LanguageRestartNotice.Text" xml:space="preserve"><value>Restart the app to fully apply the new language</value></data>
+  <data name="PreviousCrashInfoBar_Title" xml:space="preserve"><value>Previous session closed unexpectedly</value></data>
+  <data name="PreviousCrashInfoBar_Message" xml:space="preserve"><value>An anonymous error log was saved. Open Settings → Advanced to access or export it.</value></data>
+  <data name="Settings_Advanced_LogsHeader.Text" xml:space="preserve"><value>Diagnostic logs</value></data>
+  <data name="Settings_Advanced_LogsDescription.Text" xml:space="preserve"><value>Error and crash logs are stored locally without file names, paths, or personal data. Attach them when reporting bugs.</value></data>
+  <data name="Settings_Advanced_LogsSizeFormat" xml:space="preserve"><value>Current log size: {0}</value></data>
+  <data name="Settings_Advanced_OpenLogsButton.Content" xml:space="preserve"><value>Open logs folder</value></data>
+  <data name="Settings_Advanced_ExportReportButton.Content" xml:space="preserve"><value>Export report…</value></data>
+  <data name="Settings_Advanced_ReportBugButton.Content" xml:space="preserve"><value>Report bug (GitHub)</value></data>
+  <data name="Settings_Advanced_ClearLogsButton.Content" xml:space="preserve"><value>Clear logs</value></data>
+  <data name="Status_BugReportExported_Title" xml:space="preserve"><value>Bug report exported</value></data>
+  <data name="Status_BugReportExported_Message" xml:space="preserve"><value>Saved without file names or personal data.</value></data>
+  <data name="Status_LogsCleared_Title" xml:space="preserve"><value>Logs cleared</value></data>
+  <data name="Status_LogsCleared_Message" xml:space="preserve"><value>Diagnostic logs have been reset.</value></data>
   <data name="MissingLastDocInfoBar_Title" xml:space="preserve"><value>Document not found</value></data>
   <data name="MissingLastDocInfoBar_MessageFormat" xml:space="preserve"><value>Could not reopen “{0}” because the file was moved or deleted.</value></data>
   <!-- ===================== QoL 5: Document Properties Sidebar ===================== -->
@@ -380,6 +412,9 @@
   <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Undo (Ctrl+Z)</value></data>
   <data name="TitleBarUndoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Undo</value></data>
   <data name="Context_UndoAnnotation.Text" xml:space="preserve"><value>Undo</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Redo (Ctrl+Y)</value></data>
+  <data name="TitleBarRedoButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Redo</value></data>
+  <data name="Context_RedoAnnotation.Text" xml:space="preserve"><value>Redo</value></data>
   <data name="Toolbar_Color_ToolTip" xml:space="preserve"><value>Default annotation color</value></data>
   <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Insert</value></data>
   <data name="InsertMenuButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Insert</value></data>
