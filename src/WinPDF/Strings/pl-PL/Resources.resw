@@ -64,7 +64,7 @@
   <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>Ten dokument nie zawiera adnotacji.</value></data>
   <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>Brak stron z zakładkami.</value></data>
   <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>Ten dokument nie zawiera osadzonych załączników.</value></data>
-  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Dodaj zakładkę do tej strony</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Dodaj do zakładek</value></data>
   <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>Usuń zakładkę</value></data>
   <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bieżąca strona</value></data>
   <data name="Page_CountFormat" xml:space="preserve"><value>z {0}</value></data>
@@ -440,7 +440,7 @@
   <data name="StylusAsPenToggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rysik jako pióro</value></data>
   <data name="Settings_Annotations_StrokeTimeoutHeader.Text" xml:space="preserve"><value>Czas grupowania pociągnięć pióra</value></data>
   <data name="Settings_Annotations_StrokeTimeoutDescription.Text" xml:space="preserve"><value>Łącz kolejne pociągnięcia wykonane w tym odstępie w jedną adnotację atramentową.</value></data>
-  <data name="Settings_Annotations_StrokeTimeout_Off.Content" xml:space="preserve"><value>Wyłączone (oddzielne pociągnięcia)</value></data>
+  <data name="Settings_Annotations_StrokeTimeout_Off.Content" xml:space="preserve"><value>Wył. (osobne pociągnięcia)</value></data>
   <data name="Settings_Annotations_StrokeTimeout_05s.Content" xml:space="preserve"><value>0,5 sekundy</value></data>
   <data name="Settings_Annotations_StrokeTimeout_10s.Content" xml:space="preserve"><value>1 sekunda</value></data>
   <data name="Settings_Annotations_StrokeTimeout_15s.Content" xml:space="preserve"><value>1,5 sekundy</value></data>

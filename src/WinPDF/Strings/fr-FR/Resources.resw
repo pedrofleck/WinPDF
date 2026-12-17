@@ -64,7 +64,7 @@
   <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>Ce document n’a aucune annotation.</value></data>
   <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>Aucune page avec signet pour l’instant.</value></data>
   <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>Ce document ne contient aucune pièce jointe intégrée.</value></data>
-  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Ajouter un signet à cette page</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Ajouter aux signets</value></data>
   <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>Supprimer le signet</value></data>
   <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Page actuelle</value></data>
   <data name="Page_CountFormat" xml:space="preserve"><value>sur {0}</value></data>

@@ -229,7 +229,7 @@
     },
     "BookmarkCurrentPageButton.Text": {
       "en": "Bookmark this page",
-      "value": "Dodaj zakładkę do tej strony"
+      "value": "Dodaj do zakładek"
     },
     "BookmarkRemoveButton.Text": {
       "en": "Remove bookmark",
@@ -1733,7 +1733,7 @@
     },
     "Settings_Annotations_StrokeTimeout_Off.Content": {
       "en": "Off (separate strokes)",
-      "value": "Wyłączone (oddzielne pociągnięcia)"
+      "value": "Wył. (osobne pociągnięcia)"
     },
     "Settings_Annotations_StrokeTimeout_05s.Content": {
       "en": "0.5 seconds",

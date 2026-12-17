@@ -120,21 +120,30 @@ public sealed partial class DocumentPropertiesDialog : ContentDialog
             _ => ("\uE9CE", Windows.UI.Color.FromArgb(255, 118, 118, 118)),
         };
 
-        StackPanel headerRow = new() { Orientation = Orientation.Horizontal, Spacing = 8 };
-        headerRow.Children.Add(new FontIcon
+        Grid headerRow = new() { ColumnSpacing = 8 };
+        headerRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        headerRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+        FontIcon statusIcon = new()
         {
             Glyph = glyph,
             FontSize = 16,
             Foreground = new SolidColorBrush(badgeColor),
-            VerticalAlignment = VerticalAlignment.Center,
-        });
-        headerRow.Children.Add(new TextBlock
+            VerticalAlignment = VerticalAlignment.Top,
+            Margin = new Thickness(0, 2, 0, 0),
+        };
+        Grid.SetColumn(statusIcon, 0);
+        headerRow.Children.Add(statusIcon);
+
+        TextBlock statusText = new()
         {
             Text = statusLabel,
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
             TextWrapping = TextWrapping.Wrap,
             VerticalAlignment = VerticalAlignment.Center,
-        });
+        };
+        Grid.SetColumn(statusText, 1);
+        headerRow.Children.Add(statusText);
         root.Children.Add(headerRow);
 
         if (!string.IsNullOrWhiteSpace(sig.StatusDetails))
@@ -218,6 +227,7 @@ public sealed partial class DocumentPropertiesDialog : ContentDialog
             Text = ResourceStrings.Get(labelKey),
             FontSize = 11,
             Opacity = 0.65,
+            TextWrapping = TextWrapping.Wrap,
         });
         TextBlock valBlock = new()
         {

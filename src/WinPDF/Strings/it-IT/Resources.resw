@@ -64,7 +64,7 @@
   <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>Questo documento non contiene annotazioni.</value></data>
   <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>Nessuna pagina con segnalibro.</value></data>
   <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>Questo documento non contiene allegati incorporati.</value></data>
-  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Aggiungi segnalibro a questa pagina</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Aggiungi ai segnalibri</value></data>
   <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>Rimuovi segnalibro</value></data>
   <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pagina corrente</value></data>
   <data name="Page_CountFormat" xml:space="preserve"><value>di {0}</value></data>

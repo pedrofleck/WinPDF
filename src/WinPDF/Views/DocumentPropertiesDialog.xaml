@@ -38,7 +38,8 @@
             Margin="24,24,24,16"
             Foreground="{ThemeResource TextFillColorPrimaryBrush}"
             Style="{StaticResource SubtitleTextBlockStyle}"
-            Text="{x:Bind DialogTitle, Mode=OneTime}" />
+            Text="{x:Bind DialogTitle, Mode=OneTime}"
+            TextWrapping="Wrap" />
 
         <!-- Row 1: Single-Column Scrollable Properties Body in Acrylic -->
         <ScrollViewer
@@ -269,7 +270,8 @@
                         <TextBlock
                             x:Uid="Properties_OpenFileLocationLabel"
                             Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
-                            Style="{StaticResource BodyTextBlockStyle}" />
+                            Style="{StaticResource BodyTextBlockStyle}"
+                            TextWrapping="Wrap" />
                     </HyperlinkButton>
                 </StackPanel>
             </StackPanel>

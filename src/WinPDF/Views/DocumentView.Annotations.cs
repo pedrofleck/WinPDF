@@ -871,6 +871,7 @@ public sealed partial class DocumentView
         }
 
         StatusBarSignaturePanel.Visibility = Visibility.Visible;
+        UpdateStatusBarSignedLabelVisibility();
 
         if (StatusBarPropertiesButton is not null)
         {
@@ -879,6 +880,27 @@ public sealed partial class DocumentView
                 : $"{PropertiesToolTipText}\n{doc.SignatureStatusTooltip}";
             ToolTipService.SetToolTip(StatusBarPropertiesButton, tip);
         }
+    }
+
+    private void OnStatusBarSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        UpdateStatusBarSignedLabelVisibility();
+    }
+
+    private void UpdateStatusBarSignedLabelVisibility()
+    {
+        if (StatusBarSignedLabelText is null || StatusBarBorder is null)
+        {
+            return;
+        }
+
+        double width = StatusBarBorder.ActualWidth;
+        if (width <= 0)
+        {
+            return;
+        }
+
+        StatusBarSignedLabelText.Visibility = width >= 920.0 ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void ScrollToAnnotation(PdfAnnotationInfo annot)
