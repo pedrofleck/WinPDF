@@ -459,6 +459,26 @@
       "en": "Third-party software acknowledgments",
       "value": "Üçüncü taraf yazılım bildirimleri"
     },
+    "Settings_About_MadeWithPrefix.Text": {
+      "en": "Made with",
+      "value": "Brezilya'da"
+    },
+    "Settings_About_MadeWithSuffix.Text": {
+      "en": "in Brazil",
+      "value": "ile yapıldı"
+    },
+    "Settings_About_SupportDescription.Text": {
+      "en": "Enjoying WinPDF? It is free and open source (and always will be!), you can donate a coffee to help us keep developing it!",
+      "value": "WinPDF'ten memnun musunuz? Ücretsiz ve açık kaynaklıdır (ve her zaman öyle kalacaktır!); geliştirmeye devam etmemize yardımcı olmak için bir kahve ısmarlayabilirsiniz!"
+    },
+    "Settings_About_KoFiButtonText.Text": {
+      "en": "Support on Ko-fi",
+      "value": "Ko-fi'de destekle"
+    },
+    "Settings_About_PixButtonText.Text": {
+      "en": "Support via Pix",
+      "value": "Pix ile destekle"
+    },
     "Dialog_License_Title": {
       "en": "License Terms (GNU GPLv3)",
       "value": "Lisans Koşulları (GNU GPLv3)"
@@ -466,6 +486,26 @@
     "Dialog_ThirdParty_Title": {
       "en": "Third-party software acknowledgments",
       "value": "Üçüncü taraf yazılım bildirimleri"
+    },
+    "Dialog_Pix_Title": {
+      "en": "Support via Pix",
+      "value": "Pix ile destekle"
+    },
+    "Dialog_Pix_Description": {
+      "en": "Copy the Pix key below to send a voluntary contribution of any amount in your bank app.",
+      "value": "Banka uygulamanızdan dilediğiniz tutarda gönüllü bağış göndermek için aşağıdaki Pix anahtarını kopyalayın."
+    },
+    "Dialog_Pix_KeyLabel": {
+      "en": "Pix key (Email)",
+      "value": "Pix anahtarı (E-posta)"
+    },
+    "Dialog_Pix_CopyButton": {
+      "en": "Copy key",
+      "value": "Anahtarı kopyala"
+    },
+    "Dialog_Pix_CopiedButton": {
+      "en": "Copied!",
+      "value": "Kopyalandı!"
     },
     "Dialog_CloseButton": {
       "en": "Close",
@@ -946,6 +986,22 @@
     "Settings_Advanced_AiTranslationsDescription.Text": {
       "en": "Show experimental AI-translated languages in the language list for community review",
       "value": "İnceleme için dil listesinde yapay zeka ile çevrilmiş deneysel dilleri göster"
+    },
+    "Settings_Advanced_BetaFeedbackLink.Content": {
+      "en": "Report issue or confirm Beta translation (GitHub)",
+      "value": "Sorun bildirin veya Beta çevirisini onaylayın (GitHub)"
+    },
+    "Dialog_BetaLanguage_Title": {
+      "en": "Beta translation",
+      "value": "Beta çevirisi"
+    },
+    "Dialog_BetaLanguage_Content": {
+      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
+      "value": "“{0}” yapay zeka ile çevrildi ve şu anda Beta aşamasında. Lütfen çeviri sorunlarını bildirin veya her şey düzgün çalışıyorsa GitHub üzerinden bize bildirin!"
+    },
+    "Dialog_BetaLanguage_ReportButton": {
+      "en": "Send feedback (GitHub)",
+      "value": "Geri bildirim gönder (GitHub)"
     },
     "Settings_Advanced_LanguageRestartNotice.Text": {
       "en": "Restart the app to fully apply the new language",
@@ -1846,22 +1902,6 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "Her PDF için pencere boyutunu ve ekranı kaplama durumunu ayrı ayrı kaydet ve geri yükle"
-    },
-    "Settings_Advanced_BetaFeedbackLink.Content": {
-      "en": "Report issue or confirm Beta translation (GitHub)",
-      "value": "Sorun bildirin veya Beta çevirisini onaylayın (GitHub)"
-    },
-    "Dialog_BetaLanguage_Title": {
-      "en": "Beta translation",
-      "value": "Beta çevirisi"
-    },
-    "Dialog_BetaLanguage_Content": {
-      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
-      "value": "“{0}” yapay zeka ile çevrildi ve şu anda Beta aşamasında. Lütfen çeviri sorunlarını bildirin veya her şey düzgün çalışıyorsa GitHub üzerinden bize bildirin!"
-    },
-    "Dialog_BetaLanguage_ReportButton": {
-      "en": "Send feedback (GitHub)",
-      "value": "Geri bildirim gönder (GitHub)"
     }
   }
 }

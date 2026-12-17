@@ -122,8 +122,18 @@
   <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). 保留所有權利。</value></data>
   <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>GNU 通用公眾授權條款 v3.0 (GPLv3)</value></data>
   <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>第三方軟體致謝</value></data>
+  <data name="Settings_About_MadeWithPrefix.Text" xml:space="preserve"><value>在巴西用</value></data>
+  <data name="Settings_About_MadeWithSuffix.Text" xml:space="preserve"><value>打造</value></data>
+  <data name="Settings_About_SupportDescription.Text" xml:space="preserve"><value>喜歡 WinPDF 嗎？它是免費且開源的（永遠如此！），您可以請我們喝杯咖啡，幫助我們繼續開發！</value></data>
+  <data name="Settings_About_KoFiButtonText.Text" xml:space="preserve"><value>在 Ko-fi 上支持</value></data>
+  <data name="Settings_About_PixButtonText.Text" xml:space="preserve"><value>透過 Pix 支持</value></data>
   <data name="Dialog_License_Title" xml:space="preserve"><value>授權條款 (GNU GPLv3)</value></data>
   <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>第三方軟體致謝</value></data>
+  <data name="Dialog_Pix_Title" xml:space="preserve"><value>透過 Pix 支持</value></data>
+  <data name="Dialog_Pix_Description" xml:space="preserve"><value>複製下方的 Pix 金鑰，即可在您的銀行應用程式中自願捐款任意金額。</value></data>
+  <data name="Dialog_Pix_KeyLabel" xml:space="preserve"><value>Pix 金鑰（電子郵件）</value></data>
+  <data name="Dialog_Pix_CopyButton" xml:space="preserve"><value>複製金鑰</value></data>
+  <data name="Dialog_Pix_CopiedButton" xml:space="preserve"><value>已複製！</value></data>
   <data name="Dialog_CloseButton" xml:space="preserve"><value>關閉</value></data>
   <data name="DocProps_Title" xml:space="preserve"><value>內容</value></data>
   <data name="DocProps_FileName" xml:space="preserve"><value>檔案名稱：</value></data>

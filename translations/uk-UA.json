@@ -459,6 +459,26 @@
       "en": "Third-party software acknowledgments",
       "value": "Відомості про стороннє ПЗ"
     },
+    "Settings_About_MadeWithPrefix.Text": {
+      "en": "Made with",
+      "value": "Зроблено з"
+    },
+    "Settings_About_MadeWithSuffix.Text": {
+      "en": "in Brazil",
+      "value": "у Бразилії"
+    },
+    "Settings_About_SupportDescription.Text": {
+      "en": "Enjoying WinPDF? It is free and open source (and always will be!), you can donate a coffee to help us keep developing it!",
+      "value": "Подобається WinPDF? Він безкоштовний і з відкритим кодом (і завжди таким буде!) — ви можете пригостити нас кавою, щоб допомогти подальшій розробці!"
+    },
+    "Settings_About_KoFiButtonText.Text": {
+      "en": "Support on Ko-fi",
+      "value": "Підтримати на Ko-fi"
+    },
+    "Settings_About_PixButtonText.Text": {
+      "en": "Support via Pix",
+      "value": "Підтримати через Pix"
+    },
     "Dialog_License_Title": {
       "en": "License Terms (GNU GPLv3)",
       "value": "Умови ліцензії (GNU GPLv3)"
@@ -466,6 +486,26 @@
     "Dialog_ThirdParty_Title": {
       "en": "Third-party software acknowledgments",
       "value": "Відомості про стороннє ПЗ"
+    },
+    "Dialog_Pix_Title": {
+      "en": "Support via Pix",
+      "value": "Підтримати через Pix"
+    },
+    "Dialog_Pix_Description": {
+      "en": "Copy the Pix key below to send a voluntary contribution of any amount in your bank app.",
+      "value": "Скопіюйте ключ Pix нижче, щоб надіслати добровільний внесок на будь-яку суму через застосунок вашого банку."
+    },
+    "Dialog_Pix_KeyLabel": {
+      "en": "Pix key (Email)",
+      "value": "Ключ Pix (Ел. пошта)"
+    },
+    "Dialog_Pix_CopyButton": {
+      "en": "Copy key",
+      "value": "Копіювати ключ"
+    },
+    "Dialog_Pix_CopiedButton": {
+      "en": "Copied!",
+      "value": "Скопійовано!"
     },
     "Dialog_CloseButton": {
       "en": "Close",
@@ -946,6 +986,22 @@
     "Settings_Advanced_AiTranslationsDescription.Text": {
       "en": "Show experimental AI-translated languages in the language list for community review",
       "value": "Показувати експериментальні переклади ШІ у списку мов для перевірки"
+    },
+    "Settings_Advanced_BetaFeedbackLink.Content": {
+      "en": "Report issue or confirm Beta translation (GitHub)",
+      "value": "Повідомити про проблему або підтвердити бета-переклад (GitHub)"
+    },
+    "Dialog_BetaLanguage_Title": {
+      "en": "Beta translation",
+      "value": "Бета-переклад"
+    },
+    "Dialog_BetaLanguage_Content": {
+      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
+      "value": "Мову «{0}» перекладено за допомогою ШІ, і наразі вона перебуває в бета-версії. Будь ласка, повідомте про будь-які помилки перекладу або підтвердьте на GitHub, що все працює добре!"
+    },
+    "Dialog_BetaLanguage_ReportButton": {
+      "en": "Send feedback (GitHub)",
+      "value": "Надіслати відгук (GitHub)"
     },
     "Settings_Advanced_LanguageRestartNotice.Text": {
       "en": "Restart the app to fully apply the new language",
@@ -1846,22 +1902,6 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "Окремо зберігати та відновлювати розмір і стан розгорнутості вікна для кожного PDF"
-    },
-    "Settings_Advanced_BetaFeedbackLink.Content": {
-      "en": "Report issue or confirm Beta translation (GitHub)",
-      "value": "Повідомити про проблему або підтвердити бета-переклад (GitHub)"
-    },
-    "Dialog_BetaLanguage_Title": {
-      "en": "Beta translation",
-      "value": "Бета-переклад"
-    },
-    "Dialog_BetaLanguage_Content": {
-      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
-      "value": "Мову «{0}» перекладено за допомогою ШІ, і наразі вона перебуває в бета-версії. Будь ласка, повідомте про будь-які помилки перекладу або підтвердьте на GitHub, що все працює добре!"
-    },
-    "Dialog_BetaLanguage_ReportButton": {
-      "en": "Send feedback (GitHub)",
-      "value": "Надіслати відгук (GitHub)"
     }
   }
 }

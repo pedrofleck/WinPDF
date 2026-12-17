@@ -122,8 +122,18 @@
   <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). Tüm hakları saklıdır.</value></data>
   <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>GNU Genel Kamu Lisansı v3.0 (GPLv3)</value></data>
   <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>Üçüncü taraf yazılım bildirimleri</value></data>
+  <data name="Settings_About_MadeWithPrefix.Text" xml:space="preserve"><value>Brezilya&apos;da</value></data>
+  <data name="Settings_About_MadeWithSuffix.Text" xml:space="preserve"><value>ile yapıldı</value></data>
+  <data name="Settings_About_SupportDescription.Text" xml:space="preserve"><value>WinPDF&apos;ten memnun musunuz? Ücretsiz ve açık kaynaklıdır (ve her zaman öyle kalacaktır!); geliştirmeye devam etmemize yardımcı olmak için bir kahve ısmarlayabilirsiniz!</value></data>
+  <data name="Settings_About_KoFiButtonText.Text" xml:space="preserve"><value>Ko-fi&apos;de destekle</value></data>
+  <data name="Settings_About_PixButtonText.Text" xml:space="preserve"><value>Pix ile destekle</value></data>
   <data name="Dialog_License_Title" xml:space="preserve"><value>Lisans Koşulları (GNU GPLv3)</value></data>
   <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>Üçüncü taraf yazılım bildirimleri</value></data>
+  <data name="Dialog_Pix_Title" xml:space="preserve"><value>Pix ile destekle</value></data>
+  <data name="Dialog_Pix_Description" xml:space="preserve"><value>Banka uygulamanızdan dilediğiniz tutarda gönüllü bağış göndermek için aşağıdaki Pix anahtarını kopyalayın.</value></data>
+  <data name="Dialog_Pix_KeyLabel" xml:space="preserve"><value>Pix anahtarı (E-posta)</value></data>
+  <data name="Dialog_Pix_CopyButton" xml:space="preserve"><value>Anahtarı kopyala</value></data>
+  <data name="Dialog_Pix_CopiedButton" xml:space="preserve"><value>Kopyalandı!</value></data>
   <data name="Dialog_CloseButton" xml:space="preserve"><value>Kapat</value></data>
   <data name="DocProps_Title" xml:space="preserve"><value>Özellikler</value></data>
   <data name="DocProps_FileName" xml:space="preserve"><value>Dosya adı:</value></data>

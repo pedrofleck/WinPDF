@@ -459,6 +459,26 @@
       "en": "Third-party software acknowledgments",
       "value": "타사 소프트웨어 고지"
     },
+    "Settings_About_MadeWithPrefix.Text": {
+      "en": "Made with",
+      "value": "브라질에서"
+    },
+    "Settings_About_MadeWithSuffix.Text": {
+      "en": "in Brazil",
+      "value": "을 담아 제작"
+    },
+    "Settings_About_SupportDescription.Text": {
+      "en": "Enjoying WinPDF? It is free and open source (and always will be!), you can donate a coffee to help us keep developing it!",
+      "value": "WinPDF가 마음에 드시나요? 완전 무료 오픈 소스(앞으로도 계속!)입니다. 지속적인 개발을 위해 커피 한 잔을 후원해 주실 수 있습니다!"
+    },
+    "Settings_About_KoFiButtonText.Text": {
+      "en": "Support on Ko-fi",
+      "value": "Ko-fi에서 후원하기"
+    },
+    "Settings_About_PixButtonText.Text": {
+      "en": "Support via Pix",
+      "value": "Pix로 후원하기"
+    },
     "Dialog_License_Title": {
       "en": "License Terms (GNU GPLv3)",
       "value": "라이선스 약관 (GNU GPLv3)"
@@ -466,6 +486,26 @@
     "Dialog_ThirdParty_Title": {
       "en": "Third-party software acknowledgments",
       "value": "타사 소프트웨어 고지"
+    },
+    "Dialog_Pix_Title": {
+      "en": "Support via Pix",
+      "value": "Pix로 후원하기"
+    },
+    "Dialog_Pix_Description": {
+      "en": "Copy the Pix key below to send a voluntary contribution of any amount in your bank app.",
+      "value": "아래 Pix 키를 복사하여 은행 앱에서 원하는 금액을 자발적으로 후원할 수 있습니다."
+    },
+    "Dialog_Pix_KeyLabel": {
+      "en": "Pix key (Email)",
+      "value": "Pix 키(이메일)"
+    },
+    "Dialog_Pix_CopyButton": {
+      "en": "Copy key",
+      "value": "키 복사"
+    },
+    "Dialog_Pix_CopiedButton": {
+      "en": "Copied!",
+      "value": "복사됨!"
     },
     "Dialog_CloseButton": {
       "en": "Close",
@@ -946,6 +986,22 @@
     "Settings_Advanced_AiTranslationsDescription.Text": {
       "en": "Show experimental AI-translated languages in the language list for community review",
       "value": "검토를 위해 언어 목록에 실험적인 AI 번역 언어 표시"
+    },
+    "Settings_Advanced_BetaFeedbackLink.Content": {
+      "en": "Report issue or confirm Beta translation (GitHub)",
+      "value": "문제 신고 또는 Beta 번역 확인 (GitHub)"
+    },
+    "Dialog_BetaLanguage_Title": {
+      "en": "Beta translation",
+      "value": "Beta 번역"
+    },
+    "Dialog_BetaLanguage_Content": {
+      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
+      "value": "“{0}”은(는) AI로 번역되었으며 현재 Beta 단계입니다. 번역 오류가 있으면 신고하거나 모든 것이 잘 작동하면 GitHub에서 알려주세요!"
+    },
+    "Dialog_BetaLanguage_ReportButton": {
+      "en": "Send feedback (GitHub)",
+      "value": "피드백 보내기 (GitHub)"
     },
     "Settings_Advanced_LanguageRestartNotice.Text": {
       "en": "Restart the app to fully apply the new language",
@@ -1846,22 +1902,6 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "각 PDF의 창 크기와 최대화 상태를 별도로 저장하고 복원"
-    },
-    "Settings_Advanced_BetaFeedbackLink.Content": {
-      "en": "Report issue or confirm Beta translation (GitHub)",
-      "value": "문제 신고 또는 Beta 번역 확인 (GitHub)"
-    },
-    "Dialog_BetaLanguage_Title": {
-      "en": "Beta translation",
-      "value": "Beta 번역"
-    },
-    "Dialog_BetaLanguage_Content": {
-      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
-      "value": "“{0}”은(는) AI로 번역되었으며 현재 Beta 단계입니다. 번역 오류가 있으면 신고하거나 모든 것이 잘 작동하면 GitHub에서 알려주세요!"
-    },
-    "Dialog_BetaLanguage_ReportButton": {
-      "en": "Send feedback (GitHub)",
-      "value": "피드백 보내기 (GitHub)"
     }
   }
 }

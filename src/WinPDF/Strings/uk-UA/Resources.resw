@@ -122,8 +122,18 @@
   <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). Усі права захищено.</value></data>
   <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>GNU General Public License v3.0 (GPLv3)</value></data>
   <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>Відомості про стороннє ПЗ</value></data>
+  <data name="Settings_About_MadeWithPrefix.Text" xml:space="preserve"><value>Зроблено з</value></data>
+  <data name="Settings_About_MadeWithSuffix.Text" xml:space="preserve"><value>у Бразилії</value></data>
+  <data name="Settings_About_SupportDescription.Text" xml:space="preserve"><value>Подобається WinPDF? Він безкоштовний і з відкритим кодом (і завжди таким буде!) — ви можете пригостити нас кавою, щоб допомогти подальшій розробці!</value></data>
+  <data name="Settings_About_KoFiButtonText.Text" xml:space="preserve"><value>Підтримати на Ko-fi</value></data>
+  <data name="Settings_About_PixButtonText.Text" xml:space="preserve"><value>Підтримати через Pix</value></data>
   <data name="Dialog_License_Title" xml:space="preserve"><value>Умови ліцензії (GNU GPLv3)</value></data>
   <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>Відомості про стороннє ПЗ</value></data>
+  <data name="Dialog_Pix_Title" xml:space="preserve"><value>Підтримати через Pix</value></data>
+  <data name="Dialog_Pix_Description" xml:space="preserve"><value>Скопіюйте ключ Pix нижче, щоб надіслати добровільний внесок на будь-яку суму через застосунок вашого банку.</value></data>
+  <data name="Dialog_Pix_KeyLabel" xml:space="preserve"><value>Ключ Pix (Ел. пошта)</value></data>
+  <data name="Dialog_Pix_CopyButton" xml:space="preserve"><value>Копіювати ключ</value></data>
+  <data name="Dialog_Pix_CopiedButton" xml:space="preserve"><value>Скопійовано!</value></data>
   <data name="Dialog_CloseButton" xml:space="preserve"><value>Закрити</value></data>
   <data name="DocProps_Title" xml:space="preserve"><value>Властивості</value></data>
   <data name="DocProps_FileName" xml:space="preserve"><value>Ім’я файлу:</value></data>

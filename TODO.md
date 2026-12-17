@@ -150,8 +150,8 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
 - [x] **Toque: Marca-texto Imediato no Modo "Toque Desenha" e Correção de Segurar-e-Arrastar:**
   - `TouchHighlightDrawOverlay` aplica o marca-texto imediatamente ao arrastar 1 dedo no modo **Marca-texto + Desenhar com toque** (mantendo 2 dedos para pan/zoom) e mantém as alças de seleção visíveis para expandir/reduzir a marcação no lugar (`ReplaceMarkupAnnotationsAsync`, 1 passo no `Ctrl+Z`).
   - Segurar e arrastar no texto agora preserva a âncora exata do caractere inicial e evita encerramento prematuro do arrasto por falhas transitórias de `GetPointerInfo`.
-- [ ] **Botão/Link do Ko-fi na Seção "Sobre" (Configurações):**
-  - Adicionar opção discreta de apoio/doação via Ko-fi na aba Sobre das Configurações.
+- [x] **Botão/Link do Ko-fi e Pix (Brasil) na Seção "Sobre" (Configurações):**
+  - Card discreto Fluent 2 na coluna Sobre com botão monocromático do **Ko-fi** (`https://ko-fi.com/fluentify`) e botão **Apoiar via Pix** exibido exclusivamente quando a região/localidade do sistema for Brasil (`fluentify@outlook.com` com diálogo de cópia rápida).
 - [ ] **Geração do `.msixbundle`, Validação no WACK e Publicação Beta na Microsoft Store:**
   - Gerar o pacote final (`tools/Package-Msix.ps1`), validar no Windows App Certification Kit (WACK) e publicar a versão `0.6.4-beta` (`0.6.4.0`) na Store com acesso via link direto.
 

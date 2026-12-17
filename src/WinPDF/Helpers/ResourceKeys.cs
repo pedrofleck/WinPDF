@@ -651,4 +651,19 @@ public static class ResourceKeys
 
     /// <summary>Windows taskbar Jump List task label to open a new blank window.</summary>
     public const string JumpListNewWindowTask = "JumpList_NewWindowTask";
+
+    /// <summary>Title of the Pix support dialog.</summary>
+    public const string DialogPixTitle = "Dialog_Pix_Title";
+
+    /// <summary>Description text in the Pix support dialog.</summary>
+    public const string DialogPixDescription = "Dialog_Pix_Description";
+
+    /// <summary>Label above the Pix key field in the Pix support dialog.</summary>
+    public const string DialogPixKeyLabel = "Dialog_Pix_KeyLabel";
+
+    /// <summary>Copy button text in the Pix support dialog.</summary>
+    public const string DialogPixCopyButton = "Dialog_Pix_CopyButton";
+
+    /// <summary>Copied confirmation button text in the Pix support dialog.</summary>
+    public const string DialogPixCopiedButton = "Dialog_Pix_CopiedButton";
 }

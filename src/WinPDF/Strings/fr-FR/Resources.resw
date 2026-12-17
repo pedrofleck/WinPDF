@@ -122,8 +122,18 @@
   <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). Tous droits réservés.</value></data>
   <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>Licence publique générale GNU v3.0 (GPLv3)</value></data>
   <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>Mentions de logiciels tiers</value></data>
+  <data name="Settings_About_MadeWithPrefix.Text" xml:space="preserve"><value>Fait avec</value></data>
+  <data name="Settings_About_MadeWithSuffix.Text" xml:space="preserve"><value>au Brésil</value></data>
+  <data name="Settings_About_SupportDescription.Text" xml:space="preserve"><value>Vous aimez WinPDF ? Il est gratuit et open source (et le restera toujours !) ; vous pouvez nous offrir un café pour nous aider à poursuivre son développement !</value></data>
+  <data name="Settings_About_KoFiButtonText.Text" xml:space="preserve"><value>Soutenir sur Ko-fi</value></data>
+  <data name="Settings_About_PixButtonText.Text" xml:space="preserve"><value>Soutenir via Pix</value></data>
   <data name="Dialog_License_Title" xml:space="preserve"><value>Termes de la licence (GNU GPLv3)</value></data>
   <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>Mentions de logiciels tiers</value></data>
+  <data name="Dialog_Pix_Title" xml:space="preserve"><value>Soutenir via Pix</value></data>
+  <data name="Dialog_Pix_Description" xml:space="preserve"><value>Copiez la clé Pix ci-dessous pour envoyer une contribution volontaire du montant de votre choix depuis votre application bancaire.</value></data>
+  <data name="Dialog_Pix_KeyLabel" xml:space="preserve"><value>Clé Pix (E-mail)</value></data>
+  <data name="Dialog_Pix_CopyButton" xml:space="preserve"><value>Copier la clé</value></data>
+  <data name="Dialog_Pix_CopiedButton" xml:space="preserve"><value>Copié !</value></data>
   <data name="Dialog_CloseButton" xml:space="preserve"><value>Fermer</value></data>
   <data name="DocProps_Title" xml:space="preserve"><value>Propriétés</value></data>
   <data name="DocProps_FileName" xml:space="preserve"><value>Nom du fichier :</value></data>

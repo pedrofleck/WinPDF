@@ -122,8 +122,18 @@
   <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.</value></data>
   <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>GNU 一般公衆利用許諾書 v3.0 (GPLv3)</value></data>
   <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>サードパーティ製ソフトウェアに関する通知</value></data>
+  <data name="Settings_About_MadeWithPrefix.Text" xml:space="preserve"><value>ブラジルから</value></data>
+  <data name="Settings_About_MadeWithSuffix.Text" xml:space="preserve"><value>を込めて</value></data>
+  <data name="Settings_About_SupportDescription.Text" xml:space="preserve"><value>WinPDF を気に入っていただけましたか？完全無料のオープンソース（これからもずっと！）です。開発を続けるためにコーヒー1杯をご支援いただけます！</value></data>
+  <data name="Settings_About_KoFiButtonText.Text" xml:space="preserve"><value>Ko-fi で支援する</value></data>
+  <data name="Settings_About_PixButtonText.Text" xml:space="preserve"><value>Pix で支援する</value></data>
   <data name="Dialog_License_Title" xml:space="preserve"><value>ライセンス条項 (GNU GPLv3)</value></data>
   <data name="Dialog_ThirdParty_Title" xml:space="preserve"><value>サードパーティ製ソフトウェアに関する通知</value></data>
+  <data name="Dialog_Pix_Title" xml:space="preserve"><value>Pix で支援する</value></data>
+  <data name="Dialog_Pix_Description" xml:space="preserve"><value>以下の Pix キーをコピーして、銀行アプリから任意の金額を寄付できます。</value></data>
+  <data name="Dialog_Pix_KeyLabel" xml:space="preserve"><value>Pix キー (メール)</value></data>
+  <data name="Dialog_Pix_CopyButton" xml:space="preserve"><value>キーをコピー</value></data>
+  <data name="Dialog_Pix_CopiedButton" xml:space="preserve"><value>コピーしました</value></data>
   <data name="Dialog_CloseButton" xml:space="preserve"><value>閉じる</value></data>
   <data name="DocProps_Title" xml:space="preserve"><value>プロパティ</value></data>
   <data name="DocProps_FileName" xml:space="preserve"><value>ファイル名:</value></data>

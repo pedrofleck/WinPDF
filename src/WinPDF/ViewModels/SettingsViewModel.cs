@@ -15,6 +15,16 @@ namespace WinPDF.ViewModels;
 /// </summary>
 public sealed partial class SettingsViewModel : ObservableObject
 {
+    /// <summary>
+    /// Official Ko-fi page URL for voluntary project support.
+    /// </summary>
+    public const string SupportKoFiUrl = "https://ko-fi.com/fluentify";
+
+    /// <summary>
+    /// Pix key (email) for voluntary project support in Brazil.
+    /// </summary>
+    public const string SupportPixKey = "fluentify@outlook.com";
+
     private readonly ShellViewModel _shellViewModel;
     private readonly ISettingsService _settingsService;
     private readonly IDiagnosticLogService _diagnosticLogService;
@@ -611,6 +621,55 @@ public sealed partial class SettingsViewModel : ObservableObject
         catch (Exception ex)
         {
             _diagnosticLogService.LogWarning("SettingsViewModel", "Failed to open GitHub issue URL", ex);
+        }
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the user's OS region or locale is Brazil (enabling Pix support).
+    /// </summary>
+    public bool IsBrazilRegion { get; } = DetectBrazilRegion();
+
+    private static bool DetectBrazilRegion()
+    {
+        try
+        {
+            string geo = new Windows.Globalization.GeographicRegion().CodeTwoLetter;
+            if (string.Equals(geo, "BR", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+        catch
+        {
+        }
+
+        try
+        {
+            if (string.Equals(RegionInfo.CurrentRegion.TwoLetterISORegionName, "BR", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+        catch
+        {
+        }
+
+        return string.Equals(CultureInfo.CurrentCulture.Name, "pt-BR", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Opens the official Ko-fi support page in the default browser.
+    /// </summary>
+    [RelayCommand]
+    public async Task OpenKoFiSupportAsync()
+    {
+        try
+        {
+            _ = await Windows.System.Launcher.LaunchUriAsync(new Uri(SupportKoFiUrl));
+        }
+        catch (Exception ex)
+        {
+            _diagnosticLogService.LogWarning("SettingsViewModel", "Failed to open Ko-fi support URL", ex);
         }
     }
 

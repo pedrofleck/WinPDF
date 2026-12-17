@@ -654,6 +654,68 @@
                         Padding="0"
                         Click="OnThirdPartyNoticesLinkClick" />
                 </StackPanel>
+
+                <Border
+                    Height="1"
+                    Margin="0,4,0,4"
+                    Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+
+                <Border
+                    Padding="14,12"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock
+                                x:Uid="Settings_About_MadeWithPrefix"
+                                VerticalAlignment="Center"
+                                FontWeight="SemiBold"
+                                Style="{StaticResource BodyTextBlockStyle}" />
+                            <FontIcon
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                Glyph="&#xEB52;" />
+                            <TextBlock
+                                x:Uid="Settings_About_MadeWithSuffix"
+                                VerticalAlignment="Center"
+                                FontWeight="SemiBold"
+                                Style="{StaticResource BodyTextBlockStyle}" />
+                        </StackPanel>
+
+                        <TextBlock
+                            x:Uid="Settings_About_SupportDescription"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Style="{StaticResource CaptionTextBlockStyle}"
+                            TextWrapping="Wrap" />
+
+                        <StackPanel Margin="0,2,0,0" Spacing="8">
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Command="{x:Bind ViewModel.OpenKoFiSupportCommand}">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon FontSize="14" Glyph="&#xEC32;" />
+                                    <TextBlock x:Uid="Settings_About_KoFiButtonText" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button
+                                x:Name="PixSupportButton"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Click="OnPixSupportClick"
+                                Visibility="Collapsed">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon FontSize="14" Glyph="&#xED14;" />
+                                    <TextBlock x:Uid="Settings_About_PixButtonText" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
             </StackPanel>
         </Grid>
     </ScrollViewer>

@@ -459,6 +459,26 @@
       "en": "Third-party software acknowledgments",
       "value": "第三方軟體致謝"
     },
+    "Settings_About_MadeWithPrefix.Text": {
+      "en": "Made with",
+      "value": "在巴西用"
+    },
+    "Settings_About_MadeWithSuffix.Text": {
+      "en": "in Brazil",
+      "value": "打造"
+    },
+    "Settings_About_SupportDescription.Text": {
+      "en": "Enjoying WinPDF? It is free and open source (and always will be!), you can donate a coffee to help us keep developing it!",
+      "value": "喜歡 WinPDF 嗎？它是免費且開源的（永遠如此！），您可以請我們喝杯咖啡，幫助我們繼續開發！"
+    },
+    "Settings_About_KoFiButtonText.Text": {
+      "en": "Support on Ko-fi",
+      "value": "在 Ko-fi 上支持"
+    },
+    "Settings_About_PixButtonText.Text": {
+      "en": "Support via Pix",
+      "value": "透過 Pix 支持"
+    },
     "Dialog_License_Title": {
       "en": "License Terms (GNU GPLv3)",
       "value": "授權條款 (GNU GPLv3)"
@@ -466,6 +486,26 @@
     "Dialog_ThirdParty_Title": {
       "en": "Third-party software acknowledgments",
       "value": "第三方軟體致謝"
+    },
+    "Dialog_Pix_Title": {
+      "en": "Support via Pix",
+      "value": "透過 Pix 支持"
+    },
+    "Dialog_Pix_Description": {
+      "en": "Copy the Pix key below to send a voluntary contribution of any amount in your bank app.",
+      "value": "複製下方的 Pix 金鑰，即可在您的銀行應用程式中自願捐款任意金額。"
+    },
+    "Dialog_Pix_KeyLabel": {
+      "en": "Pix key (Email)",
+      "value": "Pix 金鑰（電子郵件）"
+    },
+    "Dialog_Pix_CopyButton": {
+      "en": "Copy key",
+      "value": "複製金鑰"
+    },
+    "Dialog_Pix_CopiedButton": {
+      "en": "Copied!",
+      "value": "已複製！"
     },
     "Dialog_CloseButton": {
       "en": "Close",
@@ -946,6 +986,22 @@
     "Settings_Advanced_AiTranslationsDescription.Text": {
       "en": "Show experimental AI-translated languages in the language list for community review",
       "value": "在語言清單中顯示實驗性的 AI 翻譯語言以供社群審閱"
+    },
+    "Settings_Advanced_BetaFeedbackLink.Content": {
+      "en": "Report issue or confirm Beta translation (GitHub)",
+      "value": "回報問題或確認 Beta 翻譯 (GitHub)"
+    },
+    "Dialog_BetaLanguage_Title": {
+      "en": "Beta translation",
+      "value": "Beta 翻譯"
+    },
+    "Dialog_BetaLanguage_Content": {
+      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
+      "value": "「{0}」由 AI 翻譯，目前處於 Beta 測試階段。如有任何翻譯問題請回報給我們，若一切正常也歡迎在 GitHub 上確認！"
+    },
+    "Dialog_BetaLanguage_ReportButton": {
+      "en": "Send feedback (GitHub)",
+      "value": "傳送意見回饋 (GitHub)"
     },
     "Settings_Advanced_LanguageRestartNotice.Text": {
       "en": "Restart the app to fully apply the new language",
@@ -1846,22 +1902,6 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "分別儲存並還原每份 PDF 的視窗大小與最大化狀態"
-    },
-    "Settings_Advanced_BetaFeedbackLink.Content": {
-      "en": "Report issue or confirm Beta translation (GitHub)",
-      "value": "回報問題或確認 Beta 翻譯 (GitHub)"
-    },
-    "Dialog_BetaLanguage_Title": {
-      "en": "Beta translation",
-      "value": "Beta 翻譯"
-    },
-    "Dialog_BetaLanguage_Content": {
-      "en": "“{0}” was translated with AI and is currently in Beta. Please report any translation issues or let us know on GitHub if everything works well!",
-      "value": "「{0}」由 AI 翻譯，目前處於 Beta 測試階段。如有任何翻譯問題請回報給我們，若一切正常也歡迎在 GitHub 上確認！"
-    },
-    "Dialog_BetaLanguage_ReportButton": {
-      "en": "Send feedback (GitHub)",
-      "value": "傳送意見回饋 (GitHub)"
     }
   }
 }

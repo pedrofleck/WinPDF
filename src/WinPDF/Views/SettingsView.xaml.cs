@@ -53,6 +53,10 @@ public sealed partial class SettingsView : Page
         ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
         UpdateLayoutForWidth(ActualWidth);
+        if (PixSupportButton is not null)
+        {
+            PixSupportButton.Visibility = ViewModel.IsBrazilRegion ? Visibility.Visible : Visibility.Collapsed;
+        }
         ViewModel.RefreshLogSize();
         RebuildLanguageComboBox();
     }
@@ -344,6 +348,101 @@ public sealed partial class SettingsView : Page
             Title = ResourceStrings.Get(ResourceKeys.DialogBetaLanguageTitle),
             Content = bodyText,
             CloseButtonText = ResourceStrings.Get(ResourceKeys.DialogOk),
+            DefaultButton = ContentDialogButton.Close
+        };
+
+        try
+        {
+            _ = await dialog.ShowAsync();
+        }
+        catch
+        {
+        }
+    }
+
+    private async void OnPixSupportClick(object sender, RoutedEventArgs e)
+    {
+        if (XamlRoot is null)
+        {
+            return;
+        }
+
+        var copyIcon = new FontIcon { FontSize = 14, Glyph = "\uE8C8" };
+        var copyText = new TextBlock
+        {
+            Text = ResourceStrings.Get(ResourceKeys.DialogPixCopyButton),
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        var copyButtonContent = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Spacing = 6
+        };
+        copyButtonContent.Children.Add(copyIcon);
+        copyButtonContent.Children.Add(copyText);
+
+        var copyButton = new Button
+        {
+            Content = copyButtonContent,
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        copyButton.Click += (_, _) =>
+        {
+            var dataPackage = new Windows.ApplicationModel.DataTransfer.DataPackage();
+            dataPackage.SetText(SettingsViewModel.SupportPixKey);
+            Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(dataPackage);
+            copyIcon.Glyph = "\uE73E";
+            copyText.Text = ResourceStrings.Get(ResourceKeys.DialogPixCopiedButton);
+        };
+
+        var keyRow = new Grid { ColumnSpacing = 8 };
+        keyRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        keyRow.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+
+        var keyText = new TextBlock
+        {
+            Text = SettingsViewModel.SupportPixKey,
+            VerticalAlignment = VerticalAlignment.Center,
+            IsTextSelectionEnabled = true,
+            FontWeight = Microsoft.UI.Text.FontWeights.SemiBold
+        };
+        Grid.SetColumn(keyText, 0);
+        Grid.SetColumn(copyButton, 1);
+        keyRow.Children.Add(keyText);
+        keyRow.Children.Add(copyButton);
+
+        var keyCard = new Border
+        {
+            Padding = new Thickness(12, 8, 8, 8),
+            CornerRadius = new CornerRadius(6),
+            BorderThickness = new Thickness(1),
+            Background = (Brush)Application.Current.Resources["CardBackgroundFillColorSecondaryBrush"],
+            BorderBrush = (Brush)Application.Current.Resources["CardStrokeColorDefaultBrush"],
+            Child = keyRow
+        };
+
+        var body = new StackPanel { Spacing = 10, Margin = new Thickness(0, 4, 0, 0) };
+        body.Children.Add(new TextBlock
+        {
+            Text = ResourceStrings.Get(ResourceKeys.DialogPixDescription),
+            TextWrapping = TextWrapping.Wrap,
+            Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"]
+        });
+        body.Children.Add(new TextBlock
+        {
+            Text = ResourceStrings.Get(ResourceKeys.DialogPixKeyLabel),
+            Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"],
+            Foreground = (Brush)Application.Current.Resources["TextFillColorSecondaryBrush"]
+        });
+        body.Children.Add(keyCard);
+
+        var dialog = new ContentDialog
+        {
+            XamlRoot = XamlRoot,
+            RequestedTheme = ActualTheme,
+            Title = ResourceStrings.Get(ResourceKeys.DialogPixTitle),
+            Content = body,
+            CloseButtonText = ResourceStrings.Get(ResourceKeys.DialogCloseButton),
             DefaultButton = ContentDialogButton.Close
         };
 
