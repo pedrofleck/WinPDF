@@ -1386,13 +1386,37 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
         string author = "",
         bool recordUndo = true)
     {
+        IReadOnlyList<PdfAnnotationInfo> created = await AddMarkupForSelectionWithResultsAsync(
+            selection,
+            subtype,
+            color,
+            comment,
+            author,
+            recordUndo,
+            selectCreated: true);
+        return created.Count > 0 ? created[0] : null;
+    }
+
+    /// <summary>
+    /// Creates text-markup annotations (<c>/Highlight</c>, <c>/Underline</c>, <c>/Squiggly</c>, <c>/StrikeOut</c>)
+    /// for all page slices in <paramref name="selection"/> and returns every created <see cref="PdfAnnotationInfo"/>.
+    /// </summary>
+    public async Task<IReadOnlyList<PdfAnnotationInfo>> AddMarkupForSelectionWithResultsAsync(
+        PdfTextSelection selection,
+        PdfAnnotationSubtype subtype,
+        PdfAnnotationColor color,
+        string comment = "",
+        string author = "",
+        bool recordUndo = true,
+        bool selectCreated = true)
+    {
         if (_isDisposed || !selection.HasContent)
         {
-            return null;
+            return [];
         }
 
         string effectiveAuthor = string.IsNullOrWhiteSpace(author) ? Environment.UserName : author;
-        PdfAnnotationInfo? firstCreated = null;
+        List<PdfAnnotationInfo> createdAnnotations = [];
         List<AnnotationLocation>? createdLocations = recordUndo ? new() : null;
 
         IReadOnlyList<PdfPageTextSelection> pageSlices = selection.Pages is { Count: > 0 }
@@ -1418,14 +1442,14 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
             PdfPageAnnotationMutationResult result = await _pdfService.AddMarkupAnnotationAsync(DocumentId, req, _lifetime.Token);
             if (_isDisposed)
             {
-                return firstCreated;
+                return createdAnnotations;
             }
 
             ApplyPageAnnotationMutation(result.PageIndex, result.Annotations);
             createdLocations?.Add(new AnnotationLocation(result.PageIndex, result.TargetAnnotIndex));
-            if (firstCreated is null)
+            if (FindAnnotationByIndex(result.PageIndex, result.TargetAnnotIndex) is { } created)
             {
-                firstCreated = FindAnnotationByIndex(result.PageIndex, result.TargetAnnotIndex);
+                createdAnnotations.Add(created);
             }
         }
 
@@ -1434,14 +1458,157 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
             PushUndoEntry(new UndoCreatedAnnotationsEntry(createdLocations));
         }
 
-        if (firstCreated is not null)
+        if (createdAnnotations.Count > 0)
         {
             ClearSelection();
             HasUnsavedChanges = true;
-            SelectedAnnotation = firstCreated;
+            if (selectCreated)
+            {
+                SelectedAnnotation = createdAnnotations[0];
+            }
         }
 
-        return firstCreated;
+        return createdAnnotations;
+    }
+
+    /// <summary>
+    /// Atomically replaces <paramref name="existingAnnotations"/> with new markup annotations for <paramref name="newSelection"/>,
+    /// coalescing the top creation undo entry when adjusting an immediately preceding markup.
+    /// </summary>
+    public async Task<IReadOnlyList<PdfAnnotationInfo>> ReplaceMarkupAnnotationsAsync(
+        IReadOnlyList<PdfAnnotationInfo> existingAnnotations,
+        PdfTextSelection newSelection,
+        PdfAnnotationSubtype subtype,
+        PdfAnnotationColor color,
+        string author = "")
+    {
+        if (_isDisposed || !newSelection.HasContent)
+        {
+            return [];
+        }
+
+        bool matchesTopCreatedUndo = false;
+        if (existingAnnotations.Count > 0 &&
+            _annotationUndoStack.Count > 0 &&
+            _annotationUndoStack[^1] is UndoCreatedAnnotationsEntry topCreated &&
+            topCreated.Locations.Count == existingAnnotations.Count)
+        {
+            matchesTopCreatedUndo = true;
+            for (int i = 0; i < existingAnnotations.Count; i++)
+            {
+                PdfAnnotationInfo target = existingAnnotations[i];
+                bool found = false;
+                for (int j = 0; j < topCreated.Locations.Count; j++)
+                {
+                    AnnotationLocation loc = topCreated.Locations[j];
+                    if (loc.PageIndex == target.PageIndex && loc.AnnotIndex == target.AnnotIndex)
+                    {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found)
+                {
+                    matchesTopCreatedUndo = false;
+                    break;
+                }
+            }
+        }
+
+        // Delete existing annotations per page in descending AnnotIndex order so indices do not shift mid-loop.
+        if (existingAnnotations.Count > 0)
+        {
+            List<PdfAnnotationInfo> orderedDeletes = new(existingAnnotations);
+            orderedDeletes.Sort(static (a, b) =>
+            {
+                int pageCmp = a.PageIndex.CompareTo(b.PageIndex);
+                return pageCmp != 0 ? pageCmp : b.AnnotIndex.CompareTo(a.AnnotIndex);
+            });
+
+            for (int i = 0; i < orderedDeletes.Count; i++)
+            {
+                PdfAnnotationInfo target = orderedDeletes[i];
+                if (SelectedAnnotation is { } sel &&
+                    sel.PageIndex == target.PageIndex &&
+                    sel.AnnotIndex == target.AnnotIndex)
+                {
+                    SelectedAnnotation = null;
+                }
+
+                IReadOnlyList<PdfAnnotationInfo> refreshed = await _pdfService.DeleteAnnotationAsync(
+                    DocumentId,
+                    target.PageIndex,
+                    target.AnnotIndex,
+                    _lifetime.Token);
+                if (_isDisposed)
+                {
+                    return [];
+                }
+
+                ApplyPageAnnotationMutation(target.PageIndex, refreshed, deletedAnnotIndex: target.AnnotIndex);
+            }
+        }
+
+        string effectiveAuthor = string.IsNullOrWhiteSpace(author) ? Environment.UserName : author;
+        List<PdfAnnotationInfo> createdAnnotations = [];
+        List<AnnotationLocation> createdLocations = [];
+
+        IReadOnlyList<PdfPageTextSelection> pageSlices = newSelection.Pages is { Count: > 0 }
+            ? newSelection.Pages
+            : [new PdfPageTextSelection(newSelection.PageIndex, newSelection.StartCharIndex, newSelection.EndCharIndex, newSelection.Rects, newSelection.SelectedText)];
+
+        for (int i = 0; i < pageSlices.Count; i++)
+        {
+            PdfPageTextSelection slice = pageSlices[i];
+            if (slice.Rects.Count == 0)
+            {
+                continue;
+            }
+
+            PdfCreateMarkupRequest req = new(
+                PageIndex: slice.PageIndex,
+                Subtype: subtype,
+                Rects: slice.Rects,
+                Color: color,
+                Contents: i == 0 && existingAnnotations.Count > 0 ? existingAnnotations[0].Contents : string.Empty,
+                Author: effectiveAuthor);
+
+            PdfPageAnnotationMutationResult result = await _pdfService.AddMarkupAnnotationAsync(DocumentId, req, _lifetime.Token);
+            if (_isDisposed)
+            {
+                return createdAnnotations;
+            }
+
+            ApplyPageAnnotationMutation(result.PageIndex, result.Annotations);
+            createdLocations.Add(new AnnotationLocation(result.PageIndex, result.TargetAnnotIndex));
+            if (FindAnnotationByIndex(result.PageIndex, result.TargetAnnotIndex) is { } created)
+            {
+                createdAnnotations.Add(created);
+            }
+        }
+
+        if (createdLocations.Count > 0)
+        {
+            if (matchesTopCreatedUndo &&
+                _annotationUndoStack.Count > 0 &&
+                _annotationUndoStack[^1] is UndoCreatedAnnotationsEntry)
+            {
+                _annotationRedoStack.Clear();
+                CanRedoAnnotation = false;
+                _annotationUndoStack[^1] = new UndoCreatedAnnotationsEntry(createdLocations);
+                CanUndoAnnotation = true;
+            }
+            else
+            {
+                PushUndoEntry(new UndoCreatedAnnotationsEntry(createdLocations));
+            }
+        }
+
+        ClearSelection();
+        HasUnsavedChanges = true;
+        SelectedAnnotation = null;
+        return createdAnnotations;
     }
 
     /// <summary>

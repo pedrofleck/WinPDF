@@ -234,6 +234,7 @@ public sealed partial class DocumentView : Page
         ExitPresentationTopZone.AddHandler(UIElement.PointerWheelChangedEvent, _wheelHandler, true);
         TouchShapeDrawOverlay.AddHandler(UIElement.PointerWheelChangedEvent, _wheelHandler, true);
         TouchInkDrawOverlay.AddHandler(UIElement.PointerWheelChangedEvent, _wheelHandler, true);
+        TouchHighlightDrawOverlay.AddHandler(UIElement.PointerWheelChangedEvent, _wheelHandler, true);
         ContinuousScrollViewer.AddHandler(UIElement.PointerWheelChangedEvent, _wheelHandler, true);
         ContinuousScrollViewer.SizeChanged += OnScrollViewerSizeChanged;
 
@@ -397,6 +398,7 @@ public sealed partial class DocumentView : Page
         SyncStrokeThicknessUi();
         SyncTouchShapeDrawOverlayVisibility();
         SyncTouchInkDrawOverlayVisibility();
+        SyncTouchHighlightDrawOverlayVisibility();
         if (FloatingSearchBar is not null)
         {
             FloatingSearchBar.Visibility = ViewModel.IsSearchOpen ? Visibility.Visible : Visibility.Collapsed;
@@ -504,6 +506,11 @@ public sealed partial class DocumentView : Page
         if (_wheelHandler is not null && TouchInkDrawOverlay is not null)
         {
             TouchInkDrawOverlay.RemoveHandler(UIElement.PointerWheelChangedEvent, _wheelHandler);
+        }
+
+        if (_wheelHandler is not null && TouchHighlightDrawOverlay is not null)
+        {
+            TouchHighlightDrawOverlay.RemoveHandler(UIElement.PointerWheelChangedEvent, _wheelHandler);
         }
         _transitionStoryboard?.Stop();
         _searchBarStoryboard?.Stop();
@@ -771,8 +778,10 @@ public sealed partial class DocumentView : Page
                 PlayEmptyStateTransitionAnimation();
             }
 
+            ClearActiveTouchHighlight();
             SyncTouchShapeDrawOverlayVisibility();
             SyncTouchInkDrawOverlayVisibility();
+            SyncTouchHighlightDrawOverlayVisibility();
         }
         else if (e.PropertyName == nameof(ShellViewModel.IsSearchOpen))
         {
@@ -819,10 +828,21 @@ public sealed partial class DocumentView : Page
                 CancelShapeDrawingOnAllCanvases();
             }
 
+            ClearActiveTouchHighlight();
             SyncTouchShapeDrawOverlayVisibility();
             SyncTouchInkDrawOverlayVisibility();
+            SyncTouchHighlightDrawOverlayVisibility();
             SyncPagedScrollViewerModes();
             UpdateTouchAnnotationResizeHandlesLayout();
+        }
+        else if (e.PropertyName == nameof(ShellViewModel.IsTouchDrawingEnabled))
+        {
+            if (!ViewModel.IsTouchDrawingEnabled)
+            {
+                ClearActiveTouchHighlight();
+            }
+
+            SyncTouchHighlightDrawOverlayVisibility();
         }
         else if (e.PropertyName == nameof(ShellViewModel.ActiveShapeKind))
         {
@@ -854,8 +874,10 @@ public sealed partial class DocumentView : Page
         }
         else if (e.PropertyName == nameof(ShellViewModel.IsPresentationMode))
         {
+            ClearActiveTouchHighlight();
             SyncTouchShapeDrawOverlayVisibility();
             SyncTouchInkDrawOverlayVisibility();
+            SyncTouchHighlightDrawOverlayVisibility();
             CloseInlineTextEditorImmediate();
             HideTouchScrollScrubberImmediate();
             CancelInteractiveSlideSwipeImmediate();
@@ -2352,7 +2374,8 @@ public sealed partial class DocumentView : Page
         bool isZoomedInPagedMode = (!doc.IsContinuous || ViewModel.IsPresentationMode) &&
             ShouldUseNativeDirectManipulationInPagedMode();
         bool isOverlayActive = TouchShapeDrawOverlay?.Visibility == Visibility.Visible ||
-            TouchInkDrawOverlay?.Visibility == Visibility.Visible;
+            TouchInkDrawOverlay?.Visibility == Visibility.Visible ||
+            TouchHighlightDrawOverlay?.Visibility == Visibility.Visible;
 
         if (!isShiftPressed || isCtrlPressed)
         {
@@ -2579,7 +2602,8 @@ public sealed partial class DocumentView : Page
             }
         }
         else if ((TouchShapeDrawOverlay?.Visibility == Visibility.Visible ||
-                  TouchInkDrawOverlay?.Visibility == Visibility.Visible) &&
+                  TouchInkDrawOverlay?.Visibility == Visibility.Visible ||
+                  TouchHighlightDrawOverlay?.Visibility == Visibility.Visible) &&
                  props.MouseWheelDelta != 0)
         {
             e.Handled = true;
@@ -3133,6 +3157,7 @@ public sealed partial class DocumentView : Page
                     if (doc.CanUndoAnnotation)
                     {
                         e.Handled = true;
+                        ClearActiveTouchHighlight();
                         HideAnnotationPopupsImmediate();
                         _ = doc.UndoAnnotationAsync();
                     }
@@ -3143,6 +3168,7 @@ public sealed partial class DocumentView : Page
                     if (doc.CanRedoAnnotation)
                     {
                         e.Handled = true;
+                        ClearActiveTouchHighlight();
                         HideAnnotationPopupsImmediate();
                         _ = doc.RedoAnnotationAsync();
                     }
@@ -5550,6 +5576,35 @@ public sealed partial class DocumentView : Page
                 doc.SetSelection(updated);
             }
 
+            if (_activeTouchHighlightAnnotations.Count > 0 && finalSel is { HasContent: true })
+            {
+                IReadOnlyList<PdfAnnotationInfo> replaced = await doc.ReplaceMarkupAnnotationsAsync(
+                    _activeTouchHighlightAnnotations,
+                    finalSel,
+                    PdfAnnotationSubtype.Highlight,
+                    _activeTouchHighlightColor);
+                if (replaced.Count > 0)
+                {
+                    _activeTouchHighlightSelection = finalSel;
+                    _activeTouchHighlightAnnotations.Clear();
+                    _activeTouchHighlightAnnotations.AddRange(replaced);
+                    _isTouchSelectionHandlesActive = true;
+                    UpdateTouchSelectionHandlesLayout();
+                }
+                else
+                {
+                    ClearActiveTouchHighlight();
+                }
+
+                return;
+            }
+
+            if (IsTouchHighlighterDrawActive && showTouchFlyout && finalSel is { HasContent: true })
+            {
+                await ApplyImmediateTouchHighlightAsync(doc, finalSel, doc.ActiveAnnotationColor);
+                return;
+            }
+
             if (!showTouchFlyout &&
                 ViewModel.ActiveTool == AnnotationTool.Highlighter &&
                 finalSel is { HasContent: true })
@@ -5583,7 +5638,7 @@ public sealed partial class DocumentView : Page
             ViewModel?.IsPresentationMode == true ||
             ViewModel?.CurrentDocument is not { IsContinuous: true } ||
             ContinuousScrollViewer.ScrollableHeight <= 1.0 ||
-            (!_isDraggingSelectionHandle && _activeTouchSelectingCanvas is not { IsTouchSelecting: true } && !_isMouseCrossPageDragActive))
+            (!_isDraggingSelectionHandle && _activeTouchSelectingCanvas is not { IsTouchSelecting: true } && !_isMouseCrossPageDragActive && !_isHighlightOverlayDragging))
         {
             StopSelectionEdgeAutoScroll();
             return;
@@ -5634,7 +5689,7 @@ public sealed partial class DocumentView : Page
             ViewModel?.IsPresentationMode == true ||
             ViewModel?.CurrentDocument is not { IsContinuous: true } doc ||
             ContinuousScrollViewer.ScrollableHeight <= 1.0 ||
-            (!_isDraggingSelectionHandle && _activeTouchSelectingCanvas is not { IsTouchSelecting: true } && !_isMouseCrossPageDragActive))
+            (!_isDraggingSelectionHandle && _activeTouchSelectingCanvas is not { IsTouchSelecting: true } && !_isMouseCrossPageDragActive && !_isHighlightOverlayDragging))
         {
             StopSelectionEdgeAutoScroll();
             return;

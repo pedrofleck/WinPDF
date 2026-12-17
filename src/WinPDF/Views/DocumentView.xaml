@@ -1335,6 +1335,25 @@
                     PointerCanceled="OnInkOverlayPointerCanceled"
                     PointerCaptureLost="OnInkOverlayPointerCaptureLost" />
 
+                <!-- Dedicated Touch-Draw Highlighter Overlay (above ScrollViewer with ManipulationMode="None" so 1-finger drag highlights immediately while 2-finger pan/zoom stays active) -->
+                <Grid
+                    x:Name="TouchHighlightDrawOverlay"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Background="Transparent"
+                    Canvas.ZIndex="88"
+                    ManipulationMode="None"
+                    IsHoldingEnabled="False"
+                    IsRightTapEnabled="False"
+                    Visibility="Collapsed"
+                    PointerEntered="OnHighlightOverlayPointerEntered"
+                    PointerExited="OnHighlightOverlayPointerExited"
+                    PointerPressed="OnHighlightOverlayPointerPressed"
+                    PointerMoved="OnHighlightOverlayPointerMoved"
+                    PointerReleased="OnHighlightOverlayPointerReleased"
+                    PointerCanceled="OnHighlightOverlayPointerCanceled"
+                    PointerCaptureLost="OnHighlightOverlayPointerCaptureLost" />
+
                 <!-- Touch Selected Annotation Overlay (Move body + Corner Resize handles + Non-modal QuickBar above ScrollViewer so DirectManipulation never steals touch drags) -->
                 <Canvas
                     x:Name="TouchAnnotationResizeHandlesCanvas"

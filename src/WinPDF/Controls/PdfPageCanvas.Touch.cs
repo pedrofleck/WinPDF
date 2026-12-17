@@ -80,8 +80,10 @@ public sealed partial class PdfPageCanvas
     private Point _lastTouchTapRootPoint = new(-1000, -1000);
     private Vector2 _touchPressPdfPoint;
     private long _touchHoldSessionId;
+    private int _touchPressAnchorCharIndex = -1;
     private int _touchInitialWordStartCharIndex = -1;
     private int _touchInitialWordEndCharIndex = -1;
+    private long _lastTouchSelectionMoveTick;
     private bool _isTouchWaitingForHold;
     private bool _isTouchSelecting;
     private bool _hasTouchDraggedAfterHold;
@@ -509,7 +511,9 @@ public sealed partial class PdfPageCanvas
         if (!GetPointerInfo(_touchPointerId, out POINTER_INFO pi))
         {
             _touchPollingMissingInfoCount++;
-            if (_touchPollingMissingInfoCount >= 2)
+            if (!_isAwaitingInitialTouchWord &&
+                _touchPollingMissingInfoCount >= 12 &&
+                (Environment.TickCount64 - _lastTouchSelectionMoveTick) > 180)
             {
                 StopTouchSelectionPolling();
                 CompleteTouchSelectionSession(_touchCurrentDipPoint);
@@ -716,8 +720,10 @@ public sealed partial class PdfPageCanvas
         _pendingTouchReleaseSelection = null;
         _isAwaitingInitialTouchWord = false;
         _touchHoldReleasedBeforeWordResolved = false;
+        _touchPressAnchorCharIndex = -1;
         _touchInitialWordStartCharIndex = -1;
         _touchInitialWordEndCharIndex = -1;
+        _lastTouchSelectionMoveTick = 0;
         _lastTouchTapTick = 0;
 
         if (_isTouchDraggingAnnotation || _isTouchResizingAnnotation)
@@ -987,6 +993,8 @@ public sealed partial class PdfPageCanvas
         _pressDipPoint = _touchPressDipPoint;
         _pressPdfPoint = _touchPressPdfPoint;
         _lastDragDipPoint = _touchCurrentDipPoint;
+        _lastTouchSelectionMoveTick = Environment.TickCount64;
+        _touchPressAnchorCharIndex = _touchHoldHitResult.CharIndex;
         _selectionAnchorCharIndex = _touchHoldHitResult.CharIndex;
         _touchInitialWordStartCharIndex = _touchHoldHitResult.CharIndex;
         _touchInitialWordEndCharIndex = _touchHoldHitResult.CharIndex;
@@ -1030,27 +1038,34 @@ public sealed partial class PdfPageCanvas
                 {
                     _touchInitialWordStartCharIndex = initialWord.StartCharIndex;
                     _touchInitialWordEndCharIndex = initialWord.EndCharIndex;
-                    _selectionAnchorCharIndex = initialWord.StartCharIndex;
                     if (!_hasTouchDraggedAfterHold)
                     {
+                        _selectionAnchorCharIndex = initialWord.StartCharIndex;
                         _observedDocument?.SetSelection(initialWord);
                         _pendingTouchReleaseSelection = initialWord;
                     }
                     else if (SelectionDragUpdated is not null)
                     {
+                        int dragAnchorChar = _touchPressAnchorCharIndex >= 0
+                            ? _touchPressAnchorCharIndex
+                            : _selectionAnchorCharIndex;
+                        _selectionAnchorCharIndex = dragAnchorChar;
                         SelectionDragUpdated.Invoke(
                             this,
                             sessionId,
-                            _selectionAnchorCharIndex,
+                            dragAnchorChar,
                             _pressPdfPoint,
                             _touchCurrentDipPoint,
                             true,
-                            pageIndex,
-                            _touchInitialWordStartCharIndex,
-                            _touchInitialWordEndCharIndex);
+                            -1,
+                            -1,
+                            -1);
                     }
                     else
                     {
+                        _selectionAnchorCharIndex = _touchPressAnchorCharIndex >= 0
+                            ? _touchPressAnchorCharIndex
+                            : _selectionAnchorCharIndex;
                         RequestDragSelectionUpdate(_touchCurrentDipPoint, force: true, sessionId);
                     }
                 }
@@ -1083,6 +1098,7 @@ public sealed partial class PdfPageCanvas
         }
 
         _touchCurrentDipPoint = posDip;
+        _lastTouchSelectionMoveTick = Environment.TickCount64;
 
         if (_isTouchWaitingForHold)
         {
@@ -1114,18 +1130,22 @@ public sealed partial class PdfPageCanvas
 
         if (_hasTouchDraggedAfterHold)
         {
+            int dragAnchorChar = _touchPressAnchorCharIndex >= 0
+                ? _touchPressAnchorCharIndex
+                : _selectionAnchorCharIndex;
+            _selectionAnchorCharIndex = dragAnchorChar;
             if (SelectionDragUpdated is not null)
             {
                 SelectionDragUpdated.Invoke(
                     this,
                     _selectionSessionId,
-                    _selectionAnchorCharIndex,
+                    dragAnchorChar,
                     _pressPdfPoint,
                     posDip,
                     true,
-                    PageInfo.Index,
-                    _touchInitialWordStartCharIndex,
-                    _touchInitialWordEndCharIndex);
+                    -1,
+                    -1,
+                    -1);
             }
             else
             {
@@ -1153,19 +1173,20 @@ public sealed partial class PdfPageCanvas
 
         bool hadDragged = _hasTouchDraggedAfterHold;
         long activeSession = _selectionSessionId;
-        int anchorChar = _selectionAnchorCharIndex;
+        int anchorChar = hadDragged && _touchPressAnchorCharIndex >= 0
+            ? _touchPressAnchorCharIndex
+            : _selectionAnchorCharIndex;
         Vector2 anchorPdf = _pressPdfPoint;
-        int pageIndex = PageInfo?.Index ?? -1;
-        int initialWordStart = _touchInitialWordStartCharIndex;
-        int initialWordEnd = _touchInitialWordEndCharIndex;
         Point endPointDip = finalDipPoint ?? _touchCurrentDipPoint;
 
         _isTouchSelecting = false;
         _isTouchWaitingForHold = false;
         _hasTouchDraggedAfterHold = false;
         _hasDraggedSelection = false;
+        _touchPressAnchorCharIndex = -1;
         _touchInitialWordStartCharIndex = -1;
         _touchInitialWordEndCharIndex = -1;
+        _lastTouchSelectionMoveTick = 0;
         _touchHoldTimer.Stop();
         _activeCanvasTouchPointerTicks.Clear();
 
@@ -1200,13 +1221,13 @@ public sealed partial class PdfPageCanvas
                     anchorPdf,
                     endPointDip,
                     true,
-                    pageIndex,
-                    initialWordStart,
-                    initialWordEnd);
+                    -1,
+                    -1,
+                    -1);
             }
             else
             {
-                _ = FinalizeTouchDragSelectionAsync(endPointDip, activeSession, pageIndex, initialWordStart, initialWordEnd);
+                _ = FinalizeTouchDragSelectionAsync(endPointDip, activeSession, -1, -1, -1);
             }
         }
         else
@@ -1574,6 +1595,7 @@ public sealed partial class PdfPageCanvas
 
         _lastTouchAnnotDragCanvasDip = posDip;
         _touchCurrentDipPoint = posDip;
+        _lastTouchSelectionMoveTick = Environment.TickCount64;
 
         if (_isTouchResizingAnnotation && _resizingAnnotation is not null)
         {

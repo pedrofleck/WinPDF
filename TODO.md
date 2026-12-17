@@ -120,31 +120,40 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
 
 ---
 
-## 📦 Próximos Passos da Série `v0.6.x` (`v0.6.1+` — Caneta Livre, Borracha, Salvamento Direto e Ajustes)
-- [ ] **Desenho Livre com Caneta / Tinta (`AnnotationTool.Pen`) e Borracha (`AnnotationTool.Eraser`):**
-  - Capturar eventos de ponteiro (`PointerPressed`, `PointerMoved`, `PointerReleased`) no `PdfPageCanvas` respeitando `IsTouchDrawingEnabled` (separando pan/zoom com dedo de escrita com Stylus/mouse).
-  - Desenhar o traço em tempo real na camada Win2D com latência zero durante o movimento e persistir `FPDF_ANNOT_INK` (`FPDFAnnot_AddInkStroke` + `/AP` stream) ao soltar o ponteiro.
-  - Implementar a ferramenta **Borracha (`AnnotationTool.Eraser`)** para remover traços de tinta ou anotações tocadas/arrastadas.
+## 📦 Série `v0.6.1` – `v0.6.3`: Caneta, Borracha, Formas, Inserir, Logs e Traduções (Concluído)
+- [x] **Desenho Livre com Caneta / Tinta (`AnnotationTool.Pen`) e Borracha (`AnnotationTool.Eraser`):**
+  - Overlay dedicado (`TouchInkDrawOverlay`), processamento vetorial unificado WYSIWYG entre *wet ink* e *dry ink* (`InkStrokeProcessor`), sensibilidade à pressão e cursor de hover da S Pen, rejeição de palma, modo **Desenhar com toque** (`IsTouchDrawingEnabled`) e alternância automática do botão/borracha da S Pen (`PenEraserStateResolver`).
+  - Borracha (`AnnotationTool.Eraser`) com modos de apagar traço inteiro ou por segmento e Undo/Redo agrupado por gesto.
+- [x] **Ferramenta de Formas Vetoriais (`AnnotationTool.Shape`):**
+  - Desenho de Retângulo, Elipse, Linha e Seta via `TouchShapeDrawOverlay` (mouse, toque e caneta), com espessura configurável (`StrokeThicknessPt`), 7 cores predefinidas, mover/redimensionar/copiar/colar e Undo/Redo.
 - [x] **Redo (`Ctrl + Y` / `Ctrl + Shift + Z`), Salvamento Direto (`Ctrl + S`) e Aviso de Alterações Não Salvas:**
-  - Complementada a pilha de Undo (`Ctrl + Z`) com **Redo (`Ctrl + Y` / `Ctrl + Shift + Z`)**, botão animado na barra superior (`TitleBarRedoBtn`) e item no menu de contexto (`ContextRedoAnnotationMenuItem`).
+  - Pilha de Undo/Redo sincronizada (botões `TitleBarUndoBtn` + `TitleBarRedoBtn` alinhados sem deslocamento para evitar *misclicks*) e itens no menu de contexto.
   - Salvamento direto no arquivo atual (`Ctrl + S`) serializado com `_saveGate` (com fallback automático para *Salvar como* em arquivos somente leitura ou bloqueados), opção de salvamento automático e diálogo de confirmação ao fechar com `HasUnsavedChanges == true`.
-- [ ] **Configurações de Anotação (`v0.6.1+`):**
-  - Opção nas Configurações: *"Continuar editando anotações"* (manter ferramenta ativa após criar uma anotação em vez de voltar para a ferramenta de seleção/mão).
-  - Opções nas Configurações para caneta/tinta: tempo de agrupamento entre traços (tinta multi-traço), suavização de tinta e comportamento da Stylus (caneta vs. mão).
-- [x] **Menu Inserir na Barra Superior (`v0.6.1` — Comentário, Texto e Imagem):**
+- [x] **Menu Inserir na Barra Superior (`v0.6.1` – `v0.6.2` — Comentário, Texto, Imagem e Assinatura):**
   - Novo botão `+` (`InsertMenuBtn` em `MainWindow.xaml` entre o lápis e o menu `...`) separando inserção de objetos das ferramentas de traço do lápis.
-  - **Adicionar comentário** movido da barra flutuante do lápis para o menu Inserir (`StartInsertCommentCommand`).
-  - **Adicionar texto (`StartInsertTextCommand`):** editor inline transparente com borda tracejada direto sobre a página do PDF e mini-barra Acrylic `12 DIPs` acima/abaixo (`Tamanho`, `Negrito`, `Itálico`, `Sublinhado`, `Cor`, `Excluir`, `Confirmar`), usando a família universal PDF Standard-14 `Arial / Helvetica` (Regular, Negrito, Itálico e Negrito+Itálico via `FPDFText_LoadStandardFont`), gravando texto e sublinhado 100% vetoriais em `FPDF_ANNOT_STAMP` (com metadados `/WinPDFStyle` e cálculo exato de limites sem corte), com suporte a mover, copiar/recortar/colar, reeditar pela QuickBar e Undo (`Ctrl+Z`).
-  - **Inserir imagem** (`StartInsertImageCommand` + `FPDF_ANNOT_STAMP` via `FPDFPageObj_NewImageObj` / `FPDFImageObj_SetBitmap`) com suporte a transparência PNG, movimentação por arraste, redimensionamento interativo pelos 4 cantos (proporção travada + `Shift` livre), Copiar/Recortar/Colar, Undo (`Ctrl+Z`) e persistência no PDF.
-  - Item **Inserir assinatura** ainda exibido no menu como *grayed out* (`IsEnabled="False"`) aguardando implementação.
-- [ ] **Menu Inserir Fase 2 (`v0.6.1+` — Inserir Assinatura):**
-  - **Inserir assinatura (rubrica visual):** diálogo modal para desenhar assinatura com mouse/caneta ou importar `.png` com fundo transparente, salvando assinaturas reutilizáveis localmente (`%LOCALAPPDATA%\WinPDF\signatures\`), carimbando como `FPDF_ANNOT_STAMP` e adicionando alças de redimensionamento nos cantos para assinaturas inseridas.
-- [x] **Refinamentos Visuais e de Janela (`v0.6.1`):**
-  - Borda de destaque da página atual nas miniaturas da barra lateral (`ThumbnailsTabPage.xaml`) perfeitamente retangular ao redor da página (`CornerRadius="0"`, `Margin="-1"`), sem cantos arredondados vazando.
-  - Área do ícone e título `"WinPDF"` na barra de título integrada (`MainWindow.xaml.cs`) integrada à região nativa de arraste e duplo clique para maximizar/restaurar (`SetTitleBar(AppTitleBar)` + `InputNonClientPointerSource` passthrough apenas nos botões).
-  - Caixa de destaque dos resultados de busca (`PdfPageCanvas.DrawTextOverlays`) ampliada proporcionalmente em torno do texto encontrado.
-  - Suporte a reabertura manual da barra lateral em tela dividida (`SidebarManualMinWindowDip = 718.0`, `MinSidebarWidth = 218.0` em `MainWindow.xaml.cs`): a barra lateral continua fechando automaticamente abaixo de `950 DIPs`, mas permanece disponível para abertura manual até `718 DIPs` (mantendo no mínimo `500 DIPs` para a área do documento) e encolhe automaticamente os botões da barra inferior (`ShellViewModel.IsDocumentAreaNarrow`) quando a área útil do documento fica abaixo de `720 DIPs`.
-  - **Nitidez de fontes e preservação de contraste em imagens (`PdfiumEngine.cs`, `PdfPageCanvas.cs`):** renderização nativa em `< 100%` de zoom com alinhamento exato de pixel do `ScrollContentPresenter` (`SnapDetailCanvasToPhysicalPixels`), remoção da antiga `ApplyContrastLut` global e aplicação de nitidez em escala de cinza (`FPDFBitmap_BGRx` sem `FPDF_LCD_TEXT`) via *Unsharp Mask* 3×3 (`textSharpenAmount = 0.45` no código/`settings.json`) + curva gama no código (`DefaultTextGamma = 1.0`) mascaradas para preservar fotos, carimbos e imagens inseridas com `0` alterações.
+  - **Adicionar comentário** (`StartInsertCommentCommand`), **Adicionar texto** (`StartInsertTextCommand` com editor inline, mini-barra Acrylic e gravação vetorial `FPDF_ANNOT_STAMP`), **Inserir imagem** (`StartInsertImageCommand` com transparência PNG, arraste, redimensionamento pelos 4 cantos, Copiar/Recortar/Colar e Undo/Redo) e **Inserir assinatura** (`StartInsertSignatureCommand` + `SignaturePickerDialog` com galeria de assinaturas salvas, desenho livre com cores, importação de imagem com aviso de fundo opaco e carimbo redimensionável `FPDF_ANNOT_STAMP`).
+- [x] **Configurações de Anotação (`SettingsViewModel.cs` / `SettingsView.xaml`):**
+  - Opções dedicadas de **Desenhar com toque por padrão** (`DefaultTouchDrawing`), **Salvamento automático** com intervalo configurável (`AutoSaveEnabled` / `AutoSaveIntervalSeconds`) e **Tempo de agrupamento de traços de tinta** (`InkStrokeGroupingTimeoutMs`).
+- [x] **Logs de Diagnóstico (`DiagnosticLogService`) e 14 Traduções em Fase Beta (`v0.6.3`):**
+  - Acesso aos logs nas Configurações com sanitização de PII, rotação limitada a `2 MB`, exportação de relatório, abertura de issue pré-preenchida no GitHub e aviso pós-crash (visíveis apenas em builds Alpha/Beta).
+  - 14 idiomas Beta (`de-DE`, `es-ES`, `es-419`, `fr-FR`, `it-IT`, `nl-NL`, `pl-PL`, `tr-TR`, `ru-RU`, `uk-UA`, `zh-CN`, `zh-TW`, `ja-JP`, `ko-KR`) com seletor `EnableAiBetaTranslations`, fluxo Git-nativo (`translations/*.json`, `tools/Sync-Translations.ps1`, `TRANSLATING.md`) e aviso de traduções Beta.
+- [x] **Refinamentos Visuais, Tela Cheia, Touchpad e Nitidez (`v0.6.1` – `v0.6.3`):**
+  - Borda de destaque das miniaturas perfeitamente retangular, área de arraste da barra de título integrada, barra lateral reabrível até `718 DIPs`, transições suaves Fluent 2 Mica em `F11`/`F5`, rolagem 2D nativa com touchpad no modo paginado com zoom, margens uniformes de `16 DIPs`, ícones atualizados de **Ajustar à Página** (vertical 90°) / **Ajustar à Largura** (horizontal) e correção de nitidez (`FPDFBitmap_BGRx` + *Unsharp Mask* 3×3 mascarada) e do bug de renderização em `25%` na inicialização.
+
+---
+
+## 📦 Ciclo Beta Atual (`v0.6.4-beta` — Estabilização e Microsoft Store)
+- [x] **Versionamento Unificado e Protocolo de Release:**
+  - Esquema unificado `0.6.4-beta` (Git / App / Inno Setup) ↔ `0.6.4.0` (Microsoft Store MSIX) em `Directory.Build.props` e protocolo padrão de release notes documentado em `AGENTS.md`.
+- [x] **Empacotamento MSIX e Preparo para a Microsoft Store:**
+  - Suporte a build dual (`-p:BuildMsix=true` em `WinPDF.csproj`), detecção `PackageIdentityHelper.IsPackaged`, ativação de arquivos `.pdf` empacotada (`ExtendedActivationKind.File`), Jump List empacotada (`Windows.UI.StartScreen.JumpList`), `Package.appxmanifest` com identidade oficial do Partner Center (`Fluentify.WinPDFReader`), script `tools/Package-Msix.ps1`, assets oficiais em `src/WinPDF/Assets/Store/` e novo ícone `pdf-document.ico` para arquivos `.pdf`.
+- [x] **Toque: Marca-texto Imediato no Modo "Toque Desenha" e Correção de Segurar-e-Arrastar:**
+  - `TouchHighlightDrawOverlay` aplica o marca-texto imediatamente ao arrastar 1 dedo no modo **Marca-texto + Desenhar com toque** (mantendo 2 dedos para pan/zoom) e mantém as alças de seleção visíveis para expandir/reduzir a marcação no lugar (`ReplaceMarkupAnnotationsAsync`, 1 passo no `Ctrl+Z`).
+  - Segurar e arrastar no texto agora preserva a âncora exata do caractere inicial e evita encerramento prematuro do arrasto por falhas transitórias de `GetPointerInfo`.
+- [ ] **Botão/Link do Ko-fi na Seção "Sobre" (Configurações):**
+  - Adicionar opção discreta de apoio/doação via Ko-fi na aba Sobre das Configurações.
+- [ ] **Geração do `.msixbundle`, Validação no WACK e Publicação Beta na Microsoft Store:**
+  - Gerar o pacote final (`tools/Package-Msix.ps1`), validar no Windows App Certification Kit (WACK) e publicar a versão `0.6.4-beta` (`0.6.4.0`) na Store com acesso via link direto.
 
 ---
 
@@ -154,13 +163,14 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
   - Implementar suspensão/hibernação em disco de abas inativas em background para economizar RAM e liberar deterministicamente recursos nativos (`CloseDocumentAsync`, `TileCache` e bitmaps Win2D) ao fechar uma aba individual.
 - [ ] **Barra de Abas Integrada ao Fluent Design (`MainWindow.xaml` — `v0.7.0`):**
   - Adicionar `TabView` nativo do WinUI 3 integrado ao Mica, exibindo nome do arquivo, indicador de modificação (`•` quando `HasUnsavedChanges == true`), botão de fechar (`×` / clique do meio) e botão `+` para abrir novo PDF.
-- [ ] **Atalhos de Teclado, Sessão de Abas e Integração com o Shell do Windows (`v0.7.0`):**
+- [ ] **Atalhos de Teclado, Sessão de Abas, Tela Inicial de Recentes e Integração com o Shell (`v0.7.0`):**
   - `Ctrl + T` / `Ctrl + O`, `Ctrl + W` / `Ctrl + F4`, `Ctrl + Tab` / `Ctrl + Shift + Tab`, abertura/drop de múltiplos PDFs simultaneamente e restauração de sessão de abas em `AppSettings`.
+  - Lista de documentos recentes na tela inicial (estado vazio).
   - Redirecionamento single-instance (`AppInstance.FindOrRegisterForKey`) para abrir arquivos `.pdf` do Explorer como novas abas na janela existente.
   - Menu **Compartilhar** nativo do Windows e lista de arquivos **Recentes** na Jump List do ícone na barra de tarefas (botão direito).
-- [ ] **Formulários (AcroForms), Anexos, Marcadores, Logs, Traduções, Auto-Updater e Store (`v0.7.1+`):**
+- [ ] **Formulários (AcroForms), Anexos, Marcadores, Auto-Updater e Testes (`v0.7.1+`):**
   - Exportação de anexos embutidos (`FPDFAttachment_GetFile` em `AttachmentsTabPage.xaml`).
   - Marcadores de usuário persistentes (`%LOCALAPPDATA%\WinPDF\bookmarks.json` em `BookmarksTabPage.xaml`).
   - Preenchimento interativo básico de formulários AcroForms.
-  - Botão de acesso aos arquivos de log nas Configurações (concluído em `v0.6.3+` via `DiagnosticLogService` com sanitização de PII, rotação limitada a `2 MB`, exportação de relatório, abertura de issue pré-preenchida no GitHub e aviso pós-crash visíveis apenas em builds Alpha/Beta), 14 traduções em fase Beta (`de-DE`, `es-ES`, `es-419`, `fr-FR`, `it-IT`, `nl-NL`, `pl-PL`, `tr-TR`, `ru-RU`, `uk-UA`, `zh-CN`, `zh-TW`, `ja-JP`, `ko-KR`) com seletor `EnableAiBetaTranslations` + `translations/*.json` + `Sync-Translations.ps1` + `TRANSLATING.md`, `UpdateService` via GitHub Releases e empacotamento `.msix` para a Microsoft Store.
+  - `UpdateService` via GitHub Releases (para instalações fora da Microsoft Store).
   - Expansão contínua do `AutoTestRunner.cs` (`tools/Run-AutoTest.ps1`) cobrindo múltiplas abas e novos fluxos com zero vazamento de handles nativos.

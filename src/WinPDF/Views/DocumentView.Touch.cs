@@ -65,6 +65,21 @@ public sealed partial class DocumentView
     private PdfPageCanvas? _activeTouchShapeCanvas;
     private uint _touchShapePointerId;
     private static readonly InputSystemCursor s_shapeOverlayCrossCursor = InputSystemCursor.Create(InputSystemCursorShape.Cross);
+    private static readonly InputSystemCursor s_highlightOverlayIBeamCursor = InputSystemCursor.Create(InputSystemCursorShape.IBeam);
+
+    private PdfTextSelection? _activeTouchHighlightSelection;
+    private readonly List<PdfAnnotationInfo> _activeTouchHighlightAnnotations = new();
+    private PdfAnnotationColor _activeTouchHighlightColor;
+    private readonly Dictionary<uint, Point> _highlightOverlayTouchPointers = new();
+    private bool _isHighlightOverlayTwoFingerNavigating;
+    private Point _highlightOverlayPrevMidpoint;
+    private double _highlightOverlayPrevSpan;
+    private bool _isHighlightOverlayDragging;
+    private uint _highlightOverlayPointerId;
+    private bool _highlightOverlayIsTouch;
+    private Point _highlightOverlayPressOverlayPt;
+    private bool _highlightOverlayHasDragged;
+    private bool _isReleasingHighlightOverlayCapture;
     private readonly Dictionary<uint, Point> _shapeOverlayTouchPointers = new();
     private bool _isShapeOverlayTouchDrawing;
     private uint _shapeOverlayDrawPointerId;
@@ -887,6 +902,528 @@ public sealed partial class DocumentView
         }
     }
 
+    private bool IsTouchHighlighterDrawActive =>
+        ViewModel?.ActiveTool == AnnotationTool.Highlighter &&
+        ViewModel.IsTouchDrawingEnabled &&
+        ViewModel.IsPresentationMode != true &&
+        !_isInlineTextEditorOpen &&
+        ViewModel.CurrentDocument is { Pages.Count: > 0 };
+
+    private void ClearActiveTouchHighlight()
+    {
+        _activeTouchHighlightSelection = null;
+        _activeTouchHighlightAnnotations.Clear();
+        CancelTouchSelectionHandleDragImmediate();
+    }
+
+    private async Task ApplyImmediateTouchHighlightAsync(
+        DocumentViewModel doc,
+        PdfTextSelection selection,
+        PdfAnnotationColor color)
+    {
+        IReadOnlyList<PdfAnnotationInfo> created = await doc.AddMarkupForSelectionWithResultsAsync(
+            selection,
+            PdfAnnotationSubtype.Highlight,
+            color,
+            selectCreated: false);
+        if (created.Count > 0 && IsTouchHighlighterDrawActive && ReferenceEquals(ViewModel?.CurrentDocument, doc))
+        {
+            _activeTouchHighlightSelection = selection;
+            _activeTouchHighlightAnnotations.Clear();
+            _activeTouchHighlightAnnotations.AddRange(created);
+            _activeTouchHighlightColor = color;
+            _isTouchSelectionHandlesActive = true;
+            UpdateTouchSelectionHandlesLayout();
+        }
+        else
+        {
+            ClearActiveTouchHighlight();
+        }
+    }
+
+    private void SyncTouchHighlightDrawOverlayVisibility()
+    {
+        if (TouchHighlightDrawOverlay is null)
+        {
+            return;
+        }
+
+        if (IsTouchHighlighterDrawActive)
+        {
+            if (TouchHighlightDrawOverlay.Visibility != Visibility.Visible)
+            {
+                TouchHighlightDrawOverlay.Visibility = Visibility.Visible;
+            }
+        }
+        else
+        {
+            ResetTouchHighlightOverlayState();
+            if (TouchHighlightDrawOverlay.Visibility != Visibility.Collapsed)
+            {
+                TouchHighlightDrawOverlay.Visibility = Visibility.Collapsed;
+            }
+
+            if (ProtectedCursor is not null &&
+                TouchShapeDrawOverlay?.Visibility != Visibility.Visible &&
+                TouchInkDrawOverlay?.Visibility != Visibility.Visible)
+            {
+                ProtectedCursor = null;
+            }
+        }
+    }
+
+    private void ResetTouchHighlightOverlayState()
+    {
+        if (_isHighlightOverlayDragging)
+        {
+            StopSelectionEdgeAutoScroll();
+            _crossPageSelectionSessionId++;
+            _isCrossPageSelectionInFlight = false;
+            _hasPendingCrossPageSelection = false;
+            ViewModel?.CurrentDocument?.ClearSelection();
+        }
+
+        _isHighlightOverlayDragging = false;
+        _highlightOverlayPointerId = 0;
+        _highlightOverlayIsTouch = false;
+        _highlightOverlayHasDragged = false;
+        _isHighlightOverlayTwoFingerNavigating = false;
+        _highlightOverlayTouchPointers.Clear();
+    }
+
+    private void CommitHighlightOverlayTwoFingerNavigation()
+    {
+        if (!_isHighlightOverlayTwoFingerNavigating)
+        {
+            return;
+        }
+
+        _isHighlightOverlayTwoFingerNavigating = false;
+        if (ViewModel?.CurrentDocument is { } doc && ContinuousScrollViewer is not null)
+        {
+            FlushInteractiveViewportNow();
+            double finalZoom = _hasInteractiveViewportState && _interactiveZoomFactor > 0.05
+                ? _interactiveZoomFactor
+                : ContinuousScrollViewer.ZoomFactor;
+            if (finalZoom > 0.05)
+            {
+                if (Math.Abs(doc.ZoomFactor - finalZoom) > 0.002)
+                {
+                    ViewModel.SetZoom((float)finalZoom);
+                }
+
+                UpdateViewportPages(finalZoom);
+                ScheduleViewportUpdate();
+            }
+        }
+    }
+
+    private void UpdateHighlightOverlayCursor(Point overlayPt)
+    {
+        if (TouchHighlightDrawOverlay is null)
+        {
+            return;
+        }
+
+        if (TryFindRealizedCanvasAtVisualPoint(TouchHighlightDrawOverlay, overlayPt, out _, out _))
+        {
+            ProtectedCursor = s_highlightOverlayIBeamCursor;
+        }
+        else if (ProtectedCursor is not null)
+        {
+            ProtectedCursor = null;
+        }
+    }
+
+    private void OnHighlightOverlayPointerEntered(object sender, PointerRoutedEventArgs e)
+    {
+        if (e.Pointer.PointerDeviceType != PointerDeviceType.Touch && TouchHighlightDrawOverlay is not null)
+        {
+            UpdateHighlightOverlayCursor(e.GetCurrentPoint(TouchHighlightDrawOverlay).Position);
+        }
+    }
+
+    private void OnHighlightOverlayPointerExited(object sender, PointerRoutedEventArgs e)
+    {
+        if (!_isHighlightOverlayDragging && ProtectedCursor is not null)
+        {
+            ProtectedCursor = null;
+        }
+    }
+
+    private void OnHighlightOverlayPointerPressed(object sender, PointerRoutedEventArgs e)
+    {
+        if (TouchHighlightDrawOverlay is null ||
+            ScrollViewerContentRoot is null ||
+            !IsTouchHighlighterDrawActive ||
+            ViewModel?.CurrentDocument is not { } doc)
+        {
+            return;
+        }
+
+        PointerPoint pt = e.GetCurrentPoint(TouchHighlightDrawOverlay);
+        bool isTouch = e.Pointer.PointerDeviceType == PointerDeviceType.Touch;
+
+        if (isTouch)
+        {
+            if (IsPalmTouchContact(pt))
+            {
+                e.Handled = true;
+                return;
+            }
+
+            _isLastPointerInputTouch = true;
+            HideAnnotationPopupsImmediate();
+            if (_isSlideSwipeActive || _isSlideSwipeAnimating)
+            {
+                CancelInteractiveSlideSwipeImmediate();
+            }
+
+            uint pid = e.Pointer.PointerId;
+            _highlightOverlayTouchPointers[pid] = pt.Position;
+
+            try
+            {
+                _ = TouchHighlightDrawOverlay.CapturePointer(e.Pointer);
+            }
+            catch
+            {
+            }
+
+            if (_highlightOverlayTouchPointers.Count == 1)
+            {
+                ClearActiveTouchHighlight();
+                doc.ClearSelection();
+                BeginHighlightOverlayDrag(pid, isTouch: true, pt.Position, doc);
+            }
+            else
+            {
+                if (_isHighlightOverlayDragging)
+                {
+                    StopSelectionEdgeAutoScroll();
+                    _crossPageSelectionSessionId++;
+                    _isCrossPageSelectionInFlight = false;
+                    _hasPendingCrossPageSelection = false;
+                    _isHighlightOverlayDragging = false;
+                    _highlightOverlayPointerId = 0;
+                    _highlightOverlayHasDragged = false;
+                    doc.ClearSelection();
+                }
+
+                if (_highlightOverlayTouchPointers.Count == 2)
+                {
+                    using var it = _highlightOverlayTouchPointers.Values.GetEnumerator();
+                    it.MoveNext();
+                    Point p1 = it.Current;
+                    it.MoveNext();
+                    Point p2 = it.Current;
+                    _highlightOverlayPrevMidpoint = new Point((p1.X + p2.X) * 0.5, (p1.Y + p2.Y) * 0.5);
+                    _highlightOverlayPrevSpan = Math.Max(10.0, double.Hypot(p2.X - p1.X, p2.Y - p1.Y));
+                    _isHighlightOverlayTwoFingerNavigating = true;
+                    EnsureInteractiveViewportStateInitialized(doc);
+                }
+            }
+
+            e.Handled = true;
+            return;
+        }
+
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
+            (pt.Properties.IsRightButtonPressed || pt.Properties.IsBarrelButtonPressed))
+        {
+            return;
+        }
+
+        if (pt.Properties.IsLeftButtonPressed)
+        {
+            _isLastPointerInputTouch = false;
+            HideAnnotationPopupsImmediate();
+            ClearActiveTouchHighlight();
+            doc.ClearSelection();
+
+            try
+            {
+                _ = TouchHighlightDrawOverlay.CapturePointer(e.Pointer);
+            }
+            catch
+            {
+            }
+
+            BeginHighlightOverlayDrag(e.Pointer.PointerId, isTouch: false, pt.Position, doc);
+            e.Handled = true;
+        }
+    }
+
+    private async void BeginHighlightOverlayDrag(uint pointerId, bool isTouch, Point overlayPt, DocumentViewModel doc)
+    {
+        if (TouchHighlightDrawOverlay is null || ScrollViewerContentRoot is null)
+        {
+            return;
+        }
+
+        if (!TryFindRealizedCanvasAtVisualPoint(TouchHighlightDrawOverlay, overlayPt, out PdfPageCanvas? targetCanvas, out Point localPt) ||
+            targetCanvas?.PageInfo is not { } pageInfo)
+        {
+            return;
+        }
+
+        Point rootPt;
+        try
+        {
+            rootPt = TouchHighlightDrawOverlay.TransformToVisual(ScrollViewerContentRoot).TransformPoint(overlayPt);
+        }
+        catch
+        {
+            return;
+        }
+
+        Vector2 pdfPt = targetCanvas.ToPdfPoint(localPt);
+        long sessionId = ++_crossPageSelectionSessionId;
+        _isCrossPageSelectionInFlight = false;
+        _hasPendingCrossPageSelection = false;
+
+        _isHighlightOverlayDragging = true;
+        _highlightOverlayPointerId = pointerId;
+        _highlightOverlayIsTouch = isTouch;
+        _highlightOverlayPressOverlayPt = overlayPt;
+        _highlightOverlayHasDragged = false;
+
+        _selDragSourceCanvas = targetCanvas;
+        _selDragSourceSessionId = 0;
+        _selDragAnchorPageIndex = pageInfo.Index;
+        _selDragAnchorCharIndex = -1;
+        _selDragAnchorPdfPt = pdfPt;
+        _selDragClampMode = PdfSelectionAnchorClamp.None;
+        _selDragInitWordPageIndex = -1;
+        _selDragInitWordStart = -1;
+        _selDragInitWordEnd = -1;
+        _selDragLastActivePageIndex = -1;
+        _selDragLastActiveCharIndex = -1;
+        _selDragLastRootPoint = rootPt;
+        _selDragIsTouchMode = isTouch;
+
+        try
+        {
+            PdfPointerHitResult hit = await _pdfService.HitTestPagePointAsync(
+                doc.DocumentId,
+                pageInfo.Index,
+                pdfPt.X,
+                pdfPt.Y,
+                tolerancePt: 10.0);
+            if (_isHighlightOverlayDragging &&
+                _highlightOverlayPointerId == pointerId &&
+                _crossPageSelectionSessionId == sessionId &&
+                hit.CharIndex >= 0)
+            {
+                _selDragAnchorCharIndex = hit.CharIndex;
+            }
+        }
+        catch
+        {
+        }
+    }
+
+    private void OnHighlightOverlayPointerMoved(object sender, PointerRoutedEventArgs e)
+    {
+        if (TouchHighlightDrawOverlay is null || ScrollViewerContentRoot is null)
+        {
+            return;
+        }
+
+        PointerPoint pt = e.GetCurrentPoint(TouchHighlightDrawOverlay);
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Touch)
+        {
+            uint pid = e.Pointer.PointerId;
+            if (_highlightOverlayTouchPointers.ContainsKey(pid))
+            {
+                _highlightOverlayTouchPointers[pid] = pt.Position;
+            }
+
+            if (_isHighlightOverlayTwoFingerNavigating && _highlightOverlayTouchPointers.Count >= 2 && ContinuousScrollViewer is not null)
+            {
+                using var it = _highlightOverlayTouchPointers.Values.GetEnumerator();
+                it.MoveNext();
+                Point p1 = it.Current;
+                it.MoveNext();
+                Point p2 = it.Current;
+                Point mid = new((p1.X + p2.X) * 0.5, (p1.Y + p2.Y) * 0.5);
+                double span = Math.Max(10.0, double.Hypot(p2.X - p1.X, p2.Y - p1.Y));
+
+                double dx = mid.X - _highlightOverlayPrevMidpoint.X;
+                double dy = mid.Y - _highlightOverlayPrevMidpoint.Y;
+                double scaleDelta = _highlightOverlayPrevSpan > 1.0 ? Math.Clamp(span / _highlightOverlayPrevSpan, 0.75, 1.35) : 1.0;
+
+                _highlightOverlayPrevMidpoint = mid;
+                _highlightOverlayPrevSpan = span;
+
+                try
+                {
+                    Point midInSv = TouchHighlightDrawOverlay.TransformToVisual(ContinuousScrollViewer).TransformPoint(mid);
+                    ApplyInteractiveZoomAroundPoint(midInSv, scaleDelta, dx, dy, commitZoomProperty: false);
+                }
+                catch
+                {
+                }
+
+                e.Handled = true;
+                return;
+            }
+        }
+        else if (!_isHighlightOverlayDragging)
+        {
+            UpdateHighlightOverlayCursor(pt.Position);
+            return;
+        }
+
+        if (!_isHighlightOverlayDragging || e.Pointer.PointerId != _highlightOverlayPointerId)
+        {
+            return;
+        }
+
+        double moveDx = pt.Position.X - _highlightOverlayPressOverlayPt.X;
+        double moveDy = pt.Position.Y - _highlightOverlayPressOverlayPt.Y;
+        bool isFirstDrag = false;
+        if (!_highlightOverlayHasDragged && ((moveDx * moveDx) + (moveDy * moveDy)) >= 16.0)
+        {
+            _highlightOverlayHasDragged = true;
+            isFirstDrag = true;
+        }
+
+        if (_highlightOverlayHasDragged)
+        {
+            try
+            {
+                Point rootPt = TouchHighlightDrawOverlay.TransformToVisual(ScrollViewerContentRoot).TransformPoint(pt.Position);
+                UpdateSelectionEdgeAutoScroll(rootPt);
+                RequestCrossPageSelectionUpdate(rootPt, force: isFirstDrag);
+            }
+            catch
+            {
+            }
+        }
+
+        e.Handled = true;
+    }
+
+    private void OnHighlightOverlayPointerReleased(object sender, PointerRoutedEventArgs e)
+    {
+        if (TouchHighlightDrawOverlay is null)
+        {
+            return;
+        }
+
+        uint pid = e.Pointer.PointerId;
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Touch)
+        {
+            _isReleasingHighlightOverlayCapture = true;
+            try
+            {
+                TouchHighlightDrawOverlay.ReleasePointerCapture(e.Pointer);
+            }
+            catch
+            {
+            }
+            finally
+            {
+                _isReleasingHighlightOverlayCapture = false;
+            }
+
+            _highlightOverlayTouchPointers.Remove(pid);
+        }
+        else if (_isHighlightOverlayDragging && pid == _highlightOverlayPointerId)
+        {
+            _isReleasingHighlightOverlayCapture = true;
+            try
+            {
+                TouchHighlightDrawOverlay.ReleasePointerCapture(e.Pointer);
+            }
+            catch
+            {
+            }
+            finally
+            {
+                _isReleasingHighlightOverlayCapture = false;
+            }
+        }
+
+        if (_isHighlightOverlayDragging && pid == _highlightOverlayPointerId)
+        {
+            StopSelectionEdgeAutoScroll();
+            bool hadDragged = _highlightOverlayHasDragged;
+            bool isTouch = _highlightOverlayIsTouch;
+            long sessionId = _crossPageSelectionSessionId;
+            _isHighlightOverlayDragging = false;
+            _highlightOverlayPointerId = 0;
+            _highlightOverlayIsTouch = false;
+            _highlightOverlayHasDragged = false;
+
+            if (hadDragged && ScrollViewerContentRoot is not null)
+            {
+                try
+                {
+                    Point rootPt = e.GetCurrentPoint(ScrollViewerContentRoot).Position;
+                    _ = FinalizeCrossPageSelectionAsync(rootPt, sessionId, showTouchFlyout: isTouch);
+                }
+                catch
+                {
+                    ViewModel?.CurrentDocument?.ClearSelection();
+                }
+            }
+            else
+            {
+                ViewModel?.CurrentDocument?.ClearSelection();
+            }
+
+            e.Handled = true;
+        }
+        else if (_isHighlightOverlayTwoFingerNavigating && _highlightOverlayTouchPointers.Count < 2)
+        {
+            CommitHighlightOverlayTwoFingerNavigation();
+            e.Handled = true;
+        }
+    }
+
+    private void OnHighlightOverlayPointerCanceled(object sender, PointerRoutedEventArgs e)
+    {
+        if (TouchHighlightDrawOverlay is null)
+        {
+            return;
+        }
+
+        uint pid = e.Pointer.PointerId;
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Touch)
+        {
+            _highlightOverlayTouchPointers.Remove(pid);
+        }
+
+        if (_isHighlightOverlayDragging && pid == _highlightOverlayPointerId)
+        {
+            StopSelectionEdgeAutoScroll();
+            _crossPageSelectionSessionId++;
+            _isCrossPageSelectionInFlight = false;
+            _hasPendingCrossPageSelection = false;
+            _isHighlightOverlayDragging = false;
+            _highlightOverlayPointerId = 0;
+            _highlightOverlayIsTouch = false;
+            _highlightOverlayHasDragged = false;
+            ViewModel?.CurrentDocument?.ClearSelection();
+        }
+        else if (_isHighlightOverlayTwoFingerNavigating && _highlightOverlayTouchPointers.Count < 2)
+        {
+            CommitHighlightOverlayTwoFingerNavigation();
+        }
+    }
+
+    private void OnHighlightOverlayPointerCaptureLost(object sender, PointerRoutedEventArgs e)
+    {
+        if (_isReleasingHighlightOverlayCapture)
+        {
+            return;
+        }
+
+        OnHighlightOverlayPointerCanceled(sender, e);
+    }
+
     private void OnCanvasTouchEmptyHoldRequested(PdfPageCanvas canvas, Vector2 pdfPt, Point canvasDipPt)
     {
         if (_copiedAnnotation is null ||
@@ -1198,6 +1735,12 @@ public sealed partial class DocumentView
 
     private void OnCanvasTouchSelectionCompleted(PdfPageCanvas canvas, PdfTextSelection selection)
     {
+        if (IsTouchHighlighterDrawActive && ViewModel?.CurrentDocument is { } doc)
+        {
+            _ = ApplyImmediateTouchHighlightAsync(doc, selection, doc.ActiveAnnotationColor);
+            return;
+        }
+
         _isTouchSelectionHandlesActive = true;
         UpdateTouchSelectionHandlesLayout();
         ShowTouchSelectionCopyFlyout(selection, canvas);
@@ -2071,9 +2614,13 @@ public sealed partial class DocumentView
             return;
         }
 
+        PdfTextSelection? selection = ViewModel?.CurrentDocument?.ActiveSelection is { HasContent: true } activeSel
+            ? activeSel
+            : _activeTouchHighlightSelection;
+
         if (!_isTouchSelectionHandlesActive ||
             ViewModel?.IsPresentationMode == true ||
-            ViewModel?.CurrentDocument?.ActiveSelection is not { HasContent: true } selection)
+            selection is not { HasContent: true })
         {
             if (TouchSelectionHandlesCanvas.Visibility != Visibility.Collapsed)
             {
@@ -2525,9 +3072,13 @@ public sealed partial class DocumentView
 
     private void BeginTouchSelectionHandleDrag(UIElement? handleElement, bool isStartHandle, PointerRoutedEventArgs e)
     {
+        PdfTextSelection? selection = ViewModel?.CurrentDocument?.ActiveSelection is { HasContent: true } activeSel
+            ? activeSel
+            : _activeTouchHighlightSelection;
+
         if (handleElement is null ||
             ScrollViewerContentRoot is null ||
-            ViewModel?.CurrentDocument?.ActiveSelection is not { HasContent: true } selection)
+            selection is not { HasContent: true })
         {
             return;
         }
