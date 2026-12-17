@@ -1,11 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Package
-  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
-  xmlns:mp="http://schemas.microsoft.com/appx/manifest/foundation/windows10/phone"
-  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
-  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap rescap mp">
-
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:mp="http://schemas.microsoft.com/appx/manifest/foundation/windows10/phone" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap rescap mp">
   <!--
     IMPORTANT: Before uploading to Microsoft Partner Center, replace Identity/@Name, Identity/@Publisher,
     and Properties/PublisherDisplayName with the exact values from:
@@ -13,38 +7,22 @@
     Version must stay 4-part numeric with 0 as the 4th digit (e.g. 0.6.4-beta -> 0.6.4.0);
     tools/Package-Msix.ps1 synchronizes Version automatically from Directory.Build.props.
   -->
-  <Identity
-    Name="Fluentify.WinPDFReader"
-    Publisher="CN=5F17820B-6BBD-44DE-BB19-E4480D7D4192"
-    Version="0.6.4.0" />
-
+  <Identity Name="Fluentify.WinPDFReader" Publisher="CN=5F17820B-6BBD-44DE-BB19-E4480D7D4192" Version="0.6.4.0" />
   <mp:PhoneIdentity PhoneProductId="00000000-0000-0000-0000-000000000000" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
-
   <Properties>
     <DisplayName>WinPDF</DisplayName>
     <PublisherDisplayName>Fluentify</PublisherDisplayName>
     <Logo>Assets\Store\StoreLogo.png</Logo>
   </Properties>
-
   <Dependencies>
     <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
   </Dependencies>
-
   <Resources>
     <Resource Language="x-generate" />
   </Resources>
-
   <Applications>
-    <Application
-      Id="App"
-      Executable="$targetnametoken$.exe"
-      EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements
-        DisplayName="WinPDF"
-        Description="Lightweight Fluent 2 PDF Reader and Annotator"
-        BackgroundColor="transparent"
-        Square150x150Logo="Assets\Store\Square150x150Logo.png"
-        Square44x44Logo="Assets\Store\Square44x44Logo.png">
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="WinPDF" Description="Lightweight Fluent 2 PDF Reader and Annotator" BackgroundColor="transparent" Square150x150Logo="Assets\Store\Square150x150Logo.png" Square44x44Logo="Assets\Store\Square44x44Logo.png">
         <uap:SplashScreen Image="Assets\Store\SplashScreen.png" />
       </uap:VisualElements>
       <Extensions>
@@ -60,7 +38,6 @@
       </Extensions>
     </Application>
   </Applications>
-
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
   </Capabilities>
