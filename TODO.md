@@ -152,8 +152,10 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
   - Segurar e arrastar no texto agora preserva a âncora exata do caractere inicial e evita encerramento prematuro do arrasto por falhas transitórias de `GetPointerInfo`.
 - [x] **Botão/Link do Ko-fi e Pix (Brasil) na Seção "Sobre" (Configurações):**
   - Card discreto Fluent 2 na coluna Sobre com botão monocromático do **Ko-fi** (`https://ko-fi.com/fluentify`) e botão **Apoiar via Pix** exibido exclusivamente quando a região/localidade do sistema for Brasil (`fluentify@outlook.com` com diálogo de cópia rápida).
-- [ ] **Geração do `.msixbundle`, Validação no WACK e Publicação Beta na Microsoft Store:**
-  - Gerar o pacote final (`tools/Package-Msix.ps1`), validar no Windows App Certification Kit (WACK) e publicar a versão `0.6.4-beta` (`0.6.4.0`) na Store com acesso via link direto.
+- [x] **Geração do `.msixbundle` para Microsoft Store (`v0.6.4.0`):**
+  - Gerado `artifacts/msix/WinPDF-0.6.4.0.msixbundle` (`x64` + `ARM64` Release sem assinatura via `tools/Package-Msix.ps1 -ForStore`).
+- [ ] **Validação no WACK e Publicação Beta na Microsoft Store:**
+  - Validar pacote localmente no Windows App Certification Kit (WACK) e enviar `0.6.4.0` no Partner Center com visibilidade por link direto.
 
 ---
 
