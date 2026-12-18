@@ -159,17 +159,22 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
 
 ---
 
-## 📦 Planejado para `v0.7.x`: Sistema de Abas (Multi-Document Tabbed Shell) e Integração com Windows
-- [ ] **Refatoração do Estado para Múltiplos Documentos (`ShellViewModel.cs` — `v0.7.0`):**
-  - Criar `ObservableCollection<DocumentViewModel> OpenDocuments` e gerenciar a troca de `CurrentDocument` (aba ativa) preservando de forma independente o estado de cada documento (`CurrentPageIndex`, `ZoomFactor`, `ViewMode`, `LastVerticalOffset`, `LastHorizontalOffset`, histórico de busca, barra lateral e pilha de Undo/Redo).
-  - Implementar suspensão/hibernação em disco de abas inativas em background para economizar RAM e liberar deterministicamente recursos nativos (`CloseDocumentAsync`, `TileCache` e bitmaps Win2D) ao fechar uma aba individual.
-- [ ] **Barra de Abas Integrada ao Fluent Design (`MainWindow.xaml` — `v0.7.0`):**
-  - Adicionar `TabView` nativo do WinUI 3 integrado ao Mica, exibindo nome do arquivo, indicador de modificação (`•` quando `HasUnsavedChanges == true`), botão de fechar (`×` / clique do meio) e botão `+` para abrir novo PDF.
-- [ ] **Atalhos de Teclado, Sessão de Abas, Tela Inicial de Recentes e Integração com o Shell (`v0.7.0`):**
-  - `Ctrl + T` / `Ctrl + O`, `Ctrl + W` / `Ctrl + F4`, `Ctrl + Tab` / `Ctrl + Shift + Tab`, abertura/drop de múltiplos PDFs simultaneamente e restauração de sessão de abas em `AppSettings`.
-  - Lista de documentos recentes na tela inicial (estado vazio).
-  - Redirecionamento single-instance (`AppInstance.FindOrRegisterForKey`) para abrir arquivos `.pdf` do Explorer como novas abas na janela existente.
-  - Menu **Compartilhar** nativo do Windows e lista de arquivos **Recentes** na Jump List do ícone na barra de tarefas (botão direito).
+## 📦 Em Desenvolvimento (`v0.7.0-alpha`): Sistema de Abas, Lado a Lado e Integração com Windows
+> Plano detalhado em [`docs/PLAN-0.7.0.md`](docs/PLAN-0.7.0.md).
+
+- [ ] **Fase 1 — Fundação Multi-Documento e Desacoplamento de Singletons (`v0.7.0-alpha.1`):**
+  - Escopo de DI por janela (`WindowSession` + `WindowManager`), desestaticização do `PdfPageCanvas` via `PdfCanvasHost`, e modelo de abas (`DocumentTabItem`, `TabHibernationSnapshot`, `Tabs`, `SelectedTab`, `_closedTabsHistory`) no `ShellViewModel` preservando estado independente por aba (`CurrentPageIndex`, `ZoomFactor`, `ViewMode`, `LastVerticalOffset`, `LastHorizontalOffset`, histórico de busca, barra lateral e pilha de Undo/Redo).
+- [ ] **Fase 2 — Barra de Abas Nativa (`TabView`) e Atalhos (`MainWindow.xaml` — `v0.7.0`):**
+  - `TabView` nativo do WinUI 3 integrado ao Mica, visível apenas com > 1 aba, abas de largura igual (`TabWidthMode="Equal"`), indicador de modificação (`•`), indicador de hibernação, fechar com clique do meio, `TabDroppedOutside` (arrastar para nova janela), `Ctrl+T`, `Ctrl+W`/`Ctrl+F4`, `Ctrl+Tab`/`Ctrl+Shift+Tab`, `Ctrl+1..9` e `Ctrl+Shift+T` (reabrir último fechado).
+- [ ] **Fase 3 — Preferência de Abertura, `SplitButton` Extensível, Recentes e Single-Instance (`v0.7.0`):**
+  - `DefaultOpenBehavior` (Nova aba por padrão, invertível para Nova janela nas Configurações), `SplitButton` no botão Abrir com opção secundária, **Abrir lado a lado…**, **Reabrir último fechado**, e espaço reservado para **Documentos recentes** (junto com a tela inicial de recentes).
+  - Redirecionamento single-instance (`AppInstance.FindOrRegisterForKey`) para abrir `.pdf` do Explorer em nova aba/janela.
+- [ ] **Fase 4 — Abrir Lado a Lado (Split View Interno) (`v0.7.0`):**
+  - Dois `DocumentView` lado a lado com divisor redimensionável (`SplitterContainer`) na mesma janela, indicador de painel ativo e roteamento de comandos/atalhos.
+- [ ] **Fase 5 — Hibernação Automática de Abas Inativas (`v0.7.0`):**
+  - Hibernar abas limpas em background (fechando `FPDF_DOCUMENT` e limpando `TileCache`/miniaturas, mantendo `TabHibernationSnapshot` de ~2 KB) para economizar RAM sem escrita em SSD, protegendo abas com alterações não salvas.
+- [ ] **Menu Compartilhar nativo do Windows e Testes (`v0.7.0`):**
+  - Menu **Compartilhar** nativo e expansão do `AutoTestRunner` / `RamBenchmarkRunner` cobrindo múltiplas abas, hibernação e lado a lado com zero vazamento de handles nativos.
 - [ ] **Formulários (AcroForms), Anexos, Marcadores, Auto-Updater e Testes (`v0.7.1+`):**
   - Exportação de anexos embutidos (`FPDFAttachment_GetFile` em `AttachmentsTabPage.xaml`).
   - Marcadores de usuário persistentes (`%LOCALAPPDATA%\WinPDF\bookmarks.json` em `BookmarksTabPage.xaml`).
