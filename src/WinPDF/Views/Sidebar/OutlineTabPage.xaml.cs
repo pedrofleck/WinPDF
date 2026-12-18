@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using WinPDF.ViewModels;
@@ -19,8 +18,18 @@ public sealed partial class OutlineTabPage : Page
     /// Initializes a new instance of the <see cref="OutlineTabPage"/> class.
     /// </summary>
     public OutlineTabPage()
+        : this(App.CurrentApp.WindowManager.ActiveSession?.ShellViewModel
+            ?? throw new InvalidOperationException("No active window session."))
     {
-        ViewModel = App.CurrentApp.Services.GetRequiredService<ShellViewModel>();
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="OutlineTabPage"/> class bound to the specified shell view model.
+    /// </summary>
+    /// <param name="viewModel">The owning window's shell view model.</param>
+    public OutlineTabPage(ShellViewModel viewModel)
+    {
+        ViewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
         InitializeComponent();
     }
 

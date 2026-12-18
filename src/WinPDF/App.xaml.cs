@@ -30,6 +30,11 @@ public partial class App : Application
     public IServiceProvider Services => _services;
 
     /// <summary>
+    /// Gets the window manager tracking per-window sessions.
+    /// </summary>
+    public WindowManager WindowManager => _services.GetRequiredService<WindowManager>();
+
+    /// <summary>
     /// Initializes the singleton application object and configures dependency injection.
     /// </summary>
     public App()
@@ -109,21 +114,15 @@ public partial class App : Application
     {
         ServiceCollection services = new();
 
-        // UI, Configuration & Window Context Services
+        // Application-wide Singletons
         services.AddSingleton<IDiagnosticLogService>(DiagnosticLogService.Instance);
         services.AddSingleton<ISettingsService, SettingsService>();
         services.AddSingleton<ISignatureStoreService, SignatureStoreService>();
-        services.AddSingleton<IWindowContext, WindowContext>();
-        services.AddSingleton<IFilePickerService, FilePickerService>();
-        services.AddSingleton<IDialogService, DialogService>();
+        services.AddSingleton<WindowManager>();
 
         // Core PDF Engine & Rendering Caches
         services.AddSingleton<IPdfService, PdfiumService>();
         services.AddSingleton<TileCache>();
-
-        // View Models
-        services.AddSingleton<ShellViewModel>();
-        services.AddSingleton<SettingsViewModel>();
 
         return services.BuildServiceProvider();
     }
@@ -224,7 +223,8 @@ public partial class App : Application
             }
         }
 
-        ShellViewModel shellViewModel = _services.GetRequiredService<ShellViewModel>();
+        WindowSession session = WindowManager.CreateSession(_services);
+        ShellViewModel shellViewModel = session.ShellViewModel;
         DiagnosticLogService.Instance.InitializeSession(shellViewModel.HasTouchDigitizer, shellViewModel.HasPenDigitizer);
         bool isSessionRestore = false;
         int initialPageIndex = 0;
@@ -266,11 +266,7 @@ public partial class App : Application
             shellViewModel.InitialStartupWindowBounds = shellViewModel.ConsumeStartupWindowBounds(startupPdf);
         }
 
-        _mainWindow = new MainWindow();
-
-        // Initialize window context for pickers and dialogs before starting any async file operations
-        IWindowContext windowContext = _services.GetRequiredService<IWindowContext>();
-        windowContext.Initialize(_mainWindow);
+        _mainWindow = new MainWindow(session);
 
         if (isAutoTest)
         {

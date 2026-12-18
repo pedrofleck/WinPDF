@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -27,8 +26,18 @@ public sealed partial class SettingsView : Page
     /// Initializes a new instance of the <see cref="SettingsView"/> class.
     /// </summary>
     public SettingsView()
+        : this(App.CurrentApp.WindowManager.ActiveSession?.SettingsViewModel
+            ?? throw new InvalidOperationException("No active window session."))
     {
-        ViewModel = App.CurrentApp.Services.GetRequiredService<SettingsViewModel>();
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SettingsView"/> class bound to the specified settings view model.
+    /// </summary>
+    /// <param name="viewModel">The owning window's settings view model.</param>
+    public SettingsView(SettingsViewModel viewModel)
+    {
+        ViewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
         InitializeComponent();
 
         SizeChanged += OnSettingsViewSizeChanged;
@@ -186,6 +195,15 @@ public sealed partial class SettingsView : Page
         }
     }
 
+    /// <summary>
+    /// Refreshes dynamic settings data before displaying the settings page.
+    /// </summary>
+    public void PrepareForDisplay()
+    {
+        ViewModel.RefreshLogSize();
+        RebuildLanguageComboBox();
+    }
+
     /// <inheritdoc/>
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
@@ -194,13 +212,8 @@ public sealed partial class SettingsView : Page
         {
             ViewModel = vm;
         }
-        else if (e.Parameter is ShellViewModel)
-        {
-            ViewModel = App.CurrentApp.Services.GetRequiredService<SettingsViewModel>();
-        }
 
-        ViewModel.RefreshLogSize();
-        RebuildLanguageComboBox();
+        PrepareForDisplay();
     }
 
     private void RebuildLanguageComboBox()

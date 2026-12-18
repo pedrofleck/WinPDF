@@ -1,6 +1,6 @@
 # Plano de Implementação — WinPDF v0.7.0-alpha (Abas, Lado a Lado e Hibernação)
 
-> **Status:** Fase 1 em andamento (`v0.7.0-alpha.1` na branch `dev/0.7.0`).
+> **Status:** Fase 1 concluída (`v0.7.0-alpha` na branch `dev/0.7.0`); próxima etapa: Fase 2 (`TabView` nativo e atalhos).
 
 ---
 
@@ -14,7 +14,7 @@
 
 ## 2. Fases de Implementação
 
-### Fase 1 — Fundação Multi-Documento e Desacoplamento de Singletons *(Atual)*
+### Fase 1 — Fundação Multi-Documento e Desacoplamento de Singletons *(Concluída)*
 1. **Escopo por Janela (`WindowSession` + `WindowManager`):**
    - Manter globais como `Singleton`: `IPdfService`, `TileCache`, `ISettingsService`, `ISignatureStoreService`, `IDiagnosticLogService`, `WindowManager`.
    - Instanciar por janela (`WindowSession`): `WindowContext`, `FilePickerService`, `DialogService`, `ShellViewModel`, `SettingsViewModel`.

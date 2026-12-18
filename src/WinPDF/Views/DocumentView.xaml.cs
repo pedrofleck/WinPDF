@@ -44,6 +44,7 @@ public sealed partial class DocumentView : Page
     private readonly DispatcherTimer _searchDebounceTimer = new() { Interval = TimeSpan.FromMilliseconds(160) };
     private readonly IPdfService _pdfService;
     private readonly IWindowContext _windowContext;
+    private readonly PdfCanvasHost _canvasHost;
     private DocumentViewModel? _observedDocument;
     private bool _isProgrammaticPageScroll;
     private bool _isUpdatingPageFromScroll;
@@ -196,13 +197,31 @@ public sealed partial class DocumentView : Page
     /// Initializes a new instance of the <see cref="DocumentView"/> class.
     /// </summary>
     public DocumentView()
+        : this(
+            App.CurrentApp.WindowManager.ActiveSession?.ShellViewModel
+                ?? throw new InvalidOperationException("No active window session."),
+            App.CurrentApp.WindowManager.ActiveSession?.WindowContext
+                ?? throw new InvalidOperationException("No active window session."))
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DocumentView"/> class bound to a specific window session.
+    /// </summary>
+    /// <param name="viewModel">The owning window's shell view model.</param>
+    /// <param name="windowContext">The owning window's UI context.</param>
+    public DocumentView(ShellViewModel viewModel, IWindowContext windowContext)
     {
         NavigationCacheMode = NavigationCacheMode.Required;
-        ViewModel = App.CurrentApp.Services.GetRequiredService<ShellViewModel>();
+        ViewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
+        _windowContext = windowContext ?? throw new ArgumentNullException(nameof(windowContext));
         _pdfService = App.CurrentApp.Services.GetRequiredService<IPdfService>();
-        _windowContext = App.CurrentApp.Services.GetRequiredService<IWindowContext>();
+        _canvasHost = new PdfCanvasHost(ViewModel, () => ViewModel.CurrentDocument);
+        PdfCanvasHost.SetHost(this, _canvasHost);
         _currentSidebarWidthDip = Math.Clamp(ViewModel.SettingsService.Settings.SidebarWidth, 230.0, 480.0);
         InitializeComponent();
+        AdjacentLeftPageCanvas.CanvasHost = _canvasHost;
+        AdjacentRightPageCanvas.CanvasHost = _canvasHost;
         InitializeAnnotationUiText();
 
         _wheelHandler = new PointerEventHandler(OnScrollViewerPointerWheelChanged);
@@ -246,35 +265,35 @@ public sealed partial class DocumentView : Page
         _touchScrollHideTimer.Tick += OnTouchScrollHideTimerTick;
         _touchScrollCollapseTimer.Tick += OnTouchScrollCollapseTimerTick;
 
-        PdfPageCanvas.CanvasLoaded += OnCanvasLoaded;
-        PdfPageCanvas.CanvasUnloaded += OnCanvasUnloaded;
-        PdfPageCanvas.TouchSelectionStarted += OnCanvasTouchSelectionStarted;
-        PdfPageCanvas.TouchSelectionEnded += OnCanvasTouchSelectionEnded;
-        PdfPageCanvas.TouchSelectionCompleted += OnCanvasTouchSelectionCompleted;
-        PdfPageCanvas.TouchAnnotationDragStarted += OnCanvasTouchAnnotationDragStarted;
-        PdfPageCanvas.TouchAnnotationDragEnded += OnCanvasTouchAnnotationDragEnded;
-        PdfPageCanvas.TouchDoubleTapZoomRequested += OnCanvasTouchDoubleTapZoomRequested;
-        PdfPageCanvas.TouchSelectionDismissRequested += OnCanvasTouchSelectionDismissRequested;
-        PdfPageCanvas.SelectionDragUpdated += OnCanvasSelectionDragUpdated;
-        PdfPageCanvas.SelectionDragCompleted += OnCanvasSelectionDragCompleted;
-        PdfPageCanvas.SelectionDragCanceled += OnCanvasSelectionDragCanceled;
-        PdfPageCanvas.AnnotationClicked += OnCanvasAnnotationClicked;
-        PdfPageCanvas.SignatureClicked += OnCanvasSignatureClicked;
-        PdfPageCanvas.TouchEmptyHoldRequested += OnCanvasTouchEmptyHoldRequested;
-        PdfPageCanvas.PlaceTextNoteRequested += OnCanvasPlaceTextNoteRequested;
-        PdfPageCanvas.PlaceTextBoxRequested += OnCanvasPlaceTextBoxRequested;
-        PdfPageCanvas.PlaceImageRequested += OnCanvasPlaceImageRequested;
-        PdfPageCanvas.ShapeCompleted += OnCanvasShapeCompleted;
-        PdfPageCanvas.TouchShapeDrawStarted += OnCanvasTouchShapeDrawStarted;
-        PdfPageCanvas.TouchShapeDrawEnded += OnCanvasTouchShapeDrawEnded;
-        PdfPageCanvas.AnnotationMoved += OnCanvasAnnotationMoved;
-        PdfPageCanvas.AnnotationResized += OnCanvasAnnotationResized;
-        PdfPageCanvas.DirectStylusStrokeCompleted += OnCanvasDirectStylusStrokeCompleted;
-        PdfPageCanvas.DirectStylusEraseSegment += OnCanvasDirectStylusEraseSegment;
-        PdfPageCanvas.MouseClickedOnPage -= OnCanvasMouseClickedOnPage;
-        PdfPageCanvas.MouseClickedOnPage += OnCanvasMouseClickedOnPage;
+        _canvasHost.CanvasLoaded += OnCanvasLoaded;
+        _canvasHost.CanvasUnloaded += OnCanvasUnloaded;
+        _canvasHost.TouchSelectionStarted += OnCanvasTouchSelectionStarted;
+        _canvasHost.TouchSelectionEnded += OnCanvasTouchSelectionEnded;
+        _canvasHost.TouchSelectionCompleted += OnCanvasTouchSelectionCompleted;
+        _canvasHost.TouchAnnotationDragStarted += OnCanvasTouchAnnotationDragStarted;
+        _canvasHost.TouchAnnotationDragEnded += OnCanvasTouchAnnotationDragEnded;
+        _canvasHost.TouchDoubleTapZoomRequested += OnCanvasTouchDoubleTapZoomRequested;
+        _canvasHost.TouchSelectionDismissRequested += OnCanvasTouchSelectionDismissRequested;
+        _canvasHost.SelectionDragUpdated += OnCanvasSelectionDragUpdated;
+        _canvasHost.SelectionDragCompleted += OnCanvasSelectionDragCompleted;
+        _canvasHost.SelectionDragCanceled += OnCanvasSelectionDragCanceled;
+        _canvasHost.AnnotationClicked += OnCanvasAnnotationClicked;
+        _canvasHost.SignatureClicked += OnCanvasSignatureClicked;
+        _canvasHost.TouchEmptyHoldRequested += OnCanvasTouchEmptyHoldRequested;
+        _canvasHost.PlaceTextNoteRequested += OnCanvasPlaceTextNoteRequested;
+        _canvasHost.PlaceTextBoxRequested += OnCanvasPlaceTextBoxRequested;
+        _canvasHost.PlaceImageRequested += OnCanvasPlaceImageRequested;
+        _canvasHost.ShapeCompleted += OnCanvasShapeCompleted;
+        _canvasHost.TouchShapeDrawStarted += OnCanvasTouchShapeDrawStarted;
+        _canvasHost.TouchShapeDrawEnded += OnCanvasTouchShapeDrawEnded;
+        _canvasHost.AnnotationMoved += OnCanvasAnnotationMoved;
+        _canvasHost.AnnotationResized += OnCanvasAnnotationResized;
+        _canvasHost.DirectStylusStrokeCompleted += OnCanvasDirectStylusStrokeCompleted;
+        _canvasHost.DirectStylusEraseSegment += OnCanvasDirectStylusEraseSegment;
+        _canvasHost.MouseClickedOnPage -= OnCanvasMouseClickedOnPage;
+        _canvasHost.MouseClickedOnPage += OnCanvasMouseClickedOnPage;
         AddHandler(UIElement.KeyUpEvent, new KeyEventHandler(OnDocumentViewKeyUp), true);
-        PdfPageCanvas.IsSingleTouchViewerManipulating = () => _isManipulatingSlideSwipe && _activeTouchPointers.Count <= 1;
+        _canvasHost.IsSingleTouchViewerManipulating = () => _isManipulatingSlideSwipe && _activeTouchPointers.Count <= 1;
 
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
@@ -303,53 +322,59 @@ public sealed partial class DocumentView : Page
     {
         EnsureScrollViewerWheelHook();
         EnsureTouchpadRawInputHook();
-        PdfPageCanvas.TouchSelectionStarted -= OnCanvasTouchSelectionStarted;
-        PdfPageCanvas.TouchSelectionStarted += OnCanvasTouchSelectionStarted;
-        PdfPageCanvas.TouchSelectionEnded -= OnCanvasTouchSelectionEnded;
-        PdfPageCanvas.TouchSelectionEnded += OnCanvasTouchSelectionEnded;
-        PdfPageCanvas.TouchSelectionCompleted -= OnCanvasTouchSelectionCompleted;
-        PdfPageCanvas.TouchSelectionCompleted += OnCanvasTouchSelectionCompleted;
-        PdfPageCanvas.TouchAnnotationDragStarted -= OnCanvasTouchAnnotationDragStarted;
-        PdfPageCanvas.TouchAnnotationDragStarted += OnCanvasTouchAnnotationDragStarted;
-        PdfPageCanvas.TouchAnnotationDragEnded -= OnCanvasTouchAnnotationDragEnded;
-        PdfPageCanvas.TouchAnnotationDragEnded += OnCanvasTouchAnnotationDragEnded;
-        PdfPageCanvas.TouchDoubleTapZoomRequested -= OnCanvasTouchDoubleTapZoomRequested;
-        PdfPageCanvas.TouchDoubleTapZoomRequested += OnCanvasTouchDoubleTapZoomRequested;
-        PdfPageCanvas.TouchSelectionDismissRequested -= OnCanvasTouchSelectionDismissRequested;
-        PdfPageCanvas.TouchSelectionDismissRequested += OnCanvasTouchSelectionDismissRequested;
-        PdfPageCanvas.SelectionDragUpdated -= OnCanvasSelectionDragUpdated;
-        PdfPageCanvas.SelectionDragUpdated += OnCanvasSelectionDragUpdated;
-        PdfPageCanvas.SelectionDragCompleted -= OnCanvasSelectionDragCompleted;
-        PdfPageCanvas.SelectionDragCompleted += OnCanvasSelectionDragCompleted;
-        PdfPageCanvas.SelectionDragCanceled -= OnCanvasSelectionDragCanceled;
-        PdfPageCanvas.SelectionDragCanceled += OnCanvasSelectionDragCanceled;
-        PdfPageCanvas.AnnotationClicked -= OnCanvasAnnotationClicked;
-        PdfPageCanvas.AnnotationClicked += OnCanvasAnnotationClicked;
-        PdfPageCanvas.SignatureClicked -= OnCanvasSignatureClicked;
-        PdfPageCanvas.SignatureClicked += OnCanvasSignatureClicked;
-        PdfPageCanvas.TouchEmptyHoldRequested -= OnCanvasTouchEmptyHoldRequested;
-        PdfPageCanvas.TouchEmptyHoldRequested += OnCanvasTouchEmptyHoldRequested;
-        PdfPageCanvas.PlaceTextNoteRequested -= OnCanvasPlaceTextNoteRequested;
-        PdfPageCanvas.PlaceTextNoteRequested += OnCanvasPlaceTextNoteRequested;
-        PdfPageCanvas.PlaceTextBoxRequested -= OnCanvasPlaceTextBoxRequested;
-        PdfPageCanvas.PlaceTextBoxRequested += OnCanvasPlaceTextBoxRequested;
-        PdfPageCanvas.PlaceImageRequested -= OnCanvasPlaceImageRequested;
-        PdfPageCanvas.PlaceImageRequested += OnCanvasPlaceImageRequested;
-        PdfPageCanvas.ShapeCompleted -= OnCanvasShapeCompleted;
-        PdfPageCanvas.ShapeCompleted += OnCanvasShapeCompleted;
-        PdfPageCanvas.TouchShapeDrawStarted -= OnCanvasTouchShapeDrawStarted;
-        PdfPageCanvas.TouchShapeDrawStarted += OnCanvasTouchShapeDrawStarted;
-        PdfPageCanvas.TouchShapeDrawEnded -= OnCanvasTouchShapeDrawEnded;
-        PdfPageCanvas.TouchShapeDrawEnded += OnCanvasTouchShapeDrawEnded;
-        PdfPageCanvas.AnnotationMoved -= OnCanvasAnnotationMoved;
-        PdfPageCanvas.AnnotationMoved += OnCanvasAnnotationMoved;
-        PdfPageCanvas.AnnotationResized -= OnCanvasAnnotationResized;
-        PdfPageCanvas.AnnotationResized += OnCanvasAnnotationResized;
-        PdfPageCanvas.DirectStylusStrokeCompleted += OnCanvasDirectStylusStrokeCompleted;
-        PdfPageCanvas.DirectStylusEraseSegment += OnCanvasDirectStylusEraseSegment;
-        PdfPageCanvas.MouseClickedOnPage -= OnCanvasMouseClickedOnPage;
-        PdfPageCanvas.MouseClickedOnPage += OnCanvasMouseClickedOnPage;
-        PdfPageCanvas.IsSingleTouchViewerManipulating = () => _isManipulatingSlideSwipe && _activeTouchPointers.Count <= 1;
+        _canvasHost.CanvasLoaded -= OnCanvasLoaded;
+        _canvasHost.CanvasLoaded += OnCanvasLoaded;
+        _canvasHost.CanvasUnloaded -= OnCanvasUnloaded;
+        _canvasHost.CanvasUnloaded += OnCanvasUnloaded;
+        _canvasHost.TouchSelectionStarted -= OnCanvasTouchSelectionStarted;
+        _canvasHost.TouchSelectionStarted += OnCanvasTouchSelectionStarted;
+        _canvasHost.TouchSelectionEnded -= OnCanvasTouchSelectionEnded;
+        _canvasHost.TouchSelectionEnded += OnCanvasTouchSelectionEnded;
+        _canvasHost.TouchSelectionCompleted -= OnCanvasTouchSelectionCompleted;
+        _canvasHost.TouchSelectionCompleted += OnCanvasTouchSelectionCompleted;
+        _canvasHost.TouchAnnotationDragStarted -= OnCanvasTouchAnnotationDragStarted;
+        _canvasHost.TouchAnnotationDragStarted += OnCanvasTouchAnnotationDragStarted;
+        _canvasHost.TouchAnnotationDragEnded -= OnCanvasTouchAnnotationDragEnded;
+        _canvasHost.TouchAnnotationDragEnded += OnCanvasTouchAnnotationDragEnded;
+        _canvasHost.TouchDoubleTapZoomRequested -= OnCanvasTouchDoubleTapZoomRequested;
+        _canvasHost.TouchDoubleTapZoomRequested += OnCanvasTouchDoubleTapZoomRequested;
+        _canvasHost.TouchSelectionDismissRequested -= OnCanvasTouchSelectionDismissRequested;
+        _canvasHost.TouchSelectionDismissRequested += OnCanvasTouchSelectionDismissRequested;
+        _canvasHost.SelectionDragUpdated -= OnCanvasSelectionDragUpdated;
+        _canvasHost.SelectionDragUpdated += OnCanvasSelectionDragUpdated;
+        _canvasHost.SelectionDragCompleted -= OnCanvasSelectionDragCompleted;
+        _canvasHost.SelectionDragCompleted += OnCanvasSelectionDragCompleted;
+        _canvasHost.SelectionDragCanceled -= OnCanvasSelectionDragCanceled;
+        _canvasHost.SelectionDragCanceled += OnCanvasSelectionDragCanceled;
+        _canvasHost.AnnotationClicked -= OnCanvasAnnotationClicked;
+        _canvasHost.AnnotationClicked += OnCanvasAnnotationClicked;
+        _canvasHost.SignatureClicked -= OnCanvasSignatureClicked;
+        _canvasHost.SignatureClicked += OnCanvasSignatureClicked;
+        _canvasHost.TouchEmptyHoldRequested -= OnCanvasTouchEmptyHoldRequested;
+        _canvasHost.TouchEmptyHoldRequested += OnCanvasTouchEmptyHoldRequested;
+        _canvasHost.PlaceTextNoteRequested -= OnCanvasPlaceTextNoteRequested;
+        _canvasHost.PlaceTextNoteRequested += OnCanvasPlaceTextNoteRequested;
+        _canvasHost.PlaceTextBoxRequested -= OnCanvasPlaceTextBoxRequested;
+        _canvasHost.PlaceTextBoxRequested += OnCanvasPlaceTextBoxRequested;
+        _canvasHost.PlaceImageRequested -= OnCanvasPlaceImageRequested;
+        _canvasHost.PlaceImageRequested += OnCanvasPlaceImageRequested;
+        _canvasHost.ShapeCompleted -= OnCanvasShapeCompleted;
+        _canvasHost.ShapeCompleted += OnCanvasShapeCompleted;
+        _canvasHost.TouchShapeDrawStarted -= OnCanvasTouchShapeDrawStarted;
+        _canvasHost.TouchShapeDrawStarted += OnCanvasTouchShapeDrawStarted;
+        _canvasHost.TouchShapeDrawEnded -= OnCanvasTouchShapeDrawEnded;
+        _canvasHost.TouchShapeDrawEnded += OnCanvasTouchShapeDrawEnded;
+        _canvasHost.AnnotationMoved -= OnCanvasAnnotationMoved;
+        _canvasHost.AnnotationMoved += OnCanvasAnnotationMoved;
+        _canvasHost.AnnotationResized -= OnCanvasAnnotationResized;
+        _canvasHost.AnnotationResized += OnCanvasAnnotationResized;
+        _canvasHost.DirectStylusStrokeCompleted -= OnCanvasDirectStylusStrokeCompleted;
+        _canvasHost.DirectStylusStrokeCompleted += OnCanvasDirectStylusStrokeCompleted;
+        _canvasHost.DirectStylusEraseSegment -= OnCanvasDirectStylusEraseSegment;
+        _canvasHost.DirectStylusEraseSegment += OnCanvasDirectStylusEraseSegment;
+        _canvasHost.MouseClickedOnPage -= OnCanvasMouseClickedOnPage;
+        _canvasHost.MouseClickedOnPage += OnCanvasMouseClickedOnPage;
+        _canvasHost.IsSingleTouchViewerManipulating = () => _isManipulatingSlideSwipe && _activeTouchPointers.Count <= 1;
         _presentationHideTimer.Tick -= OnPresentationHideTimerTick;
         _presentationHideTimer.Tick += OnPresentationHideTimerTick;
         _topNotificationTimer.Tick -= OnTopNotificationTimerTick;
@@ -464,31 +489,33 @@ public sealed partial class DocumentView : Page
         _touchAnnotPanPointerId = 0;
         _firstTouchPointer = null;
         _activeTouchPointers.Clear();
-        PdfPageCanvas.IsSingleTouchViewerManipulating = null;
-        PdfPageCanvas.TouchSelectionStarted -= OnCanvasTouchSelectionStarted;
-        PdfPageCanvas.TouchSelectionEnded -= OnCanvasTouchSelectionEnded;
-        PdfPageCanvas.TouchSelectionCompleted -= OnCanvasTouchSelectionCompleted;
-        PdfPageCanvas.TouchAnnotationDragStarted -= OnCanvasTouchAnnotationDragStarted;
-        PdfPageCanvas.TouchAnnotationDragEnded -= OnCanvasTouchAnnotationDragEnded;
-        PdfPageCanvas.TouchDoubleTapZoomRequested -= OnCanvasTouchDoubleTapZoomRequested;
-        PdfPageCanvas.TouchSelectionDismissRequested -= OnCanvasTouchSelectionDismissRequested;
-        PdfPageCanvas.SelectionDragUpdated -= OnCanvasSelectionDragUpdated;
-        PdfPageCanvas.SelectionDragCompleted -= OnCanvasSelectionDragCompleted;
-        PdfPageCanvas.SelectionDragCanceled -= OnCanvasSelectionDragCanceled;
-        PdfPageCanvas.AnnotationClicked -= OnCanvasAnnotationClicked;
-        PdfPageCanvas.SignatureClicked -= OnCanvasSignatureClicked;
-        PdfPageCanvas.TouchEmptyHoldRequested -= OnCanvasTouchEmptyHoldRequested;
-        PdfPageCanvas.PlaceTextNoteRequested -= OnCanvasPlaceTextNoteRequested;
-        PdfPageCanvas.PlaceTextBoxRequested -= OnCanvasPlaceTextBoxRequested;
-        PdfPageCanvas.PlaceImageRequested -= OnCanvasPlaceImageRequested;
-        PdfPageCanvas.ShapeCompleted -= OnCanvasShapeCompleted;
-        PdfPageCanvas.TouchShapeDrawStarted -= OnCanvasTouchShapeDrawStarted;
-        PdfPageCanvas.TouchShapeDrawEnded -= OnCanvasTouchShapeDrawEnded;
-        PdfPageCanvas.AnnotationMoved -= OnCanvasAnnotationMoved;
-        PdfPageCanvas.AnnotationResized -= OnCanvasAnnotationResized;
-        PdfPageCanvas.DirectStylusStrokeCompleted -= OnCanvasDirectStylusStrokeCompleted;
-        PdfPageCanvas.DirectStylusEraseSegment -= OnCanvasDirectStylusEraseSegment;
-        PdfPageCanvas.MouseClickedOnPage -= OnCanvasMouseClickedOnPage;
+        _canvasHost.IsSingleTouchViewerManipulating = null;
+        _canvasHost.CanvasLoaded -= OnCanvasLoaded;
+        _canvasHost.CanvasUnloaded -= OnCanvasUnloaded;
+        _canvasHost.TouchSelectionStarted -= OnCanvasTouchSelectionStarted;
+        _canvasHost.TouchSelectionEnded -= OnCanvasTouchSelectionEnded;
+        _canvasHost.TouchSelectionCompleted -= OnCanvasTouchSelectionCompleted;
+        _canvasHost.TouchAnnotationDragStarted -= OnCanvasTouchAnnotationDragStarted;
+        _canvasHost.TouchAnnotationDragEnded -= OnCanvasTouchAnnotationDragEnded;
+        _canvasHost.TouchDoubleTapZoomRequested -= OnCanvasTouchDoubleTapZoomRequested;
+        _canvasHost.TouchSelectionDismissRequested -= OnCanvasTouchSelectionDismissRequested;
+        _canvasHost.SelectionDragUpdated -= OnCanvasSelectionDragUpdated;
+        _canvasHost.SelectionDragCompleted -= OnCanvasSelectionDragCompleted;
+        _canvasHost.SelectionDragCanceled -= OnCanvasSelectionDragCanceled;
+        _canvasHost.AnnotationClicked -= OnCanvasAnnotationClicked;
+        _canvasHost.SignatureClicked -= OnCanvasSignatureClicked;
+        _canvasHost.TouchEmptyHoldRequested -= OnCanvasTouchEmptyHoldRequested;
+        _canvasHost.PlaceTextNoteRequested -= OnCanvasPlaceTextNoteRequested;
+        _canvasHost.PlaceTextBoxRequested -= OnCanvasPlaceTextBoxRequested;
+        _canvasHost.PlaceImageRequested -= OnCanvasPlaceImageRequested;
+        _canvasHost.ShapeCompleted -= OnCanvasShapeCompleted;
+        _canvasHost.TouchShapeDrawStarted -= OnCanvasTouchShapeDrawStarted;
+        _canvasHost.TouchShapeDrawEnded -= OnCanvasTouchShapeDrawEnded;
+        _canvasHost.AnnotationMoved -= OnCanvasAnnotationMoved;
+        _canvasHost.AnnotationResized -= OnCanvasAnnotationResized;
+        _canvasHost.DirectStylusStrokeCompleted -= OnCanvasDirectStylusStrokeCompleted;
+        _canvasHost.DirectStylusEraseSegment -= OnCanvasDirectStylusEraseSegment;
+        _canvasHost.MouseClickedOnPage -= OnCanvasMouseClickedOnPage;
         FlushPendingInkGroup();
 
         ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
@@ -743,35 +770,61 @@ public sealed partial class DocumentView : Page
             _activeTouchPointers.Clear();
             CancelInteractiveSlideSwipeImmediate();
             StopAutoScroll();
+            bool isReturningToInitializedTab = ViewModel.SelectedTab is { HasInitializedViewport: true };
             SubscribeToDocument(ViewModel.CurrentDocument);
-            if (ViewModel.CurrentDocument is not null)
+            if (ViewModel.CurrentDocument is { } newDoc)
             {
                 SyncPaneOffsetsImmediate();
-                ScrollToPage(ViewModel.CurrentDocument.CurrentPageIndex, allowUnclampedOffset: true);
-                PlayDocumentOpenTransitionAnimation();
-                DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+                if (isReturningToInitializedTab)
                 {
-                    if (ViewModel.CurrentDocument is { } activeDoc)
+                    double targetH = newDoc.LastHorizontalOffset;
+                    double targetV = newDoc.LastVerticalOffset;
+                    float targetZoom = (float)Math.Clamp(newDoc.ZoomFactor, DocumentViewModel.MinZoom, DocumentViewModel.MaxZoom);
+                    ContinuousScrollViewer.ChangeView(targetH, targetV, targetZoom, disableAnimation: true);
+                    UpdateViewportPages(targetZoom);
+                    DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
                     {
-                        Models.SavedDocumentState? savedState = null;
-                        bool hasCustomRestoredZoom = ViewModel.SettingsService.Settings.SaveDocumentViewSettings &&
-                            !string.IsNullOrWhiteSpace(activeDoc.FilePath) &&
-                            ViewModel.SettingsService.TryGetDocumentState(activeDoc.FilePath, out savedState) &&
-                            savedState is { HasCustomViewSettings: true, ZoomFactor: { } z } &&
-                            z >= ViewModels.DocumentViewModel.MinZoom && z <= ViewModels.DocumentViewModel.MaxZoom;
-
-                        if (hasCustomRestoredZoom && savedState?.ZoomFactor is { } restoredZoom)
+                        if (ReferenceEquals(ViewModel.CurrentDocument, newDoc))
                         {
-                            ApplyCustomRestoredZoom(activeDoc, restoredZoom);
+                            ContinuousScrollViewer.ChangeView(targetH, targetV, targetZoom, disableAnimation: true);
+                            UpdateViewportPages(targetZoom);
+                            ReturnFocusToViewer();
                         }
-                        else
-                        {
-                            ApplyZoomPreferenceByIndex(ViewModel.DefaultZoomIndex);
-                        }
+                    });
+                }
+                else
+                {
+                    if (ViewModel.SelectedTab is { } newTab)
+                    {
+                        newTab.HasInitializedViewport = true;
                     }
 
-                    ReturnFocusToViewer();
-                });
+                    ScrollToPage(newDoc.CurrentPageIndex, allowUnclampedOffset: true);
+                    PlayDocumentOpenTransitionAnimation();
+                    DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+                    {
+                        if (ViewModel.CurrentDocument is { } activeDoc)
+                        {
+                            Models.SavedDocumentState? savedState = null;
+                            bool hasCustomRestoredZoom = ViewModel.SettingsService.Settings.SaveDocumentViewSettings &&
+                                !string.IsNullOrWhiteSpace(activeDoc.FilePath) &&
+                                ViewModel.SettingsService.TryGetDocumentState(activeDoc.FilePath, out savedState) &&
+                                savedState is { HasCustomViewSettings: true, ZoomFactor: { } z } &&
+                                z >= ViewModels.DocumentViewModel.MinZoom && z <= ViewModels.DocumentViewModel.MaxZoom;
+
+                            if (hasCustomRestoredZoom && savedState?.ZoomFactor is { } restoredZoom)
+                            {
+                                ApplyCustomRestoredZoom(activeDoc, restoredZoom);
+                            }
+                            else
+                            {
+                                ApplyZoomPreferenceByIndex(ViewModel.DefaultZoomIndex);
+                            }
+                        }
+
+                        ReturnFocusToViewer();
+                    });
+                }
             }
             else
             {

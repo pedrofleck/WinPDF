@@ -57,12 +57,6 @@ public sealed partial class PdfPageCanvas
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool GetPointerInfo(uint pointerId, out POINTER_INFO pointerInfo);
 
-    /// <summary>
-    /// Gets or sets a value indicating whether the user is actively dragging the touch vertical scroll scrubber.
-    /// When true, uncached Level 0 page renders apply a short micro-debounce so pages flying past the viewport do not saturate PDFium.
-    /// </summary>
-    public static bool IsTouchScrubberDragging { get; set; }
-
     // Touch long-press + drag text selection state (Stage 2)
     private readonly DispatcherTimer _touchHoldTimer = new() { Interval = TimeSpan.FromMilliseconds(TouchHoldDurationMs) };
     private readonly Dictionary<uint, long> _activeCanvasTouchPointerTicks = new();
@@ -129,62 +123,6 @@ public sealed partial class PdfPageCanvas
     public bool IsTouchDrawingShape => _isDrawingShape && _shapeDrawIsTouch;
 
     /// <summary>
-    /// Event raised when a touch shape-draw gesture starts on a page canvas, passing the canvas and touch pointer ID.
-    /// </summary>
-    public static event Action<PdfPageCanvas, uint>? TouchShapeDrawStarted;
-
-    /// <summary>
-    /// Event raised when a touch shape-draw gesture completes or is canceled.
-    /// </summary>
-    public static event Action<PdfPageCanvas>? TouchShapeDrawEnded;
-
-    /// <summary>
-    /// Event raised when a 300ms touch hold over a movable annotation (or selected resize handle) starts touch dragging/resizing.
-    /// Passes the canvas and the active dragging touch pointer ID so the parent viewer can allow 2nd-finger multitouch panning.
-    /// </summary>
-    public static event Action<PdfPageCanvas, uint>? TouchAnnotationDragStarted;
-
-    /// <summary>
-    /// Event raised when an active touch annotation drag or corner-resize session finishes or is canceled.
-    /// </summary>
-    public static event Action<PdfPageCanvas>? TouchAnnotationDragEnded;
-
-    /// <summary>
-    /// Event raised when a 300ms touch hold over selectable text activates interactive touch text selection.
-    /// </summary>
-    public static event Action<PdfPageCanvas>? TouchSelectionStarted;
-
-    /// <summary>
-    /// Event raised when an active touch text selection gesture finishes or is canceled.
-    /// </summary>
-    public static event Action<PdfPageCanvas>? TouchSelectionEnded;
-
-    /// <summary>
-    /// Event raised when the user releases their finger after completing a touch text selection (hold or hold + drag).
-    /// </summary>
-    public static event Action<PdfPageCanvas, PdfTextSelection>? TouchSelectionCompleted;
-
-    /// <summary>
-    /// Event raised when a touch double-tap occurs on a page canvas, requesting a smooth zoom-in around the tapped local canvas point.
-    /// </summary>
-    public static event Action<PdfPageCanvas, Point>? TouchDoubleTapZoomRequested;
-
-    /// <summary>
-    /// Event raised when a touch interaction starts or taps outside, requesting that the touch selection flyout be hidden.
-    /// </summary>
-    public static event Action? TouchSelectionDismissRequested;
-
-    /// <summary>
-    /// Event raised when the user holds touch on an empty page area (no text and no annotation) for 300 ms.
-    /// </summary>
-    public static event Action<PdfPageCanvas, Vector2, Point>? TouchEmptyHoldRequested;
-
-    /// <summary>
-    /// Optional callback queried to check whether the parent viewer is currently tracking a single-finger XAML manipulation.
-    /// </summary>
-    public static Func<bool>? IsSingleTouchViewerManipulating { get; set; }
-
-    /// <summary>
     /// Synchronizes the XAML touch manipulation mode of this canvas and its row wrapper elements
     /// so that unzoomed non-continuous and presentation modes emit UI-thread horizontal swipe manipulations
     /// while preserving native <see cref="ScrollViewer"/> DirectManipulation for pinch-to-zoom and zoomed panning.
@@ -210,7 +148,7 @@ public sealed partial class PdfPageCanvas
         }
         else
         {
-            ShellViewModel? shell = _shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>();
+            ShellViewModel? shell = ResolveShellViewModel();
             DocumentViewModel? doc = _observedDocument ?? shell?.CurrentDocument;
             usePagedTouchManip = shell?.IsPresentationMode == true ||
                                  (doc is not null && !doc.IsContinuous);
@@ -322,7 +260,7 @@ public sealed partial class PdfPageCanvas
         // Mode 1: DirectManipulation canceled PointerReleased during a quick touch tap; watch for lift or scroll movement.
         if (_isTouchWaitingForCanceledTap && !_isTouchSelecting && !isDraggingOrResizingAnnot && _pendingTouchHoldOpenAnnot is null)
         {
-            if (!_isTouchWaitingForHold || IsSingleTouchViewerManipulating?.Invoke() == true)
+            if (!_isTouchWaitingForHold || ResolveCanvasHost()?.IsSingleTouchViewerManipulating?.Invoke() == true)
             {
                 _isTouchWaitingForCanceledTap = false;
                 StopTouchSelectionPolling();
@@ -385,7 +323,7 @@ public sealed partial class PdfPageCanvas
                 StopTouchSelectionPolling();
                 if (pendingAnnot.IsSignatureWidget && _observedDocument?.GetSignatureByIndex(pendingAnnot.SignatureIndex) is { } sig)
                 {
-                    SignatureClicked?.Invoke(this, sig, _touchCurrentDipPoint);
+                    ResolveCanvasHost()?.RaiseSignatureClicked(this, sig, _touchCurrentDipPoint);
                 }
                 else
                 {
@@ -394,7 +332,7 @@ public sealed partial class PdfPageCanvas
                         _observedDocument.SelectedAnnotation = pendingAnnot;
                     }
 
-                    AnnotationClicked?.Invoke(this, pendingAnnot, _touchCurrentDipPoint);
+                    ResolveCanvasHost()?.RaiseAnnotationClicked(this, pendingAnnot, _touchCurrentDipPoint);
                 }
             }
 
@@ -596,7 +534,7 @@ public sealed partial class PdfPageCanvas
         }
 
         SubscribeToActiveDocument();
-        TouchSelectionDismissRequested?.Invoke();
+        ResolveCanvasHost()?.RaiseTouchSelectionDismissRequested();
         _observedDocument?.ClearSelection();
         if (_observedDocument is not null)
         {
@@ -639,7 +577,7 @@ public sealed partial class PdfPageCanvas
             PageInfo is not null &&
             double.Hypot(finalEndDip.X - commitStart.X, finalEndDip.Y - commitStart.Y) >= 5.0)
         {
-            ShapeCompleted?.Invoke(this, commitKind, ToPdfPoint(commitStart), ToPdfPoint(finalEndDip));
+            ResolveCanvasHost()?.RaiseShapeCompleted(this, commitKind, ToPdfPoint(commitStart), ToPdfPoint(finalEndDip));
         }
     }
 
@@ -695,11 +633,11 @@ public sealed partial class PdfPageCanvas
         }
 
         InvalidateOverlays();
-        TouchShapeDrawEnded?.Invoke(this);
+        ResolveCanvasHost()?.RaiseTouchShapeDrawEnded(this);
 
         if (PageInfo is not null && double.Hypot(finalEndDip.X - commitStart.X, finalEndDip.Y - commitStart.Y) >= 5.0)
         {
-            ShapeCompleted?.Invoke(this, commitKind, ToPdfPoint(commitStart), ToPdfPoint(finalEndDip));
+            ResolveCanvasHost()?.RaiseShapeCompleted(this, commitKind, ToPdfPoint(commitStart), ToPdfPoint(finalEndDip));
         }
     }
 
@@ -757,7 +695,7 @@ public sealed partial class PdfPageCanvas
             }
 
             InvalidateOverlays();
-            TouchAnnotationDragEnded?.Invoke(this);
+            ResolveCanvasHost()?.RaiseTouchAnnotationDragEnded(this);
         }
 
         if (_isTouchSelecting)
@@ -783,8 +721,8 @@ public sealed partial class PdfPageCanvas
                 }
             }
 
-            SelectionDragCanceled?.Invoke(this);
-            TouchSelectionEnded?.Invoke(this);
+            ResolveCanvasHost()?.RaiseSelectionDragCanceled(this);
+            ResolveCanvasHost()?.RaiseTouchSelectionEnded(this);
         }
         else
         {
@@ -838,7 +776,7 @@ public sealed partial class PdfPageCanvas
     {
         _touchHoldTimer.Stop();
         PruneStaleCanvasTouchPointers(Environment.TickCount64);
-        if ((_shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>())?.ActiveTool is AnnotationTool.TextNote or AnnotationTool.InsertText or AnnotationTool.InsertImage)
+        if (ResolveShellViewModel()?.ActiveTool is AnnotationTool.TextNote or AnnotationTool.InsertText or AnnotationTool.InsertImage)
         {
             _isTouchWaitingForHold = false;
             return;
@@ -953,7 +891,7 @@ public sealed partial class PdfPageCanvas
             double moveDy = _touchCurrentDipPoint.Y - _touchPressDipPoint.Y;
             if (((moveDx * moveDx) + (moveDy * moveDy)) > (TouchSingleTapMaxMoveDip * TouchSingleTapMaxMoveDip) ||
                 _activeCanvasTouchPointerTicks.Count > 1 ||
-                IsSingleTouchViewerManipulating?.Invoke() == true)
+                ResolveCanvasHost()?.IsSingleTouchViewerManipulating?.Invoke() == true)
             {
                 return;
             }
@@ -976,7 +914,7 @@ public sealed partial class PdfPageCanvas
             }
             else
             {
-                TouchEmptyHoldRequested?.Invoke(this, _touchPressPdfPoint, _touchCurrentDipPoint);
+                ResolveCanvasHost()?.RaiseTouchEmptyHoldRequested(this, _touchPressPdfPoint, _touchCurrentDipPoint);
             }
 
             return;
@@ -1002,8 +940,8 @@ public sealed partial class PdfPageCanvas
         _pendingTouchReleaseSelection = null;
 
         SubscribeToActiveDocument();
-        TouchSelectionStarted?.Invoke(this);
-        if (_touchPointerRef is not null && IsSingleTouchViewerManipulating?.Invoke() != true)
+        ResolveCanvasHost()?.RaiseTouchSelectionStarted(this);
+        if (_touchPointerRef is not null && ResolveCanvasHost()?.IsSingleTouchViewerManipulating?.Invoke() != true)
         {
             try
             {
@@ -1044,13 +982,13 @@ public sealed partial class PdfPageCanvas
                         _observedDocument?.SetSelection(initialWord);
                         _pendingTouchReleaseSelection = initialWord;
                     }
-                    else if (SelectionDragUpdated is not null)
+                    else if (ResolveCanvasHost() is { } host)
                     {
                         int dragAnchorChar = _touchPressAnchorCharIndex >= 0
                             ? _touchPressAnchorCharIndex
                             : _selectionAnchorCharIndex;
                         _selectionAnchorCharIndex = dragAnchorChar;
-                        SelectionDragUpdated.Invoke(
+                        host.RaiseSelectionDragUpdated(
                             this,
                             sessionId,
                             dragAnchorChar,
@@ -1073,7 +1011,7 @@ public sealed partial class PdfPageCanvas
                 {
                     _touchHoldReleasedBeforeWordResolved = false;
                     _observedDocument?.SetSelection(initialWord);
-                    TouchSelectionCompleted?.Invoke(this, initialWord);
+                    ResolveCanvasHost()?.RaiseTouchSelectionCompleted(this, initialWord);
                 }
             }
         }
@@ -1134,9 +1072,9 @@ public sealed partial class PdfPageCanvas
                 ? _touchPressAnchorCharIndex
                 : _selectionAnchorCharIndex;
             _selectionAnchorCharIndex = dragAnchorChar;
-            if (SelectionDragUpdated is not null)
+            if (ResolveCanvasHost() is { } moveHost)
             {
-                SelectionDragUpdated.Invoke(
+                moveHost.RaiseSelectionDragUpdated(
                     this,
                     _selectionSessionId,
                     dragAnchorChar,
@@ -1155,7 +1093,7 @@ public sealed partial class PdfPageCanvas
     }
 
     /// <summary>
-    /// Completes an active touch text selection session when the user lifts their finger and raises <see cref="TouchSelectionCompleted"/>.
+    /// Completes an active touch text selection session when the user lifts their finger and raises <see cref="PdfCanvasHost.TouchSelectionCompleted"/>.
     /// </summary>
     /// <param name="finalDipPoint">Optional final finger position in local canvas DIPs.</param>
     internal void CompleteTouchSelectionSession(Point? finalDipPoint = null)
@@ -1207,14 +1145,14 @@ public sealed partial class PdfPageCanvas
             }
         }
 
-        TouchSelectionEnded?.Invoke(this);
+        ResolveCanvasHost()?.RaiseTouchSelectionEnded(this);
         FocusParentViewerIfNeeded();
 
         if (hadDragged)
         {
-            if (SelectionDragCompleted is not null)
+            if (ResolveCanvasHost() is { } completedHost)
             {
-                SelectionDragCompleted.Invoke(
+                completedHost.RaiseSelectionDragCompleted(
                     this,
                     activeSession,
                     anchorChar,
@@ -1236,7 +1174,7 @@ public sealed partial class PdfPageCanvas
             _pendingTouchReleaseSelection = null;
             if (activeSel is { HasContent: true })
             {
-                TouchSelectionCompleted?.Invoke(this, activeSel);
+                ResolveCanvasHost()?.RaiseTouchSelectionCompleted(this, activeSel);
             }
             else if (_isAwaitingInitialTouchWord)
             {
@@ -1279,7 +1217,7 @@ public sealed partial class PdfPageCanvas
     }
 
     /// <summary>
-    /// Completes an active selection handle drag and raises <see cref="TouchSelectionCompleted"/>.
+    /// Completes an active selection handle drag and raises <see cref="PdfCanvasHost.TouchSelectionCompleted"/>.
     /// </summary>
     /// <param name="finalTargetCharDipPoint">Final target character position in local canvas DIPs.</param>
     internal void EndHandleSelectionDrag(Point finalTargetCharDipPoint)
@@ -1373,7 +1311,7 @@ public sealed partial class PdfPageCanvas
                 Math.Abs(newPdfBounds.Left - resizedAnnot.Bounds.Left) > 0.5f ||
                 Math.Abs(newPdfBounds.Bottom - resizedAnnot.Bounds.Bottom) > 0.5f)
             {
-                AnnotationResized?.Invoke(this, resizedAnnot, newPdfBounds);
+                ResolveCanvasHost()?.RaiseAnnotationResized(this, resizedAnnot, newPdfBounds);
             }
         }
     }
@@ -1487,7 +1425,7 @@ public sealed partial class PdfPageCanvas
             Vector2 deltaPdf = targetPdf - pressPdf;
             if (MathF.Abs(deltaPdf.X) > 0.5f || MathF.Abs(deltaPdf.Y) > 0.5f)
             {
-                AnnotationMoved?.Invoke(this, draggedAnnot, deltaPdf);
+                ResolveCanvasHost()?.RaiseAnnotationMoved(this, draggedAnnot, deltaPdf);
                 return true;
             }
         }
@@ -1531,7 +1469,7 @@ public sealed partial class PdfPageCanvas
             _observedDocument.SelectedAnnotation = hitMovable;
         }
 
-        TouchAnnotationDragStarted?.Invoke(this, _touchPointerId);
+        ResolveCanvasHost()?.RaiseTouchAnnotationDragStarted(this, _touchPointerId);
         if (_touchPointerRef is not null)
         {
             try
@@ -1566,7 +1504,7 @@ public sealed partial class PdfPageCanvas
         _lastTouchAnnotDragCanvasDip = _touchCurrentDipPoint;
 
         SubscribeToActiveDocument();
-        TouchAnnotationDragStarted?.Invoke(this, _touchPointerId);
+        ResolveCanvasHost()?.RaiseTouchAnnotationDragStarted(this, _touchPointerId);
         if (_touchPointerRef is not null)
         {
             try
@@ -1694,7 +1632,7 @@ public sealed partial class PdfPageCanvas
         }
 
         InvalidateOverlays();
-        TouchAnnotationDragEnded?.Invoke(this);
+        ResolveCanvasHost()?.RaiseTouchAnnotationDragEnded(this);
         FocusParentViewerIfNeeded();
 
         if (wasResizing && resizedAnnot is not null && PageInfo is not null)
@@ -1706,7 +1644,7 @@ public sealed partial class PdfPageCanvas
                 Math.Abs(newPdfBounds.Left - resizedAnnot.Bounds.Left) > 0.5f ||
                 Math.Abs(newPdfBounds.Bottom - resizedAnnot.Bounds.Bottom) > 0.5f)
             {
-                AnnotationResized?.Invoke(this, resizedAnnot, newPdfBounds);
+                ResolveCanvasHost()?.RaiseAnnotationResized(this, resizedAnnot, newPdfBounds);
             }
 
             return;
@@ -1720,13 +1658,13 @@ public sealed partial class PdfPageCanvas
                 Vector2 deltaPdf = targetPdf - pressPdf;
                 if (MathF.Abs(deltaPdf.X) > 0.5f || MathF.Abs(deltaPdf.Y) > 0.5f)
                 {
-                    AnnotationMoved?.Invoke(this, draggedAnnot, deltaPdf);
+                    ResolveCanvasHost()?.RaiseAnnotationMoved(this, draggedAnnot, deltaPdf);
                 }
             }
             else if (_observedDocument is not null)
             {
                 _observedDocument.SelectedAnnotation = draggedAnnot;
-                AnnotationClicked?.Invoke(this, draggedAnnot, releaseDip);
+                ResolveCanvasHost()?.RaiseAnnotationClicked(this, draggedAnnot, releaseDip);
             }
         }
     }
@@ -1749,7 +1687,7 @@ public sealed partial class PdfPageCanvas
         {
             _pendingTouchReleaseSelection = null;
             _lastTouchTapTick = 0;
-            TouchSelectionCompleted?.Invoke(this, pendingSel);
+            ResolveCanvasHost()?.RaiseTouchSelectionCompleted(this, pendingSel);
             return true;
         }
 
@@ -1767,7 +1705,7 @@ public sealed partial class PdfPageCanvas
             return false;
         }
 
-        AnnotationTool activeTool = (_shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>())?.ActiveTool ?? AnnotationTool.Select;
+        AnnotationTool activeTool = ResolveShellViewModel()?.ActiveTool ?? AnnotationTool.Select;
         bool isPlacementTool = activeTool is AnnotationTool.TextNote or AnnotationTool.InsertText or AnnotationTool.InsertImage;
         long maxTapDurationMs = isPlacementTool ? 550 : TouchSingleTapMaxDurationMs;
         double maxTapMoveDip = isPlacementTool ? 14.0 : TouchSingleTapMaxMoveDip;
@@ -1804,7 +1742,7 @@ public sealed partial class PdfPageCanvas
             {
                 _observedDocument.SelectedAnnotation = null;
             }
-            ShellViewModel? shell = _shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>();
+            ShellViewModel? shell = ResolveShellViewModel();
             if (shell is not null)
             {
                 _ = shell.HandleLinkClickedAsync(holdHit.Link);
@@ -1820,7 +1758,7 @@ public sealed partial class PdfPageCanvas
                 _lastTouchTapTick = 0;
                 tappedDoc.ClearSelection();
                 tappedDoc.SelectedAnnotation = null;
-                PlaceImageRequested?.Invoke(this, _touchPressPdfPoint, releaseDip);
+                ResolveCanvasHost()?.RaisePlaceImageRequested(this, _touchPressPdfPoint, releaseDip);
                 return true;
             }
 
@@ -1829,7 +1767,7 @@ public sealed partial class PdfPageCanvas
                 _lastTouchTapTick = 0;
                 tappedDoc.ClearSelection();
                 tappedDoc.SelectedAnnotation = null;
-                PlaceTextBoxRequested?.Invoke(this, _touchPressPdfPoint, releaseDip);
+                ResolveCanvasHost()?.RaisePlaceTextBoxRequested(this, _touchPressPdfPoint, releaseDip);
                 return true;
             }
 
@@ -1845,7 +1783,7 @@ public sealed partial class PdfPageCanvas
                     _lastTouchTapTick = 0;
                     tappedDoc.ClearSelection();
                     tappedDoc.SelectedAnnotation = null;
-                    SignatureClicked?.Invoke(this, sig, releaseDip);
+                    ResolveCanvasHost()?.RaiseSignatureClicked(this, sig, releaseDip);
                     return true;
                 }
 
@@ -1854,7 +1792,7 @@ public sealed partial class PdfPageCanvas
                     _lastTouchTapTick = 0;
                     tappedDoc.ClearSelection();
                     tappedDoc.SelectedAnnotation = hitAnnot;
-                    AnnotationClicked?.Invoke(this, hitAnnot, releaseDip);
+                    ResolveCanvasHost()?.RaiseAnnotationClicked(this, hitAnnot, releaseDip);
                     return true;
                 }
             }
@@ -1864,12 +1802,12 @@ public sealed partial class PdfPageCanvas
                 _lastTouchTapTick = 0;
                 tappedDoc.ClearSelection();
                 tappedDoc.SelectedAnnotation = null;
-                PlaceTextNoteRequested?.Invoke(this, _touchPressPdfPoint, releaseDip);
+                ResolveCanvasHost()?.RaisePlaceTextNoteRequested(this, _touchPressPdfPoint, releaseDip);
                 return true;
             }
 
             // Record clean touch tap location on page so Cut/Copy + Paste (Ctrl+V) anchors right where the user touched.
-            MouseClickedOnPage?.Invoke(this, _touchPressPdfPoint);
+            ResolveCanvasHost()?.RaiseMouseClickedOnPage(this, _touchPressPdfPoint);
         }
 
         Point curRootPt = new(_touchPressRootDipPoint.X + tdx, _touchPressRootDipPoint.Y + tdy);
@@ -1890,8 +1828,8 @@ public sealed partial class PdfPageCanvas
             {
                 _observedDocument.SelectedAnnotation = null;
             }
-            TouchSelectionDismissRequested?.Invoke();
-            TouchDoubleTapZoomRequested?.Invoke(this, releaseDip);
+            ResolveCanvasHost()?.RaiseTouchSelectionDismissRequested();
+            ResolveCanvasHost()?.RaiseTouchDoubleTapZoomRequested(this, releaseDip);
             return true;
         }
 
@@ -1902,7 +1840,7 @@ public sealed partial class PdfPageCanvas
         {
             _observedDocument.SelectedAnnotation = null;
         }
-        TouchSelectionDismissRequested?.Invoke();
+        ResolveCanvasHost()?.RaiseTouchSelectionDismissRequested();
         return false;
     }
 
@@ -1954,12 +1892,12 @@ public sealed partial class PdfPageCanvas
             if (updated is { HasContent: true })
             {
                 _observedDocument?.SetSelection(updated);
-                TouchSelectionCompleted?.Invoke(this, updated);
+                ResolveCanvasHost()?.RaiseTouchSelectionCompleted(this, updated);
             }
             else if (_observedDocument?.ActiveSelection is { HasContent: true } existingSel &&
                      (existingSel.PageIndex == pageIndex || existingSel.GetRectsForPage(pageIndex).Count > 0))
             {
-                TouchSelectionCompleted?.Invoke(this, existingSel);
+                ResolveCanvasHost()?.RaiseTouchSelectionCompleted(this, existingSel);
             }
         }
         catch

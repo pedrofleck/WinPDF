@@ -421,18 +421,6 @@ public sealed partial class PdfPageCanvas
     // Direct Stylus-as-Pen mode (draw/erase directly in Select reading mode)
     // =========================================================================
 
-    /// <summary>
-    /// Raised when a direct stylus-as-pen stroke completes on a page canvas in <see cref="AnnotationTool.Select"/> mode.
-    /// Arguments: canvas, PDF-space stroke data, pending wet-ink preview token.
-    /// </summary>
-    public static event Action<PdfPageCanvas, PdfInkStrokeData, int>? DirectStylusStrokeCompleted;
-
-    /// <summary>
-    /// Raised when a direct stylus-as-pen eraser segment (barrel button or eraser tip) moves on a page canvas.
-    /// Arguments: canvas, segment start in page DIPs, segment end in page DIPs, eraser session id.
-    /// </summary>
-    public static event Action<PdfPageCanvas, Point, Point, long>? DirectStylusEraseSegment;
-
     private static long s_nextDirectStylusEraseSessionId;
     private bool _isDirectStylusDrawing;
     private bool _isDirectStylusErasing;
@@ -443,7 +431,7 @@ public sealed partial class PdfPageCanvas
 
     private bool IsDirectStylusAsPenActive(out ShellViewModel? shell)
     {
-        shell = _shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>();
+        shell = ResolveShellViewModel();
         return shell is not null &&
                !IsSwipePreview &&
                PageInfo is not null &&
@@ -507,7 +495,7 @@ public sealed partial class PdfPageCanvas
                 doc.ActiveAnnotationColor,
                 shell.ActiveEraserMode,
                 doc.ZoomFactor);
-            DirectStylusEraseSegment?.Invoke(this, pt.Position, pt.Position, _directStylusEraseSessionId);
+            ResolveCanvasHost()?.RaiseDirectStylusEraseSegment(this, pt.Position, pt.Position, _directStylusEraseSessionId);
         }
         else
         {
@@ -570,7 +558,7 @@ public sealed partial class PdfPageCanvas
                 {
                     Point dip = intermediates[i].Position;
                     Point prev = _hasDirectStylusLastEraseDip ? _directStylusLastEraseDip : dip;
-                    DirectStylusEraseSegment?.Invoke(this, prev, dip, _directStylusEraseSessionId);
+                    ResolveCanvasHost()?.RaiseDirectStylusEraseSegment(this, prev, dip, _directStylusEraseSessionId);
                     _directStylusLastEraseDip = dip;
                     _hasDirectStylusLastEraseDip = true;
                 }
@@ -578,7 +566,7 @@ public sealed partial class PdfPageCanvas
             else
             {
                 Point prev = _hasDirectStylusLastEraseDip ? _directStylusLastEraseDip : pt.Position;
-                DirectStylusEraseSegment?.Invoke(this, prev, pt.Position, _directStylusEraseSessionId);
+                ResolveCanvasHost()?.RaiseDirectStylusEraseSegment(this, prev, pt.Position, _directStylusEraseSessionId);
                 _directStylusLastEraseDip = pt.Position;
                 _hasDirectStylusLastEraseDip = true;
             }
@@ -683,7 +671,7 @@ public sealed partial class PdfPageCanvas
         {
             if (commit && CompleteExternalInkStrokeToPending(out PdfInkStrokeData? pdfStroke, out int pendingToken) && pdfStroke is not null)
             {
-                DirectStylusStrokeCompleted?.Invoke(this, pdfStroke, pendingToken);
+                ResolveCanvasHost()?.RaiseDirectStylusStrokeCompleted(this, pdfStroke, pendingToken);
             }
             else
             {

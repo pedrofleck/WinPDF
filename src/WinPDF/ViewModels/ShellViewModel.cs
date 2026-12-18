@@ -1,3 +1,5 @@
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -565,6 +567,75 @@ public sealed partial class ShellViewModel : ObservableObject
     [ObservableProperty]
     public partial bool IsRightToLeft { get; set; }
 
+    private readonly List<TabHibernationSnapshot> _closedTabsHistory = new();
+    private const int MaxClosedTabsHistory = 15;
+
+    /// <summary>
+    /// Gets the collection of open document tabs hosted by this window.
+    /// </summary>
+    public ObservableCollection<DocumentTabItem> Tabs { get; } = new();
+
+    /// <summary>
+    /// Gets or sets the currently selected document tab, or <see langword="null"/> when no document is open.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasMultipleTabs))]
+    public partial DocumentTabItem? SelectedTab { get; set; }
+
+    /// <summary>
+    /// Gets a value indicating whether more than one document tab is currently open in this window.
+    /// </summary>
+    public bool HasMultipleTabs => Tabs.Count > 1;
+
+    /// <summary>
+    /// Gets the read-only history of recently closed tabs (most recent last) available for reopening.
+    /// </summary>
+    public IReadOnlyList<TabHibernationSnapshot> ClosedTabsHistory => _closedTabsHistory;
+
+    /// <summary>
+    /// Gets a value indicating whether at least one closed tab can be reopened.
+    /// </summary>
+    public bool CanReopenClosedTab => _closedTabsHistory.Count > 0;
+
+    /// <summary>
+    /// Gets a value indicating whether any open tab in this window has unsaved changes.
+    /// </summary>
+    public bool HasAnyUnsavedChanges => Tabs.Any(t => t.HasUnsavedChanges) || (CurrentDocument?.HasUnsavedChanges == true);
+
+    /// <summary>
+    /// Pops and returns the most recently closed tab snapshot, or <see langword="null"/> if history is empty.
+    /// </summary>
+    /// <returns>The most recent <see cref="TabHibernationSnapshot"/>, or <see langword="null"/>.</returns>
+    public TabHibernationSnapshot? PopLastClosedTab()
+    {
+        if (_closedTabsHistory.Count == 0)
+        {
+            return null;
+        }
+
+        int lastIdx = _closedTabsHistory.Count - 1;
+        TabHibernationSnapshot snapshot = _closedTabsHistory[lastIdx];
+        _closedTabsHistory.RemoveAt(lastIdx);
+        OnPropertyChanged(nameof(CanReopenClosedTab));
+        return snapshot;
+    }
+
+    private void PushClosedTabSnapshot(TabHibernationSnapshot snapshot)
+    {
+        if (string.IsNullOrWhiteSpace(snapshot.FilePath))
+        {
+            return;
+        }
+
+        _closedTabsHistory.Add(snapshot);
+        if (_closedTabsHistory.Count > MaxClosedTabsHistory)
+        {
+            _closedTabsHistory.RemoveAt(0);
+        }
+
+        OnPropertyChanged(nameof(CanReopenClosedTab));
+    }
+
     /// <summary>
     /// Gets or sets the active PDF document, or <c>null</c> if no document is currently open.
     /// </summary>
@@ -739,6 +810,7 @@ public sealed partial class ShellViewModel : ObservableObject
         _isInitializingSettings = false;
 
         Title = ResourceStrings.Get(ResourceKeys.AppDisplayName);
+        Tabs.CollectionChanged += OnTabsCollectionChanged;
         UpdateFormattedStrings();
 
         try
@@ -980,6 +1052,41 @@ public sealed partial class ShellViewModel : ObservableObject
         DefaultZoomPreferenceChanged?.Invoke(zoomIndex);
     }
 
+    private void OnTabsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        OnPropertyChanged(nameof(HasMultipleTabs));
+        OnPropertyChanged(nameof(HasAnyUnsavedChanges));
+    }
+
+    partial void OnSelectedTabChanged(DocumentTabItem? oldValue, DocumentTabItem? newValue)
+    {
+        if (oldValue is not null)
+        {
+            oldValue.SidebarTab = SidebarTab;
+            oldValue.IsSearchOpen = IsSearchOpen;
+            oldValue.SearchQuery = SearchQuery;
+            oldValue.IsSearchMatchCase = IsSearchMatchCase;
+            if (oldValue.Document is not null)
+            {
+                oldValue.HasInitializedViewport = true;
+            }
+        }
+
+        if (newValue is not null)
+        {
+            newValue.LastActivatedUtc = DateTime.UtcNow;
+            SidebarTab = newValue.SidebarTab;
+            IsSearchOpen = newValue.IsSearchOpen;
+            SearchQuery = newValue.SearchQuery;
+            IsSearchMatchCase = newValue.IsSearchMatchCase;
+            CurrentDocument = newValue.Document;
+        }
+        else
+        {
+            CurrentDocument = null;
+        }
+    }
+
     partial void OnCurrentDocumentChanged(DocumentViewModel? oldValue, DocumentViewModel? newValue)
     {
         if (oldValue is not null)
@@ -1009,21 +1116,31 @@ public sealed partial class ShellViewModel : ObservableObject
                 }
             }
 
+            oldValue.SetThumbnailsActive(false);
             oldValue.PropertyChanged -= OnDocumentPropertyChanged;
-            oldValue.Dispose();
         }
 
         if (newValue is not null)
         {
-            newValue.IsNightMode = IsNightMode;
-            newValue.IsContinuous = (ViewMode == ViewMode.Continuous);
-            newValue.IsDoublePage = IsDualPage;
-            newValue.IsPresentationMode = IsPresentationMode;
+            if (SelectedTab is { HasInitializedViewport: true })
+            {
+                IsNightMode = newValue.IsNightMode;
+                ViewMode = newValue.IsContinuous ? ViewMode.Continuous : ViewMode.Paged;
+                IsDualPage = newValue.IsDoublePage;
+            }
+            else
+            {
+                newValue.IsNightMode = IsNightMode;
+                newValue.IsContinuous = (ViewMode == ViewMode.Continuous);
+                newValue.IsDoublePage = IsDualPage;
+                newValue.IsPresentationMode = IsPresentationMode;
+            }
+
             newValue.ActiveAnnotationColor = DefaultAnnotationColor;
             newValue.PropertyChanged += OnDocumentPropertyChanged;
-            newValue.SetThumbnailsActive(IsSidebarOpen && SidebarTab == SidebarTab.Thumbnails);
+            newValue.SetThumbnailsActive(!IsSettingsOpen && IsSidebarOpen && SidebarTab == SidebarTab.Thumbnails);
 
-            if (IsSearchOpen && !string.IsNullOrEmpty(SearchQuery))
+            if (IsSearchOpen && !string.IsNullOrEmpty(SearchQuery) && SelectedTab is not { HasInitializedViewport: true })
             {
                 _ = newValue.ExecuteSearchAsync(SearchQuery, IsSearchMatchCase, jumpToNearestMatch: false);
             }
@@ -1041,6 +1158,7 @@ public sealed partial class ShellViewModel : ObservableObject
         OnPropertyChanged(nameof(HasTextSelection));
         OnPropertyChanged(nameof(CanUndoAnnotation));
         OnPropertyChanged(nameof(CanRedoAnnotation));
+        OnPropertyChanged(nameof(HasAnyUnsavedChanges));
         OnPropertyChanged(nameof(SearchStatusText));
         CopySelectedTextCommand.NotifyCanExecuteChanged();
         UndoAnnotationCommand.NotifyCanExecuteChanged();
@@ -1203,17 +1321,44 @@ public sealed partial class ShellViewModel : ObservableObject
         => OpenFilePathAsync(filePath, cancellationToken);
 
     /// <summary>
+    /// Opens the specified PDF file path in a new tab (or focuses the existing tab if already open).
+    /// </summary>
+    /// <param name="filePath">Absolute path to the PDF file.</param>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    /// <param name="initialPageIndex">Optional initial zero-based page index to restore.</param>
+    public Task OpenInNewTabAsync(
+        string filePath,
+        CancellationToken cancellationToken = default,
+        int initialPageIndex = 0)
+        => OpenFilePathAsync(filePath, cancellationToken, isStartupSessionRestore: false, initialPageIndex: initialPageIndex, openInNewTab: true);
+
+    /// <summary>
+    /// Selects the specified <see cref="DocumentTabItem"/> if it belongs to this window.
+    /// </summary>
+    /// <param name="tab">The tab to activate.</param>
+    public void SelectTab(DocumentTabItem tab)
+    {
+        ArgumentNullException.ThrowIfNull(tab);
+        if (Tabs.Contains(tab) && !ReferenceEquals(SelectedTab, tab))
+        {
+            SelectedTab = tab;
+        }
+    }
+
+    /// <summary>
     /// Opens the specified PDF file path.
     /// </summary>
     /// <param name="filePath">Absolute path to the PDF file.</param>
     /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
     /// <param name="isStartupSessionRestore">Whether this open request is an automatic startup restore of the last document.</param>
     /// <param name="initialPageIndex">Optional initial zero-based page index to restore.</param>
+    /// <param name="openInNewTab">When <see langword="true"/>, opens the document in a new tab instead of replacing the active tab.</param>
     public async Task OpenFilePathAsync(
         string filePath,
         CancellationToken cancellationToken = default,
         bool isStartupSessionRestore = false,
-        int initialPageIndex = 0)
+        int initialPageIndex = 0,
+        bool openInNewTab = false)
     {
         try
         {
@@ -1243,20 +1388,24 @@ public sealed partial class ShellViewModel : ObservableObject
                 return;
             }
 
-            if (CurrentDocument is { } oldDoc)
+            if (openInNewTab)
             {
-                if (!isStartupSessionRestore && !await ConfirmUnsavedChangesIfNeededAsync(cancellationToken))
+                string normalizedPath = System.IO.Path.GetFullPath(filePath);
+                DocumentTabItem? existingTab = Tabs.FirstOrDefault(t =>
+                    !string.IsNullOrWhiteSpace(t.FilePath) &&
+                    string.Equals(System.IO.Path.GetFullPath(t.FilePath), normalizedPath, StringComparison.OrdinalIgnoreCase));
+                if (existingTab is not null)
+                {
+                    SelectedTab = existingTab;
+                    return;
+                }
+            }
+            else if (CurrentDocument is { } oldDoc)
+            {
+                if (!isStartupSessionRestore && !await ConfirmUnsavedChangesIfNeededAsync(oldDoc, cancellationToken))
                 {
                     return;
                 }
-
-                long oldId = oldDoc.DocumentId;
-                CurrentDocument = null;
-                oldDoc.Dispose();
-                _tileCache.RemoveDocument(oldId);
-                Controls.PdfPageCanvas.ClearSlideBuffer();
-                Controls.PdfPageCanvas.ReleaseReusableBuffer();
-                Controls.PdfPageCanvas.TrimSharedGpuDevice();
             }
 
             PdfDocumentInfo docInfo = await _pdfService.OpenDocumentAsync(filePath, null, cancellationToken);
@@ -1300,22 +1449,50 @@ public sealed partial class ShellViewModel : ObservableObject
                 "Document",
                 $"Opened (pages={doc.PageCount}, size={DiagnosticLogService.FormatAnonymousSizeBucket(doc.FileSizeBytes)}, sigs={doc.HasSignatures})");
 
-            if (_windowContext.DispatcherQueue.HasThreadAccess)
+            void ActivateLoadedDocument()
             {
                 ViewMode = targetViewMode;
-                CurrentDocument = doc;
+                if (openInNewTab || SelectedTab is null)
+                {
+                    DocumentTabItem newTab = new(doc) { SidebarTab = SidebarTab };
+                    Tabs.Add(newTab);
+                    SelectedTab = newTab;
+                }
+                else
+                {
+                    DocumentTabItem currentTab = SelectedTab;
+                    DocumentViewModel? replacedDoc = currentTab.Document;
+                    long replacedId = replacedDoc?.DocumentId ?? -1;
+
+                    currentTab.HasInitializedViewport = false;
+                    currentTab.Document = doc;
+                    CurrentDocument = doc;
+
+                    if (replacedDoc is not null)
+                    {
+                        replacedDoc.Dispose();
+                        if (replacedId > 0)
+                        {
+                            _tileCache.RemoveDocument(replacedId);
+                        }
+
+                        Controls.PdfPageCanvas.ClearSlideBuffer();
+                        Controls.PdfPageCanvas.ReleaseReusableBuffer();
+                        Controls.PdfPageCanvas.TrimSharedGpuDevice();
+                    }
+                }
+
                 RestoreDocumentWindowBoundsIfNeeded(doc.FilePath);
                 _ = doc.LoadAnnotationsAndSignaturesAsync();
             }
+
+            if (_windowContext.DispatcherQueue.HasThreadAccess)
+            {
+                ActivateLoadedDocument();
+            }
             else
             {
-                _windowContext.DispatcherQueue.TryEnqueue(() =>
-                {
-                    ViewMode = targetViewMode;
-                    CurrentDocument = doc;
-                    RestoreDocumentWindowBoundsIfNeeded(doc.FilePath);
-                    _ = doc.LoadAnnotationsAndSignaturesAsync();
-                });
+                _windowContext.DispatcherQueue.TryEnqueue(ActivateLoadedDocument);
             }
         }
         catch (PdfiumException ex)
@@ -1406,13 +1583,22 @@ public sealed partial class ShellViewModel : ObservableObject
     public IAsyncRelayCommand PrintDocumentCommand => PrintCommand;
 
     /// <summary>
-    /// Prompts the user to save, discard, or cancel when the current document has unsaved annotation changes.
+    /// Prompts the user to save, discard, or cancel when the target (or active) document has unsaved annotation changes.
     /// </summary>
     /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
     /// <returns><see langword="true"/> if it is safe to proceed; <see langword="false"/> if cancelled.</returns>
-    public async Task<bool> ConfirmUnsavedChangesIfNeededAsync(CancellationToken cancellationToken = default)
+    public Task<bool> ConfirmUnsavedChangesIfNeededAsync(CancellationToken cancellationToken = default)
+        => ConfirmUnsavedChangesIfNeededAsync(CurrentDocument, cancellationToken);
+
+    /// <summary>
+    /// Prompts the user to save, discard, or cancel when the specified document has unsaved annotation changes.
+    /// </summary>
+    /// <param name="targetDocument">The document to check, or <see langword="null"/> to skip.</param>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    /// <returns><see langword="true"/> if it is safe to proceed; <see langword="false"/> if cancelled.</returns>
+    public async Task<bool> ConfirmUnsavedChangesIfNeededAsync(DocumentViewModel? targetDocument, CancellationToken cancellationToken = default)
     {
-        if (CurrentDocument is not { HasUnsavedChanges: true } doc)
+        if (targetDocument is not { HasUnsavedChanges: true } doc)
         {
             return true;
         }
@@ -1421,7 +1607,7 @@ public sealed partial class ShellViewModel : ObservableObject
         switch (choice)
         {
             case UnsavedChangesChoice.Save:
-                await SaveAsync(cancellationToken);
+                await SaveAsync(doc, cancellationToken);
                 return !doc.HasUnsavedChanges;
 
             case UnsavedChangesChoice.DontSave:
@@ -1430,6 +1616,31 @@ public sealed partial class ShellViewModel : ObservableObject
             default:
                 return false;
         }
+    }
+
+    /// <summary>
+    /// Iterates all open tabs with unsaved changes, focusing each tab before prompting the user.
+    /// </summary>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    /// <returns><see langword="true"/> if all dirty tabs were resolved; <see langword="false"/> if cancelled.</returns>
+    public async Task<bool> ConfirmAllUnsavedTabsAsync(CancellationToken cancellationToken = default)
+    {
+        List<DocumentTabItem> dirtyTabs = Tabs.Where(t => t.HasUnsavedChanges).ToList();
+        foreach (DocumentTabItem tab in dirtyTabs)
+        {
+            SelectedTab = tab;
+            if (!await ConfirmUnsavedChangesIfNeededAsync(tab.Document, cancellationToken))
+            {
+                return false;
+            }
+        }
+
+        if (dirtyTabs.Count == 0 && CurrentDocument is { HasUnsavedChanges: true } orphanDoc)
+        {
+            return await ConfirmUnsavedChangesIfNeededAsync(orphanDoc, cancellationToken);
+        }
+
+        return true;
     }
 
     /// <summary>
@@ -1453,14 +1664,23 @@ public sealed partial class ShellViewModel : ObservableObject
     /// </summary>
     /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
     [RelayCommand]
-    public async Task SaveAsync(CancellationToken cancellationToken = default)
+    public Task SaveAsync(CancellationToken cancellationToken = default)
+        => SaveAsync(CurrentDocument, cancellationToken);
+
+    /// <summary>
+    /// Saves the specified document (including any rotation and annotation edits) in-place,
+    /// or prompts for a target location if the file cannot be overwritten directly.
+    /// </summary>
+    /// <param name="targetDocument">The document to save.</param>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    public async Task SaveAsync(DocumentViewModel? targetDocument, CancellationToken cancellationToken = default)
     {
-        if (CurrentDocument is null)
+        if (targetDocument is null)
         {
             return;
         }
 
-        string? filePath = CurrentDocument.FilePath;
+        string? filePath = targetDocument.FilePath;
         bool isReadOnly = false;
         if (!string.IsNullOrWhiteSpace(filePath) && System.IO.File.Exists(filePath))
         {
@@ -1476,7 +1696,10 @@ public sealed partial class ShellViewModel : ObservableObject
 
         if (string.IsNullOrWhiteSpace(filePath) || !System.IO.File.Exists(filePath) || isReadOnly)
         {
-            await SaveAsAsync(cancellationToken);
+            if (ReferenceEquals(targetDocument, CurrentDocument))
+            {
+                await SaveAsAsync(cancellationToken);
+            }
             return;
         }
 
@@ -1484,35 +1707,40 @@ public sealed partial class ShellViewModel : ObservableObject
         await _saveGate.WaitAsync(cancellationToken);
         try
         {
-            if (CurrentDocument is null || string.IsNullOrWhiteSpace(CurrentDocument.FilePath))
+            if (string.IsNullOrWhiteSpace(targetDocument.FilePath))
             {
                 return;
             }
 
-            uint saveFlags = CurrentDocument.HasSignatures ? 1u : 0u;
+            uint saveFlags = targetDocument.HasSignatures ? 1u : 0u;
             PdfSaveOptions options = new(
-                UserRotationDegrees: CurrentDocument.Rotation,
+                UserRotationDegrees: targetDocument.Rotation,
                 PageEditCommitters: null,
                 SaveFlags: saveFlags);
 
             await _pdfService.SaveDocumentAsync(
-                CurrentDocument.DocumentId,
-                CurrentDocument.FilePath,
+                targetDocument.DocumentId,
+                targetDocument.FilePath,
                 options,
                 cancellationToken);
 
-            CurrentDocument.MarkAsSaved();
-            _autoSaveTimer?.Stop();
-            CurrentDocument.RefreshFileInfo();
+            targetDocument.MarkAsSaved();
+            if (ReferenceEquals(targetDocument, CurrentDocument))
+            {
+                _autoSaveTimer?.Stop();
+            }
+
+            targetDocument.RefreshFileInfo();
             UpdateTitle();
             UpdateFormattedStrings();
-            if (CurrentDocument.HasSignatures)
+            OnPropertyChanged(nameof(HasAnyUnsavedChanges));
+            if (targetDocument.HasSignatures)
             {
-                _ = CurrentDocument.LoadAnnotationsAndSignaturesAsync();
+                _ = targetDocument.LoadAnnotationsAndSignaturesAsync();
             }
 
             string savedTitle = ResourceStrings.Get(ResourceKeys.StatusSaved);
-            NotificationRequested?.Invoke(savedTitle, CurrentDocument.FileName);
+            NotificationRequested?.Invoke(savedTitle, targetDocument.FileName);
             DiagnosticLogService.Instance.RecordBreadcrumb("Save", "Saved in-place");
         }
         catch (OperationCanceledException)
@@ -1527,7 +1755,7 @@ public sealed partial class ShellViewModel : ObservableObject
         {
             DiagnosticLogService.Instance.LogError("Save", "Failed to save PDF in-place", ex);
             string title = ResourceStrings.Get(ResourceKeys.DialogSaveErrorTitle);
-            string content = ResourceStrings.Format(ResourceKeys.DialogSaveErrorContent, CurrentDocument.FileName, ex.Message);
+            string content = ResourceStrings.Format(ResourceKeys.DialogSaveErrorContent, targetDocument.FileName, ex.Message);
             string close = ResourceStrings.Get(ResourceKeys.DialogClose);
             await _dialogService.ShowMessageAsync(title, content, close, cancellationToken);
         }
@@ -1536,7 +1764,7 @@ public sealed partial class ShellViewModel : ObservableObject
             _saveGate.Release();
         }
 
-        if (fallbackToSaveAs)
+        if (fallbackToSaveAs && ReferenceEquals(targetDocument, CurrentDocument))
         {
             await SaveAsAsync(cancellationToken);
         }
@@ -2557,12 +2785,166 @@ public sealed partial class ShellViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Closes the active PDF document (confirming unsaved annotation edits if any) and returns to the empty state screen.
+    /// Closes the specified tab (confirming unsaved edits if any), records a snapshot in closed-tab history,
+    /// switches to an adjacent tab if available, and releases native resources.
+    /// </summary>
+    /// <param name="tab">The tab to close.</param>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    /// <returns><see langword="true"/> if the tab was closed; <see langword="false"/> if canceled by the user.</returns>
+    public async Task<bool> CloseTabAsync(DocumentTabItem tab, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(tab);
+        if (!Tabs.Contains(tab))
+        {
+            return true;
+        }
+
+        if (tab.HasUnsavedChanges && !await ConfirmUnsavedChangesIfNeededAsync(tab.Document, cancellationToken))
+        {
+            return false;
+        }
+
+        int closingIndex = Tabs.IndexOf(tab);
+        bool wasSelected = ReferenceEquals(SelectedTab, tab);
+
+        if (wasSelected)
+        {
+            tab.SidebarTab = SidebarTab;
+            tab.IsSearchOpen = IsSearchOpen;
+            tab.SearchQuery = SearchQuery;
+            tab.IsSearchMatchCase = IsSearchMatchCase;
+        }
+
+        TabHibernationSnapshot snapshot = tab.CreateSnapshot();
+        PushClosedTabSnapshot(snapshot);
+
+        DocumentViewModel? docToDispose = tab.Document;
+        long oldId = docToDispose?.DocumentId ?? -1;
+
+        Tabs.RemoveAt(closingIndex);
+
+        if (wasSelected)
+        {
+            IsSearchOpen = false;
+            IsAnnotationToolbarOpen = false;
+            IsAnnotationNoticeOpen = false;
+            CancelActiveInsertTool();
+            if (IsPresentationMode)
+            {
+                IsPresentationMode = false;
+                IsFullScreen = false;
+            }
+
+            if (IsSettingsOpen)
+            {
+                IsSettingsOpen = false;
+            }
+
+            if (Tabs.Count > 0)
+            {
+                int nextIndex = Math.Clamp(closingIndex, 0, Tabs.Count - 1);
+                SelectedTab = Tabs[nextIndex];
+            }
+            else
+            {
+                SelectedTab = null;
+            }
+        }
+
+        tab.DetachDocument();
+        if (docToDispose is not null)
+        {
+            DiagnosticLogService.Instance.RecordBreadcrumb("Document", "Closed");
+            docToDispose.Dispose();
+            if (oldId > 0)
+            {
+                _tileCache.RemoveDocument(oldId);
+            }
+        }
+
+        if (Tabs.Count == 0)
+        {
+            if (_settingsService.Settings.RememberDocumentWindowBounds)
+            {
+                DocumentWindowBoundsRestoreRequested?.Invoke(new DocumentWindowBounds(1280.0, 800.0, IsMaximized: false));
+            }
+
+            Controls.PdfPageCanvas.ClearSlideBuffer();
+            Controls.PdfPageCanvas.ReleaseReusableBuffer();
+            Controls.PdfPageCanvas.TrimSharedGpuDevice();
+            System.Runtime.GCSettings.LargeObjectHeapCompactionMode = System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce;
+            GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+            GC.WaitForPendingFinalizers();
+            GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+
+            _settingsService.Update(s =>
+            {
+                s.LastOpenedFilePath = null;
+                s.LastOpenedPageIndex = 0;
+            });
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Disposes all open document tabs and cancels pending background timers when the host window closes.
+    /// </summary>
+    public void DisposeAllTabs()
+    {
+        _autoSaveTimer?.Stop();
+        _minimizeTrimCts?.Cancel();
+        _minimizeTrimCts?.Dispose();
+        _minimizeTrimCts = null;
+
+        List<DocumentTabItem> snapshot = Tabs.ToList();
+        Tabs.Clear();
+        SelectedTab = null;
+        CurrentDocument = null;
+
+        foreach (DocumentTabItem tab in snapshot)
+        {
+            DocumentViewModel? doc = tab.Document;
+            long docId = doc?.DocumentId ?? -1;
+            tab.DetachDocument();
+            if (doc is not null)
+            {
+                doc.Dispose();
+                if (docId > 0)
+                {
+                    _tileCache.RemoveDocument(docId);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// Returns the list of currently visible <c>(DocumentId, CurrentPageIndex)</c> pairs in this window
+    /// for coordinated background cache trimming.
+    /// </summary>
+    public IReadOnlyList<(long DocumentId, int CurrentPageIndex)> GetActiveVisibleDocuments()
+    {
+        if (CurrentDocument is { DocumentId: > 0 } doc)
+        {
+            return new[] { (doc.DocumentId, doc.CurrentPageIndex) };
+        }
+
+        return Array.Empty<(long, int)>();
+    }
+
+    /// <summary>
+    /// Closes the active PDF document tab (confirming unsaved annotation edits if any) and returns to the empty state screen when no tabs remain.
     /// </summary>
     /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
     [RelayCommand]
     public async Task CloseDocumentAsync(CancellationToken cancellationToken = default)
     {
+        if (SelectedTab is { } tab)
+        {
+            await CloseTabAsync(tab, cancellationToken);
+            return;
+        }
+
         if (CurrentDocument is null)
         {
             return;

@@ -1,5 +1,4 @@
 using System.Runtime.InteropServices;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Input;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
@@ -14,6 +13,7 @@ using Windows.Graphics;
 using Windows.Storage;
 using WinPDF.Helpers;
 using WinPDF.Models;
+using WinPDF.Services;
 using WinPDF.ViewModels;
 using WinPDF.Views;
 using WinPDF.Views.Sidebar;
@@ -419,19 +419,37 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    private readonly WindowSession _session;
+
+    /// <summary>
+    /// Gets the per-window session owning this window's services and view models.
+    /// </summary>
+    public WindowSession Session => _session;
+
     /// <summary>
     /// Gets the shell view model orchestrating window state, documents, and navigation.
     /// </summary>
     public ShellViewModel ViewModel { get; }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="MainWindow"/> class.
+    /// Initializes a new instance of the <see cref="MainWindow"/> class bound to the specified window session.
     /// </summary>
-    public MainWindow()
+    /// <param name="session">The per-window session.</param>
+    public MainWindow(WindowSession session)
     {
+        _session = session ?? throw new ArgumentNullException(nameof(session));
+        ViewModel = session.ShellViewModel;
+        _session.AttachWindow(this);
+
         InitializeComponent();
 
-        ViewModel = App.CurrentApp.Services.GetRequiredService<ShellViewModel>();
+        Activated += (_, args) =>
+        {
+            if (args.WindowActivationState != WindowActivationState.Deactivated)
+            {
+                App.CurrentApp.WindowManager.SetActiveSession(_session);
+            }
+        };
 
         // Custom TitleBar integration with Mica: entire top bar is caption-draggable except interactive buttons (Passthrough)
         ExtendsContentIntoTitleBar = true;
@@ -571,14 +589,12 @@ public sealed partial class MainWindow : Window
                 UpdateMainContainerStyle();
                 UpdateDocumentAreaNarrowState();
 
-                // Initial frame navigation
-                MainContentFrame.Navigate(typeof(DocumentView), ViewModel);
-                if (MainContentFrame.Content is DocumentView initialDocView)
-                {
-                    initialDocView.SetSidebarStateImmediate(
-                        ViewModel.HasDocument && ViewModel.IsSidebarOpen,
-                        _effectiveSidebarWidth);
-                }
+                // Initial DocumentView host
+                DocumentView initialDocView = new(ViewModel, _session.WindowContext);
+                MainContentFrame.Content = initialDocView;
+                initialDocView.SetSidebarStateImmediate(
+                    ViewModel.HasDocument && ViewModel.IsSidebarOpen,
+                    _effectiveSidebarWidth);
 
                 SelectSidebarTab(ViewModel.SidebarTab);
                 _isWindowLoaded = true;
@@ -1939,10 +1955,13 @@ public sealed partial class MainWindow : Window
 
         if (opening)
         {
-            if (SettingsContentFrame.Content is not SettingsView)
+            if (SettingsContentFrame.Content is not SettingsView existingSettings)
             {
-                SettingsContentFrame.Navigate(typeof(SettingsView), ViewModel, new SuppressNavigationTransitionInfo());
+                existingSettings = new SettingsView(_session.SettingsViewModel);
+                SettingsContentFrame.Content = existingSettings;
             }
+
+            existingSettings.PrepareForDisplay();
 
             SettingsContentFrame.Visibility = Visibility.Visible;
             SettingsContentFrame.IsHitTestVisible = true;
@@ -2162,7 +2181,7 @@ public sealed partial class MainWindow : Window
     {
         _closingCapturedWindowBounds = CaptureCurrentWindowBounds();
 
-        if (_isClosingConfirmed || ViewModel.CurrentDocument is not { HasUnsavedChanges: true })
+        if (_isClosingConfirmed || !ViewModel.HasAnyUnsavedChanges)
         {
             return;
         }
@@ -2176,7 +2195,7 @@ public sealed partial class MainWindow : Window
         _isPromptingUnsavedClose = true;
         try
         {
-            bool canClose = await ViewModel.ConfirmUnsavedChangesIfNeededAsync();
+            bool canClose = await ViewModel.ConfirmAllUnsavedTabsAsync();
             if (canClose)
             {
                 _closingCapturedWindowBounds = CaptureCurrentWindowBounds() ?? _closingCapturedWindowBounds;
@@ -2261,6 +2280,9 @@ public sealed partial class MainWindow : Window
                 s.LastOpenedPageIndex = 0;
             }
         });
+
+        ViewModel.DisposeAllTabs();
+        App.CurrentApp.WindowManager.UnregisterSession(_session);
     }
 
     private void ApplyRequestedThemeFromViewModel(bool isStartup = false)
@@ -3394,16 +3416,16 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private static Page CreateSidebarTabPage(SidebarTab tab)
+    private Page CreateSidebarTabPage(SidebarTab tab)
     {
         Page created = tab switch
         {
-            SidebarTab.Thumbnails => new ThumbnailsTabPage(),
-            SidebarTab.Outline => new OutlineTabPage(),
-            SidebarTab.Annotations => new AnnotationsTabPage(),
-            SidebarTab.Bookmarks => new BookmarksTabPage(),
-            SidebarTab.Attachments => new AttachmentsTabPage(),
-            _ => new ThumbnailsTabPage()
+            SidebarTab.Thumbnails => new ThumbnailsTabPage(ViewModel),
+            SidebarTab.Outline => new OutlineTabPage(ViewModel),
+            SidebarTab.Annotations => new AnnotationsTabPage(ViewModel),
+            SidebarTab.Bookmarks => new BookmarksTabPage(ViewModel),
+            SidebarTab.Attachments => new AttachmentsTabPage(ViewModel),
+            _ => new ThumbnailsTabPage(ViewModel)
         };
 
         created.RenderTransform = new CompositeTransform();

@@ -25,8 +25,8 @@ WinUI 3 (Windows App SDK) + C# / .NET 10 (LTS).
 | 3B | `v0.4.x` | `PdfPageCanvas` (Win2D), DirectManipulation zoom/pan, hybrid full-page / detail patch, continuous & paged views | ✅ Done |
 | 3C | `v0.5.x` | Interactive text selection (`FPDFText_*`), touch gesture suite (slide swipe, long-press selection handles & floating bar, touch scroll scrubber), full-document search (`Ctrl+F`), clickable links (`FPDFLink_*`), GPU highlights | ✅ Done (`v0.5.0` – `v0.5.4`) |
 | 4A | `v0.6.0-alpha.6` | Text markups (Highlight, Underline, Squiggly, StrikeOut), speech-bubble Comment Notes (`FPDF_ANNOT_TEXT`), external shapes/ink manipulation (drag-to-move, Copy/Cut/Paste at last click preserving `/AP` Form XObject colors), 6 preset colors, 40-step Undo (`Ctrl+Z`), zero-flicker Annotations sidebar, and PKCS#7 Digital Signatures (`FPDFSigObj_*` + `FPDF_FFLDraw` visual stamps + status bar badge) | ✅ Done (`v0.6.0-alpha.6`) |
-| 4B | `v0.6.x` (`0.6.1+`) | Interactive freehand Pen/Ink drawing (`AnnotationTool.Pen`) with live Win2D wet-ink preview, Eraser tool (`AnnotationTool.Eraser`), Redo (`Ctrl+Y`), in-place Save (`Ctrl+S`) + unsaved-changes guard, and annotation settings (keep tool active, ink smoothing, stroke timeout, auto-save, stylus mode) | 📋 Next Up |
-| 5 | `v0.7.x` | **Multi-Document Tabbed Shell** (`TabView`, `OpenDocuments` state isolation, background tab RAM/disk hibernation, `Ctrl+T`/`Ctrl+W`/`Ctrl+Tab`, single-instance `.pdf` routing), Share menu, Taskbar Jump List, AcroForms filling, attachment export, persistent bookmarks, auto-updater, and `.msix` Store packaging | 🗓️ Planned (`v0.7.x`) |
+| 4B | `v0.6.x` (`0.6.1+`) | Interactive freehand Pen/Ink drawing (`AnnotationTool.Pen`) with live Win2D wet-ink preview, Eraser tool (`AnnotationTool.Eraser`), Redo (`Ctrl+Y`), in-place Save (`Ctrl+S`) + unsaved-changes guard, and annotation settings (keep tool active, ink smoothing, stroke timeout, auto-save, stylus mode) | ✅ Done (`v0.6.1` – `v0.6.4-beta`) |
+| 5 | `v0.7.x` | **Multi-Document Tabbed Shell** (`WindowManager`/`WindowSession`, `PdfCanvasHost`, `DocumentTabItem`, `TabView` visible when >1 tab, `SplitButton` Open behavior, internal Side-by-Side split view, clean-tab RAM hibernation, single-instance `.pdf` routing), Share menu, Taskbar Jump List, AcroForms, and tests | 🚧 In Progress (`v0.7.0-alpha` Phase 1 Done) |
 
 Sections marked **(design)** describe the agreed target design not yet implemented. Turn them into
 **(implemented)** with file links when the code lands.
@@ -88,11 +88,11 @@ WinPDF/
    │  ├─ en-US/Resources.resw   ← DEFAULT / fallback language
    │  └─ pt-BR/Resources.resw
    ├─ Helpers/                  ← ResourceStrings, ResourceKeys, small utilities
-   ├─ Models/            (S2+)  ← plain records: PdfPageInfo, OutlineItem, PdfTextModels, Annotation models
+   ├─ Models/            (S2+)  ← plain records: PdfPageInfo, OutlineItem, PdfTextModels, Annotation models, `DocumentTabItem`, `TabHibernationSnapshot`
    ├─ ViewModels/        (S2+)  ← ShellViewModel, DocumentViewModel, PageViewModel, ThumbnailViewModel
    ├─ Views/             (S2+)  ← XAML pages / user controls (`DocumentView.xaml(.cs)`, `DocumentView.Touch.cs`, `DocumentView.TouchSwipe.cs`, `DocumentView.Annotations.cs`, `DocumentView.Ink.cs`, `DocumentView.Printing.cs`)
-   ├─ Controls/          (S3+)  ← `PdfPageCanvas(.Input/.Touch/.Ink).cs`, `SplitterContainer`, `ThumbnailPresenter`
-   ├─ Services/          (S3+)  ← IPdfService, PdfiumService, `PdfiumEngine(.Annotations).cs`, IFilePickerService, IDialogService
+   ├─ Controls/          (S3+)  ← `PdfPageCanvas(.Input/.Touch/.Ink).cs`, `PdfCanvasHost`, `SplitterContainer`, `ThumbnailPresenter`
+   ├─ Services/          (S3+)  ← IPdfService, PdfiumService, `PdfiumEngine(.Annotations).cs`, `WindowManager`, `WindowSession`, IFilePickerService, IDialogService
    ├─ Rendering/         (S3+)  ← TileCache, PdfiumPageCache, ZoomQuantizer, PageCoordinateTransform, `InkStrokeProcessor`
    └─ Interop/Pdfium/    (S3+)  ← [LibraryImport] declarations, SafeHandles, PDFium enums/structs
 ```
@@ -364,7 +364,7 @@ When preparing a release package (via `tools\Package-Release.ps1` for both `x64`
 
 `<Version>` in `Directory.Build.props` is the single source of truth across the app UI, Git tags, GitHub Releases, Inno Setup, portable ZIPs, and MSIX builds:
 
-- **Alphas (GitHub-only rapid testing):** `Major.Minor.Patch-alpha.1`, `Major.Minor.Patch-alpha.2`, … (e.g., `0.7.0-alpha.1`, `0.7.0-alpha.2`). Alphas are not uploaded to the Microsoft Store, preserving the clean base `Major.Minor.Patch` for Beta.
+- **Alphas (GitHub-only rapid testing):** `Major.Minor.Patch-alpha.1`, `Major.Minor.Patch-alpha.2`, … (e.g., `0.7.0-alpha`, `0.7.0-alpha.2`). Alphas are not uploaded to the Microsoft Store, preserving the clean base `Major.Minor.Patch` for Beta.
 - **Betas (GitHub Pre-release + Microsoft Store direct-link):** `Major.Minor.Patch-beta` with **no trailing `.1`** (e.g., `0.6.4-beta`, `0.6.5-beta`, `0.7.0-beta`, `0.7.1-beta`). Bump the patch number for each Store submission so Store versions always increase strictly.
 - **Stable (GitHub Latest + Microsoft Store public):** `Major.Minor.Patch` (e.g., `1.0.0`).
 - **Microsoft Store MSIX (`Package.appxmanifest`) mapping:** Strip any `-beta` / `-alpha.*` suffix and append `.0` (`0.6.4-beta` → `0.6.4.0`, `0.7.0-beta` → `0.7.0.0`, `1.0.0` → `1.0.0.0`). The 4th digit (`Revision`) always stays `0` as required by the Microsoft Store.

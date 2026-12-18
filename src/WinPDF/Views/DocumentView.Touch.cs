@@ -2874,7 +2874,7 @@ public sealed partial class DocumentView
         e.Handled = true;
         _isLastPointerInputTouch = true;
         _isDraggingTouchScrollScrubber = true;
-        PdfPageCanvas.IsTouchScrubberDragging = true;
+        _canvasHost.IsTouchScrubberDragging = true;
         _touchScrollScrubberPointerId = e.Pointer.PointerId;
         _lastScrubberScrollUpdateTick = 0;
         _lastScrubberTargetVOffset = -1.0;
@@ -3005,12 +3005,12 @@ public sealed partial class DocumentView
     {
         if (!_isDraggingTouchScrollScrubber)
         {
-            PdfPageCanvas.IsTouchScrubberDragging = false;
+            _canvasHost.IsTouchScrubberDragging = false;
             return;
         }
 
         _isDraggingTouchScrollScrubber = false;
-        PdfPageCanvas.IsTouchScrubberDragging = false;
+        _canvasHost.IsTouchScrubberDragging = false;
 
         if (_lastScrubberTargetVOffset >= 0.0 &&
             ContinuousScrollViewer is not null &&

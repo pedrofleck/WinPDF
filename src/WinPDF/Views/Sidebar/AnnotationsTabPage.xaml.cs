@@ -1,4 +1,3 @@
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
@@ -20,8 +19,18 @@ public sealed partial class AnnotationsTabPage : Page
     /// Initializes a new instance of the <see cref="AnnotationsTabPage"/> class.
     /// </summary>
     public AnnotationsTabPage()
+        : this(App.CurrentApp.WindowManager.ActiveSession?.ShellViewModel
+            ?? throw new InvalidOperationException("No active window session."))
     {
-        ViewModel = App.CurrentApp.Services.GetRequiredService<ShellViewModel>();
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AnnotationsTabPage"/> class bound to the specified shell view model.
+    /// </summary>
+    /// <param name="viewModel">The owning window's shell view model.</param>
+    public AnnotationsTabPage(ShellViewModel viewModel)
+    {
+        ViewModel = viewModel ?? throw new ArgumentNullException(nameof(viewModel));
         InitializeComponent();
     }
 

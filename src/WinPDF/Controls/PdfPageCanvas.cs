@@ -194,7 +194,7 @@ public sealed partial class PdfPageCanvas : Grid
     private CancellationTokenSource? _detailDebounceCts;
     private CancellationTokenSource? _prefetchCts;
     private DocumentViewModel? _observedDocument;
-    private ShellViewModel? _shellViewModel;
+    private PdfCanvasHost? _canvasHost;
     private ScrollViewer? _cachedScrollViewer;
     private int _loadedPageIndex = -1;
     private volatile bool _isUnloaded;
@@ -266,65 +266,39 @@ public sealed partial class PdfPageCanvas : Grid
     public bool IsDrawingShape => _isDrawingShape;
 
     /// <summary>
-    /// Event raised when a geometric shape drawing interaction completes on a page canvas.
-    /// Parameters: canvas, shapeKind, startPdfPoint, endPdfPoint.
+    /// Gets or sets the per-viewer <see cref="PdfCanvasHost"/> mediating events and state for this canvas.
     /// </summary>
-    public static event Action<PdfPageCanvas, PdfAnnotationShapeKind, Vector2, Vector2>? ShapeCompleted;
+    public PdfCanvasHost? CanvasHost
+    {
+        get => _canvasHost;
+        set => _canvasHost = value;
+    }
 
-    /// <summary>
-    /// Event raised during an active mouse or touch text selection drag so the parent viewer can coordinate cross-page selection and edge auto-scroll.
-    /// </summary>
-    public static event Action<PdfPageCanvas, long, int, Vector2, Point, bool, int, int, int>? SelectionDragUpdated;
+    private PdfCanvasHost? ResolveCanvasHost()
+    {
+        if (_canvasHost is not null)
+        {
+            return _canvasHost;
+        }
 
-    /// <summary>
-    /// Event raised when an active mouse or touch text selection drag completes.
-    /// </summary>
-    public static event Action<PdfPageCanvas, long, int, Vector2, Point, bool, int, int, int>? SelectionDragCompleted;
+        DependencyObject? current = this;
+        while (current is not null)
+        {
+            if (PdfCanvasHost.GetHost(current) is { } host)
+            {
+                _canvasHost = host;
+                return host;
+            }
 
-    /// <summary>
-    /// Event raised when an active mouse or touch text selection drag is canceled or reset.
-    /// </summary>
-    public static event Action<PdfPageCanvas>? SelectionDragCanceled;
+            current = VisualTreeHelper.GetParent(current);
+        }
 
-    /// <summary>
-    /// Event raised when the user taps or clicks an existing annotation on the page.
-    /// </summary>
-    public static event Action<PdfPageCanvas, PdfAnnotationInfo, Point>? AnnotationClicked;
+        return null;
+    }
 
-    /// <summary>
-    /// Event raised when the user taps or clicks an embedded digital signature stamp/widget on the page.
-    /// </summary>
-    public static event Action<PdfPageCanvas, PdfSignatureInfo, Point>? SignatureClicked;
+    private ShellViewModel? ResolveShellViewModel() => ResolveCanvasHost()?.ShellViewModel;
 
-    /// <summary>
-    /// Event raised when the user taps or clicks a page while the Text Note tool is active.
-    /// </summary>
-    public static event Action<PdfPageCanvas, Vector2, Point>? PlaceTextNoteRequested;
-
-    /// <summary>
-    /// Event raised when the user taps or clicks a page while the Insert Image tool is active.
-    /// </summary>
-    public static event Action<PdfPageCanvas, Vector2, Point>? PlaceImageRequested;
-
-    /// <summary>
-    /// Event raised when the user taps or clicks a page while the Insert Text tool is active.
-    /// </summary>
-    public static event Action<PdfPageCanvas, Vector2, Point>? PlaceTextBoxRequested;
-
-    /// <summary>
-    /// Event raised when the user finishes dragging a movable annotation to a new location on the page.
-    /// </summary>
-    public static event Action<PdfPageCanvas, PdfAnnotationInfo, Vector2>? AnnotationMoved;
-
-    /// <summary>
-    /// Event raised when the user finishes resizing a resizable annotation (<c>/Stamp</c>) via a corner handle.
-    /// </summary>
-    public static event Action<PdfPageCanvas, PdfAnnotationInfo, PdfRect>? AnnotationResized;
-
-    /// <summary>
-    /// Event raised when the user presses a mouse button over this page canvas, reporting the PDF-space point.
-    /// </summary>
-    public static event Action<PdfPageCanvas, Vector2>? MouseClickedOnPage;
+    private DocumentViewModel? ResolveTargetDocument() => ResolveCanvasHost()?.TargetDocument;
 
     /// <summary>
     /// Gets or sets the metadata describing the page to render.
@@ -343,16 +317,6 @@ public sealed partial class PdfPageCanvas : Grid
         get => (long)GetValue(DocumentIdProperty);
         set => SetValue(DocumentIdProperty, value);
     }
-
-    /// <summary>
-    /// Event raised when a <see cref="PdfPageCanvas"/> is loaded into the visual tree.
-    /// </summary>
-    public static event Action<PdfPageCanvas>? CanvasLoaded;
-
-    /// <summary>
-    /// Event raised when a <see cref="PdfPageCanvas"/> is unloaded from the visual tree.
-    /// </summary>
-    public static event Action<PdfPageCanvas>? CanvasUnloaded;
 
     /// <summary>
     /// Gets or sets the current zoom factor applied to the page.
@@ -404,14 +368,7 @@ public sealed partial class PdfPageCanvas : Grid
                 return pageInfo.DocumentId;
             }
 
-            try
-            {
-                return (_shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>())?.CurrentDocument?.DocumentId ?? 0;
-            }
-            catch
-            {
-                return 0;
-            }
+            return ResolveTargetDocument()?.DocumentId ?? 0;
         }
     }
 
@@ -453,14 +410,7 @@ public sealed partial class PdfPageCanvas : Grid
                 return scrollViewer.ZoomFactor;
             }
 
-            try
-            {
-                return (_shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>())?.CurrentDocument?.ZoomFactor ?? 1.0;
-            }
-            catch
-            {
-                return 1.0;
-            }
+            return ResolveTargetDocument()?.ZoomFactor ?? 1.0;
         }
     }
 
@@ -475,7 +425,6 @@ public sealed partial class PdfPageCanvas : Grid
 
         _pdfService = App.CurrentApp.Services.GetRequiredService<IPdfService>();
         _tileCache = App.CurrentApp.Services.GetRequiredService<TileCache>();
-        _shellViewModel = App.CurrentApp.Services.GetService<ShellViewModel>();
 
         // Level 0 base canvas keeps DpiScale fixed at 1.0f forever to bound full-page VRAM.
         _baseCanvas = new CanvasControl
@@ -548,9 +497,10 @@ public sealed partial class PdfPageCanvas : Grid
         _isUnloaded = false;
         _touchHoldTimer.Tick -= OnTouchHoldTimerTick;
         _touchHoldTimer.Tick += OnTouchHoldTimerTick;
+        PdfCanvasHost? host = ResolveCanvasHost();
         if (!IsSwipePreview)
         {
-            CanvasLoaded?.Invoke(this);
+            host?.RaiseCanvasLoaded(this);
         }
 
         if (PageInfo is null)
@@ -594,9 +544,11 @@ public sealed partial class PdfPageCanvas : Grid
         _touchHoldTimer.Tick -= OnTouchHoldTimerTick;
         _cachedScrollViewer = null;
         ResetPointerSelectionState();
+        PdfCanvasHost? host = _canvasHost ?? ResolveCanvasHost();
         if (!IsSwipePreview)
         {
-            CanvasUnloaded?.Invoke(this);
+            host?.RaiseCanvasUnloaded(this);
+            _canvasHost = null;
         }
         CancelInFlightRenders();
         ReleaseHighResPatch();
@@ -623,7 +575,7 @@ public sealed partial class PdfPageCanvas : Grid
     {
         try
         {
-            var doc = (_shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>())?.CurrentDocument;
+            var doc = ResolveTargetDocument();
             if (!ReferenceEquals(_observedDocument, doc))
             {
                 UnsubscribeFromDocument();
@@ -830,7 +782,7 @@ public sealed partial class PdfPageCanvas : Grid
 
                 if (!canvas.IsSwipePreview && canvas.IsLoaded && !canvas._isUnloaded)
                 {
-                    CanvasLoaded?.Invoke(canvas);
+                    canvas.ResolveCanvasHost()?.RaiseCanvasLoaded(canvas);
                 }
 
                 canvas.TryLoadCachedBitmaps();
@@ -1397,7 +1349,7 @@ public sealed partial class PdfPageCanvas : Grid
         // 6. Live geometric shape drawing preview (Line, Arrow, Rectangle, Ellipse)
         if (_isDrawingShape)
         {
-            ShellViewModel? shell = _shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>();
+            ShellViewModel? shell = ResolveShellViewModel();
             PdfAnnotationColor activeColor = doc.ActiveAnnotationColor;
             Windows.UI.Color strokeColor = Windows.UI.Color.FromArgb(255, activeColor.R, activeColor.G, activeColor.B);
             double strokePt = Math.Clamp(shell?.StrokeThicknessPt ?? 2.0, 0.75, 24.0);
@@ -1881,7 +1833,7 @@ public sealed partial class PdfPageCanvas : Grid
         _detailTranslate.Y = transY;
     }
 
-    private static (Rect PatchDip, double PixelScale) ComputePatchAndPixelScale(
+    private (Rect PatchDip, double PixelScale) ComputePatchAndPixelScale(
         Rect visibleDip,
         double pageW,
         double pageH,
@@ -1898,7 +1850,7 @@ public sealed partial class PdfPageCanvas : Grid
         // so that scrolling/panning laterally across high-resolution pages maintains crisp detail without exposing the low-res base bitmap,
         // while strictly bounding within maxAllowedPatch to keep memory controlled and prevent downsampling below native pixel scale.
         // Under Windows Energy Saver (battery saver mode), bypass generous margins to conserve CPU and memory.
-        ShellViewModel? shell = App.CurrentApp.Services.GetService<ShellViewModel>();
+        ShellViewModel? shell = ResolveShellViewModel();
         bool isEnergySaver = shell?.IsEnergySaverActive == true;
 
         double marginX = isEnergySaver ? 0.0 : Math.Min(visibleDip.Width * 0.75, Math.Max(0.0, (maxAllowedPatchW - visibleDip.Width) / 2.0));
@@ -2052,7 +2004,7 @@ public sealed partial class PdfPageCanvas : Grid
             cached?.Release();
         }
 
-        if (IsTouchScrubberDragging)
+        if (ResolveCanvasHost()?.IsTouchScrubberDragging == true)
         {
             try
             {
@@ -2366,8 +2318,8 @@ public sealed partial class PdfPageCanvas : Grid
                     && exactPatchDip.Width >= (pageW - 1.0)
                     && exactPatchDip.Height >= (pageH - 1.0);
 
-                ShellViewModel? shell = _shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>();
-                DocumentViewModel? doc = _observedDocument ??= shell?.CurrentDocument;
+                ShellViewModel? shell = ResolveShellViewModel();
+                DocumentViewModel? doc = _observedDocument ??= ResolveTargetDocument();
                 bool isSlideMode = shell?.IsPresentationMode == true || doc?.IsContinuous == false;
 
                 if (isFullPagePatch && isSlideMode)
@@ -2542,8 +2494,8 @@ public sealed partial class PdfPageCanvas : Grid
         double pixelScale,
         double activeRasterScale)
     {
-        ShellViewModel? shell = _shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>();
-        DocumentViewModel? doc = _observedDocument ??= shell?.CurrentDocument;
+        ShellViewModel? shell = ResolveShellViewModel();
+        DocumentViewModel? doc = _observedDocument ??= ResolveTargetDocument();
         if (doc is null || doc.DocumentId != targetDocId || doc.Pages.Count <= 1 || _isUnloaded)
         {
             return;
