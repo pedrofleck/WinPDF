@@ -138,10 +138,6 @@ public sealed partial class ShellViewModel : ObservableObject
     {
         bool thumbnailsActive = !IsSettingsOpen && value && SidebarTab == SidebarTab.Thumbnails;
         CurrentDocument?.SetThumbnailsActive(thumbnailsActive);
-        if (!thumbnailsActive && CurrentDocument is { } doc)
-        {
-            doc.DeactivateAndClearThumbnails();
-        }
 
         if (!_isInitializingSettings && !IsPresentationMode && !IsFullScreen && IsSidebarAllowed && !SuppressSidebarSettingsPersistence)
         {
@@ -153,10 +149,6 @@ public sealed partial class ShellViewModel : ObservableObject
     {
         bool thumbnailsActive = !IsSettingsOpen && IsSidebarOpen && value == SidebarTab.Thumbnails;
         CurrentDocument?.SetThumbnailsActive(thumbnailsActive);
-        if (!thumbnailsActive && CurrentDocument is { } doc)
-        {
-            doc.DeactivateAndClearThumbnails();
-        }
     }
 
     /// <summary>
@@ -871,22 +863,38 @@ public sealed partial class ShellViewModel : ObservableObject
         }
     }
 
+    private bool _isEfficiencyTrimWindowHidden;
+
     /// <summary>
-    /// Handles application window minimization: immediately pauses background tasks (thumbnail generation, prefetch,
-    /// low-priority PDFium queue) and schedules a 30-second debounced cache trim and single compacting GC.
+    /// Handles application window minimization or background deactivation: immediately pauses background tasks
+    /// (thumbnail generation, prefetch, low-priority PDFium queue) and schedules a 30-second debounced cache trim.
     /// </summary>
-    public void HandleWindowMinimized()
+    /// <param name="isWindowHidden">
+    /// <see langword="true"/> when the window is minimized/hidden; <see langword="false"/> when merely unfocused on screen,
+    /// so visible sidebar thumbnails remain rendered.
+    /// </param>
+    public void HandleWindowMinimized(bool isWindowHidden = true)
     {
         if (IsWindowMinimized)
         {
-            return;
+            if (isWindowHidden && !_isEfficiencyTrimWindowHidden)
+            {
+                _isEfficiencyTrimWindowHidden = true;
+            }
+            else
+            {
+                return;
+            }
         }
+        else
+        {
+            IsWindowMinimized = true;
+            _isEfficiencyTrimWindowHidden = isWindowHidden;
 
-        IsWindowMinimized = true;
-
-        // 1. Immediately halt background work: pause sidebar thumbnail generation and drain pending low-priority jobs
-        CurrentDocument?.SetThumbnailsActive(false);
-        _pdfService.CancelPendingBackgroundJobs();
+            // 1. Immediately halt background work: pause sidebar thumbnail generation and drain pending low-priority jobs
+            CurrentDocument?.SetThumbnailsActive(false);
+            _pdfService.CancelPendingBackgroundJobs();
+        }
 
         // 2. Schedule debounced cache trimming after 30 seconds
         _minimizeTrimCts?.Cancel();
@@ -925,6 +933,7 @@ public sealed partial class ShellViewModel : ObservableObject
         }
 
         IsWindowMinimized = false;
+        _isEfficiencyTrimWindowHidden = false;
 
         // Cancel scheduled 30s trim if restored in time
         _minimizeTrimCts?.Cancel();
@@ -940,6 +949,7 @@ public sealed partial class ShellViewModel : ObservableObject
         DocumentViewModel? doc = CurrentDocument;
         long docId = doc?.DocumentId ?? -1;
         int curPage = doc?.CurrentPageIndex ?? 0;
+        bool keepVisibleThumbnails = !_isEfficiencyTrimWindowHidden;
 
         // 1. First release UI-held references (off-range PdfPageCanvas bitmaps, slide buffer, staging buffer, thumbnails)
         //    on the UI thread so their ref-counts drop before TileCache eviction and GC run.
@@ -949,7 +959,7 @@ public sealed partial class ShellViewModel : ObservableObject
         {
             try
             {
-                doc?.TrimThumbnailsForBackground(curPage, margin: 1);
+                doc?.TrimThumbnailsForBackground(curPage, margin: 1, keepRealized: keepVisibleThumbnails);
                 BackgroundTrimRequested?.Invoke();
             }
             finally
@@ -971,7 +981,7 @@ public sealed partial class ShellViewModel : ObservableObject
         // 2. Trim TileCache: discard cached bitmaps/thumbnails outside current page ± 2
         if (docId > 0)
         {
-            _tileCache.TrimPagesOutside(docId, curPage, margin: 2);
+            _tileCache.TrimPagesOutside(docId, curPage, margin: 2, keepThumbnails: keepVisibleThumbnails);
         }
         else
         {

@@ -64,7 +64,7 @@
   <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>В этом документе нет аннотаций.</value></data>
   <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>Пока нет страниц с закладками.</value></data>
   <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>В этом документе нет встроенных вложений.</value></data>
-  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Добавить закладку на эту страницу</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Добавить в закладки</value></data>
   <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>Удалить закладку</value></data>
   <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Текущая страница</value></data>
   <data name="Page_CountFormat" xml:space="preserve"><value>из {0}</value></data>

@@ -47,8 +47,10 @@ Sections marked **(design)** describe the agreed target design not yet implement
    - **PRIORITY #3 — Controlled RAM & Zero-LOH:** Predictable LRU limits; never allocate buffers in the Large Object Heap (> 85 KB).
    - **NON-NEGOTIABLE UI PRESERVATION (UI Freeze):** Never degrade or simplify current native WinUI 3 shell layout (Mica Base, 48 DIPs TitleBar, frame navigation, resizable sidebar, 2-column SettingsView).
 5. **Zero hardcoded user-visible strings** in XAML or C#. See §6.
-6. **All code, identifiers, comments and commit messages in English.** XML docs (`/// <summary>`)
-   on every public/protected type and member (the build emits CS1591 warnings for gaps).
+6. **All code, identifiers, comments and commit messages in English.** Commit messages MUST follow
+   **Conventional Commits** (`<type>(<scope>): <lowercase summary>`, e.g. `feat(ui): ...`, `fix(i18n): ...`,
+   `chore(msix): ...`, `docs(todo): ...`). XML docs (`/// <summary>`) on every public/protected type and
+   member (the build emits CS1591 warnings for gaps).
 7. **Continuous Documentation & Progress Tracking:** Whenever you complete a feature, fix a bug,
    or refine the roadmap, update `AGENTS.md` and `TODO.md` before finishing your task so the next
    agent or conversation has an exact record of what is implemented and what remains.

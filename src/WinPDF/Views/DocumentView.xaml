@@ -694,7 +694,7 @@
             ShouldConstrainToRootBounds="True"
             FlyoutPresenterStyle="{StaticResource AcrylicFlyoutPresenterStyle}"
             Closed="OnAnnotationEditorFlyoutClosed">
-            <StackPanel Width="340" Spacing="8">
+            <StackPanel Width="396" Spacing="8">
                 <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="4">
                     <StackPanel Spacing="1" VerticalAlignment="Center">
                         <TextBlock
@@ -769,19 +769,20 @@
                     MinHeight="68"
                     MaxHeight="150" />
 
-                <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="6">
-                    <Button
-                        x:Name="AnnotationEditorDeleteButton"
-                        Click="OnAnnotationEditorDeleteClick"
-                        Visibility="Collapsed" />
-                    <Button
-                        x:Name="AnnotationEditorSaveButton"
-                        Grid.Column="1"
-                        Style="{StaticResource AccentButtonStyle}"
-                        Click="OnAnnotationEditorSaveClick" />
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6">
+                        <Button
+                            x:Name="AnnotationEditorDeleteButton"
+                            Click="OnAnnotationEditorDeleteClick"
+                            Visibility="Collapsed" />
+                        <Button
+                            x:Name="AnnotationEditorSaveButton"
+                            Style="{StaticResource AccentButtonStyle}"
+                            Click="OnAnnotationEditorSaveClick" />
+                    </StackPanel>
                     <StackPanel
                         x:Name="AnnotationEditorColorRow"
-                        Grid.Column="3"
+                        Grid.Column="2"
                         Orientation="Horizontal"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Center"
@@ -875,6 +876,7 @@
         <!-- Empty state when no document is open -->
         <StackPanel
             x:Name="EmptyStatePanel"
+            Margin="24,0"
             HorizontalAlignment="Center"
             VerticalAlignment="Center"
             RenderTransformOrigin="0.5,0.5"
@@ -891,6 +893,8 @@
             <TextBlock
                 x:Uid="EmptyStateTitle"
                 HorizontalAlignment="Center"
+                TextAlignment="Center"
+                TextWrapping="Wrap"
                 Style="{StaticResource TitleTextBlockStyle}" />
             <TextBlock
                 x:Uid="EmptyStateSubtitle"
@@ -921,7 +925,7 @@
             HorizontalAlignment="Center"
             VerticalAlignment="Top"
             MaxWidth="600"
-            Margin="0,24,0,0"
+            Margin="16,24,16,0"
             Canvas.ZIndex="110"
             Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}"
             BackgroundSizing="InnerBorderEdge"
@@ -2032,7 +2036,8 @@
                     x:Name="FullScreenInfoBarContainer"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Top"
-                    Margin="0,52,0,0"
+                    MaxWidth="600"
+                    Margin="16,52,16,0"
                     Canvas.ZIndex="100"
                     Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}"
                     BackgroundSizing="InnerBorderEdge"
@@ -2168,7 +2173,7 @@
                                 <TextBox
                                     x:Name="DocumentSearchBox"
                                     x:Uid="SearchBox"
-                                    Width="230"
+                                    Width="250"
                                     Height="30"
                                     MinHeight="30"
                                     Padding="28,4,8,4"
@@ -2411,11 +2416,12 @@
                                         Placement="Bottom"
                                         FlyoutPresenterStyle="{StaticResource AcrylicFlyoutPresenterStyle}">
                                         <StackPanel Width="216" Padding="4" Spacing="8">
-                                            <Grid ColumnDefinitions="*,Auto">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                                                 <TextBlock
                                                     x:Uid="ToolbarThicknessHeader"
                                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                     Style="{StaticResource CaptionTextBlockStyle}"
+                                                    TextWrapping="Wrap"
                                                     VerticalAlignment="Center" />
                                                 <TextBlock
                                                     x:Name="ToolbarThicknessValueText"
@@ -2706,6 +2712,7 @@
                 Grid.Row="1"
                 Height="32"
                 Background="Transparent"
+                SizeChanged="OnStatusBarSizeChanged"
                 Visibility="{x:Bind converters:UiHelpers.CollapsedIf(ViewModel.IsPresentationMode), Mode=OneWay}">
                 <Border
                     x:Name="StatusBarBackdropBorder"
@@ -2716,16 +2723,17 @@
                         <CompositeTransform x:Name="StatusBarBackdropTransform" />
                     </Border.RenderTransform>
                 </Border>
-                <Grid Padding="12,0">
+                <Grid Padding="12,0" ColumnSpacing="8">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
                     <!-- Left-aligned elements -->
                     <StackPanel
                         x:Name="StatusBarLeftPanel"
                         Grid.Column="0"
+                        HorizontalAlignment="Left"
                         Orientation="Horizontal"
                         Spacing="8"
                         VerticalAlignment="Center">

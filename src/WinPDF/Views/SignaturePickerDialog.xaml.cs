@@ -148,6 +148,11 @@ public sealed partial class SignaturePickerDialog : ContentDialog
             return;
         }
 
+        if (DialogRootGrid is not null)
+        {
+            DialogRootGrid.Width = Math.Clamp(XamlRoot.Size.Width - 32.0, 440.0, 560.0);
+        }
+
         double reserved = OpaqueWarningPanel.Visibility == Visibility.Visible ? 430.0 : 250.0;
         SignaturesGridView.MaxHeight = Math.Max(140.0, XamlRoot.Size.Height - reserved);
     }
@@ -243,7 +248,7 @@ public sealed partial class SignaturePickerDialog : ContentDialog
             Placement = FlyoutPlacementMode.BottomEdgeAlignedRight,
         };
 
-        StackPanel flyoutBody = new() { Spacing = 10, MaxWidth = 220 };
+        StackPanel flyoutBody = new() { Spacing = 10, MaxWidth = 260 };
         flyoutBody.Children.Add(new TextBlock
         {
             Text = ResourceStrings.Get(ResourceKeys.SignatureDialogDeleteConfirmText),

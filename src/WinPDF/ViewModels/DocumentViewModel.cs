@@ -3678,7 +3678,8 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
     /// </summary>
     /// <param name="currentPage">Zero-based active page index.</param>
     /// <param name="margin">Adjacent page margin to retain (default 1).</param>
-    public void TrimThumbnailsForBackground(int currentPage, int margin = 1)
+    /// <param name="keepRealized">When <see langword="true"/>, retains currently realized (visible) thumbnails.</param>
+    public void TrimThumbnailsForBackground(int currentPage, int margin = 1, bool keepRealized = false)
     {
         if (_isDisposed)
         {
@@ -3687,7 +3688,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
 
         foreach (ThumbnailItemViewModel item in Thumbnails)
         {
-            if (Math.Abs(item.PageIndex - currentPage) > margin)
+            if (Math.Abs(item.PageIndex - currentPage) > margin && (!keepRealized || !item.IsRealized))
             {
                 if (item.LoadCancellation is not null)
                 {

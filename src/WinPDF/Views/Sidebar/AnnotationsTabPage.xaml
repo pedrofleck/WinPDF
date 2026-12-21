@@ -48,7 +48,8 @@
                         Margin="4,4,4,2"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         FontWeight="SemiBold"
-                        Style="{StaticResource CaptionTextBlockStyle}" />
+                        Style="{StaticResource CaptionTextBlockStyle}"
+                        TextWrapping="Wrap" />
 
                     <ListView
                         IsItemClickEnabled="True"
@@ -107,18 +108,21 @@
                                                 Text="{x:Bind IssuerName}"
                                                 TextTrimming="CharacterEllipsis"
                                                 Visibility="{x:Bind converters:UiHelpers.VisibleIf(HasIssuerName)}" />
-                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                                                 <TextBlock
+                                                    Grid.Column="0"
                                                     FontSize="11"
                                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                                     Text="{x:Bind FormattedSigningTime}"
+                                                    TextTrimming="CharacterEllipsis"
                                                     Visibility="{x:Bind converters:UiHelpers.VisibleIf(HasSigningTime)}" />
                                                 <TextBlock
+                                                    Grid.Column="1"
                                                     FontSize="11"
                                                     Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                                     Text="{x:Bind PageBadgeText}"
                                                     Visibility="{x:Bind converters:UiHelpers.VisibleIf(HasPageLocation)}" />
-                                            </StackPanel>
+                                            </Grid>
                                         </StackPanel>
                                     </Grid>
                                 </Border>
@@ -138,6 +142,7 @@
                         MinHeight="28"
                         FontSize="12.5"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        ContentTemplate="{StaticResource WrappingTextContentTemplate}"
                         IsChecked="{x:Bind ViewModel.CurrentDocument.FilterCommentsOnly, Mode=TwoWay}" />
 
                     <TextBlock
@@ -185,28 +190,33 @@
                                                 Glyph="{x:Bind IconGlyph, Mode=OneWay}" />
                                         </Grid>
 
-                                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                                            <Ellipse Width="8" Height="8" VerticalAlignment="Center">
+                                        <Grid Grid.Row="0" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="5">
+                                            <Ellipse Grid.Column="0" Width="8" Height="8" VerticalAlignment="Center">
                                                 <Ellipse.Fill>
                                                     <SolidColorBrush Color="{x:Bind SwatchColor, Mode=OneWay}" />
                                                 </Ellipse.Fill>
                                             </Ellipse>
                                             <TextBlock
+                                                Grid.Column="1"
                                                 FontWeight="SemiBold"
                                                 FontSize="12.5"
                                                 Text="{x:Bind TitleText, Mode=OneWay}"
+                                                TextTrimming="CharacterEllipsis"
+                                                ToolTipService.ToolTip="{x:Bind TitleText, Mode=OneWay}"
                                                 VerticalAlignment="Center" />
                                             <TextBlock
+                                                Grid.Column="2"
                                                 FontSize="11.5"
                                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                                 Text="·"
                                                 VerticalAlignment="Center" />
                                             <TextBlock
+                                                Grid.Column="3"
                                                 FontSize="11.5"
                                                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                                                 Text="{x:Bind PageBadgeText}"
                                                 VerticalAlignment="Center" />
-                                        </StackPanel>
+                                        </Grid>
 
                                         <Button
                                             x:Uid="Annotations_DeleteButton"
@@ -236,23 +246,26 @@
                                             TextWrapping="Wrap"
                                             Visibility="{x:Bind converters:UiHelpers.VisibleIf(HasBodyText), Mode=OneWay}" />
 
-                                        <StackPanel
+                                        <Grid
                                             Grid.Row="2"
                                             Grid.Column="1"
                                             Grid.ColumnSpan="2"
-                                            Orientation="Horizontal"
-                                            Spacing="8">
+                                            ColumnDefinitions="*,Auto"
+                                            ColumnSpacing="8">
                                             <TextBlock
+                                                Grid.Column="0"
                                                 FontSize="11"
                                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                                 Text="{x:Bind Author, Mode=OneWay}"
+                                                TextTrimming="CharacterEllipsis"
                                                 Visibility="{x:Bind converters:UiHelpers.VisibleIf(HasAuthor), Mode=OneWay}" />
                                             <TextBlock
+                                                Grid.Column="1"
                                                 FontSize="11"
                                                 Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                                 Text="{x:Bind FormattedDate, Mode=OneWay}"
                                                 Visibility="{x:Bind converters:UiHelpers.VisibleIf(HasDate), Mode=OneWay}" />
-                                        </StackPanel>
+                                        </Grid>
                                     </Grid>
                                 </Border>
                             </DataTemplate>

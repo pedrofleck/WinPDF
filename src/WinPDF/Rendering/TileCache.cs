@@ -316,9 +316,13 @@ public sealed class TileCache : IDisposable
     /// <param name="documentId">Engine-assigned document id.</param>
     /// <param name="currentPage">Zero-based active page index.</param>
     /// <param name="margin">Number of adjacent pages to retain (default 1).</param>
-    public void TrimPagesOutside(long documentId, int currentPage, int margin = 1)
+    /// <param name="keepThumbnails">When <see langword="true"/>, retains cached <see cref="TileKind.Thumbnail"/> entries.</param>
+    public void TrimPagesOutside(long documentId, int currentPage, int margin = 1, bool keepThumbnails = false)
     {
-        RemoveWhere(key => (documentId <= 0 || key.DocumentId == documentId) && Math.Abs(key.PageIndex - currentPage) > margin);
+        RemoveWhere(key =>
+            (documentId <= 0 || key.DocumentId == documentId) &&
+            Math.Abs(key.PageIndex - currentPage) > margin &&
+            (!keepThumbnails || key.Kind != TileKind.Thumbnail));
     }
 
     /// <summary>

@@ -6,6 +6,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:converters="using:WinPDF.Converters"
+    xmlns:controls="using:WinPDF.Controls"
     xmlns:vm="using:WinPDF.ViewModels"
     Background="Transparent"
     mc:Ignorable="d">
@@ -35,6 +36,7 @@
                 x:Uid="Settings_Page_Title"
                 FontSize="28"
                 FontWeight="SemiBold"
+                TextWrapping="Wrap"
                 Margin="0,0,0,36">
                 <TextBlock.RenderTransform>
                     <CompositeTransform x:Name="SettingsHeaderTransform" />
@@ -59,7 +61,8 @@
                     <TextBlock
                         x:Uid="Settings_Nav_Appearance"
                         FontWeight="SemiBold"
-                        Style="{StaticResource SubtitleTextBlockStyle}" />
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        TextWrapping="Wrap" />
 
                     <Border
                         Padding="16"
@@ -77,7 +80,8 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                 <TextBlock
                                     x:Uid="Settings_Theme_Header"
-                                    Style="{StaticResource BodyTextBlockStyle}" />
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap" />
                                 <TextBlock
                                     x:Uid="Settings_Theme_Description"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -86,7 +90,8 @@
                             </StackPanel>
                             <ComboBox
                                 Grid.Column="2"
-                                Width="180"
+                                MinWidth="180"
+                                MaxWidth="260"
                                 VerticalAlignment="Center"
                                 SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}">
                                 <ComboBoxItem x:Uid="Settings_Theme_System" />
@@ -107,7 +112,8 @@
                     <TextBlock
                         x:Uid="Settings_Nav_Viewing"
                         FontWeight="SemiBold"
-                        Style="{StaticResource SubtitleTextBlockStyle}" />
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        TextWrapping="Wrap" />
 
                     <!-- Card: Default viewing mode -->
                     <Border
@@ -126,7 +132,8 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                 <TextBlock
                                     x:Uid="Settings_Viewing_ModeHeader"
-                                    Style="{StaticResource BodyTextBlockStyle}" />
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap" />
                                 <TextBlock
                                     x:Uid="Settings_Viewing_ModeDescription"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -135,7 +142,8 @@
                             </StackPanel>
                             <ComboBox
                                 Grid.Column="2"
-                                Width="180"
+                                MinWidth="180"
+                                MaxWidth="260"
                                 VerticalAlignment="Center"
                                 SelectedIndex="{x:Bind ViewModel.ViewModeIndex, Mode=TwoWay}">
                                 <ComboBoxItem x:Uid="Settings_Viewing_ModeContinuous" />
@@ -161,7 +169,8 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                 <TextBlock
                                     x:Uid="Settings_Viewing_ZoomHeader"
-                                    Style="{StaticResource BodyTextBlockStyle}" />
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap" />
                                 <TextBlock
                                     x:Uid="Settings_Viewing_ZoomDescription"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -170,7 +179,8 @@
                             </StackPanel>
                             <ComboBox
                                 Grid.Column="2"
-                                Width="180"
+                                MinWidth="180"
+                                MaxWidth="260"
                                 VerticalAlignment="Center"
                                 SelectedIndex="{x:Bind ViewModel.DefaultZoomIndex, Mode=TwoWay}">
                                 <ComboBoxItem x:Uid="Settings_Viewing_ZoomFitWidth" />
@@ -197,7 +207,8 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                 <TextBlock
                                     x:Uid="Settings_Viewing_ReopenHeader"
-                                    Style="{StaticResource BodyTextBlockStyle}" />
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap" />
                                 <TextBlock
                                     x:Uid="Settings_Viewing_ReopenDescription"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -228,7 +239,8 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                 <TextBlock
                                     x:Uid="Settings_Viewing_RememberPageHeader"
-                                    Style="{StaticResource BodyTextBlockStyle}" />
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap" />
                                 <TextBlock
                                     x:Uid="Settings_Viewing_RememberPageDescription"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -259,7 +271,8 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                 <TextBlock
                                     x:Uid="Settings_Viewing_SaveViewHeader"
-                                    Style="{StaticResource BodyTextBlockStyle}" />
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap" />
                                 <TextBlock
                                     x:Uid="Settings_Viewing_SaveViewDescription"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -290,7 +303,8 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                 <TextBlock
                                     x:Uid="Settings_Viewing_RememberWindowSizeHeader"
-                                    Style="{StaticResource BodyTextBlockStyle}" />
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap" />
                                 <TextBlock
                                     x:Uid="Settings_Viewing_RememberWindowSizeDescription"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -315,7 +329,8 @@
                     <TextBlock
                         x:Uid="Settings_Nav_Annotations"
                         FontWeight="SemiBold"
-                        Style="{StaticResource SubtitleTextBlockStyle}" />
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        TextWrapping="Wrap" />
 
                     <!-- Card: Draw with touch -->
                     <Border
@@ -335,7 +350,8 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                 <TextBlock
                                     x:Uid="Settings_Annotations_TouchHeader"
-                                    Style="{StaticResource BodyTextBlockStyle}" />
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap" />
                                 <TextBlock
                                     x:Uid="Settings_Annotations_TouchDescription"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -366,7 +382,8 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                 <TextBlock
                                     x:Uid="Settings_Annotations_StrokeTimeoutHeader"
-                                    Style="{StaticResource BodyTextBlockStyle}" />
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap" />
                                 <TextBlock
                                     x:Uid="Settings_Annotations_StrokeTimeoutDescription"
                                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -375,7 +392,8 @@
                             </StackPanel>
                             <ComboBox
                                 Grid.Column="2"
-                                Width="210"
+                                MinWidth="210"
+                                MaxWidth="260"
                                 VerticalAlignment="Center"
                                 SelectedIndex="{x:Bind ViewModel.InkStrokeGroupingIndex, Mode=TwoWay}">
                                 <ComboBoxItem x:Uid="Settings_Annotations_StrokeTimeout_Off" />
@@ -406,7 +424,8 @@
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                     <TextBlock
                                         x:Uid="Settings_Annotations_AutoSaveHeader"
-                                        Style="{StaticResource BodyTextBlockStyle}" />
+                                        Style="{StaticResource BodyTextBlockStyle}"
+                                        TextWrapping="Wrap" />
                                     <TextBlock
                                         x:Uid="Settings_Annotations_AutoSaveDescription"
                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -428,10 +447,12 @@
                                         Grid.Column="0"
                                         x:Uid="Settings_Annotations_AutoSaveIntervalHeader"
                                         VerticalAlignment="Center"
-                                        Style="{StaticResource BodyTextBlockStyle}" />
+                                        Style="{StaticResource BodyTextBlockStyle}"
+                                        TextWrapping="Wrap" />
                                     <ComboBox
                                         Grid.Column="1"
-                                        Width="210"
+                                        MinWidth="210"
+                                        MaxWidth="260"
                                         VerticalAlignment="Center"
                                         SelectedIndex="{x:Bind ViewModel.AutoSaveIntervalIndex, Mode=TwoWay}">
                                         <ComboBoxItem x:Uid="Settings_Annotations_AutoSaveInterval_5s" />
@@ -457,7 +478,8 @@
                     <TextBlock
                         x:Uid="Settings_Nav_Advanced"
                         FontWeight="SemiBold"
-                        Style="{StaticResource SubtitleTextBlockStyle}" />
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        TextWrapping="Wrap" />
 
                     <!-- Card: Application display language -->
                     <Border
@@ -477,7 +499,8 @@
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                     <TextBlock
                                         x:Uid="Settings_Advanced_LanguageHeader"
-                                        Style="{StaticResource BodyTextBlockStyle}" />
+                                        Style="{StaticResource BodyTextBlockStyle}"
+                                        TextWrapping="Wrap" />
                                     <TextBlock
                                         x:Uid="Settings_Advanced_LanguageDescription"
                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -489,23 +512,24 @@
                                         Style="{StaticResource CaptionTextBlockStyle}"
                                         TextWrapping="Wrap"
                                         Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.IsLanguageRestartNoticeVisible), Mode=OneWay}" />
-                                    <StackPanel
-                                        Orientation="Horizontal"
-                                        Spacing="8"
-                                        Margin="0,6,0,0"
-                                        Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.IsSelectedLanguageBeta), Mode=OneWay}">
-                                        <Button
-                                            x:Uid="Settings_Advanced_BetaFeedbackLink"
-                                            Command="{x:Bind ViewModel.ReportBetaTranslationFeedbackCommand}" />
-                                    </StackPanel>
                                 </StackPanel>
                                 <ComboBox
                                     x:Name="LanguageComboBox"
                                     Grid.Column="2"
-                                    Width="210"
+                                    MinWidth="210"
+                                    MaxWidth="265"
                                     VerticalAlignment="Center"
                                     SelectionChanged="OnLanguageComboBoxSelectionChanged" />
                             </Grid>
+
+                            <Button
+                                x:Uid="Settings_Advanced_BetaFeedbackLink"
+                                Margin="36,0,0,0"
+                                HorizontalAlignment="Left"
+                                HorizontalContentAlignment="Left"
+                                ContentTemplate="{StaticResource WrappingTextContentTemplate}"
+                                Command="{x:Bind ViewModel.ReportBetaTranslationFeedbackCommand}"
+                                Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.IsSelectedLanguageBeta), Mode=OneWay}" />
 
                             <StackPanel
                                 Spacing="12"
@@ -515,7 +539,8 @@
                                     <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4">
                                         <TextBlock
                                             x:Uid="Settings_Advanced_AiTranslationsHeader"
-                                            Style="{StaticResource BodyTextBlockStyle}" />
+                                            Style="{StaticResource BodyTextBlockStyle}"
+                                            TextWrapping="Wrap" />
                                         <TextBlock
                                             x:Uid="Settings_Advanced_AiTranslationsDescription"
                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -550,7 +575,8 @@
                                 <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
                                     <TextBlock
                                         x:Uid="Settings_Advanced_LogsHeader"
-                                        Style="{StaticResource BodyTextBlockStyle}" />
+                                        Style="{StaticResource BodyTextBlockStyle}"
+                                        TextWrapping="Wrap" />
                                     <TextBlock
                                         x:Uid="Settings_Advanced_LogsDescription"
                                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
@@ -559,18 +585,21 @@
                                     <TextBlock
                                         Foreground="{ThemeResource TextFillColorTertiaryBrush}"
                                         Style="{StaticResource CaptionTextBlockStyle}"
+                                        TextWrapping="Wrap"
                                         Text="{x:Bind ViewModel.FormattedLogSize, Mode=OneWay}" />
                                 </StackPanel>
                                 <Button
                                     Grid.Column="2"
                                     x:Uid="Settings_Advanced_OpenLogsButton"
+                                    MaxWidth="220"
+                                    ContentTemplate="{StaticResource WrappingTextContentTemplate}"
                                     VerticalAlignment="Center"
                                     Command="{x:Bind ViewModel.OpenLogsFolderCommand}" />
                             </Grid>
 
                             <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
 
-                            <StackPanel Orientation="Horizontal" Spacing="8">
+                            <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8">
                                 <Button
                                     x:Uid="Settings_Advanced_ExportReportButton"
                                     Command="{x:Bind ViewModel.ExportBugReportCommand}" />
@@ -581,7 +610,7 @@
                                     x:Uid="Settings_Advanced_ClearLogsButton"
                                     Style="{StaticResource SubtleButtonStyle}"
                                     Command="{x:Bind ViewModel.ClearLogsCommand}" />
-                            </StackPanel>
+                            </controls:WrapPanel>
                         </StackPanel>
                     </Border>
                 </StackPanel>
@@ -605,7 +634,8 @@
                 <TextBlock
                     x:Uid="Settings_Nav_About"
                     FontWeight="SemiBold"
-                    Style="{StaticResource SubtitleTextBlockStyle}" />
+                    Style="{StaticResource SubtitleTextBlockStyle}"
+                    TextWrapping="Wrap" />
 
                 <StackPanel Orientation="Horizontal" Spacing="16">
                     <Image
@@ -639,19 +669,24 @@
                     <TextBlock
                         x:Uid="Settings_About_Copyright"
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                        Style="{StaticResource BodyTextBlockStyle}" />
+                        Style="{StaticResource BodyTextBlockStyle}"
+                        TextWrapping="Wrap" />
 
                     <HyperlinkButton
                         x:Name="LicenseLinkButton"
                         x:Uid="Settings_About_LicenseLink"
                         Margin="0,6,0,0"
                         Padding="0"
+                        HorizontalContentAlignment="Left"
+                        ContentTemplate="{StaticResource WrappingTextContentTemplate}"
                         Click="OnLicenseLinkClick" />
 
                     <HyperlinkButton
                         x:Name="ThirdPartyNoticesLinkButton"
                         x:Uid="Settings_About_ThirdPartyLink"
                         Padding="0"
+                        HorizontalContentAlignment="Left"
+                        ContentTemplate="{StaticResource WrappingTextContentTemplate}"
                         Click="OnThirdPartyNoticesLinkClick" />
                 </StackPanel>
 
@@ -694,24 +729,32 @@
                         <StackPanel Margin="0,2,0,0" Spacing="8">
                             <Button
                                 HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Left"
+                                HorizontalContentAlignment="Stretch"
                                 Command="{x:Bind ViewModel.OpenKoFiSupportCommand}">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <FontIcon FontSize="14" Glyph="&#xEC32;" />
-                                    <TextBlock x:Uid="Settings_About_KoFiButtonText" VerticalAlignment="Center" />
-                                </StackPanel>
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <FontIcon Grid.Column="0" FontSize="14" Glyph="&#xEC32;" VerticalAlignment="Center" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        x:Uid="Settings_About_KoFiButtonText"
+                                        VerticalAlignment="Center"
+                                        TextWrapping="Wrap" />
+                                </Grid>
                             </Button>
 
                             <Button
                                 x:Name="PixSupportButton"
                                 HorizontalAlignment="Stretch"
-                                HorizontalContentAlignment="Left"
+                                HorizontalContentAlignment="Stretch"
                                 Click="OnPixSupportClick"
                                 Visibility="Collapsed">
-                                <StackPanel Orientation="Horizontal" Spacing="8">
-                                    <FontIcon FontSize="14" Glyph="&#xED14;" />
-                                    <TextBlock x:Uid="Settings_About_PixButtonText" VerticalAlignment="Center" />
-                                </StackPanel>
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <FontIcon Grid.Column="0" FontSize="14" Glyph="&#xED14;" VerticalAlignment="Center" />
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        x:Uid="Settings_About_PixButtonText"
+                                        VerticalAlignment="Center"
+                                        TextWrapping="Wrap" />
+                                </Grid>
                             </Button>
                         </StackPanel>
                     </StackPanel>

@@ -391,6 +391,12 @@ public sealed partial class MainWindow : Window
     {
         CancelInactiveEfficiencyTimer();
         _isWindowMinimized = true;
+        if (_isInEfficiencyMode)
+        {
+            DispatcherQueue?.TryEnqueue(() => ViewModel.HandleWindowMinimized(isWindowHidden: true));
+            return;
+        }
+
         ApplyEfficiencyModeCore(true);
     }
 
@@ -466,7 +472,7 @@ public sealed partial class MainWindow : Window
             {
                 _ellipsisWaveStoryboard?.Stop();
 
-                ViewModel.HandleWindowMinimized();
+                ViewModel.HandleWindowMinimized(isWindowHidden: _isWindowMinimized);
 
                 if (MainContentFrame.Content is DocumentView docView)
                 {

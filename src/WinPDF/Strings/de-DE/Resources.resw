@@ -64,7 +64,7 @@
   <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>Dieses Dokument enthält keine Anmerkungen.</value></data>
   <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>Noch keine Seiten mit Lesezeichen.</value></data>
   <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>Dieses Dokument enthält keine eingebetteten Anhänge.</value></data>
-  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Lesezeichen für diese Seite setzen</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Lesezeichen hinzufügen</value></data>
   <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>Lesezeichen entfernen</value></data>
   <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Aktuelle Seite</value></data>
   <data name="Page_CountFormat" xml:space="preserve"><value>von {0}</value></data>

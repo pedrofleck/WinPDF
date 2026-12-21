@@ -64,7 +64,7 @@
   <data name="AnnotationsEmptyText.Text" xml:space="preserve"><value>Dit document heeft geen annotaties.</value></data>
   <data name="BookmarksEmptyText.Text" xml:space="preserve"><value>Nog geen pagina’s met bladwijzer.</value></data>
   <data name="AttachmentsEmptyText.Text" xml:space="preserve"><value>Dit document heeft geen ingesloten bijlagen.</value></data>
-  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Bladwijzer toevoegen aan deze pagina</value></data>
+  <data name="BookmarkCurrentPageButton.Text" xml:space="preserve"><value>Bladwijzer toevoegen</value></data>
   <data name="BookmarkRemoveButton.Text" xml:space="preserve"><value>Bladwijzer verwijderen</value></data>
   <data name="PageNumberBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Huidige pagina</value></data>
   <data name="Page_CountFormat" xml:space="preserve"><value>van {0}</value></data>

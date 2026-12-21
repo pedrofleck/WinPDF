@@ -13,7 +13,7 @@ namespace WinPDF.Views;
 /// </summary>
 public sealed partial class SettingsView : Page
 {
-    private const double ResponsiveBreakpoint = 860.0;
+    private const double ResponsiveBreakpoint = 960.0;
     private Storyboard? _entranceStoryboard;
     private bool _isUpdatingLanguageCombo;
 
@@ -163,6 +163,13 @@ public sealed partial class SettingsView : Page
         if (width <= 0)
         {
             return;
+        }
+
+        if (SettingsRootGrid is not null)
+        {
+            SettingsRootGrid.Margin = width < 640.0
+                ? new Thickness(20, 32, 20, 32)
+                : new Thickness(36, 40, 36, 36);
         }
 
         if (width >= ResponsiveBreakpoint)
