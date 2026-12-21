@@ -166,14 +166,17 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
   - Escopo de DI por janela (`WindowSession` + `WindowManager`), desestaticização do `PdfPageCanvas` via `PdfCanvasHost`, e modelo de abas (`DocumentTabItem`, `TabHibernationSnapshot`, `Tabs`, `SelectedTab`, `_closedTabsHistory`) no `ShellViewModel` preservando estado independente por aba (`CurrentPageIndex`, `ZoomFactor`, `ViewMode`, `LastVerticalOffset`, `LastHorizontalOffset`, histórico de busca, barra lateral e pilha de Undo/Redo).
 - [x] **Fase 2 — Barra de Abas Nativa (`TabView`) e Atalhos (`MainWindow.xaml` — `v0.7.0`):**
   - `TabView` nativo do WinUI 3 integrado ao Mica, visível apenas com > 1 aba, abas de largura igual (`TabWidthMode="Equal"`), indicador de modificação (`•`), indicador de hibernação, fechar com clique do meio, `TabDroppedOutside` (arrastar para nova janela), `Ctrl+T`, `Ctrl+W`/`Ctrl+F4`, `Ctrl+Tab`/`Ctrl+Shift+Tab`, `Ctrl+1..9` e `Ctrl+Shift+T` (reabrir último fechado).
-- [ ] **Fase 3 — Preferência de Abertura, `SplitButton` Extensível, Recentes e Single-Instance (`v0.7.0`):**
-  - `DefaultOpenBehavior` (Nova aba por padrão, invertível para Nova janela nas Configurações), `SplitButton` no botão Abrir com opção secundária, **Abrir lado a lado…**, **Reabrir último fechado**, e espaço reservado para **Documentos recentes** (junto com a tela inicial de recentes).
-  - Redirecionamento single-instance (`AppInstance.FindOrRegisterForKey`) para abrir `.pdf` do Explorer em nova aba/janela.
-- [ ] **Fase 4 — Abrir Lado a Lado (Split View Interno) (`v0.7.0`):**
+- [x] **Fase 3 — Preferência de Abertura, `SplitButton` Extensível, Restauração de Abas e Single-Instance (`v0.7.0`):**
+  - `DefaultOpenBehavior` (Nova aba por padrão, invertível para Nova janela nas Configurações), `SplitButton` no botão Abrir com opção secundária, **Abrir lado a lado…** (placeholder), **Reabrir aba fechada**, e espaço reservado para **Documentos recentes** (integrado na Fase 4).
+  - Opção renomeada para *"Reabrir último(s) documento(s) ao iniciar"*, persistindo e restaurando todas as abas abertas (`LastOpenedTabs` / `LastOpenedTabIndex`).
+  - Redirecionamento single-instance (`Program.cs` + `AppInstance.FindOrRegisterForKey`) para abrir `.pdf` do Explorer em nova aba/janela.
+- [ ] **Fase 4 — Tela Inicial com Documentos Recentes (`v0.7.0`):**
+  - Tela inicial com lista de documentos recentes (`RecentFiles`), abertura rápida, remoção da lista e integração da lista real no dropdown do `SplitButton` "Abrir arquivo".
+- [ ] **Fase 5 — Abrir Lado a Lado (Split View Interno) (`v0.7.0`):**
   - Dois `DocumentView` lado a lado com divisor redimensionável (`SplitterContainer`) na mesma janela, indicador de painel ativo e roteamento de comandos/atalhos.
-- [ ] **Fase 5 — Hibernação Automática de Abas Inativas (`v0.7.0`):**
+- [ ] **Fase 6 — Hibernação Automática de Abas Inativas (`v0.7.0`):**
   - Hibernar abas limpas em background (fechando `FPDF_DOCUMENT` e limpando `TileCache`/miniaturas, mantendo `TabHibernationSnapshot` de ~2 KB) para economizar RAM sem escrita em SSD, protegendo abas com alterações não salvas.
-- [ ] **Menu Compartilhar nativo do Windows e Testes (`v0.7.0`):**
+- [ ] **Fase 7 — Menu Compartilhar nativo do Windows e Testes (`v0.7.0`):**
   - Menu **Compartilhar** nativo e expansão do `AutoTestRunner` / `RamBenchmarkRunner` cobrindo múltiplas abas, hibernação e lado a lado com zero vazamento de handles nativos.
 - [ ] **Formulários (AcroForms), Anexos, Marcadores, Auto-Updater e Testes (`v0.7.1+`):**
   - Exportação de anexos embutidos (`FPDFAttachment_GetFile` em `AttachmentsTabPage.xaml`).

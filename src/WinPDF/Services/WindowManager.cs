@@ -229,4 +229,41 @@ public sealed class WindowManager
         });
         return newWindow;
     }
+
+    /// <summary>
+    /// Opens a new <see cref="MainWindow"/> and loads the specified PDF files as tabs inside it.
+    /// </summary>
+    /// <param name="filePaths">PDF file paths to open in the new window.</param>
+    /// <returns>The newly created and activated <see cref="MainWindow"/>.</returns>
+    public MainWindow OpenNewWindowWithFiles(IReadOnlyList<string> filePaths)
+    {
+        IServiceProvider services = _rootServices
+            ?? throw new InvalidOperationException("WindowManager has not been initialized with root services.");
+
+        WindowSession newSession = CreateSession(services);
+        MainWindow newWindow = new(newSession);
+        newWindow.BringToForeground();
+        SetActiveSession(newSession);
+
+        if (filePaths is { Count: > 0 })
+        {
+            List<string> copy = filePaths.Where(p => !string.IsNullOrWhiteSpace(p)).ToList();
+            newWindow.DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+            {
+                _ = OpenFilesSequentiallyAsync(newSession.ShellViewModel, copy);
+                newWindow.BringToForeground();
+                SetActiveSession(newSession);
+            });
+        }
+
+        return newWindow;
+    }
+
+    private static async Task OpenFilesSequentiallyAsync(ShellViewModel shellViewModel, IReadOnlyList<string> filePaths)
+    {
+        foreach (string path in filePaths)
+        {
+            await shellViewModel.OpenFilePathAsync(path, default, openInNewTab: true);
+        }
+    }
 }

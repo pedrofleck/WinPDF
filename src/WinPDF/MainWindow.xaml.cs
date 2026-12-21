@@ -2521,6 +2521,30 @@ public sealed partial class MainWindow : Window
             }
 
             Services.SettingsService.PruneDocumentStates(s.DocumentStates);
+
+            List<Models.SavedOpenTab> openTabs = [];
+            int activeTabIndex = 0;
+            foreach (DocumentTabItem tab in ViewModel.Tabs)
+            {
+                if (string.IsNullOrWhiteSpace(tab.FilePath))
+                {
+                    continue;
+                }
+
+                if (ReferenceEquals(tab, ViewModel.SelectedTab))
+                {
+                    activeTabIndex = openTabs.Count;
+                }
+
+                openTabs.Add(new Models.SavedOpenTab
+                {
+                    FilePath = tab.FilePath,
+                    PageIndex = Math.Max(0, tab.Document?.CurrentPageIndex ?? tab.HibernatedState?.CurrentPageIndex ?? 0)
+                });
+            }
+
+            s.LastOpenedTabs = openTabs;
+            s.LastOpenedTabIndex = activeTabIndex;
         });
 
         ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
@@ -2749,6 +2773,7 @@ public sealed partial class MainWindow : Window
             DocumentTabStripContainer.Margin = new Thickness(paneWidth, 0, 0, 0);
             DocumentTabStripContainer.CornerRadius = new CornerRadius(8, 0, 0, 0);
             DocumentTabStripContainer.BorderThickness = new Thickness(1, 1, 0, 1);
+            DocumentTabStripContainer.Padding = new Thickness(8, 1, 4, 0);
             DocumentTabStripTransform.TranslateX = -paneWidth;
             var tabStripTranslate = new DoubleAnimation
             {
@@ -2840,6 +2865,7 @@ public sealed partial class MainWindow : Window
             DocumentTabStripContainer.Margin = new Thickness(0);
             DocumentTabStripContainer.CornerRadius = new CornerRadius(8, 0, 0, 0);
             DocumentTabStripContainer.BorderThickness = new Thickness(1, 1, 0, 1);
+            DocumentTabStripContainer.Padding = new Thickness(8, 1, 4, 0);
             DocumentTabStripTransform.TranslateX = paneWidth;
             var tabStripCloseTranslate = new DoubleAnimation
             {
@@ -2883,6 +2909,7 @@ public sealed partial class MainWindow : Window
         DocumentTabStripTransform.TranslateX = 0.0;
         DocumentTabStripContainer.CornerRadius = sidebarOpen ? new CornerRadius(8, 0, 0, 0) : new CornerRadius(0);
         DocumentTabStripContainer.BorderThickness = sidebarOpen ? new Thickness(1, 1, 0, 1) : new Thickness(0, 1, 0, 1);
+        DocumentTabStripContainer.Padding = sidebarOpen ? new Thickness(8, 1, 4, 0) : new Thickness(4, 1, 4, 0);
     }
 
     private void UpdateMainContainerStyle()
@@ -2897,6 +2924,7 @@ public sealed partial class MainWindow : Window
             {
                 DocumentTabStripContainer.CornerRadius = sidebarOpen ? new CornerRadius(8, 0, 0, 0) : new CornerRadius(0);
                 DocumentTabStripContainer.BorderThickness = sidebarOpen ? new Thickness(1, 1, 0, 1) : new Thickness(0, 1, 0, 1);
+                DocumentTabStripContainer.Padding = sidebarOpen ? new Thickness(8, 1, 4, 0) : new Thickness(4, 1, 4, 0);
             }
         }
         else
@@ -2907,6 +2935,7 @@ public sealed partial class MainWindow : Window
             {
                 DocumentTabStripContainer.CornerRadius = new CornerRadius(0);
                 DocumentTabStripContainer.BorderThickness = new Thickness(0, 1, 0, 1);
+                DocumentTabStripContainer.Padding = new Thickness(4, 1, 4, 0);
             }
         }
     }
@@ -3911,6 +3940,57 @@ public sealed partial class MainWindow : Window
     private void OnPrintClick(object sender, RoutedEventArgs e)
     {
         _ = ViewModel.PrintAsync();
+    }
+
+    private void OnOpenFileSplitButtonClick(SplitButton sender, SplitButtonClickEventArgs args)
+    {
+        _ = ViewModel.OpenFilePrimaryCommand.ExecuteAsync(null);
+    }
+
+    private void OnOpenFileDropdownOpening(object sender, object e)
+    {
+        if (sender is not MenuFlyout flyout)
+        {
+            return;
+        }
+
+        flyout.Items.Clear();
+        bool primaryIsNewWindow = ViewModel.SettingsService.Settings.DefaultOpenBehavior == Models.DocumentOpenTarget.NewWindow;
+
+        var secondaryItem = new MenuFlyoutItem
+        {
+            Text = ResourceStrings.Get(primaryIsNewWindow ? ResourceKeys.OpenMenuOpenInNewTab : ResourceKeys.OpenMenuOpenInNewWindow),
+            Icon = new FontIcon { Glyph = primaryIsNewWindow ? "\uE710" : "\uE8A7" }
+        };
+        secondaryItem.Click += (_, _) => _ = ViewModel.OpenFileSecondaryCommand.ExecuteAsync(null);
+        flyout.Items.Add(secondaryItem);
+
+        var sideBySideItem = new MenuFlyoutItem
+        {
+            Text = ResourceStrings.Get(ResourceKeys.OpenMenuOpenSideBySide),
+            Icon = new FontIcon { Glyph = "\uF57C" }
+        };
+        sideBySideItem.Click += (_, _) => ViewModel.OpenSideBySidePlaceholder();
+        flyout.Items.Add(sideBySideItem);
+
+        var reopenClosedItem = new MenuFlyoutItem
+        {
+            Text = ResourceStrings.Get(ResourceKeys.OpenMenuReopenClosed),
+            Icon = new FontIcon { Glyph = "\uE7A7" },
+            KeyboardAcceleratorTextOverride = "Ctrl+Shift+T",
+            IsEnabled = ViewModel.CanReopenClosedTab
+        };
+        reopenClosedItem.Click += (_, _) => _ = ViewModel.ReopenClosedTabCommand.ExecuteAsync(null);
+        flyout.Items.Add(reopenClosedItem);
+
+        flyout.Items.Add(new MenuFlyoutSeparator());
+
+        var recentPlaceholder = new MenuFlyoutItem
+        {
+            Text = ResourceStrings.Get(ResourceKeys.OpenMenuRecentPlaceholder),
+            IsEnabled = false
+        };
+        flyout.Items.Add(recentPlaceholder);
     }
 
     private void OnWindowDragOver(object sender, DragEventArgs e)

@@ -702,4 +702,25 @@ public static class ResourceKeys
 
     /// <summary>InfoBar body format when trying to open a PDF that is already open in a tab. {0} = file name.</summary>
     public const string TabAlreadyOpenInfoBarMessageFormat = "TabAlreadyOpen_InfoBarMessageFormat";
+
+    /// <summary>Dropdown menu item to open PDF file(s) in a new tab.</summary>
+    public const string OpenMenuOpenInNewTab = "OpenMenu_OpenInNewTab";
+
+    /// <summary>Dropdown menu item to open PDF file(s) in a new window.</summary>
+    public const string OpenMenuOpenInNewWindow = "OpenMenu_OpenInNewWindow";
+
+    /// <summary>Dropdown menu item to open documents side by side.</summary>
+    public const string OpenMenuOpenSideBySide = "OpenMenu_OpenSideBySide";
+
+    /// <summary>Dropdown menu item to reopen the last closed tab.</summary>
+    public const string OpenMenuReopenClosed = "OpenMenu_ReopenClosed";
+
+    /// <summary>Disabled placeholder text in the Open dropdown reserved for recent documents.</summary>
+    public const string OpenMenuRecentPlaceholder = "OpenMenu_RecentPlaceholder";
+
+    /// <summary>InfoBar title shown when side-by-side view is requested before Phase 5 lands.</summary>
+    public const string SideBySideComingSoonTitle = "SideBySide_ComingSoonTitle";
+
+    /// <summary>InfoBar message shown when side-by-side view is requested before Phase 5 lands.</summary>
+    public const string SideBySideComingSoonMessage = "SideBySide_ComingSoonMessage";
 }

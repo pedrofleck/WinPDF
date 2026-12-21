@@ -246,39 +246,59 @@ public partial class App : Application
         DiagnosticLogService.Instance.InitializeSession(shellViewModel.HasTouchDigitizer, shellViewModel.HasPenDigitizer);
         bool isSessionRestore = false;
         int initialPageIndex = 0;
+        List<SavedOpenTab>? tabsToRestore = null;
+        int activeTabIndexToRestore = 0;
 
         if (startupPdf is null && !isAutoTest && !isRamBenchmark && !isNewBlankWindow)
         {
             ISettingsService settingsService = _services.GetRequiredService<ISettingsService>();
-            if (settingsService.Settings.ReopenLastDocument &&
-                !string.IsNullOrWhiteSpace(settingsService.Settings.LastOpenedFilePath))
+            if (settingsService.Settings.ReopenLastDocument)
             {
-                string lastPath = settingsService.Settings.LastOpenedFilePath;
-                if (System.IO.File.Exists(lastPath))
+                if (settingsService.Settings.LastOpenedTabs is { Count: > 0 } savedTabs)
                 {
-                    startupPdf = lastPath;
-                    isSessionRestore = true;
-                    initialPageIndex = Math.Max(0, settingsService.Settings.LastOpenedPageIndex);
-                }
-                else
-                {
-                    string missingFileName = System.IO.Path.GetFileName(lastPath);
-                    if (string.IsNullOrWhiteSpace(missingFileName))
+                    tabsToRestore = savedTabs.Where(t => !string.IsNullOrWhiteSpace(t.FilePath)).ToList();
+                    activeTabIndexToRestore = Math.Clamp(settingsService.Settings.LastOpenedTabIndex, 0, Math.Max(0, tabsToRestore.Count - 1));
+                    SavedOpenTab? primaryTab = tabsToRestore.ElementAtOrDefault(activeTabIndexToRestore);
+                    if (primaryTab is not null && System.IO.File.Exists(primaryTab.FilePath))
                     {
-                        missingFileName = lastPath;
+                        shellViewModel.IsInitialDocumentOpening = true;
+                        shellViewModel.InitialStartupWindowBounds = shellViewModel.ConsumeStartupWindowBounds(primaryTab.FilePath);
                     }
-
-                    settingsService.Update(s =>
+                    else if (tabsToRestore.FirstOrDefault(t => System.IO.File.Exists(t.FilePath)) is { } fallbackTab)
                     {
-                        s.LastOpenedFilePath = null;
-                        s.LastOpenedPageIndex = 0;
-                    });
-                    shellViewModel.ShowMissingLastDocumentNotification(missingFileName);
+                        shellViewModel.IsInitialDocumentOpening = true;
+                        shellViewModel.InitialStartupWindowBounds = shellViewModel.ConsumeStartupWindowBounds(fallbackTab.FilePath);
+                    }
+                }
+                else if (!string.IsNullOrWhiteSpace(settingsService.Settings.LastOpenedFilePath))
+                {
+                    string lastPath = settingsService.Settings.LastOpenedFilePath;
+                    if (System.IO.File.Exists(lastPath))
+                    {
+                        startupPdf = lastPath;
+                        isSessionRestore = true;
+                        initialPageIndex = Math.Max(0, settingsService.Settings.LastOpenedPageIndex);
+                    }
+                    else
+                    {
+                        string missingFileName = System.IO.Path.GetFileName(lastPath);
+                        if (string.IsNullOrWhiteSpace(missingFileName))
+                        {
+                            missingFileName = lastPath;
+                        }
+
+                        settingsService.Update(s =>
+                        {
+                            s.LastOpenedFilePath = null;
+                            s.LastOpenedPageIndex = 0;
+                        });
+                        shellViewModel.ShowMissingLastDocumentNotification(missingFileName);
+                    }
                 }
             }
         }
 
-        if (startupPdf is not null)
+        if (startupPdf is not null && !shellViewModel.IsInitialDocumentOpening)
         {
             shellViewModel.IsInitialDocumentOpening = true;
             shellViewModel.InitialStartupWindowBounds = shellViewModel.ConsumeStartupWindowBounds(startupPdf);
@@ -308,7 +328,16 @@ public partial class App : Application
             _mainWindow.DispatcherQueue.TryEnqueue(shellViewModel.ShowPreviousCrashNotification);
         }
 
-        if (startupPdf is not null)
+        if (tabsToRestore is { Count: > 0 })
+        {
+            List<SavedOpenTab> restoreCopy = tabsToRestore;
+            int restoreIdx = activeTabIndexToRestore;
+            _mainWindow.DispatcherQueue.TryEnqueue(() =>
+            {
+                _ = shellViewModel.RestoreLastSessionTabsAsync(restoreCopy, restoreIdx);
+            });
+        }
+        else if (startupPdf is not null)
         {
             string pathToOpen = startupPdf;
             bool restoreFlag = isSessionRestore;
@@ -322,6 +351,112 @@ public partial class App : Application
                     initialPageIndex: pageToRestore);
             });
         }
+    }
+
+    /// <summary>
+    /// Handles activation args redirected from a secondary instance (single-instance mode).
+    /// </summary>
+    /// <param name="activatedArgs">The redirected activation arguments.</param>
+    public void HandleExternalActivation(Microsoft.Windows.AppLifecycle.AppActivationArguments activatedArgs)
+    {
+        WindowSession? targetSession = WindowManager.ActiveSession ?? WindowManager.Sessions.FirstOrDefault();
+        MainWindow? targetWindow = targetSession?.Window ?? _mainWindow;
+        if (targetWindow is null)
+        {
+            return;
+        }
+
+        List<string> pdfPaths = ExtractPdfPathsFromActivation(activatedArgs, out bool forceNewWindow);
+
+        targetWindow.DispatcherQueue.TryEnqueue(() =>
+        {
+            ISettingsService settingsService = _services.GetRequiredService<ISettingsService>();
+            bool openInNewWindow = forceNewWindow ||
+                                   settingsService.Settings.DefaultOpenBehavior == DocumentOpenTarget.NewWindow;
+
+            if (pdfPaths.Count == 0)
+            {
+                if (forceNewWindow)
+                {
+                    WindowManager.OpenNewWindowWithFiles([]);
+                }
+                else
+                {
+                    targetWindow.BringToForeground();
+                }
+
+                return;
+            }
+
+            if (openInNewWindow)
+            {
+                WindowManager.OpenNewWindowWithFiles(pdfPaths);
+                return;
+            }
+
+            targetWindow.BringToForeground();
+            _ = OpenPathsInSessionAsync(targetSession!.ShellViewModel, pdfPaths);
+        });
+    }
+
+    private static async Task OpenPathsInSessionAsync(ShellViewModel shellViewModel, IReadOnlyList<string> pdfPaths)
+    {
+        foreach (string path in pdfPaths)
+        {
+            await shellViewModel.OpenFilePathAsync(path, default, openInNewTab: true);
+        }
+    }
+
+    private static List<string> ExtractPdfPathsFromActivation(
+        Microsoft.Windows.AppLifecycle.AppActivationArguments activatedArgs,
+        out bool forceNewWindow)
+    {
+        List<string> paths = [];
+        forceNewWindow = false;
+
+        try
+        {
+            if (activatedArgs.Kind == Microsoft.Windows.AppLifecycle.ExtendedActivationKind.File &&
+                activatedArgs.Data is Windows.ApplicationModel.Activation.IFileActivatedEventArgs fileArgs)
+            {
+                foreach (Windows.Storage.IStorageItem item in fileArgs.Files)
+                {
+                    if (!string.IsNullOrWhiteSpace(item.Path) &&
+                        string.Equals(System.IO.Path.GetExtension(item.Path), ".pdf", StringComparison.OrdinalIgnoreCase) &&
+                        System.IO.File.Exists(item.Path))
+                    {
+                        paths.Add(System.IO.Path.GetFullPath(item.Path));
+                    }
+                }
+            }
+            else if (activatedArgs.Kind == Microsoft.Windows.AppLifecycle.ExtendedActivationKind.Launch &&
+                     activatedArgs.Data is Windows.ApplicationModel.Activation.ILaunchActivatedEventArgs launchArgs &&
+                     !string.IsNullOrWhiteSpace(launchArgs.Arguments))
+            {
+                string raw = launchArgs.Arguments.Trim();
+                if (raw.Contains(TaskbarShellIntegration.NewWindowArgument, StringComparison.OrdinalIgnoreCase))
+                {
+                    forceNewWindow = true;
+                }
+
+                string cleaned = raw.Replace(TaskbarShellIntegration.NewWindowArgument, string.Empty, StringComparison.OrdinalIgnoreCase)
+                    .Trim('\"', ' ');
+                if (!string.IsNullOrWhiteSpace(cleaned))
+                {
+                    string fullPath = System.IO.Path.GetFullPath(cleaned);
+                    if (System.IO.File.Exists(fullPath) &&
+                        string.Equals(System.IO.Path.GetExtension(fullPath), ".pdf", StringComparison.OrdinalIgnoreCase))
+                    {
+                        paths.Add(fullPath);
+                    }
+                }
+            }
+        }
+        catch
+        {
+        }
+
+        return paths;
     }
 
     private static string? TryGetFileActivationPath()

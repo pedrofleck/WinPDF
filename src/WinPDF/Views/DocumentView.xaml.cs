@@ -5953,6 +5953,21 @@ public sealed partial class DocumentView : Page
             }
         }
 
+        if (StatusBarCompactInfoButton is not null)
+        {
+            StatusBarCompactInfoButton.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        if (StatusBarZoomInlinePanel is not null)
+        {
+            StatusBarZoomInlinePanel.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        if (StatusBarZoomFlyoutButton is not null)
+        {
+            StatusBarZoomFlyoutButton.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         if (StatusBarPresentationClipContainer is not null &&
             StatusBarPresentationInnerPanel is not null &&
             StatusBarPresentationTransform is not null &&
@@ -5996,6 +6011,21 @@ public sealed partial class DocumentView : Page
         }
 
         _statusBarCompactStoryboard?.Stop();
+
+        if (StatusBarCompactInfoButton is not null)
+        {
+            StatusBarCompactInfoButton.Visibility = collapse ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        if (StatusBarZoomInlinePanel is not null)
+        {
+            StatusBarZoomInlinePanel.Visibility = collapse ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        if (StatusBarZoomFlyoutButton is not null)
+        {
+            StatusBarZoomFlyoutButton.Visibility = collapse ? Visibility.Visible : Visibility.Collapsed;
+        }
 
         if (!collapse)
         {
@@ -6132,20 +6162,38 @@ public sealed partial class DocumentView : Page
 
     private void OnStatusBarZoomSliderValueChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
     {
+        ApplyZoomFromSliderValue(StatusBarZoomSlider, e.OldValue, e.NewValue);
+    }
+
+    private void OnCompactZoomSliderValueChanged(object sender, Microsoft.UI.Xaml.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+    {
+        ApplyZoomFromSliderValue(CompactZoomSlider, e.OldValue, e.NewValue);
+    }
+
+    private void OnCompactZoomFlyoutOpened(object sender, object e)
+    {
+        if (ViewModel.CurrentDocument is { } doc)
+        {
+            UpdateZoomSlider(doc.ZoomFactor);
+        }
+    }
+
+    private void ApplyZoomFromSliderValue(Slider? slider, double oldValue, double newValue)
+    {
         if (_isUpdatingSliderFromZoom ||
             ViewModel.CurrentDocument is null ||
             !IsLoaded ||
-            StatusBarZoomSlider is null ||
-            !StatusBarZoomSlider.IsLoaded ||
+            slider is null ||
+            !slider.IsLoaded ||
             _isApplyingFitZoom ||
             _isApplyingZoom ||
-            e.OldValue <= 0.0)
+            oldValue <= 0.0)
         {
             return;
         }
 
         _isFittedVertically = false;
-        double newFactor = Math.Clamp(e.NewValue / 100.0, 0.25, 5.0);
+        double newFactor = Math.Clamp(newValue / 100.0, 0.25, 5.0);
         if (Math.Abs(ViewModel.CurrentDocument.ZoomFactor - newFactor) > 0.01)
         {
             ApplyZoomAroundCenter((float)newFactor);
@@ -6154,7 +6202,7 @@ public sealed partial class DocumentView : Page
 
     private void UpdateZoomSlider(double zoomFactor)
     {
-        if (StatusBarZoomSlider is null)
+        if (StatusBarZoomSlider is null && CompactZoomSlider is null)
         {
             return;
         }
@@ -6162,8 +6210,17 @@ public sealed partial class DocumentView : Page
         _isUpdatingSliderFromZoom = true;
         try
         {
-            double percentage = Math.Clamp(zoomFactor * 100.0, StatusBarZoomSlider.Minimum, StatusBarZoomSlider.Maximum);
-            StatusBarZoomSlider.Value = percentage;
+            if (StatusBarZoomSlider is not null)
+            {
+                double percentage = Math.Clamp(zoomFactor * 100.0, StatusBarZoomSlider.Minimum, StatusBarZoomSlider.Maximum);
+                StatusBarZoomSlider.Value = percentage;
+            }
+
+            if (CompactZoomSlider is not null)
+            {
+                double percentage = Math.Clamp(zoomFactor * 100.0, CompactZoomSlider.Minimum, CompactZoomSlider.Maximum);
+                CompactZoomSlider.Value = percentage;
+            }
         }
         finally
         {

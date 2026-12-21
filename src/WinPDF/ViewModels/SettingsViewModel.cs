@@ -147,7 +147,24 @@ public sealed partial class SettingsViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the last opened PDF document should be reopened on startup.
+    /// Gets or sets the default open behavior index (0: New tab, 1: New window).
+    /// </summary>
+    [ObservableProperty]
+    public partial int DefaultOpenBehaviorIndex { get; set; }
+
+    partial void OnDefaultOpenBehaviorIndexChanged(int value)
+    {
+        if (_isInitializing)
+        {
+            return;
+        }
+
+        DocumentOpenTarget target = value == 1 ? DocumentOpenTarget.NewWindow : DocumentOpenTarget.NewTab;
+        _settingsService.Update(s => s.DefaultOpenBehavior = target);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the last opened PDF document(s) should be reopened on startup.
     /// </summary>
     [ObservableProperty]
     public partial bool ReopenLastDocument { get; set; }
@@ -162,10 +179,37 @@ public sealed partial class SettingsViewModel : ObservableObject
         _settingsService.Update(s =>
         {
             s.ReopenLastDocument = value;
-            if (value && _shellViewModel.CurrentDocument is { } doc && !string.IsNullOrWhiteSpace(doc.FilePath))
+            if (value)
             {
-                s.LastOpenedFilePath = doc.FilePath;
-                s.LastOpenedPageIndex = doc.CurrentPageIndex;
+                if (_shellViewModel.CurrentDocument is { } doc && !string.IsNullOrWhiteSpace(doc.FilePath))
+                {
+                    s.LastOpenedFilePath = doc.FilePath;
+                    s.LastOpenedPageIndex = doc.CurrentPageIndex;
+                }
+
+                List<SavedOpenTab> openTabs = [];
+                int activeIdx = 0;
+                foreach (DocumentTabItem tab in _shellViewModel.Tabs)
+                {
+                    if (string.IsNullOrWhiteSpace(tab.FilePath))
+                    {
+                        continue;
+                    }
+
+                    if (ReferenceEquals(tab, _shellViewModel.SelectedTab))
+                    {
+                        activeIdx = openTabs.Count;
+                    }
+
+                    openTabs.Add(new SavedOpenTab
+                    {
+                        FilePath = tab.FilePath,
+                        PageIndex = Math.Max(0, tab.Document?.CurrentPageIndex ?? tab.HibernatedState?.CurrentPageIndex ?? 0)
+                    });
+                }
+
+                s.LastOpenedTabs = openTabs;
+                s.LastOpenedTabIndex = activeIdx;
             }
         });
     }
@@ -474,6 +518,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         _isInitializing = true;
         _defaultViewMode = _settingsService.Settings.DefaultViewMode;
         DefaultZoomIndex = Math.Clamp(_settingsService.Settings.DefaultZoomIndex, 0, 2);
+        DefaultOpenBehaviorIndex = _settingsService.Settings.DefaultOpenBehavior == DocumentOpenTarget.NewWindow ? 1 : 0;
         ReopenLastDocument = _settingsService.Settings.ReopenLastDocument;
         RememberDocumentPage = _settingsService.Settings.RememberDocumentPage;
         SaveDocumentViewSettings = _settingsService.Settings.SaveDocumentViewSettings;

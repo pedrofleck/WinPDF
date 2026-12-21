@@ -33,8 +33,8 @@
     <!-- Required by [LibraryImport] source-generated PDFium bindings. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
-    <!-- Prevent generated Debugger.Break on unhandled exceptions so App.UnhandledException handles them gracefully -->
-    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_BREAK_ON_UNHANDLED_EXCEPTION</DefineConstants>
+    <!-- Prevent generated Debugger.Break on unhandled exceptions and allow custom single-instance Program.Main -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_BREAK_ON_UNHANDLED_EXCEPTION;DISABLE_XAML_GENERATED_MAIN</DefineConstants>
 
     <!-- Ahead-of-Time ReadyToRun compilation in Release builds for faster cold startup -->
     <PublishReadyToRun Condition="'$(Configuration)' == 'Release'">true</PublishReadyToRun>

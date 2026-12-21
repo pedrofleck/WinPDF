@@ -131,16 +131,15 @@
                     Margin="20,0,0,0"
                     Orientation="Horizontal"
                     Spacing="8">
-                    <!-- Only bordered button in the top bar ("Open file") -->
-                    <Button
+                    <!-- Only bordered button in the top bar ("Open file" SplitButton) -->
+                    <SplitButton
                         x:Name="OpenFileBtn"
                         x:Uid="OpenFileButton"
                         Height="32"
                         Padding="10,0"
-                        Command="{x:Bind ViewModel.OpenFileCommand}"
+                        Click="OnOpenFileSplitButtonClick"
                         CornerRadius="4"
-                        IsTabStop="False"
-                        Style="{StaticResource DefaultButtonStyle}">
+                        IsTabStop="False">
                         <StackPanel Orientation="Horizontal" Spacing="0" VerticalAlignment="Center">
                             <FontIcon FontSize="16" Glyph="&#xE8E5;" VerticalAlignment="Center" />
                             <Grid
@@ -160,7 +159,13 @@
                                 </TextBlock>
                             </Grid>
                         </StackPanel>
-                    </Button>
+                        <SplitButton.Flyout>
+                            <MenuFlyout
+                                x:Name="OpenFileDropdownFlyout"
+                                Opening="OnOpenFileDropdownOpening"
+                                Placement="BottomEdgeAlignedLeft" />
+                        </SplitButton.Flyout>
+                    </SplitButton>
 
                     <ToggleButton
                         x:Name="SearchBtn"
@@ -878,7 +883,7 @@
                     x:Name="DocumentTabStripContainer"
                     VerticalAlignment="Top"
                     HorizontalAlignment="Stretch"
-                    Padding="4,0,4,0"
+                    Padding="8,1,4,0"
                     Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}"
                     BackgroundSizing="InnerBorderEdge"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
@@ -897,7 +902,7 @@
                         AllowDropTabs="True"
                         IsAddTabButtonVisible="True"
                         CloseButtonOverlayMode="Auto"
-                        Padding="0,3,0,0"
+                        Padding="0,2,0,0"
                         VerticalAlignment="Top"
                         Background="Transparent"
                         TabItemsSource="{x:Bind ViewModel.Tabs, Mode=OneWay}"

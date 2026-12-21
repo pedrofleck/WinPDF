@@ -61,7 +61,12 @@ public sealed class AppSettings
     public double DefaultStrokeWidthPt { get; set; } = 2.0;
 
     /// <summary>
-    /// Gets or sets a value indicating whether the last open document should be reopened on startup.
+    /// Gets or sets the default destination when opening a PDF file (new tab or new window).
+    /// </summary>
+    public DocumentOpenTarget DefaultOpenBehavior { get; set; } = DocumentOpenTarget.NewTab;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the last open document(s) should be reopened on startup.
     /// </summary>
     public bool ReopenLastDocument { get; set; }
 
@@ -74,6 +79,16 @@ public sealed class AppSettings
     /// Gets or sets the zero-based page index of the last opened PDF document.
     /// </summary>
     public int LastOpenedPageIndex { get; set; }
+
+    /// <summary>
+    /// Gets or sets the ordered list of tabs that were open when the last window closed.
+    /// </summary>
+    public List<SavedOpenTab> LastOpenedTabs { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the zero-based index of the active tab within <see cref="LastOpenedTabs"/>.
+    /// </summary>
+    public int LastOpenedTabIndex { get; set; }
 
     /// <summary>
     /// Gets or sets the ordered list of recently opened PDF file paths (newest first, up to 10).
@@ -141,6 +156,38 @@ public sealed class AppSettings
     /// Gets or sets the per-document persisted reading state (page index, zoom factor, and view mode) keyed by normalized PDF file path.
     /// </summary>
     public Dictionary<string, SavedDocumentState> DocumentStates { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+}
+
+/// <summary>
+/// Specifies the default destination when opening a PDF document.
+/// </summary>
+public enum DocumentOpenTarget
+{
+    /// <summary>
+    /// Opens the document in a new tab within the active window.
+    /// </summary>
+    NewTab = 0,
+
+    /// <summary>
+    /// Opens the document in a new window.
+    /// </summary>
+    NewWindow = 1
+}
+
+/// <summary>
+/// Represents a single open tab snapshot persisted for startup session restore.
+/// </summary>
+public sealed class SavedOpenTab
+{
+    /// <summary>
+    /// Gets or sets the full file system path of the PDF document.
+    /// </summary>
+    public string FilePath { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the zero-based page index last displayed in this tab.
+    /// </summary>
+    public int PageIndex { get; set; }
 }
 
 /// <summary>

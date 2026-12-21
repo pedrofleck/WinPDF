@@ -274,8 +274,8 @@
   <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Rename bookmark</value></data>
   <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Remove bookmark</value></data>
   <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remove bookmark</value></data>
-  <data name="Settings_Viewing_ReopenHeader.Text" xml:space="preserve"><value>Reopen last document on startup</value></data>
-  <data name="Settings_Viewing_ReopenDescription.Text" xml:space="preserve"><value>Automatically restore the last opened PDF file when launching the application</value></data>
+  <data name="Settings_Viewing_ReopenHeader.Text" xml:space="preserve"><value>Reopen last document(s) on startup</value></data>
+  <data name="Settings_Viewing_ReopenDescription.Text" xml:space="preserve"><value>Automatically restore previously open PDF tabs when launching the application</value></data>
   <data name="Settings_Viewing_RememberPageHeader.Text" xml:space="preserve"><value>Remember last page</value></data>
   <data name="Settings_Viewing_RememberPageDescription.Text" xml:space="preserve"><value>Resume reading on the last viewed page when reopening a document</value></data>
   <data name="Settings_Viewing_SaveViewHeader.Text" xml:space="preserve"><value>Save view settings per document</value></data>
@@ -531,4 +531,15 @@
   <data name="MissingClosedTab_InfoBarMessageFormat" xml:space="preserve"><value>"{0}" could not be reopened because it was moved or deleted.</value></data>
   <data name="TabAlreadyOpen_InfoBarTitle" xml:space="preserve"><value>Document already open</value></data>
   <data name="TabAlreadyOpen_InfoBarMessageFormat" xml:space="preserve"><value>"{0}" is already open in a tab.</value></data>
+  <data name="Settings_Viewing_DefaultOpenHeader.Text" xml:space="preserve"><value>Default open behavior</value></data>
+  <data name="Settings_Viewing_DefaultOpenDescription.Text" xml:space="preserve"><value>Choose whether opening a PDF defaults to a new tab or a new window</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewTab.Content" xml:space="preserve"><value>New tab</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewWindow.Content" xml:space="preserve"><value>New window</value></data>
+  <data name="OpenMenu_OpenInNewTab" xml:space="preserve"><value>Open in new tab…</value></data>
+  <data name="OpenMenu_OpenInNewWindow" xml:space="preserve"><value>Open in new window…</value></data>
+  <data name="OpenMenu_OpenSideBySide" xml:space="preserve"><value>Open side by side…</value></data>
+  <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>Reopen closed tab</value></data>
+  <data name="OpenMenu_RecentPlaceholder" xml:space="preserve"><value>Recent documents (coming soon)</value></data>
+  <data name="SideBySide_ComingSoonTitle" xml:space="preserve"><value>Side-by-side view</value></data>
+  <data name="SideBySide_ComingSoonMessage" xml:space="preserve"><value>Side-by-side split view is planned for a future update.</value></data>
 </root>

@@ -1371,6 +1371,109 @@ public sealed partial class ShellViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Prompts the user to pick and open PDF file(s) using the configured <see cref="AppSettings.DefaultOpenBehavior"/>.
+    /// </summary>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    [RelayCommand]
+    public Task OpenFilePrimaryAsync(CancellationToken cancellationToken = default)
+        => _settingsService.Settings.DefaultOpenBehavior == DocumentOpenTarget.NewWindow && HasDocument
+            ? OpenFileInNewWindowAsync(cancellationToken)
+            : OpenFileAsync(cancellationToken);
+
+    /// <summary>
+    /// Prompts the user to pick and open PDF file(s) using the secondary open target
+    /// (the opposite of <see cref="AppSettings.DefaultOpenBehavior"/>).
+    /// </summary>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    [RelayCommand]
+    public Task OpenFileSecondaryAsync(CancellationToken cancellationToken = default)
+        => _settingsService.Settings.DefaultOpenBehavior == DocumentOpenTarget.NewWindow
+            ? OpenFileAsync(cancellationToken)
+            : OpenFileInNewWindowAsync(cancellationToken);
+
+    /// <summary>
+    /// Prompts the user to pick one or more PDF documents and opens them in a new window.
+    /// </summary>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    [RelayCommand]
+    public async Task OpenFileInNewWindowAsync(CancellationToken cancellationToken = default)
+    {
+        IReadOnlyList<string> paths = await _filePickerService.PickOpenPdfsAsync(cancellationToken);
+        List<string> validPaths = paths.Where(p => !string.IsNullOrWhiteSpace(p)).ToList();
+        if (validPaths.Count > 0)
+        {
+            App.CurrentApp.WindowManager.OpenNewWindowWithFiles(validPaths);
+        }
+    }
+
+    /// <summary>
+    /// Shows a non-intrusive notice that side-by-side split view is planned for Phase 5.
+    /// </summary>
+    [RelayCommand]
+    public void OpenSideBySidePlaceholder()
+    {
+        string title = ResourceStrings.Get(ResourceKeys.SideBySideComingSoonTitle);
+        string message = ResourceStrings.Get(ResourceKeys.SideBySideComingSoonMessage);
+        ShowNotification(title, message);
+    }
+
+    /// <summary>
+    /// Restores multiple saved tabs from the previous session in order and selects the previously active tab.
+    /// </summary>
+    /// <param name="tabs">Ordered saved tabs to reopen.</param>
+    /// <param name="activeIndex">Zero-based index of the tab that was active when closing.</param>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    public async Task RestoreLastSessionTabsAsync(
+        IReadOnlyList<SavedOpenTab> tabs,
+        int activeIndex,
+        CancellationToken cancellationToken = default)
+    {
+        DocumentTabItem? tabToActivate = null;
+        int restoredCount = 0;
+
+        for (int i = 0; i < tabs.Count; i++)
+        {
+            SavedOpenTab saved = tabs[i];
+            if (string.IsNullOrWhiteSpace(saved.FilePath))
+            {
+                continue;
+            }
+
+            if (!System.IO.File.Exists(saved.FilePath))
+            {
+                string missingName = System.IO.Path.GetFileName(saved.FilePath);
+                if (string.IsNullOrWhiteSpace(missingName))
+                {
+                    missingName = saved.FilePath;
+                }
+
+                ShowMissingLastDocumentNotification(missingName);
+                continue;
+            }
+
+            await OpenFilePathAsync(
+                saved.FilePath,
+                cancellationToken,
+                isStartupSessionRestore: true,
+                initialPageIndex: Math.Max(0, saved.PageIndex),
+                openInNewTab: restoredCount > 0,
+                allowDuplicate: true);
+
+            if (Tabs.Count > 0 && (i == activeIndex || tabToActivate is null))
+            {
+                tabToActivate = Tabs[^1];
+            }
+
+            restoredCount++;
+        }
+
+        if (tabToActivate is not null && Tabs.Contains(tabToActivate))
+        {
+            SelectedTab = tabToActivate;
+        }
+    }
+
+    /// <summary>
     /// Prompts the user to pick and open one or more PDF documents in new tabs (<c>Ctrl+T</c>).
     /// </summary>
     [RelayCommand]

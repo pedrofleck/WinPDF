@@ -100,6 +100,20 @@ public sealed class SettingsService : ISettingsService
                     loaded.DefaultTouchDrawing = touchEl.GetBoolean();
                 }
 
+                if (TryGetPropertyIgnoreCase(root, "defaultOpenBehavior", out JsonElement openBehaviorEl))
+                {
+                    if (openBehaviorEl.ValueKind == JsonValueKind.String &&
+                        Enum.TryParse<DocumentOpenTarget>(openBehaviorEl.GetString(), ignoreCase: true, out var parsedTarget))
+                    {
+                        loaded.DefaultOpenBehavior = parsedTarget;
+                    }
+                    else if (openBehaviorEl.ValueKind == JsonValueKind.Number && openBehaviorEl.TryGetInt32(out int targetInt) &&
+                             Enum.IsDefined(typeof(DocumentOpenTarget), targetInt))
+                    {
+                        loaded.DefaultOpenBehavior = (DocumentOpenTarget)targetInt;
+                    }
+                }
+
                 if (TryGetPropertyIgnoreCase(root, "reopenLastDocument", out JsonElement reopenEl) &&
                     (reopenEl.ValueKind == JsonValueKind.True || reopenEl.ValueKind == JsonValueKind.False))
                 {
@@ -115,6 +129,47 @@ public sealed class SettingsService : ISettingsService
                     pageEl.ValueKind == JsonValueKind.Number && pageEl.TryGetInt32(out int pageIdx))
                 {
                     loaded.LastOpenedPageIndex = Math.Max(0, pageIdx);
+                }
+
+                if (TryGetPropertyIgnoreCase(root, "lastOpenedTabs", out JsonElement lastTabsEl) &&
+                    lastTabsEl.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (JsonElement tabEl in lastTabsEl.EnumerateArray())
+                    {
+                        if (tabEl.ValueKind != JsonValueKind.Object)
+                        {
+                            continue;
+                        }
+
+                        if (TryGetPropertyIgnoreCase(tabEl, "filePath", out JsonElement tabPathEl) &&
+                            tabPathEl.ValueKind == JsonValueKind.String)
+                        {
+                            string? tabPath = tabPathEl.GetString();
+                            if (!string.IsNullOrWhiteSpace(tabPath))
+                            {
+                                int tabPage = 0;
+                                if (TryGetPropertyIgnoreCase(tabEl, "pageIndex", out JsonElement tabPageEl) &&
+                                    tabPageEl.ValueKind == JsonValueKind.Number &&
+                                    tabPageEl.TryGetInt32(out int parsedTabPage))
+                                {
+                                    tabPage = Math.Max(0, parsedTabPage);
+                                }
+
+                                loaded.LastOpenedTabs.Add(new SavedOpenTab
+                                {
+                                    FilePath = tabPath,
+                                    PageIndex = tabPage
+                                });
+                            }
+                        }
+                    }
+                }
+
+                if (TryGetPropertyIgnoreCase(root, "lastOpenedTabIndex", out JsonElement lastTabIdxEl) &&
+                    lastTabIdxEl.ValueKind == JsonValueKind.Number &&
+                    lastTabIdxEl.TryGetInt32(out int parsedLastTabIdx))
+                {
+                    loaded.LastOpenedTabIndex = Math.Max(0, parsedLastTabIdx);
                 }
 
                 if (TryGetPropertyIgnoreCase(root, "isSidebarOpen", out JsonElement sidebarOpenEl) &&
@@ -387,6 +442,7 @@ public sealed class SettingsService : ISettingsService
                 writer.WriteString("defaultViewMode", Settings.DefaultViewMode.ToString());
                 writer.WriteNumber("defaultZoomIndex", Math.Clamp(Settings.DefaultZoomIndex, 0, 2));
                 writer.WriteBoolean("defaultTouchDrawing", Settings.DefaultTouchDrawing);
+                writer.WriteString("defaultOpenBehavior", Settings.DefaultOpenBehavior.ToString());
                 writer.WriteBoolean("reopenLastDocument", Settings.ReopenLastDocument);
                 if (!string.IsNullOrWhiteSpace(Settings.LastOpenedFilePath))
                 {
@@ -398,7 +454,10 @@ public sealed class SettingsService : ISettingsService
                 }
 
                 writer.WriteNumber("lastOpenedPageIndex", Math.Max(0, Settings.LastOpenedPageIndex));
+                WriteLastOpenedTabsJson(writer, Settings.LastOpenedTabs);
+                writer.WriteNumber("lastOpenedTabIndex", Math.Max(0, Settings.LastOpenedTabIndex));
                 writer.WriteBoolean("isSidebarOpen", Settings.IsSidebarOpen);
+                writer.WriteNumber("sidebarWidth", Math.Round(Math.Clamp(Settings.SidebarWidth, 220.0, 480.0), 1));
                 writer.WriteString("appLanguage", Settings.AppLanguage ?? string.Empty);
                 writer.WriteBoolean("enableAiBetaTranslations", Settings.EnableAiBetaTranslations);
                 writer.WriteBoolean("rememberDocumentPage", Settings.RememberDocumentPage);
@@ -428,6 +487,7 @@ public sealed class SettingsService : ISettingsService
                     writer.WriteString("defaultViewMode", Settings.DefaultViewMode.ToString());
                     writer.WriteNumber("defaultZoomIndex", Math.Clamp(Settings.DefaultZoomIndex, 0, 2));
                     writer.WriteBoolean("defaultTouchDrawing", Settings.DefaultTouchDrawing);
+                    writer.WriteString("defaultOpenBehavior", Settings.DefaultOpenBehavior.ToString());
                     writer.WriteBoolean("reopenLastDocument", Settings.ReopenLastDocument);
                     if (!string.IsNullOrWhiteSpace(Settings.LastOpenedFilePath))
                     {
@@ -439,6 +499,8 @@ public sealed class SettingsService : ISettingsService
                     }
 
                     writer.WriteNumber("lastOpenedPageIndex", Math.Max(0, Settings.LastOpenedPageIndex));
+                    WriteLastOpenedTabsJson(writer, Settings.LastOpenedTabs);
+                    writer.WriteNumber("lastOpenedTabIndex", Math.Max(0, Settings.LastOpenedTabIndex));
                     writer.WriteBoolean("isSidebarOpen", Settings.IsSidebarOpen);
                     writer.WriteNumber("sidebarWidth", Math.Round(Math.Clamp(Settings.SidebarWidth, 220.0, 480.0), 1));
                     writer.WriteString("appLanguage", Settings.AppLanguage ?? string.Empty);
@@ -614,6 +676,24 @@ public sealed class SettingsService : ISettingsService
                 SaveInternal();
             }
         }
+    }
+
+    private static void WriteLastOpenedTabsJson(Utf8JsonWriter writer, List<SavedOpenTab>? tabs)
+    {
+        writer.WritePropertyName("lastOpenedTabs");
+        writer.WriteStartArray();
+        if (tabs is not null)
+        {
+            foreach (SavedOpenTab tab in tabs.Where(t => !string.IsNullOrWhiteSpace(t.FilePath)))
+            {
+                writer.WriteStartObject();
+                writer.WriteString("filePath", tab.FilePath);
+                writer.WriteNumber("pageIndex", Math.Max(0, tab.PageIndex));
+                writer.WriteEndObject();
+            }
+        }
+
+        writer.WriteEndArray();
     }
 
     private static void WriteRecentFilesJson(Utf8JsonWriter writer, List<string>? recentFiles)

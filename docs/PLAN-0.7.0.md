@@ -1,6 +1,6 @@
 # Plano de Implementação — WinPDF v0.7.0-alpha (Abas, Lado a Lado e Hibernação)
 
-> **Status:** Fase 2 concluída (`0.7.0-alpha` na branch `dev/0.7.0`); próxima etapa: Fase 3 (Preferência de abertura, `SplitButton` extensível, recentes e Single-Instance).
+> **Status:** Fase 3 concluída (`0.7.0-alpha` na branch `dev/0.7.0`); próxima etapa: Fase 4 (Tela Inicial com Documentos Recentes).
 
 ---
 
@@ -36,30 +36,35 @@
    - Deduplicação ao abrir PDF já aberto na mesma janela (foca a aba existente).
    - Ao fechar janela com múltiplas abas modificadas, confirmar cada aba suja (`ConfirmAllUnsavedTabsAsync`).
 
-### Fase 3 — Preferência de Abertura, `SplitButton` Extensível e Single-Instance
+### Fase 3 — Preferência de Abertura, `SplitButton` Extensível, Restauração de Abas e Single-Instance *(Concluída)*
 1. **Configuração de abertura (`AppSettings.DefaultOpenBehavior`):**
    - Enum `DocumentOpenTarget { NewTab, NewWindow }` com padrão **`NewTab`** (invertível para `NewWindow` nas Configurações → Geral).
 2. **Botão "Abrir arquivo" como `SplitButton` Fluent 2:**
    - Clique principal executa o modo primário configurado (**Abrir em nova aba** por padrão, ou **Abrir em nova janela** se invertido).
    - Seta dropdown (`▾`) ao lado do botão inclui:
      - Ação secundária de abertura (*Abrir em nova janela* / *Abrir em nova aba*, invertida automaticamente conforme a configuração);
-     - **Abrir lado a lado…**;
-     - **Reabrir último documento fechado** (`Ctrl+Shift+T`);
-     - Separador + espaço reservado para a **lista de documentos recentes** (integrada junto com a tela inicial de recentes na `0.7.0`).
-3. **Single-Instance (`Program.cs`):**
+     - **Abrir lado a lado…** (placeholder com aviso não intrusivo até a Fase 5);
+     - **Reabrir aba fechada** (`Ctrl+Shift+T`);
+     - Separador + espaço reservado para a **lista de documentos recentes** (integrada na Fase 4).
+3. **Reabrir último(s) documento(s) com múltiplas abas (`LastOpenedTabs` / `LastOpenedTabIndex`):**
+   - Opção renomeada para incluir plural (*"Reabrir último(s) documento(s) ao iniciar"*), restaurando todas as abas abertas e a aba ativa da sessão anterior.
+4. **Single-Instance (`Program.cs`):**
    - Ativação via `AppInstance.FindOrRegisterForKey("WinPDF.Main")` (unpackaged e MSIX), redirecionando arquivos abertos pelo Explorer para nova aba na janela ativa ou nova janela conforme configuração e `--new-window`.
 
-### Fase 4 — Abrir Lado a Lado (Opção A: Split View Interno)
+### Fase 4 — Tela Inicial com Documentos Recentes *(Próxima)*
+- Tela inicial exibida quando nenhum documento está aberto, listando os PDFs recentes (`Settings.RecentFiles`) com abertura rápida, remoção da lista e integração da lista real no dropdown do `SplitButton` "Abrir arquivo".
+
+### Fase 5 — Abrir Lado a Lado (Opção A: Split View Interno)
 - Split View interno dentro da mesma janela (`PrimaryDocumentView` | `SplitterContainer` redimensionável | `SecondaryDocumentView`).
 - Borda sutil na cor de destaque indica o painel ativo (`ActivePane`), roteando comandos da barra superior, sidebar, pesquisa, atalhos e `Ctrl+S` para o painel em foco.
 - Suporte completo em Tela Cheia (`F11`) e comparação de dois PDFs diferentes ou duas páginas do mesmo PDF.
 
-### Fase 5 — Hibernação Automática de Abas Inativas (Economia de RAM)
+### Fase 6 — Hibernação Automática de Abas Inativas (Economia de RAM)
 - **Estratégia híbrida (sem escrita desnecessária em SSD):**
   - Abas **limpas** (`HasUnsavedChanges == false`) em background além de `MaxWarmTabs` (3–4) ou ociosas há 5 minutos fecham `FPDF_DOCUMENT`, limpam `TileCache`/miniaturas e mantêm apenas `TabHibernationSnapshot` (~2 KB). Economia típica de **20–120 MB** por PDF pesado, com reabertura transparente em ~20–80 ms.
   - Abas **com alterações não salvas** (`HasUnsavedChanges == true`) são protegidas contra hibernação automática para preservar edições e a pilha de Undo/Redo.
 - O timer de inatividade só roda enquanto houver abas elegíveis em background (**0.0% CPU ocioso**).
 
-### Fase 6 — Verificação e Benchmarks
+### Fase 7 — Verificação e Benchmarks
 - Build x64/ARM64 sem avisos, `tools/Check-Resources.ps1` para paridade `en-US` / `pt-BR`.
 - Extensão do `AutoTestRunner` / `RamBenchmarkRunner` cobrindo múltiplas abas, hibernação, side-by-side e zero vazamento de handles nativos.

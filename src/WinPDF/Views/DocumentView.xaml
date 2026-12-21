@@ -2790,6 +2790,24 @@
                                 Text="{x:Bind ViewModel.FormattedPageCount, Mode=OneWay}" />
                         </StackPanel>
 
+                        <!-- Compact mode: clickable info icon only (Document Properties) -->
+                        <Button
+                            x:Name="StatusBarCompactInfoButton"
+                            Width="28"
+                            Height="24"
+                            Padding="0"
+                            MinWidth="28"
+                            MinHeight="24"
+                            CornerRadius="4"
+                            BorderThickness="0"
+                            IsTabStop="False"
+                            Visibility="Collapsed"
+                            Style="{StaticResource SubtleButtonStyle}"
+                            Command="{x:Bind ViewModel.ShowPropertiesCommand}"
+                            ToolTipService.ToolTip="{x:Bind PropertiesToolTipText, Mode=OneTime}">
+                            <FontIcon Glyph="&#xE946;" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Button>
+
                         <Grid
                             x:Name="StatusBarMetadataClipContainer"
                             VerticalAlignment="Center">
@@ -2998,46 +3016,121 @@
                             </Button.Flyout>
                         </Button>
 
-                        <!-- Zoom - button -->
+                        <!-- Inline zoom controls (- slider +) shown when status bar is wide -->
+                        <StackPanel
+                            x:Name="StatusBarZoomInlinePanel"
+                            Orientation="Horizontal"
+                            Spacing="4"
+                            VerticalAlignment="Center">
+                            <!-- Zoom - button -->
+                            <Button
+                                Style="{StaticResource SubtleButtonStyle}"
+                                Width="26"
+                                Height="24"
+                                Padding="0"
+                                MinWidth="26"
+                                MinHeight="24"
+                                CornerRadius="4"
+                                Click="OnZoomOutClick"
+                                ToolTipService.ToolTip="{x:Bind ZoomOutToolTipText, Mode=OneTime}">
+                                <FontIcon Glyph="&#xE738;" FontSize="13" />
+                            </Button>
+
+                            <!-- Horizontal zoom bar (Slider) -->
+                            <Slider
+                                x:Name="StatusBarZoomSlider"
+                                Width="88"
+                                Minimum="25"
+                                Maximum="500"
+                                Value="100"
+                                StepFrequency="5"
+                                VerticalAlignment="Center"
+                                IsTabStop="False"
+                                IsThumbToolTipEnabled="False"
+                                ValueChanged="OnStatusBarZoomSliderValueChanged"
+                                ToolTipService.ToolTip="{x:Bind ZoomSliderToolTipText, Mode=OneTime}" />
+
+                            <!-- Zoom + button -->
+                            <Button
+                                Style="{StaticResource SubtleButtonStyle}"
+                                Width="26"
+                                Height="24"
+                                Padding="0"
+                                MinWidth="26"
+                                MinHeight="24"
+                                CornerRadius="4"
+                                Click="OnZoomInClick"
+                                ToolTipService.ToolTip="{x:Bind ZoomInToolTipText, Mode=OneTime}">
+                                <FontIcon Glyph="&#xE710;" FontSize="13" />
+                            </Button>
+                        </StackPanel>
+
+                        <!-- Compact mode: button that opens the Acrylic zoom slider flyout above the status bar -->
                         <Button
+                            x:Name="StatusBarZoomFlyoutButton"
                             Style="{StaticResource SubtleButtonStyle}"
-                            Width="26"
+                            Width="28"
                             Height="24"
                             Padding="0"
-                            MinWidth="26"
+                            MinWidth="28"
                             MinHeight="24"
                             CornerRadius="4"
-                            Click="OnZoomOutClick"
-                            ToolTipService.ToolTip="{x:Bind ZoomOutToolTipText, Mode=OneTime}">
-                            <FontIcon Glyph="&#xE738;" FontSize="13" />
-                        </Button>
-
-                        <!-- Horizontal zoom bar (Slider) -->
-                        <Slider
-                            x:Name="StatusBarZoomSlider"
-                            Width="88"
-                            Minimum="25"
-                            Maximum="500"
-                            Value="100"
-                            StepFrequency="5"
-                            VerticalAlignment="Center"
-                            IsTabStop="False"
-                            IsThumbToolTipEnabled="False"
-                            ValueChanged="OnStatusBarZoomSliderValueChanged"
-                            ToolTipService.ToolTip="{x:Bind ZoomSliderToolTipText, Mode=OneTime}" />
-
-                        <!-- Zoom + button -->
-                        <Button
-                            Style="{StaticResource SubtleButtonStyle}"
-                            Width="26"
-                            Height="24"
-                            Padding="0"
-                            MinWidth="26"
-                            MinHeight="24"
-                            CornerRadius="4"
-                            Click="OnZoomInClick"
-                            ToolTipService.ToolTip="{x:Bind ZoomInToolTipText, Mode=OneTime}">
-                            <FontIcon Glyph="&#xE710;" FontSize="13" />
+                            Visibility="Collapsed"
+                            ToolTipService.ToolTip="{x:Bind ZoomSliderToolTipText, Mode=OneTime}">
+                            <FontIcon Glyph="&#xE8A3;" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            <Button.Flyout>
+                                <Flyout Placement="Top" Opened="OnCompactZoomFlyoutOpened">
+                                    <Flyout.FlyoutPresenterStyle>
+                                        <Style TargetType="FlyoutPresenter">
+                                            <Setter Property="Background" Value="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}" />
+                                            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                                            <Setter Property="BorderThickness" Value="1" />
+                                            <Setter Property="CornerRadius" Value="8" />
+                                            <Setter Property="Padding" Value="8,4" />
+                                            <Setter Property="MinWidth" Value="0" />
+                                            <Setter Property="MinHeight" Value="0" />
+                                        </Style>
+                                    </Flyout.FlyoutPresenterStyle>
+                                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <Button
+                                            Style="{StaticResource SubtleButtonStyle}"
+                                            Width="28"
+                                            Height="28"
+                                            Padding="0"
+                                            MinWidth="28"
+                                            MinHeight="28"
+                                            CornerRadius="4"
+                                            Click="OnZoomOutClick"
+                                            ToolTipService.ToolTip="{x:Bind ZoomOutToolTipText, Mode=OneTime}">
+                                            <FontIcon Glyph="&#xE738;" FontSize="13" />
+                                        </Button>
+                                        <Slider
+                                            x:Name="CompactZoomSlider"
+                                            Width="140"
+                                            Minimum="25"
+                                            Maximum="500"
+                                            Value="100"
+                                            StepFrequency="5"
+                                            VerticalAlignment="Center"
+                                            IsTabStop="False"
+                                            IsThumbToolTipEnabled="False"
+                                            ValueChanged="OnCompactZoomSliderValueChanged"
+                                            ToolTipService.ToolTip="{x:Bind ZoomSliderToolTipText, Mode=OneTime}" />
+                                        <Button
+                                            Style="{StaticResource SubtleButtonStyle}"
+                                            Width="28"
+                                            Height="28"
+                                            Padding="0"
+                                            MinWidth="28"
+                                            MinHeight="28"
+                                            CornerRadius="4"
+                                            Click="OnZoomInClick"
+                                            ToolTipService.ToolTip="{x:Bind ZoomInToolTipText, Mode=OneTime}">
+                                            <FontIcon Glyph="&#xE710;" FontSize="13" />
+                                        </Button>
+                                    </StackPanel>
+                                </Flyout>
+                            </Button.Flyout>
                         </Button>
 
                         <Grid

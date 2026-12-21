@@ -240,8 +240,8 @@
   <data name="RenameBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Renomear marcador</value></data>
   <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Remover marcador</value></data>
   <data name="RemoveBookmarkItemButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Remover marcador</value></data>
-  <data name="Settings_Viewing_ReopenHeader.Text" xml:space="preserve"><value>Reabrir último documento ao iniciar</value></data>
-  <data name="Settings_Viewing_ReopenDescription.Text" xml:space="preserve"><value>Restaurar automaticamente o último arquivo PDF aberto ao iniciar o aplicativo</value></data>
+  <data name="Settings_Viewing_ReopenHeader.Text" xml:space="preserve"><value>Reabrir último(s) documento(s) ao iniciar</value></data>
+  <data name="Settings_Viewing_ReopenDescription.Text" xml:space="preserve"><value>Restaurar automaticamente as abas de PDF abertas anteriormente ao iniciar o aplicativo</value></data>
   <data name="Settings_Viewing_RememberPageHeader.Text" xml:space="preserve"><value>Lembrar última página</value></data>
   <data name="Settings_Viewing_RememberPageDescription.Text" xml:space="preserve"><value>Retoma a leitura na última página visualizada ao reabrir um documento</value></data>
   <data name="Settings_Viewing_SaveViewHeader.Text" xml:space="preserve"><value>Salvar visualização por documento</value></data>
@@ -495,4 +495,15 @@
   <data name="MissingClosedTab_InfoBarMessageFormat" xml:space="preserve"><value>"{0}" não pôde ser reaberto porque foi movido ou excluído.</value></data>
   <data name="TabAlreadyOpen_InfoBarTitle" xml:space="preserve"><value>Documento já aberto</value></data>
   <data name="TabAlreadyOpen_InfoBarMessageFormat" xml:space="preserve"><value>"{0}" já está aberto em uma aba.</value></data>
+  <data name="Settings_Viewing_DefaultOpenHeader.Text" xml:space="preserve"><value>Comportamento padrão ao abrir</value></data>
+  <data name="Settings_Viewing_DefaultOpenDescription.Text" xml:space="preserve"><value>Escolha se abrir um PDF abre por padrão em uma nova aba ou em uma nova janela</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewTab.Content" xml:space="preserve"><value>Nova aba</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewWindow.Content" xml:space="preserve"><value>Nova janela</value></data>
+  <data name="OpenMenu_OpenInNewTab" xml:space="preserve"><value>Abrir em nova aba…</value></data>
+  <data name="OpenMenu_OpenInNewWindow" xml:space="preserve"><value>Abrir em nova janela…</value></data>
+  <data name="OpenMenu_OpenSideBySide" xml:space="preserve"><value>Abrir lado a lado…</value></data>
+  <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>Reabrir aba fechada</value></data>
+  <data name="OpenMenu_RecentPlaceholder" xml:space="preserve"><value>Documentos recentes (em breve)</value></data>
+  <data name="SideBySide_ComingSoonTitle" xml:space="preserve"><value>Visualização lado a lado</value></data>
+  <data name="SideBySide_ComingSoonMessage" xml:space="preserve"><value>A visualização dividida lado a lado está planejada para uma próxima atualização.</value></data>
 </root>
