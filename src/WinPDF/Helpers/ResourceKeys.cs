@@ -666,4 +666,34 @@ public static class ResourceKeys
 
     /// <summary>Copied confirmation button text in the Pix support dialog.</summary>
     public const string DialogPixCopiedButton = "Dialog_Pix_CopiedButton";
+
+    /// <summary>Tab context menu item to close the clicked tab.</summary>
+    public const string TabContextClose = "TabContext_Close";
+
+    /// <summary>Tab context menu item to close all tabs except the clicked tab.</summary>
+    public const string TabContextCloseOthers = "TabContext_CloseOthers";
+
+    /// <summary>Tab context menu item to close all tabs to the right of the clicked tab.</summary>
+    public const string TabContextCloseToRight = "TabContext_CloseToRight";
+
+    /// <summary>Tab context menu item to duplicate the clicked tab.</summary>
+    public const string TabContextDuplicate = "TabContext_Duplicate";
+
+    /// <summary>Tab context menu item to move the clicked tab to a new window.</summary>
+    public const string TabContextMoveToNewWindow = "TabContext_MoveToNewWindow";
+
+    /// <summary>Tab context menu item to reopen the most recently closed tab.</summary>
+    public const string TabContextReopenClosed = "TabContext_ReopenClosed";
+
+    /// <summary>Tooltip for the TabView add-tab (+) button.</summary>
+    public const string TabAddButtonTooltip = "Tab_AddButtonTooltip";
+
+    /// <summary>Suffix appended to the file path tooltip when a tab is hibernated.</summary>
+    public const string TabHibernatedTooltipSuffix = "Tab_HibernatedTooltipSuffix";
+
+    /// <summary>InfoBar title when a recently closed tab cannot be reopened because the file is missing.</summary>
+    public const string MissingClosedTabInfoBarTitle = "MissingClosedTab_InfoBarTitle";
+
+    /// <summary>InfoBar body format when a recently closed tab cannot be reopened because the file is missing. {0} = file name.</summary>
+    public const string MissingClosedTabInfoBarMessageFormat = "MissingClosedTab_InfoBarMessageFormat";
 }

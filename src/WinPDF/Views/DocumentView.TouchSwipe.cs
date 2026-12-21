@@ -104,6 +104,10 @@ public sealed partial class DocumentView
     [return: MarshalAs(UnmanagedType.Bool)]
     private static extern bool SetWindowSubclass(IntPtr hWnd, IntPtr pfnSubclass, UIntPtr uIdSubclass, UIntPtr dwRefData);
 
+    [DllImport("comctl32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool RemoveWindowSubclass(IntPtr hWnd, IntPtr pfnSubclass, UIntPtr uIdSubclass);
+
     [DllImport("comctl32.dll")]
     private static extern IntPtr DefSubclassProc(IntPtr hWnd, uint uMsg, UIntPtr wParam, IntPtr lParam);
 
@@ -1612,6 +1616,24 @@ public sealed partial class DocumentView
         catch
         {
         }
+    }
+
+    private void RemoveTouchpadRawInputHook()
+    {
+        if (_touchpadRawInputHwnd != IntPtr.Zero && _touchpadSubclassPtr != IntPtr.Zero)
+        {
+            try
+            {
+                _ = RemoveWindowSubclass(_touchpadRawInputHwnd, _touchpadSubclassPtr, TouchpadRawInputSubclassId);
+            }
+            catch
+            {
+            }
+        }
+
+        _touchpadRawInputHwnd = IntPtr.Zero;
+        _touchpadSubclassPtr = IntPtr.Zero;
+        _touchpadSubclassDelegate = null;
     }
 
     private IntPtr TouchpadRawInputSubclassProc(IntPtr hWnd, uint uMsg, UIntPtr wParam, IntPtr lParam, UIntPtr uIdSubclass, UIntPtr dwRefData)

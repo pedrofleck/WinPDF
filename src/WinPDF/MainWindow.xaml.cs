@@ -135,6 +135,22 @@ public sealed partial class MainWindow : Window
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool GetClientRect(IntPtr hWnd, out RECT lpRect);
 
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool GetCursorPos(out POINT lpPoint);
+
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool ClientToScreen(IntPtr hWnd, ref POINT lpPoint);
+
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool BringWindowToTop(IntPtr hWnd);
+
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool SetForegroundWindow(IntPtr hWnd);
+
     [LibraryImport("comctl32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool SetWindowSubclass(IntPtr hWnd, IntPtr pfnSubclass, UIntPtr uIdSubclass, UIntPtr dwRefData);
@@ -269,10 +285,63 @@ public sealed partial class MainWindow : Window
     }
 
     private bool _isWindowLoaded;
+    private bool _isWindowClosed;
+    private Guid? _pendingTearOffTabId;
     private bool _isWindowMinimized;
     private bool _isWindowDeactivated;
     private bool _isInEfficiencyMode;
+    private static bool s_isProcessInBackgroundMode;
     private CancellationTokenSource? _inactiveEfficiencyCts;
+
+    /// <summary>
+    /// Gets a value indicating whether this window is currently in efficiency mode.
+    /// </summary>
+    internal bool IsInEfficiencyMode => _isInEfficiencyMode;
+
+    /// <summary>
+    /// Brings this window to the top of the Z-order and activates it in the foreground.
+    /// </summary>
+    internal void BringToForeground()
+    {
+        if (_isWindowClosed)
+        {
+            return;
+        }
+
+        try
+        {
+            AppWindow.MoveInZOrderAtTop();
+        }
+        catch
+        {
+        }
+
+        Activate();
+
+        try
+        {
+            IntPtr hwnd = _hwnd != IntPtr.Zero ? _hwnd : WinRT.Interop.WindowNative.GetWindowHandle(this);
+            if (hwnd != IntPtr.Zero)
+            {
+                _ = BringWindowToTop(hwnd);
+                _ = SetForegroundWindow(hwnd);
+            }
+        }
+        catch
+        {
+        }
+    }
+
+    private static void SyncProcessBackgroundMode()
+    {
+        var sessions = App.CurrentApp.WindowManager.Sessions;
+        bool allInEfficiency = sessions.Count > 0 && sessions.All(s => s.Window is null || s.Window.IsInEfficiencyMode);
+        if (s_isProcessInBackgroundMode != allInEfficiency)
+        {
+            s_isProcessInBackgroundMode = allInEfficiency;
+            SetBackgroundMode(allInEfficiency);
+        }
+    }
 
     private void CancelInactiveEfficiencyTimer()
     {
@@ -389,7 +458,7 @@ public sealed partial class MainWindow : Window
         }
 
         _isInEfficiencyMode = enable;
-        SetBackgroundMode(enable);
+        SyncProcessBackgroundMode();
 
         if (enable)
         {
@@ -442,14 +511,15 @@ public sealed partial class MainWindow : Window
         _session.AttachWindow(this);
 
         InitializeComponent();
+        SyncProcessBackgroundMode();
 
-        Activated += (_, args) =>
+        var initialDocName = ViewModel.CurrentDocument?.FileName;
+        if (!string.IsNullOrEmpty(initialDocName))
         {
-            if (args.WindowActivationState != WindowActivationState.Deactivated)
-            {
-                App.CurrentApp.WindowManager.SetActiveSession(_session);
-            }
-        };
+            Title = $"{initialDocName} — WinPDF";
+        }
+
+        Activated += OnMainWindowActivated;
 
         // Custom TitleBar integration with Mica: entire top bar is caption-draggable except interactive buttons (Passthrough)
         ExtendsContentIntoTitleBar = true;
@@ -515,7 +585,7 @@ public sealed partial class MainWindow : Window
         };
 
         UpdateTitleBarTheme();
-        _uiSettings.ColorValuesChanged += (_, _) => DispatcherQueue.TryEnqueue(UpdateTitleBarTheme);
+        _uiSettings.ColorValuesChanged += OnUiSettingsColorValuesChanged;
         RootGrid.Loaded += (_, _) => UpdateTitleBarTheme();
         RootGrid.ActualThemeChanged += (_, _) => UpdateTitleBarTheme();
 
@@ -1275,6 +1345,25 @@ public sealed partial class MainWindow : Window
         _wasSidebarClosedByNarrowWindow = false;
     }
 
+    private static bool IsKeyDown(Windows.System.VirtualKey key) =>
+        (InputKeyboardSource.GetKeyStateForCurrentThread(key) & Windows.UI.Core.CoreVirtualKeyStates.Down) != 0;
+
+    private static bool IsInsideContentDialog(DependencyObject? element)
+    {
+        DependencyObject? cur = element;
+        while (cur is not null)
+        {
+            if (cur is ContentDialog)
+            {
+                return true;
+            }
+
+            cur = VisualTreeHelper.GetParent(cur);
+        }
+
+        return false;
+    }
+
     private void OnRootGridPreviewKeyDown(object sender, KeyRoutedEventArgs e)
     {
         if (e.Handled)
@@ -1290,6 +1379,92 @@ public sealed partial class MainWindow : Window
                 ViewModel.CloseSettings();
             }
             return;
+        }
+
+        object? focusedObj = Content?.XamlRoot is { } xr ? FocusManager.GetFocusedElement(xr) : null;
+        if (!IsInsideContentDialog(focusedObj as DependencyObject))
+        {
+            bool isCtrl = IsKeyDown(Windows.System.VirtualKey.Control)
+                || IsKeyDown(Windows.System.VirtualKey.LeftControl)
+                || IsKeyDown(Windows.System.VirtualKey.RightControl);
+            bool isShift = IsKeyDown(Windows.System.VirtualKey.Shift)
+                || IsKeyDown(Windows.System.VirtualKey.LeftShift)
+                || IsKeyDown(Windows.System.VirtualKey.RightShift);
+            bool isAlt = IsKeyDown(Windows.System.VirtualKey.Menu)
+                || IsKeyDown(Windows.System.VirtualKey.LeftMenu)
+                || IsKeyDown(Windows.System.VirtualKey.RightMenu);
+
+            if (isCtrl && !isAlt)
+            {
+                if (e.Key == Windows.System.VirtualKey.T)
+                {
+                    e.Handled = true;
+                    if (isShift)
+                    {
+                        _ = ViewModel.ReopenClosedTabCommand.ExecuteAsync(null);
+                    }
+                    else
+                    {
+                        _ = ViewModel.OpenFileInNewTabCommand.ExecuteAsync(null);
+                    }
+                    return;
+                }
+
+                if ((e.Key == Windows.System.VirtualKey.W || e.Key == Windows.System.VirtualKey.F4) && !isShift)
+                {
+                    if (ViewModel.HasDocument)
+                    {
+                        e.Handled = true;
+                        _ = ViewModel.CloseDocumentCommand.ExecuteAsync(null);
+                    }
+                    return;
+                }
+
+                if (ViewModel.Tabs.Count > 1)
+                {
+                    if (e.Key == Windows.System.VirtualKey.Tab)
+                    {
+                        e.Handled = true;
+                        if (isShift)
+                        {
+                            ViewModel.SelectPreviousTab();
+                        }
+                        else
+                        {
+                            ViewModel.SelectNextTab();
+                        }
+                        return;
+                    }
+
+                    if (e.Key == Windows.System.VirtualKey.PageDown && !isShift)
+                    {
+                        e.Handled = true;
+                        ViewModel.SelectNextTab();
+                        return;
+                    }
+
+                    if (e.Key == Windows.System.VirtualKey.PageUp && !isShift)
+                    {
+                        e.Handled = true;
+                        ViewModel.SelectPreviousTab();
+                        return;
+                    }
+
+                    if (!isShift && e.Key is >= Windows.System.VirtualKey.Number1 and <= Windows.System.VirtualKey.Number8)
+                    {
+                        e.Handled = true;
+                        ViewModel.SelectTabByIndex((int)e.Key - (int)Windows.System.VirtualKey.Number1);
+                        return;
+                    }
+
+                    if (!isShift && e.Key == Windows.System.VirtualKey.Number9)
+                    {
+                        e.Handled = true;
+                        ViewModel.SelectTabByIndex(ViewModel.Tabs.Count - 1);
+                        return;
+                    }
+                }
+            }
         }
 
 
@@ -2209,16 +2384,34 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    private void OnMainWindowActivated(object sender, WindowActivatedEventArgs args)
+    {
+        if (!_isWindowClosed && args.WindowActivationState != WindowActivationState.Deactivated)
+        {
+            App.CurrentApp.WindowManager.SetActiveSession(_session);
+        }
+    }
+
+    private void OnUiSettingsColorValuesChanged(Windows.UI.ViewManagement.UISettings sender, object args)
+    {
+        if (_isWindowClosed)
+        {
+            return;
+        }
+
+        DispatcherQueue.TryEnqueue(() =>
+        {
+            if (!_isWindowClosed)
+            {
+                UpdateTitleBarTheme();
+            }
+        });
+    }
+
     private void OnMainWindowClosed(object sender, WindowEventArgs args)
     {
-        ViewModel.DocumentWindowBoundsRestoreRequested -= ApplyDocumentWindowBounds;
-        ViewModel.CaptureWindowBounds = null;
-
-        if (_hwnd != IntPtr.Zero && _subclassPtr != IntPtr.Zero)
-        {
-            try { _ = RemoveWindowSubclass(_hwnd, _subclassPtr, WindowSubclassId); } catch { }
-            _subclassPtr = IntPtr.Zero;
-        }
+        _isWindowClosed = true;
+        CancelInactiveEfficiencyTimer();
 
         ViewModel.SettingsService.Update(s =>
         {
@@ -2271,7 +2464,6 @@ public sealed partial class MainWindow : Window
                     }
 
                     docState.LastOpenedUtc = DateTime.UtcNow;
-                    Services.SettingsService.PruneDocumentStates(s.DocumentStates);
                 }
             }
             else
@@ -2279,10 +2471,100 @@ public sealed partial class MainWindow : Window
                 s.LastOpenedFilePath = null;
                 s.LastOpenedPageIndex = 0;
             }
+
+            foreach (DocumentTabItem tab in ViewModel.Tabs)
+            {
+                if (tab.Document is not { } tabDoc ||
+                    ReferenceEquals(tabDoc, ViewModel.CurrentDocument) ||
+                    string.IsNullOrWhiteSpace(tabDoc.FilePath))
+                {
+                    continue;
+                }
+
+                int? tabPage = s.RememberDocumentPage ? tabDoc.CurrentPageIndex : null;
+                bool saveTabView = s.SaveDocumentViewSettings;
+                if (!tabPage.HasValue && !saveTabView)
+                {
+                    continue;
+                }
+
+                if (!s.DocumentStates.TryGetValue(tabDoc.FilePath, out var tabState) || tabState is null)
+                {
+                    tabState = new Models.SavedDocumentState();
+                    s.DocumentStates[tabDoc.FilePath] = tabState;
+                }
+
+                if (tabPage.HasValue)
+                {
+                    tabState.PageIndex = tabPage.Value;
+                }
+
+                if (saveTabView)
+                {
+                    tabState.HasCustomViewSettings = true;
+                    if (double.IsFinite(tabDoc.ZoomFactor))
+                    {
+                        tabState.ZoomFactor = tabDoc.ZoomFactor;
+                    }
+
+                    tabState.ViewMode = tabDoc.IsContinuous ? ViewMode.Continuous : ViewMode.Paged;
+                }
+
+                tabState.LastOpenedUtc = DateTime.UtcNow;
+            }
+
+            Services.SettingsService.PruneDocumentStates(s.DocumentStates);
         });
+
+        ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
+        ViewModel.DocumentWindowBoundsRestoreRequested -= ApplyDocumentWindowBounds;
+        ViewModel.CaptureWindowBounds = null;
+        ViewModel.FullScreenTransitionRunner = null;
+        SizeChanged -= OnMainWindowSizeChanged;
+        Activated -= OnMainWindowActivated;
+        Closed -= OnMainWindowClosed;
+        _uiSettings.ColorValuesChanged -= OnUiSettingsColorValuesChanged;
+
+        try
+        {
+            AppWindow.Changed -= OnAppWindowChanged;
+            AppWindow.Closing -= OnAppWindowClosing;
+        }
+        catch
+        {
+        }
+
+        if (Content is FrameworkElement root && root.XamlRoot is { } xamlRoot)
+        {
+            xamlRoot.Changed -= OnRootXamlRootChanged;
+        }
+
+        _sidebarStoryboard?.Stop();
+        _sidebarToggleStoryboard?.Stop();
+        _titleBarCompactStoryboard?.Stop();
+        _settingsTransitionStoryboard?.Stop();
+        _ellipsisWaveStoryboard?.Stop();
+
+        if (MainContentFrame.Content is DocumentView docView)
+        {
+            docView.PrepareForWindowClose();
+        }
+
+        MainContentFrame.Content = null;
+        SettingsContentFrame.Content = null;
+        SidebarTabHost.Children.Clear();
+        _activeSidebarPage = null;
+
+        if (_hwnd != IntPtr.Zero && _subclassPtr != IntPtr.Zero)
+        {
+            try { _ = RemoveWindowSubclass(_hwnd, _subclassPtr, WindowSubclassId); } catch { }
+            _subclassPtr = IntPtr.Zero;
+        }
 
         ViewModel.DisposeAllTabs();
         App.CurrentApp.WindowManager.UnregisterSession(_session);
+        App.CurrentApp.NotifyWindowClosed(this);
+        SyncProcessBackgroundMode();
     }
 
     private void ApplyRequestedThemeFromViewModel(bool isStartup = false)
@@ -2616,7 +2898,7 @@ public sealed partial class MainWindow : Window
 
     private void UpdateTitleBarNonClientRegions()
     {
-        if (!AppWindowTitleBar.IsCustomizationSupported() || AppTitleBar is null || Content?.XamlRoot is not { } xamlRoot)
+        if (_isWindowClosed || !AppWindowTitleBar.IsCustomizationSupported() || AppTitleBar is null || Content?.XamlRoot is not { } xamlRoot)
         {
             return;
         }
@@ -3375,7 +3657,7 @@ public sealed partial class MainWindow : Window
 
     private void UpdateTitleBarTheme()
     {
-        if (!AppWindowTitleBar.IsCustomizationSupported())
+        if (_isWindowClosed || !AppWindowTitleBar.IsCustomizationSupported())
         {
             return;
         }
@@ -3596,13 +3878,17 @@ public sealed partial class MainWindow : Window
         try
         {
             var items = await e.DataView.GetStorageItemsAsync();
-            var pdfFile = items.OfType<StorageFile>()
-                .FirstOrDefault(f => string.Equals(f.FileType, ".pdf", StringComparison.OrdinalIgnoreCase));
+            List<StorageFile> pdfFiles = items.OfType<StorageFile>()
+                .Where(f => string.Equals(f.FileType, ".pdf", StringComparison.OrdinalIgnoreCase))
+                .ToList();
 
-            if (pdfFile is not null)
+            if (pdfFiles.Count > 0)
             {
                 e.Handled = true;
-                await ViewModel.OpenFilePathAsync(pdfFile.Path);
+                foreach (StorageFile pdfFile in pdfFiles)
+                {
+                    await ViewModel.OpenInNewTabAsync(pdfFile.Path);
+                }
             }
         }
         catch (Exception ex)
@@ -3613,5 +3899,304 @@ public sealed partial class MainWindow : Window
         {
             deferral.Complete();
         }
+    }
+
+    private void OnTabViewSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (DocumentTabView?.SelectedItem is DocumentTabItem selected && ViewModel.Tabs.Contains(selected))
+        {
+            ViewModel.SelectTab(selected);
+        }
+    }
+
+    private void OnTabViewAddTabButtonClick(TabView sender, object args)
+    {
+        _ = ViewModel.OpenFileInNewTabCommand.ExecuteAsync(null);
+    }
+
+    private void OnTabViewTabCloseRequested(TabView sender, TabViewTabCloseRequestedEventArgs args)
+    {
+        if (args.Item is DocumentTabItem tab)
+        {
+            _ = ViewModel.CloseTabAsync(tab);
+        }
+    }
+
+    private void OnTabItemPointerPressed(object sender, PointerRoutedEventArgs e)
+    {
+        if (sender is UIElement element &&
+            e.GetCurrentPoint(element).Properties.IsMiddleButtonPressed)
+        {
+            DocumentTabItem? tab = (sender as FrameworkElement)?.DataContext as DocumentTabItem;
+            if (tab is not null)
+            {
+                e.Handled = true;
+                _ = ViewModel.CloseTabAsync(tab);
+            }
+        }
+    }
+
+    private void OnTabItemContextRequested(UIElement sender, ContextRequestedEventArgs args)
+    {
+        DocumentTabItem? tab = (sender as FrameworkElement)?.DataContext as DocumentTabItem;
+        if (tab is null || !ViewModel.Tabs.Contains(tab))
+        {
+            return;
+        }
+
+        int tabIndex = ViewModel.Tabs.IndexOf(tab);
+        MenuFlyout flyout = new();
+
+        MenuFlyoutItem duplicateItem = new()
+        {
+            Text = ResourceStrings.Get(ResourceKeys.TabContextDuplicate),
+            Icon = new FontIcon { Glyph = "\uE8C8" }
+        };
+        duplicateItem.Click += (_, _) => _ = ViewModel.DuplicateTabAsync(tab);
+        flyout.Items.Add(duplicateItem);
+
+        MenuFlyoutItem moveItem = new()
+        {
+            Text = ResourceStrings.Get(ResourceKeys.TabContextMoveToNewWindow),
+            Icon = new FontIcon { Glyph = "\uE8A7" },
+            IsEnabled = ViewModel.Tabs.Count > 1
+        };
+        moveItem.Click += (_, _) =>
+        {
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+            {
+                if (!_isWindowClosed && ViewModel.Tabs.Count > 1 && ViewModel.Tabs.Contains(tab) &&
+                    ViewModel.DetachTabForTransfer(tab) is { } detached)
+                {
+                    App.CurrentApp.WindowManager.OpenWindowWithTab(detached);
+                }
+            });
+        };
+        flyout.Items.Add(moveItem);
+
+        flyout.Items.Add(new MenuFlyoutSeparator());
+
+        MenuFlyoutItem closeItem = new()
+        {
+            Text = ResourceStrings.Get(ResourceKeys.TabContextClose),
+            Icon = new FontIcon { Glyph = "\uE711" }
+        };
+        closeItem.Click += (_, _) => _ = ViewModel.CloseTabAsync(tab);
+        flyout.Items.Add(closeItem);
+
+        MenuFlyoutItem closeOthersItem = new()
+        {
+            Text = ResourceStrings.Get(ResourceKeys.TabContextCloseOthers),
+            IsEnabled = ViewModel.Tabs.Count > 1
+        };
+        closeOthersItem.Click += (_, _) => _ = ViewModel.CloseOtherTabsAsync(tab);
+        flyout.Items.Add(closeOthersItem);
+
+        MenuFlyoutItem closeRightItem = new()
+        {
+            Text = ResourceStrings.Get(ResourceKeys.TabContextCloseToRight),
+            IsEnabled = tabIndex >= 0 && tabIndex < ViewModel.Tabs.Count - 1
+        };
+        closeRightItem.Click += (_, _) => _ = ViewModel.CloseTabsToRightAsync(tab);
+        flyout.Items.Add(closeRightItem);
+
+        flyout.Items.Add(new MenuFlyoutSeparator());
+
+        MenuFlyoutItem reopenItem = new()
+        {
+            Text = ResourceStrings.Get(ResourceKeys.TabContextReopenClosed),
+            Icon = new FontIcon { Glyph = "\uE7A7" },
+            IsEnabled = ViewModel.CanReopenClosedTab
+        };
+        reopenItem.Click += (_, _) => _ = ViewModel.ReopenClosedTabCommand.ExecuteAsync(null);
+        flyout.Items.Add(reopenItem);
+
+        args.Handled = true;
+        if (sender is FrameworkElement targetElement)
+        {
+            if (args.TryGetPosition(targetElement, out Point pt))
+            {
+                flyout.ShowAt(targetElement, new FlyoutShowOptions { Position = pt });
+            }
+            else
+            {
+                flyout.ShowAt(targetElement);
+            }
+        }
+    }
+
+    private void OnTabViewTabDragStarting(TabView sender, TabViewTabDragStartingEventArgs args)
+    {
+        if (args.Item is DocumentTabItem tab)
+        {
+            App.CurrentApp.WindowManager.BeginTabDrag(_session, tab);
+            args.Data.RequestedOperation = DataPackageOperation.Move;
+            args.Data.Properties["WinPDFTabId"] = tab.Id.ToString();
+        }
+    }
+
+    private void OnTabViewTabDragCompleted(TabView sender, TabViewTabDragCompletedEventArgs args)
+    {
+        DocumentTabItem? tab = args.Item as DocumentTabItem;
+        if (tab is not null &&
+            !_isWindowClosed &&
+            ViewModel.Tabs.Count > 1 &&
+            !App.CurrentApp.WindowManager.IsTabTransferAlreadyClaimed(tab.Id) &&
+            _pendingTearOffTabId != tab.Id &&
+            GetCursorPos(out POINT pt) &&
+            IsCursorOutsideTabStrip(pt))
+        {
+            TryStartTabTearOff(tab, new PointInt32(pt.X, pt.Y));
+        }
+
+        App.CurrentApp.WindowManager.ClearTabDrag(_session, tab);
+    }
+
+    private bool IsCursorOutsideTabStrip(POINT screenPt)
+    {
+        if (_hwnd == IntPtr.Zero)
+        {
+            _hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
+        }
+
+        if (_hwnd == IntPtr.Zero ||
+            DocumentTabView.ActualWidth <= 0 ||
+            DocumentTabView.ActualHeight <= 0 ||
+            DocumentTabView.XamlRoot is null)
+        {
+            return false;
+        }
+
+        try
+        {
+            Point topLeftDip = DocumentTabView.TransformToVisual(null).TransformPoint(new Point(0, 0));
+            double scale = DocumentTabView.XamlRoot.RasterizationScale;
+            POINT clientOrigin = default;
+            if (!ClientToScreen(_hwnd, ref clientOrigin))
+            {
+                return false;
+            }
+
+            int left = clientOrigin.X + (int)Math.Round(topLeftDip.X * scale);
+            int top = clientOrigin.Y + (int)Math.Round(topLeftDip.Y * scale);
+            int right = left + (int)Math.Round(DocumentTabView.ActualWidth * scale);
+            int bottom = top + (int)Math.Round(DocumentTabView.ActualHeight * scale);
+            int tolX = (int)Math.Round(16 * scale);
+            int tolY = (int)Math.Round(24 * scale);
+
+            return screenPt.X < left - tolX ||
+                   screenPt.X > right + tolX ||
+                   screenPt.Y < top - tolY ||
+                   screenPt.Y > bottom + tolY;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    private void TryStartTabTearOff(DocumentTabItem tab, PointInt32? dropPos)
+    {
+        if (_isWindowClosed ||
+            ViewModel.Tabs.Count <= 1 ||
+            _pendingTearOffTabId == tab.Id ||
+            App.CurrentApp.WindowManager.IsTabTransferAlreadyClaimed(tab.Id) ||
+            !ViewModel.Tabs.Contains(tab))
+        {
+            return;
+        }
+
+        _pendingTearOffTabId = tab.Id;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            try
+            {
+                if (_isWindowClosed ||
+                    App.CurrentApp.WindowManager.IsTabTransferAlreadyClaimed(tab.Id) ||
+                    ViewModel.Tabs.Count <= 1 ||
+                    !ViewModel.Tabs.Contains(tab))
+                {
+                    return;
+                }
+
+                if (ViewModel.DetachTabForTransfer(tab) is { } detached)
+                {
+                    UpdateTitleBarNonClientRegions();
+                    App.CurrentApp.WindowManager.OpenWindowWithTab(detached, dropPos);
+                }
+            }
+            finally
+            {
+                if (_pendingTearOffTabId == tab.Id)
+                {
+                    _pendingTearOffTabId = null;
+                }
+            }
+        });
+    }
+
+    private void OnTabViewTabStripDragOver(object sender, DragEventArgs e)
+    {
+        if (App.CurrentApp.WindowManager.PendingDraggedTab is { SourceSession: var src } && !ReferenceEquals(src, _session))
+        {
+            e.AcceptedOperation = DataPackageOperation.Move;
+            e.Handled = true;
+        }
+    }
+
+    private void OnTabViewTabStripDrop(object sender, DragEventArgs e)
+    {
+        if (!App.CurrentApp.WindowManager.TryClaimPendingDraggedTab(_session, out WindowSession? src, out DocumentTabItem? tab) ||
+            src is null || tab is null)
+        {
+            return;
+        }
+
+        e.AcceptedOperation = DataPackageOperation.Move;
+        e.Handled = true;
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            try
+            {
+                if (_isWindowClosed || !src.ShellViewModel.Tabs.Contains(tab))
+                {
+                    return;
+                }
+
+                if (src.ShellViewModel.DetachTabForTransfer(tab) is { } detached)
+                {
+                    ViewModel.AdoptTab(detached);
+                    Activate();
+                    if (src.ShellViewModel.Tabs.Count == 0)
+                    {
+                        src.Window?.Close();
+                    }
+                }
+            }
+            finally
+            {
+                App.CurrentApp.WindowManager.ClearClaimedTransfer(tab.Id);
+            }
+        });
+    }
+
+    private void OnTabViewTabDroppedOutside(TabView sender, TabViewTabDroppedOutsideEventArgs args)
+    {
+        if (args.Item is not DocumentTabItem tab)
+        {
+            App.CurrentApp.WindowManager.ClearTabDrag(_session);
+            return;
+        }
+
+        if (App.CurrentApp.WindowManager.IsTabTransferAlreadyClaimed(tab.Id))
+        {
+            return;
+        }
+
+        App.CurrentApp.WindowManager.ClearTabDrag(_session, tab);
+        PointInt32? dropPos = GetCursorPos(out POINT pt) ? new PointInt32(pt.X, pt.Y) : null;
+        TryStartTabTearOff(tab, dropPos);
     }
 }

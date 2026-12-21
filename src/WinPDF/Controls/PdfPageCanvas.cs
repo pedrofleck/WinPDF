@@ -198,6 +198,7 @@ public sealed partial class PdfPageCanvas : Grid
     private ScrollViewer? _cachedScrollViewer;
     private int _loadedPageIndex = -1;
     private volatile bool _isUnloaded;
+    private bool _isDetachedForClose;
     private bool _isResourcesCreated;
     private bool _needsLevel0Render;
     private bool _isBaseRenderInFlight;
@@ -556,6 +557,46 @@ public sealed partial class PdfPageCanvas : Grid
         _pendingWetInkStrokes.Clear();
         UnsubscribeFromDocument();
         ReleaseBitmaps();
+    }
+
+    /// <summary>
+    /// Deterministically detaches Win2D <see cref="CanvasControl"/> surfaces, cancels renders, and unsubscribes handlers when the host window is closing.
+    /// </summary>
+    public void DetachForWindowClose()
+    {
+        if (_isDetachedForClose)
+        {
+            return;
+        }
+
+        _isDetachedForClose = true;
+        _isUnloaded = true;
+        _touchHoldTimer.Stop();
+        _touchHoldTimer.Tick -= OnTouchHoldTimerTick;
+        _cachedScrollViewer = null;
+        ResetPointerSelectionState();
+        CancelInFlightRenders();
+        ReleaseHighResPatch();
+        _pendingInkTokensAwaitingRefresh.Clear();
+        _pendingWetInkStrokes.Clear();
+        UnsubscribeFromDocument();
+        ReleaseBitmaps();
+
+        _baseCanvas.CreateResources -= OnCreateResources;
+        _baseCanvas.Draw -= OnBaseCanvasDraw;
+        _detailCanvas.CreateResources -= OnDetailCreateResources;
+        _detailCanvas.SizeChanged -= OnDetailCanvasSizeChanged;
+        _detailCanvas.Draw -= OnDetailCanvasDraw;
+
+        try
+        {
+            _baseCanvas.RemoveFromVisualTree();
+            _detailCanvas.RemoveFromVisualTree();
+            Children.Clear();
+        }
+        catch
+        {
+        }
     }
 
     /// <summary>

@@ -519,4 +519,14 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>New window</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Remember window size per document</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Save and restore the window size and maximized state separately for each PDF</value></data>
+  <data name="TabContext_Close" xml:space="preserve"><value>Close tab</value></data>
+  <data name="TabContext_CloseOthers" xml:space="preserve"><value>Close other tabs</value></data>
+  <data name="TabContext_CloseToRight" xml:space="preserve"><value>Close tabs to the right</value></data>
+  <data name="TabContext_Duplicate" xml:space="preserve"><value>Duplicate tab</value></data>
+  <data name="TabContext_MoveToNewWindow" xml:space="preserve"><value>Move to new window</value></data>
+  <data name="TabContext_ReopenClosed" xml:space="preserve"><value>Reopen closed tab</value></data>
+  <data name="Tab_AddButtonTooltip" xml:space="preserve"><value>Open PDF in new tab (Ctrl+T)</value></data>
+  <data name="Tab_HibernatedTooltipSuffix" xml:space="preserve"><value>(Sleeping to save memory)</value></data>
+  <data name="MissingClosedTab_InfoBarTitle" xml:space="preserve"><value>File not found</value></data>
+  <data name="MissingClosedTab_InfoBarMessageFormat" xml:space="preserve"><value>"{0}" could not be reopened because it was moved or deleted.</value></data>
 </root>

@@ -13,6 +13,13 @@ public interface IFilePickerService
     Task<string?> PickOpenPdfAsync(CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Prompts the user to select one or more existing PDF files to open.
+    /// </summary>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    /// <returns>The list of selected file paths, or an empty list if cancelled.</returns>
+    Task<IReadOnlyList<string>> PickOpenPdfsAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Prompts the user to select a destination path for saving a copy of the PDF.
     /// </summary>
     /// <param name="suggestedFileName">Initial file name suggestion.</param>

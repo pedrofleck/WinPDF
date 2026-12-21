@@ -72,6 +72,7 @@ public sealed partial class DocumentView : Page
     private Storyboard? _horizontalPushStoryboard;
     private Storyboard? _statusBarCompactStoryboard;
     private bool _lastStatusBarCompact;
+    private bool _isPreparedForWindowClose;
 
     private bool IsStatusBarCompact => ViewModel.IsCompactChrome || ViewModel.IsDocumentAreaNarrow;
     private double _statusBarMetadataExpandedWidth = 148.0;
@@ -412,10 +413,40 @@ public sealed partial class DocumentView : Page
         _lastStatusBarCompact = IsStatusBarCompact;
         ApplyStatusBarCompactStateImmediate(_lastStatusBarCompact);
 
-        if (ViewModel.CurrentDocument is not null)
+        if (ViewModel.CurrentDocument is { } loadedDoc)
         {
             SyncPagedScrollViewerModes();
-            UpdateViewportPages(ViewModel.CurrentDocument.ZoomFactor);
+            if (ViewModel.SelectedTab is { HasInitializedViewport: true })
+            {
+                if (DocumentAreaGrid is not null)
+                {
+                    DocumentAreaGrid.Opacity = 1.0;
+                }
+
+                if (DocumentAreaTransform is not null)
+                {
+                    DocumentAreaTransform.TranslateY = 0.0;
+                }
+
+                double targetH = loadedDoc.LastHorizontalOffset;
+                double targetV = loadedDoc.LastVerticalOffset;
+                float targetZoom = (float)Math.Clamp(loadedDoc.ZoomFactor, DocumentViewModel.MinZoom, DocumentViewModel.MaxZoom);
+                ContinuousScrollViewer.ChangeView(targetH, targetV, targetZoom, disableAnimation: true);
+                UpdateViewportPages(targetZoom);
+                DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+                {
+                    if (ReferenceEquals(ViewModel.CurrentDocument, loadedDoc))
+                    {
+                        ContinuousScrollViewer.ChangeView(targetH, targetV, targetZoom, disableAnimation: true);
+                        UpdateViewportPages(targetZoom);
+                        ReturnFocusToViewer();
+                    }
+                });
+            }
+            else
+            {
+                UpdateViewportPages(loadedDoc.ZoomFactor);
+            }
         }
 
         SyncActiveShapeUi();
@@ -458,6 +489,34 @@ public sealed partial class DocumentView : Page
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        CleanupForTeardown();
+    }
+
+    /// <summary>
+    /// Deterministically stops timers, raw-input hooks, and Win2D page canvases when the owning window is closing.
+    /// </summary>
+    public void PrepareForWindowClose()
+    {
+        if (_isPreparedForWindowClose)
+        {
+            return;
+        }
+
+        _isPreparedForWindowClose = true;
+        CleanupForTeardown();
+
+        foreach (PdfPageCanvas canvas in _activeCanvases.ToArray())
+        {
+            canvas.DetachForWindowClose();
+        }
+
+        _activeCanvases.Clear();
+        AdjacentLeftPageCanvas?.DetachForWindowClose();
+        AdjacentRightPageCanvas?.DetachForWindowClose();
+    }
+
+    private void CleanupForTeardown()
     {
         _presentationHideTimer.Stop();
         _presentationHideTimer.Tick -= OnPresentationHideTimerTick;
@@ -545,6 +604,7 @@ public sealed partial class DocumentView : Page
         _horizontalPushStoryboard?.Stop();
         _statusBarCompactStoryboard?.Stop();
         _isHorizontalPushAnimating = false;
+        RemoveTouchpadRawInputHook();
         UnsubscribeFromDocument();
     }
 
@@ -770,6 +830,7 @@ public sealed partial class DocumentView : Page
             _activeTouchPointers.Clear();
             CancelInteractiveSlideSwipeImmediate();
             StopAutoScroll();
+            _searchDebounceTimer.Stop();
             bool isReturningToInitializedTab = ViewModel.SelectedTab is { HasInitializedViewport: true };
             SubscribeToDocument(ViewModel.CurrentDocument);
             if (ViewModel.CurrentDocument is { } newDoc)
@@ -3662,7 +3723,7 @@ public sealed partial class DocumentView : Page
 
     private void OnDocumentSearchBoxTextChanged(object sender, TextChangedEventArgs e)
     {
-        if (!ViewModel.IsSearchOpen || ViewModel.CurrentDocument is null)
+        if (ViewModel.IsSwitchingTab || !ViewModel.IsSearchOpen || ViewModel.CurrentDocument is null)
         {
             return;
         }

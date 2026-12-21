@@ -483,4 +483,14 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Nova janela</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Lembrar tamanho da janela por documento</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Salva e restaura o tamanho da janela e o estado maximizado separadamente para cada PDF</value></data>
+  <data name="TabContext_Close" xml:space="preserve"><value>Fechar aba</value></data>
+  <data name="TabContext_CloseOthers" xml:space="preserve"><value>Fechar outras abas</value></data>
+  <data name="TabContext_CloseToRight" xml:space="preserve"><value>Fechar abas à direita</value></data>
+  <data name="TabContext_Duplicate" xml:space="preserve"><value>Duplicar aba</value></data>
+  <data name="TabContext_MoveToNewWindow" xml:space="preserve"><value>Mover para nova janela</value></data>
+  <data name="TabContext_ReopenClosed" xml:space="preserve"><value>Reabrir aba fechada</value></data>
+  <data name="Tab_AddButtonTooltip" xml:space="preserve"><value>Abrir PDF em nova aba (Ctrl+T)</value></data>
+  <data name="Tab_HibernatedTooltipSuffix" xml:space="preserve"><value>(Suspensa para economizar memória)</value></data>
+  <data name="MissingClosedTab_InfoBarTitle" xml:space="preserve"><value>Arquivo não encontrado</value></data>
+  <data name="MissingClosedTab_InfoBarMessageFormat" xml:space="preserve"><value>"{0}" não pôde ser reaberto porque foi movido ou excluído.</value></data>
 </root>

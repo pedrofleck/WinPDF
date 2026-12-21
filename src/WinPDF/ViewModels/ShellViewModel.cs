@@ -533,6 +533,7 @@ public sealed partial class ShellViewModel : ObservableObject
     /// Gets or sets a value indicating whether the full-page settings view is open.
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsTabBarVisible))]
     public partial bool IsSettingsOpen { get; set; }
 
     partial void OnIsSettingsOpenChanged(bool value)
@@ -569,6 +570,12 @@ public sealed partial class ShellViewModel : ObservableObject
 
     private readonly List<TabHibernationSnapshot> _closedTabsHistory = new();
     private const int MaxClosedTabsHistory = 15;
+    private bool _isSwitchingTab;
+
+    /// <summary>
+    /// Gets a value indicating whether the shell is currently switching between document tabs.
+    /// </summary>
+    public bool IsSwitchingTab => _isSwitchingTab;
 
     /// <summary>
     /// Gets the collection of open document tabs hosted by this window.
@@ -586,6 +593,16 @@ public sealed partial class ShellViewModel : ObservableObject
     /// Gets a value indicating whether more than one document tab is currently open in this window.
     /// </summary>
     public bool HasMultipleTabs => Tabs.Count > 1;
+
+    /// <summary>
+    /// Gets a value indicating whether the top tab strip should be visible (only when more than one tab is open and not in presentation/settings).
+    /// </summary>
+    public bool IsTabBarVisible => HasMultipleTabs && !IsPresentationMode && !IsSettingsOpen;
+
+    /// <summary>
+    /// Gets a value indicating whether the centered document name in the TitleBar should be visible (hidden when the tab strip is shown).
+    /// </summary>
+    public bool ShowTitleBarDocumentName => HasDocument && !HasMultipleTabs;
 
     /// <summary>
     /// Gets the read-only history of recently closed tabs (most recent last) available for reopening.
@@ -641,6 +658,7 @@ public sealed partial class ShellViewModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasDocument))]
+    [NotifyPropertyChangedFor(nameof(ShowTitleBarDocumentName))]
     [NotifyPropertyChangedFor(nameof(HasTextSelection))]
     [NotifyPropertyChangedFor(nameof(SearchStatusText))]
     [NotifyCanExecuteChangedFor(nameof(PrintCommand))]
@@ -652,6 +670,7 @@ public sealed partial class ShellViewModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasDocument))]
+    [NotifyPropertyChangedFor(nameof(ShowTitleBarDocumentName))]
     [NotifyCanExecuteChangedFor(nameof(PrintCommand))]
     public partial bool IsInitialDocumentOpening { get; set; }
 
@@ -714,6 +733,7 @@ public sealed partial class ShellViewModel : ObservableObject
     /// Gets or sets a value indicating whether slide presentation mode is active (F5).
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsTabBarVisible))]
     public partial bool IsPresentationMode { get; set; }
 
     partial void OnIsPresentationModeChanged(bool value)
@@ -1055,6 +1075,8 @@ public sealed partial class ShellViewModel : ObservableObject
     private void OnTabsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
     {
         OnPropertyChanged(nameof(HasMultipleTabs));
+        OnPropertyChanged(nameof(IsTabBarVisible));
+        OnPropertyChanged(nameof(ShowTitleBarDocumentName));
         OnPropertyChanged(nameof(HasAnyUnsavedChanges));
     }
 
@@ -1072,18 +1094,27 @@ public sealed partial class ShellViewModel : ObservableObject
             }
         }
 
-        if (newValue is not null)
+        _isSwitchingTab = true;
+        try
         {
-            newValue.LastActivatedUtc = DateTime.UtcNow;
-            SidebarTab = newValue.SidebarTab;
-            IsSearchOpen = newValue.IsSearchOpen;
-            SearchQuery = newValue.SearchQuery;
-            IsSearchMatchCase = newValue.IsSearchMatchCase;
-            CurrentDocument = newValue.Document;
+            if (newValue is not null)
+            {
+                newValue.LastActivatedUtc = DateTime.UtcNow;
+                CurrentDocument = newValue.Document;
+                SidebarTab = newValue.SidebarTab;
+                IsSearchOpen = newValue.IsSearchOpen;
+                SearchQuery = newValue.SearchQuery;
+                IsSearchMatchCase = newValue.IsSearchMatchCase;
+                CurrentDocument?.SetThumbnailsActive(!IsSettingsOpen && IsSidebarOpen && SidebarTab == SidebarTab.Thumbnails);
+            }
+            else
+            {
+                CurrentDocument = null;
+            }
         }
-        else
+        finally
         {
-            CurrentDocument = null;
+            _isSwitchingTab = false;
         }
     }
 
@@ -1174,6 +1205,7 @@ public sealed partial class ShellViewModel : ObservableObject
             if (e.PropertyName == nameof(DocumentViewModel.HasUnsavedChanges))
             {
                 SyncAutoSaveTimer();
+                OnPropertyChanged(nameof(HasAnyUnsavedChanges));
             }
         }
         else if (e.PropertyName is nameof(DocumentViewModel.PageCount) or nameof(DocumentViewModel.ZoomFactor))
@@ -1300,16 +1332,270 @@ public sealed partial class ShellViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Prompts the user to pick and open a PDF document.
+    /// Prompts the user to pick and open one or more PDF documents in new tabs.
     /// </summary>
     [RelayCommand]
     public async Task OpenFileAsync(CancellationToken cancellationToken)
     {
-        string? path = await _filePickerService.PickOpenPdfAsync(cancellationToken);
-        if (!string.IsNullOrWhiteSpace(path))
+        IReadOnlyList<string> paths = await _filePickerService.PickOpenPdfsAsync(cancellationToken);
+        foreach (string path in paths)
         {
-            await OpenFilePathAsync(path, cancellationToken);
+            if (!string.IsNullOrWhiteSpace(path))
+            {
+                await OpenFilePathAsync(path, cancellationToken, openInNewTab: true);
+            }
         }
+    }
+
+    /// <summary>
+    /// Prompts the user to pick and open one or more PDF documents in new tabs (<c>Ctrl+T</c>).
+    /// </summary>
+    [RelayCommand]
+    public Task OpenFileInNewTabAsync(CancellationToken cancellationToken = default)
+        => OpenFileAsync(cancellationToken);
+
+    /// <summary>
+    /// Reopens the most recently closed document tab (<c>Ctrl+Shift+T</c>).
+    /// </summary>
+    [RelayCommand]
+    public async Task ReopenClosedTabAsync(CancellationToken cancellationToken = default)
+    {
+        TabHibernationSnapshot? snap = PopLastClosedTab();
+        if (snap is null || string.IsNullOrWhiteSpace(snap.FilePath))
+        {
+            return;
+        }
+
+        if (!System.IO.File.Exists(snap.FilePath))
+        {
+            string missingName = System.IO.Path.GetFileName(snap.FilePath);
+            if (string.IsNullOrWhiteSpace(missingName))
+            {
+                missingName = snap.FilePath;
+            }
+
+            string title = ResourceStrings.Get(ResourceKeys.MissingClosedTabInfoBarTitle);
+            string message = ResourceStrings.Format(ResourceKeys.MissingClosedTabInfoBarMessageFormat, missingName);
+            NotificationRequested?.Invoke(title, message);
+            return;
+        }
+
+        await OpenFilePathAsync(
+            snap.FilePath,
+            cancellationToken,
+            isStartupSessionRestore: false,
+            initialPageIndex: snap.CurrentPageIndex,
+            openInNewTab: true,
+            allowDuplicate: false);
+
+        if (SelectedTab is { Document: { } restoredDoc } restoredTab)
+        {
+            restoredDoc.Rotation = snap.Rotation;
+            restoredDoc.IsContinuous = snap.IsContinuous;
+            restoredDoc.IsDoublePage = snap.IsDoublePage;
+            restoredDoc.IsNightMode = snap.IsNightMode;
+            restoredDoc.LastHorizontalOffset = snap.LastHorizontalOffset;
+            restoredDoc.LastVerticalOffset = snap.LastVerticalOffset;
+            if (snap.ZoomFactor >= DocumentViewModel.MinZoom && snap.ZoomFactor <= DocumentViewModel.MaxZoom)
+            {
+                restoredDoc.ZoomFactor = snap.ZoomFactor;
+            }
+
+            restoredTab.SidebarTab = snap.SidebarTab;
+            restoredTab.IsSearchOpen = snap.IsSearchOpen;
+            restoredTab.SearchQuery = snap.SearchQuery;
+            restoredTab.IsSearchMatchCase = snap.IsSearchMatchCase;
+
+            SidebarTab = snap.SidebarTab;
+            IsSearchOpen = snap.IsSearchOpen;
+            SearchQuery = snap.SearchQuery;
+            IsSearchMatchCase = snap.IsSearchMatchCase;
+            IsNightMode = snap.IsNightMode;
+            ViewMode = snap.IsContinuous ? ViewMode.Continuous : ViewMode.Paged;
+            IsDualPage = snap.IsDoublePage;
+        }
+    }
+
+    /// <summary>
+    /// Opens a duplicate tab for the document currently hosted by <paramref name="tab"/>.
+    /// </summary>
+    /// <param name="tab">The source tab to duplicate.</param>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    public Task DuplicateTabAsync(DocumentTabItem tab, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(tab);
+        if (string.IsNullOrWhiteSpace(tab.FilePath))
+        {
+            return Task.CompletedTask;
+        }
+
+        int pageIndex = tab.Document?.CurrentPageIndex ?? tab.HibernatedState?.CurrentPageIndex ?? 0;
+        return OpenFilePathAsync(
+            tab.FilePath,
+            cancellationToken,
+            isStartupSessionRestore: false,
+            initialPageIndex: pageIndex,
+            openInNewTab: true,
+            allowDuplicate: true);
+    }
+
+    /// <summary>
+    /// Closes every open tab in this window except <paramref name="keepTab"/>.
+    /// </summary>
+    /// <param name="keepTab">The tab to keep open.</param>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    public async Task CloseOtherTabsAsync(DocumentTabItem keepTab, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(keepTab);
+        List<DocumentTabItem> others = Tabs.Where(t => !ReferenceEquals(t, keepTab)).ToList();
+        foreach (DocumentTabItem tab in others)
+        {
+            if (!await CloseTabAsync(tab, cancellationToken))
+            {
+                break;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Closes all tabs located to the right of <paramref name="anchorTab"/>.
+    /// </summary>
+    /// <param name="anchorTab">The reference tab.</param>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    public async Task CloseTabsToRightAsync(DocumentTabItem anchorTab, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(anchorTab);
+        int idx = Tabs.IndexOf(anchorTab);
+        if (idx < 0 || idx >= Tabs.Count - 1)
+        {
+            return;
+        }
+
+        List<DocumentTabItem> rightTabs = Tabs.Skip(idx + 1).ToList();
+        foreach (DocumentTabItem tab in rightTabs)
+        {
+            if (!await CloseTabAsync(tab, cancellationToken))
+            {
+                break;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Switches to the next tab in the tab strip, wrapping around to the first tab.
+    /// </summary>
+    public void SelectNextTab()
+    {
+        if (Tabs.Count <= 1 || SelectedTab is null)
+        {
+            return;
+        }
+
+        int currentIdx = Tabs.IndexOf(SelectedTab);
+        int nextIdx = (currentIdx + 1) % Tabs.Count;
+        SelectedTab = Tabs[nextIdx];
+    }
+
+    /// <summary>
+    /// Switches to the previous tab in the tab strip, wrapping around to the last tab.
+    /// </summary>
+    public void SelectPreviousTab()
+    {
+        if (Tabs.Count <= 1 || SelectedTab is null)
+        {
+            return;
+        }
+
+        int currentIdx = Tabs.IndexOf(SelectedTab);
+        int prevIdx = (currentIdx - 1 + Tabs.Count) % Tabs.Count;
+        SelectedTab = Tabs[prevIdx];
+    }
+
+    /// <summary>
+    /// Switches to the tab at the specified zero-based <paramref name="index"/>, clamped to valid bounds.
+    /// </summary>
+    /// <param name="index">The target zero-based tab index.</param>
+    public void SelectTabByIndex(int index)
+    {
+        if (Tabs.Count == 0)
+        {
+            return;
+        }
+
+        int clamped = Math.Clamp(index, 0, Tabs.Count - 1);
+        SelectedTab = Tabs[clamped];
+    }
+
+    /// <summary>
+    /// Detaches <paramref name="tab"/> from this window without disposing its native document,
+    /// preparing it for transfer to another <see cref="MainWindow"/>.
+    /// </summary>
+    /// <param name="tab">The tab to detach.</param>
+    /// <returns>The detached tab, or <see langword="null"/> if not found.</returns>
+    public DocumentTabItem? DetachTabForTransfer(DocumentTabItem tab)
+    {
+        ArgumentNullException.ThrowIfNull(tab);
+        int idx = Tabs.IndexOf(tab);
+        if (idx < 0)
+        {
+            return null;
+        }
+
+        bool wasSelected = ReferenceEquals(SelectedTab, tab);
+        if (wasSelected)
+        {
+            tab.SidebarTab = SidebarTab;
+            tab.IsSearchOpen = IsSearchOpen;
+            tab.SearchQuery = SearchQuery;
+            tab.IsSearchMatchCase = IsSearchMatchCase;
+            if (tab.Document is not null)
+            {
+                tab.HasInitializedViewport = true;
+            }
+        }
+
+        Tabs.RemoveAt(idx);
+
+        if (wasSelected)
+        {
+            if (Tabs.Count > 0)
+            {
+                int nextIdx = Math.Clamp(idx, 0, Tabs.Count - 1);
+                SelectedTab = Tabs[nextIdx];
+            }
+            else
+            {
+                SelectedTab = null;
+            }
+        }
+
+        return tab;
+    }
+
+    /// <summary>
+    /// Adopts a <see cref="DocumentTabItem"/> transferred from another window and activates it.
+    /// </summary>
+    /// <param name="tab">The transferred tab.</param>
+    /// <param name="insertIndex">Optional insertion index, or <c>-1</c> to append at the end.</param>
+    public void AdoptTab(DocumentTabItem tab, int insertIndex = -1)
+    {
+        ArgumentNullException.ThrowIfNull(tab);
+        if (Tabs.Contains(tab))
+        {
+            SelectedTab = tab;
+            return;
+        }
+
+        if (insertIndex >= 0 && insertIndex <= Tabs.Count)
+        {
+            Tabs.Insert(insertIndex, tab);
+        }
+        else
+        {
+            Tabs.Add(tab);
+        }
+
+        SelectedTab = tab;
     }
 
     /// <summary>
@@ -1353,12 +1639,14 @@ public sealed partial class ShellViewModel : ObservableObject
     /// <param name="isStartupSessionRestore">Whether this open request is an automatic startup restore of the last document.</param>
     /// <param name="initialPageIndex">Optional initial zero-based page index to restore.</param>
     /// <param name="openInNewTab">When <see langword="true"/>, opens the document in a new tab instead of replacing the active tab.</param>
+    /// <param name="allowDuplicate">When <see langword="true"/>, opens a new tab even if the same file path is already open.</param>
     public async Task OpenFilePathAsync(
         string filePath,
         CancellationToken cancellationToken = default,
         bool isStartupSessionRestore = false,
         int initialPageIndex = 0,
-        bool openInNewTab = false)
+        bool openInNewTab = false,
+        bool allowDuplicate = false)
     {
         try
         {
@@ -1388,7 +1676,7 @@ public sealed partial class ShellViewModel : ObservableObject
                 return;
             }
 
-            if (openInNewTab)
+            if (openInNewTab && !allowDuplicate)
             {
                 string normalizedPath = System.IO.Path.GetFullPath(filePath);
                 DocumentTabItem? existingTab = Tabs.FirstOrDefault(t =>
@@ -1445,18 +1733,20 @@ public sealed partial class ShellViewModel : ObservableObject
                 targetViewMode = savedMode;
             }
 
+            doc.IsContinuous = (targetViewMode == ViewMode.Continuous);
+
             DiagnosticLogService.Instance.RecordBreadcrumb(
                 "Document",
                 $"Opened (pages={doc.PageCount}, size={DiagnosticLogService.FormatAnonymousSizeBucket(doc.FileSizeBytes)}, sigs={doc.HasSignatures})");
 
             void ActivateLoadedDocument()
             {
-                ViewMode = targetViewMode;
                 if (openInNewTab || SelectedTab is null)
                 {
                     DocumentTabItem newTab = new(doc) { SidebarTab = SidebarTab };
                     Tabs.Add(newTab);
                     SelectedTab = newTab;
+                    ViewMode = targetViewMode;
                 }
                 else
                 {
@@ -1466,6 +1756,7 @@ public sealed partial class ShellViewModel : ObservableObject
 
                     currentTab.HasInitializedViewport = false;
                     currentTab.Document = doc;
+                    ViewMode = targetViewMode;
                     CurrentDocument = doc;
 
                     if (replacedDoc is not null)
@@ -1482,7 +1773,11 @@ public sealed partial class ShellViewModel : ObservableObject
                     }
                 }
 
-                RestoreDocumentWindowBoundsIfNeeded(doc.FilePath);
+                if (Tabs.Count <= 1)
+                {
+                    RestoreDocumentWindowBoundsIfNeeded(doc.FilePath);
+                }
+
                 _ = doc.LoadAnnotationsAndSignaturesAsync();
             }
 

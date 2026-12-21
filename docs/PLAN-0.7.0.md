@@ -1,6 +1,6 @@
 # Plano de Implementação — WinPDF v0.7.0-alpha (Abas, Lado a Lado e Hibernação)
 
-> **Status:** Fase 1 concluída (`v0.7.0-alpha` na branch `dev/0.7.0`); próxima etapa: Fase 2 (`TabView` nativo e atalhos).
+> **Status:** Fase 2 concluída (`0.7.0-alpha` na branch `dev/0.7.0`); próxima etapa: Fase 3 (Preferência de abertura, `SplitButton` extensível, recentes e Single-Instance).
 
 ---
 
@@ -26,7 +26,7 @@
    - Remover `oldValue.Dispose()` de `OnCurrentDocumentChanged` (o `Dispose` passa a ocorrer apenas ao fechar ou hibernar a aba).
    - Restaurar scroll (`LastHorizontalOffset`, `LastVerticalOffset`), zoom, modo de visualização, pesquisa e aba da sidebar ao alternar entre abas já abertas.
 
-### Fase 2 — Barra de Abas Nativa (`TabView`) e Atalhos
+### Fase 2 — Barra de Abas Nativa (`TabView`) e Atalhos *(Concluída)*
 1. **`TabView` nativo do WinUI 3 integrado ao Mica:**
    - **Visível apenas quando houver mais de 1 aba (`Tabs.Count > 1`).** Com 0 ou 1 documento aberto, a barra única de 48 DIPs permanece inalterada.
    - **Abas com largura igual (`TabWidthMode="Equal"`):** diminuem uniformemente conforme o número de abas cresce até um limite mínimo antes de rolar.

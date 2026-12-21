@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using WinPDF.Helpers;
 using WinPDF.ViewModels;
 
 namespace WinPDF.Models;
@@ -51,6 +52,7 @@ public sealed partial class DocumentTabItem : ObservableObject
     [NotifyPropertyChangedFor(nameof(FilePath))]
     [NotifyPropertyChangedFor(nameof(FileName))]
     [NotifyPropertyChangedFor(nameof(DisplayFileName))]
+    [NotifyPropertyChangedFor(nameof(TabToolTip))]
     [NotifyPropertyChangedFor(nameof(HasUnsavedChanges))]
     public partial DocumentViewModel? Document { get; set; }
 
@@ -77,12 +79,15 @@ public sealed partial class DocumentTabItem : ObservableObject
     [NotifyPropertyChangedFor(nameof(FilePath))]
     [NotifyPropertyChangedFor(nameof(FileName))]
     [NotifyPropertyChangedFor(nameof(DisplayFileName))]
+    [NotifyPropertyChangedFor(nameof(TabToolTip))]
     public partial TabHibernationSnapshot? HibernatedState { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether this tab is currently hibernated (native document closed to save RAM).
     /// </summary>
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TabToolTip))]
+    [NotifyPropertyChangedFor(nameof(HeaderOpacity))]
     public partial bool IsHibernated { get; set; }
 
     /// <summary>
@@ -135,6 +140,18 @@ public sealed partial class DocumentTabItem : ObservableObject
     /// Gets the display title for the tab header, including an unsaved indicator dot when modified.
     /// </summary>
     public string DisplayFileName => Document?.DisplayFileName ?? HibernatedState?.FileName ?? string.Empty;
+
+    /// <summary>
+    /// Gets the tooltip text shown when hovering over the tab header.
+    /// </summary>
+    public string TabToolTip => IsHibernated
+        ? $"{FilePath}\n{ResourceStrings.Get(ResourceKeys.TabHibernatedTooltipSuffix)}"
+        : FilePath;
+
+    /// <summary>
+    /// Gets the opacity applied to the tab header text (dimmed when hibernated).
+    /// </summary>
+    public double HeaderOpacity => IsHibernated ? 0.6 : 1.0;
 
     /// <summary>
     /// Gets a value indicating whether the live document has unsaved annotation or rotation changes.
@@ -214,6 +231,7 @@ public sealed partial class DocumentTabItem : ObservableObject
         else if (e.PropertyName == nameof(DocumentViewModel.FilePath))
         {
             OnPropertyChanged(nameof(FilePath));
+            OnPropertyChanged(nameof(TabToolTip));
         }
         else if (e.PropertyName == nameof(DocumentViewModel.HasUnsavedChanges))
         {

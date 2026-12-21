@@ -38,6 +38,36 @@ public sealed class FilePickerService : IFilePickerService
     }
 
     /// <inheritdoc/>
+    public async Task<IReadOnlyList<string>> PickOpenPdfsAsync(CancellationToken cancellationToken = default)
+    {
+        FileOpenPicker picker = new()
+        {
+            ViewMode = PickerViewMode.Thumbnail,
+            SuggestedStartLocation = PickerLocationId.DocumentsLibrary
+        };
+
+        InitializeWithWindow.Initialize(picker, _windowContext.WindowHandle);
+        picker.FileTypeFilter.Add(".pdf");
+
+        IReadOnlyList<StorageFile>? files = await picker.PickMultipleFilesAsync().AsTask(cancellationToken);
+        if (files is null || files.Count == 0)
+        {
+            return Array.Empty<string>();
+        }
+
+        List<string> paths = new(files.Count);
+        foreach (StorageFile file in files)
+        {
+            if (!string.IsNullOrWhiteSpace(file.Path))
+            {
+                paths.Add(file.Path);
+            }
+        }
+
+        return paths;
+    }
+
+    /// <inheritdoc/>
     public async Task<string?> PickSavePdfAsync(string suggestedFileName, CancellationToken cancellationToken = default)
     {
         FileSavePicker picker = new()

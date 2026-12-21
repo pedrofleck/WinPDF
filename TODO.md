@@ -164,7 +164,7 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
 
 - [x] **Fase 1 — Fundação Multi-Documento e Desacoplamento de Singletons (`v0.7.0-alpha`):**
   - Escopo de DI por janela (`WindowSession` + `WindowManager`), desestaticização do `PdfPageCanvas` via `PdfCanvasHost`, e modelo de abas (`DocumentTabItem`, `TabHibernationSnapshot`, `Tabs`, `SelectedTab`, `_closedTabsHistory`) no `ShellViewModel` preservando estado independente por aba (`CurrentPageIndex`, `ZoomFactor`, `ViewMode`, `LastVerticalOffset`, `LastHorizontalOffset`, histórico de busca, barra lateral e pilha de Undo/Redo).
-- [ ] **Fase 2 — Barra de Abas Nativa (`TabView`) e Atalhos (`MainWindow.xaml` — `v0.7.0`):**
+- [x] **Fase 2 — Barra de Abas Nativa (`TabView`) e Atalhos (`MainWindow.xaml` — `v0.7.0`):**
   - `TabView` nativo do WinUI 3 integrado ao Mica, visível apenas com > 1 aba, abas de largura igual (`TabWidthMode="Equal"`), indicador de modificação (`•`), indicador de hibernação, fechar com clique do meio, `TabDroppedOutside` (arrastar para nova janela), `Ctrl+T`, `Ctrl+W`/`Ctrl+F4`, `Ctrl+Tab`/`Ctrl+Shift+Tab`, `Ctrl+1..9` e `Ctrl+Shift+T` (reabrir último fechado).
 - [ ] **Fase 3 — Preferência de Abertura, `SplitButton` Extensível, Recentes e Single-Instance (`v0.7.0`):**
   - `DefaultOpenBehavior` (Nova aba por padrão, invertível para Nova janela nas Configurações), `SplitButton` no botão Abrir com opção secundária, **Abrir lado a lado…**, **Reabrir último fechado**, e espaço reservado para **Documentos recentes** (junto com a tela inicial de recentes).

@@ -35,6 +35,18 @@ public partial class App : Application
     public WindowManager WindowManager => _services.GetRequiredService<WindowManager>();
 
     /// <summary>
+    /// Releases the tracked reference to the initial main window once it has closed.
+    /// </summary>
+    /// <param name="window">The window that closed.</param>
+    internal void NotifyWindowClosed(MainWindow window)
+    {
+        if (ReferenceEquals(_mainWindow, window))
+        {
+            _mainWindow = null;
+        }
+    }
+
+    /// <summary>
     /// Initializes the singleton application object and configures dependency injection.
     /// </summary>
     public App()
@@ -133,6 +145,12 @@ public partial class App : Application
     /// <param name="args">Details about the launch request and arguments.</param>
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        if (WindowManager.ActiveSession?.Window is { } activeWindow)
+        {
+            activeWindow.Activate();
+            return;
+        }
+
         if (_mainWindow is not null)
         {
             _mainWindow.Activate();

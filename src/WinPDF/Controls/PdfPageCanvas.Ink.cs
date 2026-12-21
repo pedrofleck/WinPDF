@@ -449,7 +449,7 @@ public sealed partial class PdfPageCanvas
 
         shell.NotifyPenDetected();
         SubscribeToActiveDocument();
-        DocumentViewModel? doc = _observedDocument ?? shell.CurrentDocument;
+        DocumentViewModel? doc = _observedDocument ?? ResolveTargetDocument();
         if (doc is null)
         {
             return false;
@@ -532,7 +532,7 @@ public sealed partial class PdfPageCanvas
         }
 
         shell.NotifyPenDetected();
-        DocumentViewModel? doc = _observedDocument ?? shell.CurrentDocument;
+        DocumentViewModel? doc = _observedDocument ?? ResolveTargetDocument();
         if (doc is null)
         {
             return false;
