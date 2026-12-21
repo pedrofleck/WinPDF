@@ -493,4 +493,6 @@
   <data name="Tab_HibernatedTooltipSuffix" xml:space="preserve"><value>(Suspensa para economizar memória)</value></data>
   <data name="MissingClosedTab_InfoBarTitle" xml:space="preserve"><value>Arquivo não encontrado</value></data>
   <data name="MissingClosedTab_InfoBarMessageFormat" xml:space="preserve"><value>"{0}" não pôde ser reaberto porque foi movido ou excluído.</value></data>
+  <data name="TabAlreadyOpen_InfoBarTitle" xml:space="preserve"><value>Documento já aberto</value></data>
+  <data name="TabAlreadyOpen_InfoBarMessageFormat" xml:space="preserve"><value>"{0}" já está aberto em uma aba.</value></data>
 </root>

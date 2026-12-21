@@ -1030,6 +1030,19 @@ public sealed partial class ShellViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Raises a non-intrusive top InfoBar notice when the user attempts to open a document that is already open in a tab.
+    /// </summary>
+    /// <param name="fileName">The document file name to display.</param>
+    public void ShowDocumentAlreadyOpenNotification(string fileName)
+    {
+        string title = ResourceStrings.Get(ResourceKeys.TabAlreadyOpenInfoBarTitle);
+        string message = ResourceStrings.Format(ResourceKeys.TabAlreadyOpenInfoBarMessageFormat, fileName);
+        _pendingNotificationTitle = title;
+        _pendingNotificationMessage = message;
+        NotificationRequested?.Invoke(title, message);
+    }
+
+    /// <summary>
     /// Queues and raises a non-intrusive InfoBar notice when the previous session crashed on a pre-release build.
     /// </summary>
     public void ShowPreviousCrashNotification()
@@ -1676,7 +1689,7 @@ public sealed partial class ShellViewModel : ObservableObject
                 return;
             }
 
-            if (openInNewTab && !allowDuplicate)
+            if (!allowDuplicate && !isStartupSessionRestore)
             {
                 string normalizedPath = System.IO.Path.GetFullPath(filePath);
                 DocumentTabItem? existingTab = Tabs.FirstOrDefault(t =>
@@ -1685,10 +1698,19 @@ public sealed partial class ShellViewModel : ObservableObject
                 if (existingTab is not null)
                 {
                     SelectedTab = existingTab;
+                    string displayName = !string.IsNullOrWhiteSpace(existingTab.FileName)
+                        ? existingTab.FileName
+                        : System.IO.Path.GetFileName(normalizedPath);
+                    if (string.IsNullOrWhiteSpace(displayName))
+                    {
+                        displayName = normalizedPath;
+                    }
+
+                    ShowDocumentAlreadyOpenNotification(displayName);
                     return;
                 }
             }
-            else if (CurrentDocument is { } oldDoc)
+            if (!openInNewTab && CurrentDocument is { } oldDoc)
             {
                 if (!isStartupSessionRestore && !await ConfirmUnsavedChangesIfNeededAsync(oldDoc, cancellationToken))
                 {

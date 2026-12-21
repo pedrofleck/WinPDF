@@ -696,4 +696,10 @@ public static class ResourceKeys
 
     /// <summary>InfoBar body format when a recently closed tab cannot be reopened because the file is missing. {0} = file name.</summary>
     public const string MissingClosedTabInfoBarMessageFormat = "MissingClosedTab_InfoBarMessageFormat";
+
+    /// <summary>InfoBar title when trying to open a PDF that is already open in a tab.</summary>
+    public const string TabAlreadyOpenInfoBarTitle = "TabAlreadyOpen_InfoBarTitle";
+
+    /// <summary>InfoBar body format when trying to open a PDF that is already open in a tab. {0} = file name.</summary>
+    public const string TabAlreadyOpenInfoBarMessageFormat = "TabAlreadyOpen_InfoBarMessageFormat";
 }
