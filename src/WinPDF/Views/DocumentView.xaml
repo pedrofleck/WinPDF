@@ -970,6 +970,7 @@
             <Grid
                 x:Name="ScrollViewerContentRoot"
                 Grid.Row="0"
+                Grid.RowSpan="2"
                 Background="Transparent"
                 ContextRequested="OnScrollViewerContentRootContextRequested">
                 <FlyoutBase.AttachedFlyout>
@@ -2711,6 +2712,7 @@
                 x:Name="StatusBarBorder"
                 Grid.Row="1"
                 Height="32"
+                Canvas.ZIndex="40"
                 Background="Transparent"
                 SizeChanged="OnStatusBarSizeChanged"
                 Visibility="{x:Bind converters:UiHelpers.CollapsedIf(ViewModel.IsPresentationMode), Mode=OneWay}">
@@ -2718,7 +2720,8 @@
                     x:Name="StatusBarBackdropBorder"
                     BorderThickness="0,1,0,0"
                     BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
-                    Background="{ThemeResource LayerFillColorDefaultBrush}">
+                    Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}"
+                    BackgroundSizing="InnerBorderEdge">
                     <Border.RenderTransform>
                         <CompositeTransform x:Name="StatusBarBackdropTransform" />
                     </Border.RenderTransform>

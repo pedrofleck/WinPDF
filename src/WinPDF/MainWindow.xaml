@@ -24,7 +24,7 @@
         MinWidth="500"
         MinHeight="360"
         Background="Transparent"
-        RowDefinitions="Auto,Auto,*"
+        RowDefinitions="Auto,*"
         AllowDrop="True"
         DragOver="OnWindowDragOver"
         Drop="OnWindowDrop"
@@ -603,68 +603,12 @@
         </Grid>
 
         <!-- ================================================================= -->
-        <!-- Native TabView Strip (Visible only when > 1 tab is open)          -->
-        <!-- ================================================================= -->
-        <Grid
-            x:Name="DocumentTabStripContainer"
-            Grid.Row="1"
-            Padding="8,0,8,0"
-            Background="Transparent"
-            Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.IsTabBarVisible), Mode=OneWay}">
-            <TabView
-                x:Name="DocumentTabView"
-                TabWidthMode="Equal"
-                CanReorderTabs="True"
-                CanDragTabs="True"
-                AllowDropTabs="True"
-                IsAddTabButtonVisible="True"
-                CloseButtonOverlayMode="Auto"
-                VerticalAlignment="Top"
-                Background="Transparent"
-                TabItemsSource="{x:Bind ViewModel.Tabs, Mode=OneWay}"
-                SelectedItem="{x:Bind ViewModel.SelectedTab, Mode=OneWay}"
-                SelectionChanged="OnTabViewSelectionChanged"
-                AddTabButtonClick="OnTabViewAddTabButtonClick"
-                TabCloseRequested="OnTabViewTabCloseRequested"
-                TabDroppedOutside="OnTabViewTabDroppedOutside"
-                TabDragStarting="OnTabViewTabDragStarting"
-                TabDragCompleted="OnTabViewTabDragCompleted"
-                TabStripDragOver="OnTabViewTabStripDragOver"
-                TabStripDrop="OnTabViewTabStripDrop">
-                <TabView.Resources>
-                    <SolidColorBrush x:Key="TabViewBackground" Color="Transparent" />
-                    <x:Double x:Key="TabViewItemMinWidth">96</x:Double>
-                    <x:Double x:Key="TabViewItemMaxWidth">240</x:Double>
-                </TabView.Resources>
-                <TabView.TabItemTemplate>
-                    <DataTemplate x:DataType="models:DocumentTabItem">
-                        <TabViewItem
-                            ToolTipService.ToolTip="{x:Bind TabToolTip, Mode=OneWay}"
-                            PointerPressed="OnTabItemPointerPressed"
-                            ContextRequested="OnTabItemContextRequested">
-                            <TabViewItem.IconSource>
-                                <FontIconSource Glyph="&#xE8A5;" />
-                            </TabViewItem.IconSource>
-                            <TabViewItem.Header>
-                                <TextBlock
-                                    Text="{x:Bind DisplayFileName, Mode=OneWay}"
-                                    Opacity="{x:Bind HeaderOpacity, Mode=OneWay}"
-                                    TextTrimming="CharacterEllipsis"
-                                    MaxLines="1" />
-                            </TabViewItem.Header>
-                        </TabViewItem>
-                    </DataTemplate>
-                </TabView.TabItemTemplate>
-            </TabView>
-        </Grid>
-
-        <!-- ================================================================= -->
         <!-- Main Layout: SplitView with native GPU animation on the Pane      -->
         <!-- + Draggable 8 DIPs splitter across the full vertical height       -->
         <!-- ================================================================= -->
         <Grid
             x:Name="MainSplitView"
-            Grid.Row="2"
+            Grid.Row="1"
             RenderTransformOrigin="0.5,0.5">
             <Grid.RenderTransform>
                 <CompositeTransform x:Name="MainSplitViewTransform" />
@@ -925,8 +869,73 @@
                 <!-- Main Content Frame (DocumentView always preserved in visual tree) -->
                 <Frame
                     x:Name="MainContentFrame"
+                    Margin="0,1,0,0"
                     Background="Transparent"
                     IsNavigationStackEnabled="False" />
+
+                <!-- Translucent Acrylic TabView strip overlaid at top of document area -->
+                <Border
+                    x:Name="DocumentTabStripContainer"
+                    VerticalAlignment="Top"
+                    HorizontalAlignment="Stretch"
+                    Padding="4,0,4,0"
+                    Background="{ThemeResource AcrylicBackgroundFillColorDefaultBrush}"
+                    BackgroundSizing="InnerBorderEdge"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1,1,0,1"
+                    CornerRadius="8,0,0,0"
+                    Canvas.ZIndex="40"
+                    Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.IsTabBarVisible), Mode=OneWay}">
+                    <Border.RenderTransform>
+                        <CompositeTransform x:Name="DocumentTabStripTransform" />
+                    </Border.RenderTransform>
+                    <TabView
+                        x:Name="DocumentTabView"
+                        TabWidthMode="Equal"
+                        CanReorderTabs="True"
+                        CanDragTabs="True"
+                        AllowDropTabs="True"
+                        IsAddTabButtonVisible="True"
+                        CloseButtonOverlayMode="Auto"
+                        Padding="0,3,0,0"
+                        VerticalAlignment="Top"
+                        Background="Transparent"
+                        TabItemsSource="{x:Bind ViewModel.Tabs, Mode=OneWay}"
+                        SelectedItem="{x:Bind ViewModel.SelectedTab, Mode=OneWay}"
+                        SelectionChanged="OnTabViewSelectionChanged"
+                        AddTabButtonClick="OnTabViewAddTabButtonClick"
+                        TabCloseRequested="OnTabViewTabCloseRequested"
+                        TabDroppedOutside="OnTabViewTabDroppedOutside"
+                        TabDragStarting="OnTabViewTabDragStarting"
+                        TabDragCompleted="OnTabViewTabDragCompleted"
+                        TabStripDragOver="OnTabViewTabStripDragOver"
+                        TabStripDrop="OnTabViewTabStripDrop">
+                        <TabView.Resources>
+                            <SolidColorBrush x:Key="TabViewBackground" Color="Transparent" />
+                            <x:Double x:Key="TabViewItemMinWidth">96</x:Double>
+                            <x:Double x:Key="TabViewItemMaxWidth">240</x:Double>
+                        </TabView.Resources>
+                        <TabView.TabItemTemplate>
+                            <DataTemplate x:DataType="models:DocumentTabItem">
+                                <TabViewItem
+                                    ToolTipService.ToolTip="{x:Bind TabToolTip, Mode=OneWay}"
+                                    PointerPressed="OnTabItemPointerPressed"
+                                    ContextRequested="OnTabItemContextRequested">
+                                    <TabViewItem.IconSource>
+                                        <FontIconSource Glyph="&#xE8A5;" />
+                                    </TabViewItem.IconSource>
+                                    <TabViewItem.Header>
+                                        <TextBlock
+                                            Text="{x:Bind DisplayFileName, Mode=OneWay}"
+                                            Opacity="{x:Bind HeaderOpacity, Mode=OneWay}"
+                                            TextTrimming="CharacterEllipsis"
+                                            MaxLines="1" />
+                                    </TabViewItem.Header>
+                                </TabViewItem>
+                            </DataTemplate>
+                        </TabView.TabItemTemplate>
+                    </TabView>
+                </Border>
             </Grid>
         </Grid>
 
@@ -934,7 +943,6 @@
         <Frame
             x:Name="SettingsContentFrame"
             Grid.Row="1"
-            Grid.RowSpan="2"
             Background="Transparent"
             IsNavigationStackEnabled="False"
             RenderTransformOrigin="0.5,0.5"
@@ -947,7 +955,7 @@
         <!-- Full-screen / Presentation Transition Fade Overlay -->
         <Border
             x:Name="TransitionFadeOverlay"
-            Grid.RowSpan="3"
+            Grid.RowSpan="2"
             HorizontalAlignment="Stretch"
             VerticalAlignment="Stretch"
             Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"

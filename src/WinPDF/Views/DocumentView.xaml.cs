@@ -410,6 +410,7 @@ public sealed partial class DocumentView : Page
         }
 
         SyncPaneOffsetsImmediate();
+        SyncTabBarTopOffset();
         _lastStatusBarCompact = IsStatusBarCompact;
         ApplyStatusBarCompactStateImmediate(_lastStatusBarCompact);
 
@@ -812,8 +813,28 @@ public sealed partial class DocumentView : Page
         }
     }
 
+    private void SyncTabBarTopOffset()
+    {
+        double extraTop = ViewModel.IsTabBarVisible ? 40.0 : 0.0;
+        if (FloatingTopContainer is not null)
+        {
+            FloatingTopContainer.Margin = new Thickness(0, 12.0 + extraTop, 0, 0);
+        }
+
+        if (TopNotificationContainer is not null)
+        {
+            TopNotificationContainer.Margin = new Thickness(16, 24.0 + extraTop, 16, 0);
+        }
+    }
+
     private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
+        if (e.PropertyName == nameof(ShellViewModel.IsTabBarVisible))
+        {
+            SyncTabBarTopOffset();
+            return;
+        }
+
         if (e.PropertyName == nameof(ShellViewModel.CurrentDocument))
         {
             _pendingFitHorizontalOnLayout = false;

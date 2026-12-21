@@ -18,9 +18,17 @@ public sealed partial class ThumbnailsTabPage : Page
     private const double TwoColumnThresholdDip = 300.0;
     private const double BaseMaxSpringVelocityDipPerSec = 8000.0;
     private const double ReferenceVelocityPageCount = 30.0;
+    private const long InitialScrollSnapWindowMs = 800;
+    private const int InitialRevealFallbackMs = 220;
 
     private readonly DispatcherTimer _userScrollDebounceTimer = new() { Interval = TimeSpan.FromMilliseconds(350) };
+    private readonly DispatcherTimer _initialRevealFallbackTimer = new() { Interval = TimeSpan.FromMilliseconds(InitialRevealFallbackMs) };
+    private readonly HashSet<ThumbnailItemViewModel> _pendingRevealThumbnails = new();
     private DocumentViewModel? _observedDocument;
+    private Storyboard? _revealStoryboard;
+    private bool _isAwaitingInitialReveal;
+    private bool _suppressThumbnailRealization;
+    private long _pendingRevealDocId = -1;
     private bool _isPointerDownOnSidebar;
     private bool _isUserInteractingWithSidebar;
     private bool _isRenderingHooked;
@@ -33,6 +41,8 @@ public sealed partial class ThumbnailsTabPage : Page
     private double _lastProgrammaticScrollY = -1;
     private long _lastSizedDocumentId = -1;
     private int _lastSizedRotation = -1;
+    private long _suppressInitialScrollAnimDocId = -1;
+    private long _suppressInitialScrollAnimUntilTick;
 
     /// <summary>
     /// Gets the shell view model.
@@ -60,6 +70,7 @@ public sealed partial class ThumbnailsTabPage : Page
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
         _userScrollDebounceTimer.Tick += OnUserScrollDebounceTimerTick;
+        _initialRevealFallbackTimer.Tick += OnInitialRevealFallbackTimerTick;
 
         // Register pointer handlers with handledEventsToo: true so that DirectManipulation touch interactions
         // immediately set _isUserInteractingWithSidebar and prevent any interference from document scroll inertia.
@@ -84,11 +95,234 @@ public sealed partial class ThumbnailsTabPage : Page
     {
         _userScrollDebounceTimer.Tick -= OnUserScrollDebounceTimerTick;
         _userScrollDebounceTimer.Tick += OnUserScrollDebounceTimerTick;
+        _initialRevealFallbackTimer.Tick -= OnInitialRevealFallbackTimerTick;
+        _initialRevealFallbackTimer.Tick += OnInitialRevealFallbackTimerTick;
         ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
         ViewModel.PropertyChanged += OnViewModelPropertyChanged;
+        if (ViewModel.CurrentDocument is { } doc && _lastSizedDocumentId != doc.DocumentId)
+        {
+            SubscribeToDocument(doc);
+            PrepareInitialDocumentReveal(doc);
+            return;
+        }
+
         SubscribeToDocument(ViewModel.CurrentDocument);
         RefreshAfterVisibilityRestored();
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, RefreshAfterVisibilityRestored);
     }
+
+    private bool IsThumbnailsSidebarVisible()
+        => ViewModel.IsSidebarOpen &&
+           !ViewModel.IsSettingsOpen &&
+           ViewModel.SidebarTab == Models.SidebarTab.Thumbnails;
+
+    private void PrepareInitialDocumentReveal(DocumentViewModel? doc)
+    {
+        CancelPendingInitialReveal(restoreOpacity: false);
+        ArmInitialScrollSnap(doc);
+        _springVelocity = 0.0;
+        _isCatchingUp = false;
+        _isUserInteractingWithSidebar = false;
+        _userScrollDebounceTimer.Stop();
+        _lastSizedDocumentId = -1;
+        _lastSizedRotation = -1;
+        _lastHandledWidth = 0;
+        _lastProgrammaticScrollY = -1;
+
+        if (doc is not { PageCount: > 0 } || !IsThumbnailsSidebarVisible())
+        {
+            ThumbnailsRepeater.ItemsSource = null;
+            ThumbnailsRepeater.ItemsSource = doc?.Thumbnails;
+            CancelPendingInitialReveal(restoreOpacity: true);
+            RefreshAfterVisibilityRestored();
+            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, RefreshAfterVisibilityRestored);
+            return;
+        }
+
+        _isAwaitingInitialReveal = true;
+        _pendingRevealDocId = doc.DocumentId;
+        _revealStoryboard?.Stop();
+        ThumbnailsScrollViewer.Opacity = 0.0;
+
+        double width = ThumbnailsScrollViewer.ActualWidth > 0 ? ThumbnailsScrollViewer.ActualWidth : 260.0;
+        UpdateThumbnailSizes(width, force: true);
+
+        _suppressThumbnailRealization = true;
+        try
+        {
+            ThumbnailsRepeater.ItemsSource = null;
+            ThumbnailsRepeater.ItemsSource = doc.Thumbnails;
+            ThumbnailsScrollViewer.UpdateLayout();
+            UpdateTargetScrollPosition(allowAnimation: false, useCurrentPageIndex: true);
+        }
+        finally
+        {
+            _suppressThumbnailRealization = false;
+        }
+
+        ThumbnailsScrollViewer.UpdateLayout();
+        RefreshAfterVisibilityRestored();
+        BeginAwaitVisibleThumbnailsForReveal(doc);
+
+        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        {
+            if (!ReferenceEquals(ViewModel.CurrentDocument, doc))
+            {
+                return;
+            }
+
+            UpdateTargetScrollPosition(allowAnimation: false, useCurrentPageIndex: true);
+            RefreshAfterVisibilityRestored();
+            if (_isAwaitingInitialReveal && _pendingRevealDocId == doc.DocumentId)
+            {
+                BeginAwaitVisibleThumbnailsForReveal(doc);
+                CheckInitialRevealReady();
+            }
+        });
+    }
+
+    private void BeginAwaitVisibleThumbnailsForReveal(DocumentViewModel doc)
+    {
+        if (!_isAwaitingInitialReveal || _pendingRevealDocId != doc.DocumentId)
+        {
+            return;
+        }
+
+        ClearPendingRevealSubscriptions();
+
+        int start = Math.Max(0, doc.CurrentPageIndex - 3);
+        int end = Math.Min(doc.Thumbnails.Count - 1, doc.CurrentPageIndex + 3);
+        for (int i = start; i <= end; i++)
+        {
+            if (ThumbnailsRepeater.TryGetElement(i) is not null)
+            {
+                ThumbnailItemViewModel thumb = doc.Thumbnails[i];
+                if (thumb.Image is null && _pendingRevealThumbnails.Add(thumb))
+                {
+                    thumb.PropertyChanged += OnPendingRevealThumbnailPropertyChanged;
+                }
+            }
+        }
+
+        if (_pendingRevealThumbnails.Count == 0 && ThumbnailsScrollViewer.ViewportHeight > 0)
+        {
+            CompleteInitialReveal(animate: false);
+            return;
+        }
+
+        _initialRevealFallbackTimer.Stop();
+        _initialRevealFallbackTimer.Start();
+    }
+
+    private void OnPendingRevealThumbnailPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(ThumbnailItemViewModel.Image) ||
+            sender is not ThumbnailItemViewModel thumb ||
+            thumb.Image is null)
+        {
+            return;
+        }
+
+        thumb.PropertyChanged -= OnPendingRevealThumbnailPropertyChanged;
+        _pendingRevealThumbnails.Remove(thumb);
+        CheckInitialRevealReady();
+    }
+
+    private void CheckInitialRevealReady()
+    {
+        if (!_isAwaitingInitialReveal)
+        {
+            return;
+        }
+
+        if (_pendingRevealThumbnails.Count == 0 && ThumbnailsScrollViewer.ViewportHeight > 0)
+        {
+            CompleteInitialReveal(animate: true);
+        }
+    }
+
+    private void OnInitialRevealFallbackTimerTick(object? sender, object e)
+    {
+        _initialRevealFallbackTimer.Stop();
+        if (_isAwaitingInitialReveal)
+        {
+            CompleteInitialReveal(animate: true);
+        }
+    }
+
+    private void CompleteInitialReveal(bool animate)
+    {
+        ClearPendingRevealSubscriptions();
+        _initialRevealFallbackTimer.Stop();
+        _isAwaitingInitialReveal = false;
+        _pendingRevealDocId = -1;
+
+        if (!animate || ThumbnailsScrollViewer.Opacity >= 0.99)
+        {
+            _revealStoryboard?.Stop();
+            ThumbnailsScrollViewer.Opacity = 1.0;
+            return;
+        }
+
+        _revealStoryboard?.Stop();
+        var anim = new DoubleAnimation
+        {
+            From = ThumbnailsScrollViewer.Opacity,
+            To = 1.0,
+            Duration = new Duration(TimeSpan.FromMilliseconds(120)),
+            EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+        };
+        Storyboard.SetTarget(anim, ThumbnailsScrollViewer);
+        Storyboard.SetTargetProperty(anim, "Opacity");
+        var sb = new Storyboard();
+        sb.Children.Add(anim);
+        _revealStoryboard = sb;
+        sb.Begin();
+    }
+
+    private void ClearPendingRevealSubscriptions()
+    {
+        foreach (ThumbnailItemViewModel thumb in _pendingRevealThumbnails)
+        {
+            thumb.PropertyChanged -= OnPendingRevealThumbnailPropertyChanged;
+        }
+
+        _pendingRevealThumbnails.Clear();
+    }
+
+    private void CancelPendingInitialReveal(bool restoreOpacity)
+    {
+        ClearPendingRevealSubscriptions();
+        _initialRevealFallbackTimer.Stop();
+        _isAwaitingInitialReveal = false;
+        _pendingRevealDocId = -1;
+        _suppressThumbnailRealization = false;
+        _revealStoryboard?.Stop();
+
+        if (restoreOpacity && ThumbnailsScrollViewer is not null)
+        {
+            ThumbnailsScrollViewer.Opacity = 1.0;
+        }
+    }
+
+    private void ArmInitialScrollSnap(DocumentViewModel? doc)
+    {
+        if (doc is not null)
+        {
+            _suppressInitialScrollAnimDocId = doc.DocumentId;
+            _suppressInitialScrollAnimUntilTick = Environment.TickCount64 + InitialScrollSnapWindowMs;
+        }
+        else
+        {
+            _suppressInitialScrollAnimDocId = -1;
+            _suppressInitialScrollAnimUntilTick = 0;
+        }
+    }
+
+    private bool ShouldSuppressInitialScrollAnimation(DocumentViewModel? doc)
+        => doc is not null &&
+           doc.DocumentId == _suppressInitialScrollAnimDocId &&
+           Environment.TickCount64 < _suppressInitialScrollAnimUntilTick;
 
     /// <summary>
     /// Ensures thumbnail active state, layout metrics, and realized item rasterization are synchronized
@@ -124,6 +358,8 @@ public sealed partial class ThumbnailsTabPage : Page
     {
         ViewModel.PropertyChanged -= OnViewModelPropertyChanged;
         UnsubscribeFromDocument();
+        CancelPendingInitialReveal(restoreOpacity: true);
+        _initialRevealFallbackTimer.Tick -= OnInitialRevealFallbackTimerTick;
         _springVelocity = 0.0;
         _isCatchingUp = false;
         StopSmoothScrollLoop();
@@ -135,6 +371,7 @@ public sealed partial class ThumbnailsTabPage : Page
     /// </summary>
     internal void PauseForTabSwitch()
     {
+        CancelPendingInitialReveal(restoreOpacity: true);
         _springVelocity = 0.0;
         _isCatchingUp = false;
         StopSmoothScrollLoop();
@@ -146,25 +383,13 @@ public sealed partial class ThumbnailsTabPage : Page
         if (e.PropertyName == nameof(ShellViewModel.CurrentDocument))
         {
             SubscribeToDocument(ViewModel.CurrentDocument);
-            _springVelocity = 0.0;
-            _isCatchingUp = false;
-            _isUserInteractingWithSidebar = false;
-            _userScrollDebounceTimer.Stop();
-            _lastSizedDocumentId = -1;
-            _lastSizedRotation = -1;
-            _lastHandledWidth = 0;
-
-            // Force ItemsRepeater to recycle elements from the previous document and bind fresh items
-            ThumbnailsRepeater.ItemsSource = null;
-            ThumbnailsRepeater.ItemsSource = ViewModel.CurrentDocument?.Thumbnails;
-
-            RefreshAfterVisibilityRestored();
-            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, RefreshAfterVisibilityRestored);
+            PrepareInitialDocumentReveal(ViewModel.CurrentDocument);
         }
         else if (e.PropertyName == nameof(ShellViewModel.IsWindowMinimized))
         {
             if (ViewModel.IsWindowMinimized)
             {
+                CancelPendingInitialReveal(restoreOpacity: true);
                 _springVelocity = 0.0;
                 _isCatchingUp = false;
                 StopSmoothScrollLoop();
@@ -241,7 +466,8 @@ public sealed partial class ThumbnailsTabPage : Page
             {
                 _isUserInteractingWithSidebar = false;
                 _userScrollDebounceTimer.Stop();
-                UpdateTargetScrollPosition(allowAnimation: true, useCurrentPageIndex: true);
+                bool allowAnim = !ShouldSuppressInitialScrollAnimation(_observedDocument);
+                UpdateTargetScrollPosition(allowAnimation: allowAnim, useCurrentPageIndex: true);
             }
         }
         else if (e.PropertyName == nameof(DocumentViewModel.FractionalPageIndex))
@@ -252,7 +478,8 @@ public sealed partial class ThumbnailsTabPage : Page
                 return;
             }
 
-            UpdateTargetScrollPosition(allowAnimation: true, useCurrentPageIndex: false);
+            bool allowAnim = !ShouldSuppressInitialScrollAnimation(_observedDocument);
+            UpdateTargetScrollPosition(allowAnimation: allowAnim, useCurrentPageIndex: false);
         }
     }
 
@@ -378,6 +605,7 @@ public sealed partial class ThumbnailsTabPage : Page
         {
             _springVelocity = 0.0;
             _isCatchingUp = false;
+            _lastProgrammaticScrollY = targetScrollY;
             StopSmoothScrollLoop();
             try
             {
@@ -514,10 +742,12 @@ public sealed partial class ThumbnailsTabPage : Page
 
     private void OnThumbnailsPointerPressed(object sender, PointerRoutedEventArgs e)
     {
+        _suppressInitialScrollAnimUntilTick = 0;
         _isPointerDownOnSidebar = true;
         _isUserInteractingWithSidebar = true;
         _springVelocity = 0.0;
         _isCatchingUp = false;
+        _lastProgrammaticScrollY = -1;
         _userScrollDebounceTimer.Stop();
         StopSmoothScrollLoop();
     }
@@ -554,9 +784,11 @@ public sealed partial class ThumbnailsTabPage : Page
 
     private void OnThumbnailsPointerWheelChanged(object sender, PointerRoutedEventArgs e)
     {
+        _suppressInitialScrollAnimUntilTick = 0;
         _isUserInteractingWithSidebar = true;
         _springVelocity = 0.0;
         _isCatchingUp = false;
+        _lastProgrammaticScrollY = -1;
         StopSmoothScrollLoop();
         _userScrollDebounceTimer.Stop();
         _userScrollDebounceTimer.Start();
@@ -564,6 +796,16 @@ public sealed partial class ThumbnailsTabPage : Page
 
     private void OnThumbnailsScrollViewerViewChanging(object? sender, ScrollViewerViewChangingEventArgs e)
     {
+        // Ignore ViewChanging raised by our own instant ChangeView(..., disableAnimation: true) snap
+        // or by initial layout clamping before the user interacts with the sidebar.
+        if ((!_isRenderingHooked &&
+             _lastProgrammaticScrollY >= 0 &&
+             Math.Abs(e.NextView.VerticalOffset - _lastProgrammaticScrollY) <= 1.5) ||
+            (!_isPointerDownOnSidebar && ShouldSuppressInitialScrollAnimation(_observedDocument)))
+        {
+            return;
+        }
+
         // If the new offset differs from what we programmatically asked for, the user is scrolling the sidebar directly
         if (!_isRenderingHooked || Math.Abs(e.NextView.VerticalOffset - _lastProgrammaticScrollY) > 1.5)
         {
@@ -624,6 +866,7 @@ public sealed partial class ThumbnailsTabPage : Page
 
         if (targetItem is not null)
         {
+            _suppressInitialScrollAnimUntilTick = 0;
             _isPointerDownOnSidebar = false;
             _isUserInteractingWithSidebar = false;
             _springVelocity = 0.0;
@@ -646,8 +889,11 @@ public sealed partial class ThumbnailsTabPage : Page
                 BindPresenterInElement(fe, thumbnail);
             }
 
-            double scale = XamlRoot?.RasterizationScale ?? 1.0;
-            thumbnail.NotifyRealized(scale);
+            if (!_suppressThumbnailRealization)
+            {
+                double scale = XamlRoot?.RasterizationScale ?? 1.0;
+                thumbnail.NotifyRealized(scale);
+            }
         }
     }
 

@@ -1196,6 +1196,7 @@ public sealed partial class MainWindow : Window
         {
             MainContentBackdropTransform.TranslateX = targetEffective;
             MainContentClipTransform.TranslateX = targetEffective;
+            SyncDocumentTabStripLayout(targetEffective, sidebarOpen: true);
             if (MainContentFrame.Content is DocumentView docView)
             {
                 docView.SetSidebarStateImmediate(true, targetEffective);
@@ -2607,6 +2608,7 @@ public sealed partial class MainWindow : Window
         {
             MainContentBackdropTransform.TranslateX = newWidth;
             MainContentClipTransform.TranslateX = newWidth;
+            SyncDocumentTabStripLayout(newWidth, sidebarOpen: true);
             if (MainContentFrame.Content is DocumentView docView)
             {
                 docView.SetSidebarStateImmediate(true, newWidth);
@@ -2656,6 +2658,7 @@ public sealed partial class MainWindow : Window
             SidebarPaneTransform.TranslateX = shouldOpenPane ? 0.0 : -paneWidth;
             MainContentBackdropTransform.TranslateX = shouldOpenPane ? paneWidth : 0.0;
             MainContentClipTransform.TranslateX = shouldOpenPane ? paneWidth : 0.0;
+            SyncDocumentTabStripLayout(shouldOpenPane ? paneWidth : 0.0, shouldOpenPane && ViewModel.HasDocument);
 
             if (!shouldOpenPane && ViewModel.HasDocument)
             {
@@ -2743,6 +2746,20 @@ public sealed partial class MainWindow : Window
             Storyboard.SetTargetProperty(clipTranslate, "TranslateX");
             sb.Children.Add(clipTranslate);
 
+            DocumentTabStripContainer.Margin = new Thickness(paneWidth, 0, 0, 0);
+            DocumentTabStripContainer.CornerRadius = new CornerRadius(8, 0, 0, 0);
+            DocumentTabStripContainer.BorderThickness = new Thickness(1, 1, 0, 1);
+            DocumentTabStripTransform.TranslateX = -paneWidth;
+            var tabStripTranslate = new DoubleAnimation
+            {
+                To = 0.0,
+                Duration = duration,
+                EasingFunction = ease
+            };
+            Storyboard.SetTarget(tabStripTranslate, DocumentTabStripTransform);
+            Storyboard.SetTargetProperty(tabStripTranslate, "TranslateX");
+            sb.Children.Add(tabStripTranslate);
+
             if (_activeSidebarPage is WinPDF.Views.Sidebar.ThumbnailsTabPage thumbPage && ViewModel.SidebarTab == SidebarTab.Thumbnails)
             {
                 DispatcherQueue.TryEnqueue(thumbPage.RefreshAfterVisibilityRestored);
@@ -2760,6 +2777,7 @@ public sealed partial class MainWindow : Window
                     SidebarPaneContainer.Opacity = 1.0;
                     MainContentBackdropTransform.TranslateX = latestWidth;
                     MainContentClipTransform.TranslateX = latestWidth;
+                    SyncDocumentTabStripLayout(latestWidth, sidebarOpen: true);
                     if (MainContentFrame.Content is DocumentView dv)
                     {
                         dv.SetSidebarStateImmediate(true, latestWidth);
@@ -2819,6 +2837,20 @@ public sealed partial class MainWindow : Window
             Storyboard.SetTargetProperty(clipTranslate, "TranslateX");
             sb.Children.Add(clipTranslate);
 
+            DocumentTabStripContainer.Margin = new Thickness(0);
+            DocumentTabStripContainer.CornerRadius = new CornerRadius(8, 0, 0, 0);
+            DocumentTabStripContainer.BorderThickness = new Thickness(1, 1, 0, 1);
+            DocumentTabStripTransform.TranslateX = paneWidth;
+            var tabStripCloseTranslate = new DoubleAnimation
+            {
+                To = 0.0,
+                Duration = duration,
+                EasingFunction = ease
+            };
+            Storyboard.SetTarget(tabStripCloseTranslate, DocumentTabStripTransform);
+            Storyboard.SetTargetProperty(tabStripCloseTranslate, "TranslateX");
+            sb.Children.Add(tabStripCloseTranslate);
+
             sb.Completed += (_, _) =>
             {
                 _isSidebarOpenCloseAnimating = false;
@@ -2829,6 +2861,7 @@ public sealed partial class MainWindow : Window
                     SidebarPaneTransform.TranslateX = -paneWidth;
                     MainContentBackdropTransform.TranslateX = 0.0;
                     MainContentClipTransform.TranslateX = 0.0;
+                    SyncDocumentTabStripLayout(0.0, sidebarOpen: false);
                     MainContentBackdropBorder.CornerRadius = new CornerRadius(0);
                     MainContentBackdropBorder.BorderThickness = ViewModel.HasDocument ? new Thickness(0, 1, 0, 0) : new Thickness(0);
                 }
@@ -2839,6 +2872,19 @@ public sealed partial class MainWindow : Window
         sb.Begin();
     }
 
+    private void SyncDocumentTabStripLayout(double leftOffsetDip, bool sidebarOpen)
+    {
+        if (DocumentTabStripContainer is null || DocumentTabStripTransform is null)
+        {
+            return;
+        }
+
+        DocumentTabStripContainer.Margin = new Thickness(leftOffsetDip, 0, 0, 0);
+        DocumentTabStripTransform.TranslateX = 0.0;
+        DocumentTabStripContainer.CornerRadius = sidebarOpen ? new CornerRadius(8, 0, 0, 0) : new CornerRadius(0);
+        DocumentTabStripContainer.BorderThickness = sidebarOpen ? new Thickness(1, 1, 0, 1) : new Thickness(0, 1, 0, 1);
+    }
+
     private void UpdateMainContainerStyle()
     {
         MainContentBackdropBorder.Visibility = ViewModel.HasDocument ? Visibility.Visible : Visibility.Collapsed;
@@ -2847,11 +2893,21 @@ public sealed partial class MainWindow : Window
             bool sidebarOpen = (ViewModel.IsSidebarOpen && ViewModel.IsSidebarAllowed) || _isSidebarOpenCloseAnimating;
             MainContentBackdropBorder.BorderThickness = sidebarOpen ? new Thickness(1, 1, 0, 0) : new Thickness(0, 1, 0, 0);
             MainContentBackdropBorder.CornerRadius = sidebarOpen ? new CornerRadius(8, 0, 0, 0) : new CornerRadius(0);
+            if (DocumentTabStripContainer is not null)
+            {
+                DocumentTabStripContainer.CornerRadius = sidebarOpen ? new CornerRadius(8, 0, 0, 0) : new CornerRadius(0);
+                DocumentTabStripContainer.BorderThickness = sidebarOpen ? new Thickness(1, 1, 0, 1) : new Thickness(0, 1, 0, 1);
+            }
         }
         else
         {
             MainContentBackdropBorder.BorderThickness = new Thickness(0);
             MainContentBackdropBorder.CornerRadius = new CornerRadius(0);
+            if (DocumentTabStripContainer is not null)
+            {
+                DocumentTabStripContainer.CornerRadius = new CornerRadius(0);
+                DocumentTabStripContainer.BorderThickness = new Thickness(0, 1, 0, 1);
+            }
         }
     }
 
