@@ -695,7 +695,7 @@ public sealed partial class SettingsViewModel : ObservableObject
                 $"### Details / Suggested corrections\n" +
                 $"<!-- Tell us what looks great or which strings need fixing. -->\n");
 
-            Uri issueUri = new($"https://github.com/pedrofleck/WinPDF/issues/new?labels=translation&title={title}&body={body}");
+            Uri issueUri = new($"https://github.com/fluentifyapps/WinPDF/issues/new?labels=translation&title={title}&body={body}");
             _ = await Windows.System.Launcher.LaunchUriAsync(issueUri);
         }
         catch (Exception ex)

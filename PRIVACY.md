@@ -18,7 +18,7 @@ WinPDF includes optional links that open in your default web browser, such as Gi
 ## Contact
 If you have any questions about this Privacy Policy, please contact:
 - **Email:** `fluentifyapps@outlook.com`
-- **GitHub:** https://github.com/pedrofleck/WinPDF/issues
+- **GitHub:** https://github.com/fluentifyapps/WinPDF/issues
 
 ---
 
@@ -42,4 +42,4 @@ O aplicativo contém links opcionais que abrem no navegador padrão, como o GitH
 ## Contato
 Se você tiver dúvidas sobre esta Política de Privacidade, entre em contato:
 - **E-mail:** `fluentifyapps@outlook.com`
-- **GitHub:** https://github.com/pedrofleck/WinPDF/issues
+- **GitHub:** https://github.com/fluentifyapps/WinPDF/issues
