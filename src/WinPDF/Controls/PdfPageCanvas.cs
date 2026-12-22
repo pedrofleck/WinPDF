@@ -2488,10 +2488,21 @@ public sealed partial class PdfPageCanvas : Grid
         double relW = visibleInSv.Width / pageInSv.Width;
         double relH = visibleInSv.Height / pageInSv.Height;
 
-        double x = Math.Clamp(relX * pageW, 0, pageW);
-        double y = Math.Clamp(relY * pageH, 0, pageH);
-        double w = Math.Clamp(relW * pageW, 1, pageW - x);
-        double h = Math.Clamp(relH * pageH, 1, pageH - y);
+        double x = Math.Clamp(relX * pageW, 0.0, pageW);
+        double y = Math.Clamp(relY * pageH, 0.0, pageH);
+        double maxW = Math.Max(0.0, pageW - x);
+        double maxH = Math.Max(0.0, pageH - y);
+        if (maxW <= 0.0 || maxH <= 0.0)
+        {
+            return Rect.Empty;
+        }
+
+        double w = Math.Clamp(relW * pageW, 0.0, maxW);
+        double h = Math.Clamp(relH * pageH, 0.0, maxH);
+        if (w <= 0.0 || h <= 0.0)
+        {
+            return Rect.Empty;
+        }
 
         return new Rect(x, y, w, h);
     }
