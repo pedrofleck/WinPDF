@@ -94,10 +94,19 @@ public sealed class SettingsService : ISettingsService
                     loaded.DefaultZoomIndex = Math.Clamp(zoomIdx, 0, 2);
                 }
 
-                if (TryGetPropertyIgnoreCase(root, "defaultTouchDrawing", out JsonElement touchEl) &&
+                bool hasLegacyKey = TryGetPropertyIgnoreCase(root, "defaultTouchDrawing", out _) ||
+                                    TryGetPropertyIgnoreCase(root, "stylusAsPen", out _);
+
+                if (TryGetPropertyIgnoreCase(root, "defaultTouchDrawingOverride", out JsonElement touchEl) &&
                     (touchEl.ValueKind == JsonValueKind.True || touchEl.ValueKind == JsonValueKind.False))
                 {
                     loaded.DefaultTouchDrawing = touchEl.GetBoolean();
+                }
+
+                if (TryGetPropertyIgnoreCase(root, "penButtonAlwaysEraser", out JsonElement penBtnEl) &&
+                    (penBtnEl.ValueKind == JsonValueKind.True || penBtnEl.ValueKind == JsonValueKind.False))
+                {
+                    loaded.PenButtonAlwaysEraser = penBtnEl.GetBoolean();
                 }
 
                 if (TryGetPropertyIgnoreCase(root, "reopenLastDocument", out JsonElement reopenEl) &&
@@ -340,6 +349,10 @@ public sealed class SettingsService : ISettingsService
                 }
 
                 Settings = loaded;
+                if (hasLegacyKey)
+                {
+                    SaveInternal();
+                }
             }
             catch (Exception ex)
             {
@@ -386,7 +399,11 @@ public sealed class SettingsService : ISettingsService
                 writer.WriteString("theme", Settings.Theme.ToString());
                 writer.WriteString("defaultViewMode", Settings.DefaultViewMode.ToString());
                 writer.WriteNumber("defaultZoomIndex", Math.Clamp(Settings.DefaultZoomIndex, 0, 2));
-                writer.WriteBoolean("defaultTouchDrawing", Settings.DefaultTouchDrawing);
+                if (Settings.DefaultTouchDrawing.HasValue)
+                {
+                    writer.WriteBoolean("defaultTouchDrawingOverride", Settings.DefaultTouchDrawing.Value);
+                }
+                writer.WriteBoolean("penButtonAlwaysEraser", Settings.PenButtonAlwaysEraser);
                 writer.WriteBoolean("reopenLastDocument", Settings.ReopenLastDocument);
                 if (!string.IsNullOrWhiteSpace(Settings.LastOpenedFilePath))
                 {
@@ -427,7 +444,11 @@ public sealed class SettingsService : ISettingsService
                     writer.WriteString("theme", Settings.Theme.ToString());
                     writer.WriteString("defaultViewMode", Settings.DefaultViewMode.ToString());
                     writer.WriteNumber("defaultZoomIndex", Math.Clamp(Settings.DefaultZoomIndex, 0, 2));
-                    writer.WriteBoolean("defaultTouchDrawing", Settings.DefaultTouchDrawing);
+                    if (Settings.DefaultTouchDrawing.HasValue)
+                    {
+                        writer.WriteBoolean("defaultTouchDrawingOverride", Settings.DefaultTouchDrawing.Value);
+                    }
+                    writer.WriteBoolean("penButtonAlwaysEraser", Settings.PenButtonAlwaysEraser);
                     writer.WriteBoolean("reopenLastDocument", Settings.ReopenLastDocument);
                     if (!string.IsNullOrWhiteSpace(Settings.LastOpenedFilePath))
                     {

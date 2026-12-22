@@ -615,7 +615,7 @@ public sealed partial class PdfPageCanvas
         InvalidateOverlays();
     }
 
-    internal void CompleteExternalTouchShapeDraw(Point? finalInCanvasDip, bool commitIfValid = true)
+    internal void CompleteExternalTouchShapeDraw(Point? finalInCanvasDip, bool commitIfValid = true, bool forceConstrain = false)
     {
         if (!_isDrawingShape || !_shapeDrawIsTouch)
         {
@@ -627,7 +627,7 @@ public sealed partial class PdfPageCanvas
             _shapeDrawRawEndDip = ClampToCanvasDip(finalPt);
         }
 
-        Point finalEndDip = ConstrainShapeEndPointDip(_shapeDrawKind, _shapeDrawStartDip, _shapeDrawRawEndDip, IsShiftKeyDown());
+        Point finalEndDip = ConstrainShapeEndPointDip(_shapeDrawKind, _shapeDrawStartDip, _shapeDrawRawEndDip, IsShiftKeyDown() || forceConstrain);
         PdfAnnotationShapeKind commitKind = _shapeDrawKind;
         Point commitStart = _shapeDrawStartDip;
 
@@ -644,7 +644,7 @@ public sealed partial class PdfPageCanvas
         }
     }
 
-    internal void UpdateTouchShapeDrawPoint(Point posInCanvasDip)
+    internal void UpdateTouchShapeDrawPoint(Point posInCanvasDip, bool forceConstrain = false)
     {
         if (!_isDrawingShape || !_shapeDrawIsTouch || _isUnloaded || PageInfo is null)
         {
@@ -652,7 +652,7 @@ public sealed partial class PdfPageCanvas
         }
 
         _shapeDrawRawEndDip = ClampToCanvasDip(posInCanvasDip);
-        _shapeDrawEndDip = ConstrainShapeEndPointDip(_shapeDrawKind, _shapeDrawStartDip, _shapeDrawRawEndDip, IsShiftKeyDown());
+        _shapeDrawEndDip = ConstrainShapeEndPointDip(_shapeDrawKind, _shapeDrawStartDip, _shapeDrawRawEndDip, IsShiftKeyDown() || forceConstrain);
         InvalidateOverlays();
     }
 

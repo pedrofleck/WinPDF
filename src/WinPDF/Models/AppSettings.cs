@@ -21,14 +21,16 @@ public sealed class AppSettings
     public int DefaultZoomIndex { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether touch contacts draw annotations by default.
+    /// Gets or sets an explicit user override for whether touch contacts draw annotations by default.
+    /// When <see langword="null"/>, defaults to <see langword="true"/> on touch-only devices and
+    /// <see langword="false"/> when a pen/stylus digitizer is detected.
     /// </summary>
-    public bool DefaultTouchDrawing { get; set; }
+    public bool? DefaultTouchDrawing { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether a stylus/pen draws directly in reading mode without selecting the Pen tool.
+    /// Gets or sets a value indicating whether the stylus barrel/side button always acts as an eraser regardless of active tool.
     /// </summary>
-    public bool StylusAsPen { get; set; }
+    public bool PenButtonAlwaysEraser { get; set; }
 
     /// <summary>
     /// Gets or sets the interval in milliseconds within which consecutive pen strokes are grouped into one ink annotation (0 = disabled).

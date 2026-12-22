@@ -83,6 +83,16 @@ public sealed partial class PdfPageCanvas
 
 
     private bool _isPenManipulationLocked;
+    private bool _isDraggingAnnotWithPen;
+    private bool _hasAnnotDragUsedBarrelPan;
+    private Point _annotDragPressSvDip;
+    private Point _lastAnnotDragSvDip;
+    private double _annotDragPressSvOffsetX;
+    private double _annotDragPressSvOffsetY;
+
+    private static bool IsPenBarrelHeld(PointerPoint pt)
+        => pt.Properties.IsBarrelButtonPressed ||
+           WinPDF.Helpers.PenEraserStateResolver.SharedRawHidState.BarrelDown;
 
     private void LockManipulationForPenPress()
     {
@@ -637,6 +647,20 @@ public sealed partial class PdfPageCanvas
 
                 _pressedMovableAnnotation = hitMovable;
                 _isDraggingAnnotation = false;
+                _isDraggingAnnotWithPen = isPenInput;
+                _hasAnnotDragUsedBarrelPan = false;
+                if (isPenInput)
+                {
+                    ScrollViewer? sv = _cachedScrollViewer ??= FindAncestor<ScrollViewer>(this);
+                    if (sv is not null)
+                    {
+                        Point svPt = e.GetCurrentPoint(sv).Position;
+                        _annotDragPressSvDip = svPt;
+                        _lastAnnotDragSvDip = svPt;
+                        _annotDragPressSvOffsetX = sv.HorizontalOffset;
+                        _annotDragPressSvOffsetY = sv.VerticalOffset;
+                    }
+                }
                 _annotationDragDeltaDip = default;
                 _isPointerDown = true;
                 _hasDraggedSelection = false;
@@ -965,8 +989,11 @@ public sealed partial class PdfPageCanvas
             SetCursorShape(InputSystemCursorShape.Cross);
             if (_isDrawingShape && !_shapeDrawIsTouch)
             {
+                bool barrelConstrain = e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
+                                       (_shellViewModel?.IsPenButtonAlwaysEraserEnabled != true) &&
+                                       IsPenBarrelHeld(e.GetCurrentPoint(this));
                 _shapeDrawRawEndDip = ClampToCanvasDip(posDip);
-                _shapeDrawEndDip = ConstrainShapeEndPointDip(_shapeDrawKind, _shapeDrawStartDip, _shapeDrawRawEndDip, IsShiftKeyDown());
+                _shapeDrawEndDip = ConstrainShapeEndPointDip(_shapeDrawKind, _shapeDrawStartDip, _shapeDrawRawEndDip, IsShiftKeyDown() || barrelConstrain);
                 InvalidateOverlays();
                 e.Handled = true;
             }
@@ -987,6 +1014,41 @@ public sealed partial class PdfPageCanvas
         {
             double adx = posDip.X - _pressDipPoint.X;
             double ady = posDip.Y - _pressDipPoint.Y;
+
+            ShellViewModel? moveShell = _shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>();
+            if (_isDraggingAnnotWithPen &&
+                moveShell?.IsPenButtonAlwaysEraserEnabled != true &&
+                (_cachedScrollViewer ??= FindAncestor<ScrollViewer>(this)) is { } moveSv)
+            {
+                PointerPoint penMovePt = e.GetCurrentPoint(moveSv);
+                Point svPt = penMovePt.Position;
+                if (IsPenBarrelHeld(penMovePt))
+                {
+                    _hasAnnotDragUsedBarrelPan = true;
+                    double stepX = svPt.X - _lastAnnotDragSvDip.X;
+                    double stepY = svPt.Y - _lastAnnotDragSvDip.Y;
+                    double targetH = Math.Clamp(moveSv.HorizontalOffset - stepX, 0.0, moveSv.ScrollableWidth);
+                    double targetV = Math.Clamp(moveSv.VerticalOffset - stepY, 0.0, moveSv.ScrollableHeight);
+                    _ = moveSv.ChangeView(targetH, targetV, null, disableAnimation: true);
+
+                    double zoom = Math.Max(0.1, moveSv.ZoomFactor);
+                    adx = ((svPt.X - _annotDragPressSvDip.X) + (targetH - _annotDragPressSvOffsetX)) / zoom;
+                    ady = ((svPt.Y - _annotDragPressSvDip.Y) + (targetV - _annotDragPressSvOffsetY)) / zoom;
+                    _lastAnnotDragSvDip = svPt;
+                }
+                else if (_hasAnnotDragUsedBarrelPan)
+                {
+                    double zoom = Math.Max(0.1, moveSv.ZoomFactor);
+                    adx = ((svPt.X - _annotDragPressSvDip.X) + (moveSv.HorizontalOffset - _annotDragPressSvOffsetX)) / zoom;
+                    ady = ((svPt.Y - _annotDragPressSvDip.Y) + (moveSv.VerticalOffset - _annotDragPressSvOffsetY)) / zoom;
+                    _lastAnnotDragSvDip = svPt;
+                }
+                else
+                {
+                    _lastAnnotDragSvDip = svPt;
+                }
+            }
+
             if (!_isDraggingAnnotation && ((adx * adx) + (ady * ady)) >= (DragStartThresholdDip * DragStartThresholdDip))
             {
                 _isDraggingAnnotation = true;
@@ -1181,6 +1243,9 @@ public sealed partial class PdfPageCanvas
         // synchronously raises OnCanvasPointerCaptureLost in WinUI 3!
         bool wasDragged = _hasDraggedSelection;
         bool wasAnnotDragged = _isDraggingAnnotation;
+        bool usedPenBarrelPan = _hasAnnotDragUsedBarrelPan;
+        Point savedDragDeltaDip = _annotationDragDeltaDip;
+        Point savedPressDip = _pressDipPoint;
         bool wasResizing = _isResizingAnnotation;
         PdfAnnotationInfo? resizedAnnot = _resizingAnnotation;
         Rect resizePreviewDip = _annotationResizePreviewDip;
@@ -1194,6 +1259,8 @@ public sealed partial class PdfPageCanvas
         _isPointerDown = false;
         _hasDraggedSelection = false;
         _isDraggingAnnotation = false;
+        _isDraggingAnnotWithPen = false;
+        _hasAnnotDragUsedBarrelPan = false;
         _pressedMovableAnnotation = null;
         _annotationDragDeltaDip = default;
         _isResizingAnnotation = false;
@@ -1242,7 +1309,10 @@ public sealed partial class PdfPageCanvas
 
             if (wasAnnotDragged)
             {
-                Vector2 releasePdf = ToPdfPoint(releasePosDip);
+                Point effectiveReleaseDip = usedPenBarrelPan
+                    ? new Point(savedPressDip.X + savedDragDeltaDip.X, savedPressDip.Y + savedDragDeltaDip.Y)
+                    : releasePosDip;
+                Vector2 releasePdf = ToPdfPoint(effectiveReleaseDip);
                 Vector2 deltaPdf = releasePdf - anchorPdf;
                 if (MathF.Abs(deltaPdf.X) > 0.5f || MathF.Abs(deltaPdf.Y) > 0.5f)
                 {
@@ -1515,6 +1585,8 @@ public sealed partial class PdfPageCanvas
         {
             _pressedMovableAnnotation = null;
             _isDraggingAnnotation = false;
+            _isDraggingAnnotWithPen = false;
+            _hasAnnotDragUsedBarrelPan = false;
             _annotationDragDeltaDip = default;
             _resizingAnnotation = null;
             _isResizingAnnotation = false;
