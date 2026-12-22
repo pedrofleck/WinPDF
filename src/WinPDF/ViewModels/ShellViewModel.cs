@@ -526,7 +526,59 @@ public sealed partial class ShellViewModel : ObservableObject
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsTabBarVisible))]
+    [NotifyPropertyChangedFor(nameof(ShowDocumentChrome))]
     public partial bool IsSettingsOpen { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the Home screen displaying recent documents is currently shown.
+    /// </summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsTabBarVisible))]
+    [NotifyPropertyChangedFor(nameof(CanCloseHomeView))]
+    [NotifyPropertyChangedFor(nameof(ShowDocumentChrome))]
+    [NotifyPropertyChangedFor(nameof(ShowTitleBarDocumentName))]
+    public partial bool IsHomeViewOpen { get; set; }
+
+    /// <summary>
+    /// Gets a value indicating whether the user can dismiss the Home screen back to an open document.
+    /// </summary>
+    public bool CanCloseHomeView => IsHomeViewOpen && HasDocument;
+
+    /// <summary>
+    /// Gets a value indicating whether document-specific chrome (Search, annotations, insert menu, sidebar) should be active.
+    /// </summary>
+    public bool ShowDocumentChrome => HasDocument && !IsHomeViewOpen;
+
+    /// <summary>
+    /// Closes the Home screen when returning to an already open document is possible.
+    /// </summary>
+    [RelayCommand]
+    public void CloseHomeView()
+    {
+        if (CanCloseHomeView)
+        {
+            IsHomeViewOpen = false;
+        }
+    }
+
+    /// <summary>
+    /// Handles changes to the <see cref="AppSettings.ShowRecentFiles"/> setting.
+    /// </summary>
+    /// <param name="enabled">Whether recent files are enabled.</param>
+    public void OnShowRecentFilesPreferenceChanged(bool enabled)
+    {
+        if (!enabled && IsHomeViewOpen)
+        {
+            IsHomeViewOpen = false;
+        }
+        else if (enabled &&
+                 !HasDocument &&
+                 !IsHomeViewOpen &&
+                 (_settingsService.Settings.RecentFiles.Count > 0 || _settingsService.Settings.PinnedFiles.Count > 0))
+        {
+            IsHomeViewOpen = true;
+        }
+    }
 
     partial void OnIsSettingsOpenChanged(bool value)
     {
@@ -589,12 +641,12 @@ public sealed partial class ShellViewModel : ObservableObject
     /// <summary>
     /// Gets a value indicating whether the top tab strip should be visible (only when more than one tab is open and not in presentation/settings).
     /// </summary>
-    public bool IsTabBarVisible => HasMultipleTabs && !IsPresentationMode && !IsSettingsOpen;
+    public bool IsTabBarVisible => HasMultipleTabs && !IsPresentationMode && !IsSettingsOpen && !IsHomeViewOpen;
 
     /// <summary>
     /// Gets a value indicating whether the centered document name in the TitleBar should be visible (hidden when the tab strip is shown).
     /// </summary>
-    public bool ShowTitleBarDocumentName => HasDocument && !HasMultipleTabs;
+    public bool ShowTitleBarDocumentName => HasDocument && !HasMultipleTabs && !IsHomeViewOpen;
 
     /// <summary>
     /// Gets the read-only history of recently closed tabs (most recent last) available for reopening.
@@ -651,6 +703,8 @@ public sealed partial class ShellViewModel : ObservableObject
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasDocument))]
     [NotifyPropertyChangedFor(nameof(ShowTitleBarDocumentName))]
+    [NotifyPropertyChangedFor(nameof(ShowDocumentChrome))]
+    [NotifyPropertyChangedFor(nameof(CanCloseHomeView))]
     [NotifyPropertyChangedFor(nameof(HasTextSelection))]
     [NotifyPropertyChangedFor(nameof(SearchStatusText))]
     [NotifyCanExecuteChangedFor(nameof(PrintCommand))]
@@ -1474,11 +1528,20 @@ public sealed partial class ShellViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Prompts the user to pick and open one or more PDF documents in new tabs (<c>Ctrl+T</c>).
+    /// Opens the Home screen with recent documents when enabled, or opens the file picker for a new tab (<c>Ctrl+T</c>).
     /// </summary>
     [RelayCommand]
     public Task OpenFileInNewTabAsync(CancellationToken cancellationToken = default)
-        => OpenFileAsync(cancellationToken);
+    {
+        if (_settingsService.Settings.ShowRecentFiles &&
+            (_settingsService.Settings.RecentFiles.Count > 0 || _settingsService.Settings.PinnedFiles.Count > 0))
+        {
+            IsHomeViewOpen = true;
+            return Task.CompletedTask;
+        }
+
+        return OpenFileAsync(cancellationToken);
+    }
 
     /// <summary>
     /// Reopens the most recently closed document tab (<c>Ctrl+Shift+T</c>).
@@ -1810,6 +1873,7 @@ public sealed partial class ShellViewModel : ObservableObject
                     string.Equals(System.IO.Path.GetFullPath(t.FilePath), normalizedPath, StringComparison.OrdinalIgnoreCase));
                 if (existingTab is not null)
                 {
+                    IsHomeViewOpen = false;
                     SelectedTab = existingTab;
                     string displayName = !string.IsNullOrWhiteSpace(existingTab.FileName)
                         ? existingTab.FileName
@@ -1876,6 +1940,7 @@ public sealed partial class ShellViewModel : ObservableObject
 
             void ActivateLoadedDocument()
             {
+                IsHomeViewOpen = false;
                 if (openInNewTab || SelectedTab is null)
                 {
                     DocumentTabItem newTab = new(doc) { SidebarTab = SidebarTab };
@@ -3306,6 +3371,12 @@ public sealed partial class ShellViewModel : ObservableObject
             GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
             GC.WaitForPendingFinalizers();
             GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+
+            if (_settingsService.Settings.ShowRecentFiles &&
+                (_settingsService.Settings.RecentFiles.Count > 0 || _settingsService.Settings.PinnedFiles.Count > 0))
+            {
+                IsHomeViewOpen = true;
+            }
 
             _settingsService.Update(s =>
             {

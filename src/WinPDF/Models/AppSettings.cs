@@ -91,7 +91,17 @@ public sealed class AppSettings
     public int LastOpenedTabIndex { get; set; }
 
     /// <summary>
-    /// Gets or sets the ordered list of recently opened PDF file paths (newest first, up to 10).
+    /// Gets or sets a value indicating whether recent documents are shown on the Home screen and in the Open dropdown menu.
+    /// </summary>
+    public bool ShowRecentFiles { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the ordered list of pinned favorite PDF file paths (up to 10).
+    /// </summary>
+    public List<string> PinnedFiles { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the ordered list of recently opened PDF file paths (newest first, up to 20).
     /// </summary>
     public List<string> RecentFiles { get; set; } = [];
 

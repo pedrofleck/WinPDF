@@ -639,6 +639,20 @@ public sealed class PdfiumService : IPdfService, IPdfiumBitmapOwner
             highPriority: true);
 
     /// <inheritdoc/>
+    public Task<PdfRenderedThumbnail?> RenderFileThumbnailAsync(
+        string filePath,
+        int pageIndex,
+        int maxWidthPx,
+        int maxHeightPx,
+        CancellationToken cancellationToken = default)
+        => Enqueue<PdfRenderedThumbnail?>(
+            new PdfiumJob<PdfRenderedThumbnail?>(
+                PdfJobPriority.Prefetch,
+                (engine, token) => engine.RenderFileThumbnail(filePath, pageIndex, maxWidthPx, maxHeightPx, token),
+                cancellationToken),
+            highPriority: false);
+
+    /// <inheritdoc/>
     void IPdfiumBitmapOwner.ReleaseBitmap(PdfiumBitmapHandle bitmap)
     {
         BitmapReleaseJob job = new(bitmap);

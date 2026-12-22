@@ -170,8 +170,8 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
   - `DefaultOpenBehavior` (Nova aba por padrão, invertível para Nova janela nas Configurações), `SplitButton` no botão Abrir com opção secundária, **Abrir lado a lado…** (placeholder), **Reabrir aba fechada**, e espaço reservado para **Documentos recentes** (integrado na Fase 4).
   - Opção renomeada para *"Reabrir último(s) documento(s) ao iniciar"*, persistindo e restaurando todas as abas abertas (`LastOpenedTabs` / `LastOpenedTabIndex`).
   - Redirecionamento single-instance (`Program.cs` + `AppInstance.FindOrRegisterForKey`) para abrir `.pdf` do Explorer em nova aba/janela.
-- [ ] **Fase 4 — Tela Inicial com Documentos Recentes (`v0.7.0`):**
-  - Tela inicial com lista de documentos recentes (`RecentFiles`), abertura rápida, remoção da lista e integração da lista real no dropdown do `SplitButton` "Abrir arquivo".
+- [x] **Fase 4 — Tela Inicial com Documentos Recentes (`v0.7.0`):**
+  - Tela inicial responsiva (`HomeView`) sobre Mica com cache JPEG em disco (`RecentThumbnailCacheService`, **0 MB** RAM ociosa e proteção contra download de placeholders OneDrive/nuvem), título + localização com ícone de nuvem/rede, botão fechar (`×` / `Esc`) quando há abas abertas, configuração **Mostrar documentos recentes** (`ShowRecentFiles`) e lista dos últimos 10 recentes no dropdown do `SplitButton` **Abrir arquivo**.
 - [ ] **Fase 5 — Abrir Lado a Lado (Split View Interno) (`v0.7.0`):**
   - Dois `DocumentView` lado a lado com divisor redimensionável (`SplitterContainer`) na mesma janela, indicador de painel ativo e roteamento de comandos/atalhos.
 - [ ] **Fase 6 — Hibernação Automática de Abas Inativas (`v0.7.0`):**

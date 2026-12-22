@@ -1,6 +1,6 @@
 # Plano de Implementação — WinPDF v0.7.0-alpha (Abas, Lado a Lado e Hibernação)
 
-> **Status:** Fase 3 concluída (`0.7.0-alpha` na branch `dev/0.7.0`); próxima etapa: Fase 4 (Tela Inicial com Documentos Recentes).
+> **Status:** Fase 4 concluída (`0.7.0-alpha` na branch `dev/0.7.0`); próxima etapa: Fase 5 (Abrir Lado a Lado).
 
 ---
 
@@ -51,8 +51,10 @@
 4. **Single-Instance (`Program.cs`):**
    - Ativação via `AppInstance.FindOrRegisterForKey("WinPDF.Main")` (unpackaged e MSIX), redirecionando arquivos abertos pelo Explorer para nova aba na janela ativa ou nova janela conforme configuração e `--new-window`.
 
-### Fase 4 — Tela Inicial com Documentos Recentes *(Próxima)*
-- Tela inicial exibida quando nenhum documento está aberto, listando os PDFs recentes (`Settings.RecentFiles`) com abertura rápida, remoção da lista e integração da lista real no dropdown do `SplitButton` "Abrir arquivo".
+### Fase 4 — Tela Inicial com Documentos Recentes *(Concluída)*
+- Tela inicial (`HomeView.xaml(.cs)`) em grade responsiva sobre Mica (sem barra lateral e sem barra de abas), exibida ao iniciar sem documento, ao fechar a última aba, ou via `Ctrl+T` / botão `+` da barra de abas (com botão `×` / `Esc` para voltar quando há abas abertas).
+- Cartões exibem miniatura da última página aberta (`RecentThumbnailCacheService` — cache JPEG em disco em `%LOCALAPPDATA%\WinPDF\thumbcache\`, sem baixar placeholders da nuvem e com **0 MB** de RAM ociosa), título em negrito e localização com ícone contextual de nuvem/rede (`OneDrive`, `Google Drive`, `Dropbox`, `iCloud Drive`, UNC/rede).
+- Configuração **Mostrar documentos recentes** (`AppSettings.ShowRecentFiles`) em Configurações e lista dos últimos 10 recentes no dropdown do `SplitButton` **Abrir arquivo** (oculta quando desativada).
 
 ### Fase 5 — Abrir Lado a Lado (Opção A: Split View Interno)
 - Split View interno dentro da mesma janela (`PrimaryDocumentView` | `SplitterContainer` redimensionável | `SecondaryDocumentView`).

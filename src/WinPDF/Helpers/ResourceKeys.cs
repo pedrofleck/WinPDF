@@ -723,4 +723,37 @@ public static class ResourceKeys
 
     /// <summary>InfoBar message shown when side-by-side view is requested before Phase 5 lands.</summary>
     public const string SideBySideComingSoonMessage = "SideBySide_ComingSoonMessage";
+
+    /// <summary>Home screen context menu item to open a recent document.</summary>
+    public const string HomeContextOpen = "Home_ContextOpen";
+
+    /// <summary>Home screen context menu item to open a recent document in a new window.</summary>
+    public const string HomeContextOpenNewWindow = "Home_ContextOpenNewWindow";
+
+    /// <summary>Home screen context menu item to reveal a recent document in File Explorer.</summary>
+    public const string HomeContextOpenLocation = "Home_ContextOpenLocation";
+
+    /// <summary>Home screen context menu item to remove a document from the recent list.</summary>
+    public const string HomeContextRemove = "Home_ContextRemove";
+
+    /// <summary>Tooltip label for a recent document stored in a local folder.</summary>
+    public const string HomeLocationLocal = "Home_LocationLocal";
+
+    /// <summary>Tooltip label for a recent document stored on a network share or mapped drive.</summary>
+    public const string HomeLocationNetwork = "Home_LocationNetwork";
+
+    /// <summary>Tooltip for the card button that pins a document to Favorites.</summary>
+    public const string HomePinTooltip = "Home_PinTooltip";
+
+    /// <summary>Tooltip for the card button that unpins a document from Favorites.</summary>
+    public const string HomeUnpinTooltip = "Home_UnpinTooltip";
+
+    /// <summary>Tooltip for the card button that removes a document from Recent.</summary>
+    public const string HomeRemoveRecentTooltip = "Home_RemoveRecentTooltip";
+
+    /// <summary>Title shown when trying to pin more than 10 favorite documents.</summary>
+    public const string HomePinnedLimitTitle = "Home_PinnedLimitTitle";
+
+    /// <summary>Message shown when trying to pin more than 10 favorite documents.</summary>
+    public const string HomePinnedLimitMessage = "Home_PinnedLimitMessage";
 }

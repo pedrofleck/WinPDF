@@ -135,6 +135,7 @@ public partial class App : Application
         // Core PDF Engine & Rendering Caches
         services.AddSingleton<IPdfService, PdfiumService>();
         services.AddSingleton<TileCache>();
+        services.AddSingleton<RecentThumbnailCacheService>();
 
         return services.BuildServiceProvider();
     }
@@ -350,6 +351,21 @@ public partial class App : Application
                     isStartupSessionRestore: restoreFlag,
                     initialPageIndex: pageToRestore);
             });
+        }
+        else if (!isAutoTest && !isRamBenchmark)
+        {
+            ISettingsService settingsService = _services.GetRequiredService<ISettingsService>();
+            if (settingsService.Settings.ShowRecentFiles &&
+                (settingsService.Settings.RecentFiles.Count > 0 || settingsService.Settings.PinnedFiles.Count > 0))
+            {
+                _mainWindow.DispatcherQueue.TryEnqueue(() =>
+                {
+                    if (!shellViewModel.HasDocument)
+                    {
+                        shellViewModel.IsHomeViewOpen = true;
+                    }
+                });
+            }
         }
     }
 

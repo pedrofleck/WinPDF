@@ -179,7 +179,7 @@
                         Command="{x:Bind ViewModel.ToggleSearchCommand}"
                         CornerRadius="4"
                         IsChecked="{x:Bind ViewModel.IsSearchOpen, Mode=OneWay}"
-                        IsEnabled="{x:Bind ViewModel.HasDocument, Mode=OneWay}"
+                        IsEnabled="{x:Bind ViewModel.ShowDocumentChrome, Mode=OneWay}"
                         IsTabStop="False"
                         Style="{StaticResource SubtleToggleButtonStyle}">
                         <AnimatedIcon
@@ -363,7 +363,7 @@
                         IsTabStop="False"
                         IsChecked="{x:Bind ViewModel.IsAnnotationToolbarOpen, Mode=TwoWay}"
                         Style="{StaticResource SubtleToggleButtonStyle}"
-                        Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.HasDocument), Mode=OneWay}">
+                        Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.ShowDocumentChrome), Mode=OneWay}">
                         <FontIcon FontSize="16" Glyph="&#xED63;" />
                     </ToggleButton>
                 </StackPanel>
@@ -378,7 +378,7 @@
                     CornerRadius="4"
                     IsTabStop="False"
                     Style="{StaticResource SubtleButtonStyle}"
-                    Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.HasDocument), Mode=OneWay}">
+                    Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.ShowDocumentChrome), Mode=OneWay}">
                     <FontIcon FontSize="16" Glyph="&#xE710;" />
                     <Button.Flyout>
                         <MenuFlyout Placement="BottomEdgeAlignedRight">
@@ -431,9 +431,12 @@
                     Height="32"
                     Padding="0"
                     CornerRadius="4"
+                    IsEnabled="{x:Bind ViewModel.ShowDocumentChrome, Mode=OneWay}"
+                    IsEnabledChanged="OnDocumentMenuBtnIsEnabledChanged"
                     IsTabStop="False"
                     Style="{StaticResource SubtleButtonStyle}">
                     <StackPanel
+                        x:Name="DocumentMenuDotsPanel"
                         Orientation="Horizontal"
                         Spacing="3"
                         HorizontalAlignment="Center"
@@ -944,6 +947,19 @@
             </Grid>
         </Grid>
 
+        <!-- Home Screen with Recent Documents (transparent over Mica) -->
+        <views:HomeView
+            x:Name="HomeOverlayView"
+            Grid.Row="1"
+            Opacity="0"
+            RenderTransformOrigin="0.5,0.5"
+            Visibility="Collapsed"
+            Canvas.ZIndex="60">
+            <views:HomeView.RenderTransform>
+                <CompositeTransform x:Name="HomeOverlayTransform" />
+            </views:HomeView.RenderTransform>
+        </views:HomeView>
+
         <!-- Full-page Settings Frame (Overlayed without unloading DocumentView or Sidebar) -->
         <Frame
             x:Name="SettingsContentFrame"
@@ -951,7 +967,8 @@
             Background="Transparent"
             IsNavigationStackEnabled="False"
             RenderTransformOrigin="0.5,0.5"
-            Visibility="Collapsed">
+            Visibility="Collapsed"
+            Canvas.ZIndex="70">
             <Frame.RenderTransform>
                 <CompositeTransform x:Name="SettingsFrameTransform" />
             </Frame.RenderTransform>

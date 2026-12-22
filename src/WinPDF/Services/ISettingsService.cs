@@ -78,4 +78,34 @@ public interface ISettingsService
     /// </summary>
     /// <param name="filePath">Full file system path to remove.</param>
     void RemoveRecentFile(string filePath);
+
+    /// <summary>
+    /// Clears all entries from the recent-files list and persists the change.
+    /// </summary>
+    void ClearRecentFiles();
+
+    /// <summary>
+    /// Returns a snapshot of pinned favorite PDF file paths in user-defined order.
+    /// </summary>
+    IReadOnlyList<string> GetPinnedFiles();
+
+    /// <summary>
+    /// Pins a PDF file path to Favorites (up to 10) and persists the change.
+    /// </summary>
+    /// <param name="filePath">Full file system path of the PDF.</param>
+    /// <returns><see langword="true"/> if pinned (or already pinned); <see langword="false"/> if the 10-item limit is reached.</returns>
+    bool TryPinFile(string filePath);
+
+    /// <summary>
+    /// Unpins a PDF file path from Favorites and persists the change.
+    /// </summary>
+    /// <param name="filePath">Full file system path of the PDF.</param>
+    void UnpinFile(string filePath);
+
+    /// <summary>
+    /// Moves a pinned PDF file path to <paramref name="newIndex"/> and persists the new order.
+    /// </summary>
+    /// <param name="filePath">Full file system path of the pinned PDF.</param>
+    /// <param name="newIndex">Zero-based destination index.</param>
+    void ReorderPinnedFile(string filePath, int newIndex);
 }

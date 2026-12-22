@@ -3,11 +3,35 @@ using WinPDF.Models;
 namespace WinPDF.Services;
 
 /// <summary>
+/// Represents a detached BGRA thumbnail rendered for the Home screen recent documents grid.
+/// </summary>
+/// <param name="BgraPixels">Raw BGRA32 pixel buffer.</param>
+/// <param name="Width">Bitmap width in pixels.</param>
+/// <param name="Height">Bitmap height in pixels.</param>
+public sealed record PdfRenderedThumbnail(byte[] BgraPixels, int Width, int Height);
+
+/// <summary>
 /// Abstraction over the PDF engine. Every method is thread-safe and asynchronous: the work is executed on the
 /// single dedicated PDFium thread and cancelled jobs are discarded without touching PDFium.
 /// </summary>
 public interface IPdfService : IDisposable
 {
+    /// <summary>
+    /// Opens a PDF file transiently on the PDFium thread, renders a single page thumbnail into a detached
+    /// BGRA buffer, and immediately closes all native handles without affecting open document caches.
+    /// </summary>
+    /// <param name="filePath">Absolute path to the PDF file.</param>
+    /// <param name="pageIndex">Zero-based page index to render (clamped to valid range).</param>
+    /// <param name="maxWidthPx">Maximum thumbnail width in pixels.</param>
+    /// <param name="maxHeightPx">Maximum thumbnail height in pixels.</param>
+    /// <param name="cancellationToken">A token to monitor for cancellation requests.</param>
+    /// <returns>The rendered thumbnail pixels, or <see langword="null"/> if the file cannot be rendered.</returns>
+    Task<PdfRenderedThumbnail?> RenderFileThumbnailAsync(
+        string filePath,
+        int pageIndex,
+        int maxWidthPx,
+        int maxHeightPx,
+        CancellationToken cancellationToken = default);
     /// <summary>
     /// Opens a PDF file and reads the exact geometry of every page.
     /// </summary>

@@ -2620,6 +2620,112 @@ internal sealed unsafe partial class PdfiumEngine : IDisposable
         _ => new PdfiumException(PdfiumErrorCode.Unknown, $"PDFium failed to open '{filePath}' (error {error})."),
     };
 
+    /// <summary>
+    /// Opens a PDF transiently, renders a single page thumbnail into a detached BGRA32 array,
+    /// and closes all native handles immediately without touching open-document caches.
+    /// </summary>
+    internal PdfRenderedThumbnail? RenderFileThumbnail(
+        string filePath,
+        int pageIndex,
+        int maxWidthPx,
+        int maxHeightPx,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        PdfiumStreamAccess access;
+        try
+        {
+            access = PdfiumStreamAccess.Open(filePath);
+        }
+        catch
+        {
+            return null;
+        }
+
+        PdfiumDocumentHandle document = PdfiumNative.FPDF_LoadCustomDocument(access.Native, null);
+        if (document.IsInvalid)
+        {
+            document.Dispose();
+            access.Dispose();
+            return null;
+        }
+
+        document.StreamAccess = access;
+        try
+        {
+            int pageCount = PdfiumNative.FPDF_GetPageCount(document);
+            if (pageCount <= 0)
+            {
+                return null;
+            }
+
+            int clampedIndex = Math.Clamp(pageIndex, 0, pageCount - 1);
+            cancellationToken.ThrowIfCancellationRequested();
+
+            using PdfiumPageHandle page = PdfiumNative.FPDF_LoadPage(document, clampedIndex);
+            if (page.IsInvalid)
+            {
+                return null;
+            }
+
+            double pageW = PdfiumNative.FPDF_GetPageWidthF(page);
+            double pageH = PdfiumNative.FPDF_GetPageHeightF(page);
+            if (!double.IsFinite(pageW) || !double.IsFinite(pageH) || pageW <= 0 || pageH <= 0)
+            {
+                pageW = DefaultPageWidthPt;
+                pageH = DefaultPageHeightPt;
+            }
+
+            double scale = Math.Min(
+                Math.Max(16, maxWidthPx) / pageW,
+                Math.Max(16, maxHeightPx) / pageH);
+            int widthPx = Math.Max(1, (int)Math.Round(pageW * scale));
+            int heightPx = Math.Max(1, (int)Math.Round(pageH * scale));
+            int stride = widthPx * 4;
+            byte[] pixels = new byte[stride * heightPx];
+
+            fixed (byte* pPixels = pixels)
+            {
+                using PdfiumBitmapHandle bitmap = PdfiumNative.FPDFBitmap_CreateEx(
+                    widthPx,
+                    heightPx,
+                    PdfiumConstants.BitmapBgrx,
+                    pPixels,
+                    stride);
+                if (bitmap.IsInvalid)
+                {
+                    return null;
+                }
+
+                PdfiumNative.FPDFBitmap_FillRect(bitmap, 0, 0, widthPx, heightPx, 0xFFFFFFFF);
+                PdfiumNative.FPDF_RenderPageBitmap(
+                    bitmap,
+                    page,
+                    0,
+                    0,
+                    widthPx,
+                    heightPx,
+                    0,
+                    (int)PdfRenderFlags.Annotations);
+            }
+
+            return new PdfRenderedThumbnail(pixels, widthPx, heightPx);
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch
+        {
+            return null;
+        }
+        finally
+        {
+            document.Dispose();
+        }
+    }
+
     /// <summary>Closes every page and document, then destroys the library.</summary>
     public void Dispose()
     {

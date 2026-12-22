@@ -9,6 +9,8 @@ namespace WinPDF.Services;
 /// </summary>
 public sealed class SettingsService : ISettingsService
 {
+    private const int MaxRecentFiles = 20;
+    private const int MaxPinnedFiles = 10;
     private readonly object _syncLock = new();
 
     /// <inheritdoc/>
@@ -351,6 +353,33 @@ public sealed class SettingsService : ISettingsService
                     }
                 }
 
+                if (TryGetPropertyIgnoreCase(root, "pinnedFiles", out JsonElement pinnedEl) &&
+                    pinnedEl.ValueKind == JsonValueKind.Array)
+                {
+                    foreach (JsonElement pinnedPathEl in pinnedEl.EnumerateArray())
+                    {
+                        if (pinnedPathEl.ValueKind == JsonValueKind.String)
+                        {
+                            string? path = pinnedPathEl.GetString();
+                            if (!string.IsNullOrWhiteSpace(path) &&
+                                !loaded.PinnedFiles.Contains(path, StringComparer.OrdinalIgnoreCase))
+                            {
+                                loaded.PinnedFiles.Add(path);
+                                if (loaded.PinnedFiles.Count >= MaxPinnedFiles)
+                                {
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (TryGetPropertyIgnoreCase(root, "showRecentFiles", out JsonElement showRecentEl) &&
+                    (showRecentEl.ValueKind == JsonValueKind.True || showRecentEl.ValueKind == JsonValueKind.False))
+                {
+                    loaded.ShowRecentFiles = showRecentEl.GetBoolean();
+                }
+
                 if (TryGetPropertyIgnoreCase(root, "recentFiles", out JsonElement recentEl) &&
                     recentEl.ValueKind == JsonValueKind.Array)
                 {
@@ -363,7 +392,7 @@ public sealed class SettingsService : ISettingsService
                                 !loaded.RecentFiles.Contains(path, StringComparer.OrdinalIgnoreCase))
                             {
                                 loaded.RecentFiles.Add(path);
-                                if (loaded.RecentFiles.Count >= 10)
+                                if (loaded.RecentFiles.Count >= MaxRecentFiles)
                                 {
                                     break;
                                 }
@@ -386,7 +415,7 @@ public sealed class SettingsService : ISettingsService
                         if (!loaded.RecentFiles.Contains(kvp.Key, StringComparer.OrdinalIgnoreCase))
                         {
                             loaded.RecentFiles.Add(kvp.Key);
-                            if (loaded.RecentFiles.Count >= 10)
+                            if (loaded.RecentFiles.Count >= MaxRecentFiles)
                             {
                                 break;
                             }
@@ -464,6 +493,8 @@ public sealed class SettingsService : ISettingsService
                 writer.WriteBoolean("saveDocumentViewSettings", Settings.SaveDocumentViewSettings);
                 writer.WriteBoolean("rememberDocumentWindowBounds", Settings.RememberDocumentWindowBounds);
                 writer.WriteNumber("textSharpenAmount", Math.Round(Math.Clamp(Settings.TextSharpenAmount, 0.0, 2.0), 3));
+                writer.WriteBoolean("showRecentFiles", Settings.ShowRecentFiles);
+                WritePinnedFilesJson(writer, Settings.PinnedFiles);
                 WriteDocumentBookmarksJson(writer, Settings.DocumentBookmarks);
                 WriteDocumentStatesJson(writer, Settings.DocumentStates);
                 WriteRecentFilesJson(writer, Settings.RecentFiles);
@@ -509,6 +540,8 @@ public sealed class SettingsService : ISettingsService
                     writer.WriteBoolean("saveDocumentViewSettings", Settings.SaveDocumentViewSettings);
                     writer.WriteBoolean("rememberDocumentWindowBounds", Settings.RememberDocumentWindowBounds);
                     writer.WriteNumber("textSharpenAmount", Math.Round(Math.Clamp(Settings.TextSharpenAmount, 0.0, 2.0), 3));
+                    writer.WriteBoolean("showRecentFiles", Settings.ShowRecentFiles);
+                    WritePinnedFilesJson(writer, Settings.PinnedFiles);
                     WriteDocumentBookmarksJson(writer, Settings.DocumentBookmarks);
                     WriteDocumentStatesJson(writer, Settings.DocumentStates);
                     WriteRecentFilesJson(writer, Settings.RecentFiles);
@@ -651,9 +684,9 @@ public sealed class SettingsService : ISettingsService
         {
             Settings.RecentFiles.RemoveAll(p => string.Equals(p, normalized, StringComparison.OrdinalIgnoreCase));
             Settings.RecentFiles.Insert(0, normalized);
-            if (Settings.RecentFiles.Count > 10)
+            if (Settings.RecentFiles.Count > MaxRecentFiles)
             {
-                Settings.RecentFiles.RemoveRange(10, Settings.RecentFiles.Count - 10);
+                Settings.RecentFiles.RemoveRange(MaxRecentFiles, Settings.RecentFiles.Count - MaxRecentFiles);
             }
 
             SaveInternal();
@@ -676,6 +709,117 @@ public sealed class SettingsService : ISettingsService
                 SaveInternal();
             }
         }
+    }
+
+    /// <inheritdoc/>
+    public void ClearRecentFiles()
+    {
+        lock (_syncLock)
+        {
+            if (Settings.RecentFiles.Count > 0)
+            {
+                Settings.RecentFiles.Clear();
+                SaveInternal();
+            }
+        }
+    }
+
+    /// <inheritdoc/>
+    public IReadOnlyList<string> GetPinnedFiles()
+    {
+        lock (_syncLock)
+        {
+            return [.. Settings.PinnedFiles];
+        }
+    }
+
+    /// <inheritdoc/>
+    public bool TryPinFile(string filePath)
+    {
+        if (string.IsNullOrWhiteSpace(filePath))
+        {
+            return false;
+        }
+
+        string normalized = Path.GetFullPath(filePath);
+        lock (_syncLock)
+        {
+            if (Settings.PinnedFiles.Any(p => string.Equals(p, normalized, StringComparison.OrdinalIgnoreCase)))
+            {
+                return true;
+            }
+
+            if (Settings.PinnedFiles.Count >= MaxPinnedFiles)
+            {
+                return false;
+            }
+
+            Settings.PinnedFiles.Add(normalized);
+            SaveInternal();
+            return true;
+        }
+    }
+
+    /// <inheritdoc/>
+    public void UnpinFile(string filePath)
+    {
+        if (string.IsNullOrWhiteSpace(filePath))
+        {
+            return;
+        }
+
+        lock (_syncLock)
+        {
+            int removed = Settings.PinnedFiles.RemoveAll(p => string.Equals(p, filePath, StringComparison.OrdinalIgnoreCase));
+            if (removed > 0)
+            {
+                SaveInternal();
+            }
+        }
+    }
+
+    /// <inheritdoc/>
+    public void ReorderPinnedFile(string filePath, int newIndex)
+    {
+        if (string.IsNullOrWhiteSpace(filePath))
+        {
+            return;
+        }
+
+        lock (_syncLock)
+        {
+            int oldIndex = Settings.PinnedFiles.FindIndex(p => string.Equals(p, filePath, StringComparison.OrdinalIgnoreCase));
+            if (oldIndex < 0)
+            {
+                return;
+            }
+
+            int clamped = Math.Clamp(newIndex, 0, Settings.PinnedFiles.Count - 1);
+            if (oldIndex == clamped)
+            {
+                return;
+            }
+
+            string item = Settings.PinnedFiles[oldIndex];
+            Settings.PinnedFiles.RemoveAt(oldIndex);
+            Settings.PinnedFiles.Insert(clamped, item);
+            SaveInternal();
+        }
+    }
+
+    private static void WritePinnedFilesJson(Utf8JsonWriter writer, List<string>? pinnedFiles)
+    {
+        writer.WritePropertyName("pinnedFiles");
+        writer.WriteStartArray();
+        if (pinnedFiles is not null)
+        {
+            foreach (string path in pinnedFiles.Where(p => !string.IsNullOrWhiteSpace(p)).Take(MaxPinnedFiles))
+            {
+                writer.WriteStringValue(path);
+            }
+        }
+
+        writer.WriteEndArray();
     }
 
     private static void WriteLastOpenedTabsJson(Utf8JsonWriter writer, List<SavedOpenTab>? tabs)
@@ -702,7 +846,7 @@ public sealed class SettingsService : ISettingsService
         writer.WriteStartArray();
         if (recentFiles is not null)
         {
-            foreach (string path in recentFiles.Where(p => !string.IsNullOrWhiteSpace(p)).Take(10))
+            foreach (string path in recentFiles.Where(p => !string.IsNullOrWhiteSpace(p)).Take(MaxRecentFiles))
             {
                 writer.WriteStringValue(path);
             }

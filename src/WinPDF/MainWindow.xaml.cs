@@ -517,6 +517,8 @@ public sealed partial class MainWindow : Window
         _session.AttachWindow(this);
 
         InitializeComponent();
+        HomeOverlayView.Initialize(ViewModel);
+        UpdateDocumentMenuDotsOpacity();
         SyncProcessBackgroundMode();
 
         var initialDocName = ViewModel.CurrentDocument?.FileName;
@@ -1488,6 +1490,13 @@ public sealed partial class MainWindow : Window
                 return;
             }
 
+            if (e.Key == Windows.System.VirtualKey.Escape && ViewModel.IsHomeViewOpen && ViewModel.CanCloseHomeView)
+            {
+                e.Handled = true;
+                ViewModel.CloseHomeView();
+                return;
+            }
+
             if (e.Key == Windows.System.VirtualKey.Escape && ViewModel.IsFullScreen)
             {
                 e.Handled = true;
@@ -1554,6 +1563,7 @@ public sealed partial class MainWindow : Window
     private const double TitleBarUndoSlotWidthDip = 40.0;
     private Storyboard? _ellipsisWaveStoryboard;
     private Storyboard? _settingsTransitionStoryboard;
+    private Storyboard? _homeTransitionStoryboard;
     private Storyboard? _sidebarStoryboard;
     private Storyboard? _sidebarToggleStoryboard;
     private Storyboard? _titleBarUndoStoryboard;
@@ -1659,7 +1669,7 @@ public sealed partial class MainWindow : Window
         sb.Begin();
     }
 
-    private bool ShowTitleBarUndoRedoCluster => ViewModel.CanUndoAnnotation || ViewModel.CanRedoAnnotation;
+    private bool ShowTitleBarUndoRedoCluster => ViewModel.ShowDocumentChrome && (ViewModel.CanUndoAnnotation || ViewModel.CanRedoAnnotation);
 
     private void ApplyTitleBarUndoStateImmediate(bool show)
     {
@@ -2131,9 +2141,178 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    private void UpdateDocumentMenuDotsOpacity()
+    {
+        if (DocumentMenuDotsPanel is not null && DocumentMenuBtn is not null)
+        {
+            DocumentMenuDotsPanel.Opacity = DocumentMenuBtn.IsEnabled ? 1.0 : 0.36;
+        }
+    }
+
+    private void OnDocumentMenuBtnIsEnabledChanged(object sender, DependencyPropertyChangedEventArgs e)
+    {
+        UpdateDocumentMenuDotsOpacity();
+    }
+
+    private void AnimateHomeTransition(bool opening)
+    {
+        _homeTransitionStoryboard?.Stop();
+
+        if (ViewModel.IsSettingsOpen)
+        {
+            if (opening)
+            {
+                _ = HomeOverlayView.LoadRecentDocumentsAsync();
+            }
+            else
+            {
+                HomeOverlayView.ReleaseThumbnails();
+            }
+
+            HomeOverlayView.Visibility = Visibility.Collapsed;
+            HomeOverlayView.Opacity = 0.0;
+            HomeOverlayView.IsHitTestVisible = false;
+            return;
+        }
+
+        var sb = new Storyboard();
+        var outEase = new CubicEase { EasingMode = EasingMode.EaseOut };
+        var inEase = new ExponentialEase { Exponent = 5.0, EasingMode = EasingMode.EaseOut };
+
+        if (opening)
+        {
+            _ = HomeOverlayView.LoadRecentDocumentsAsync();
+            HomeOverlayView.Visibility = Visibility.Visible;
+            HomeOverlayView.IsHitTestVisible = true;
+            MainSplitView.IsHitTestVisible = false;
+
+            HomeOverlayView.Opacity = 0.0;
+            HomeOverlayTransform.TranslateX = 0.0;
+            HomeOverlayTransform.TranslateY = -24.0;
+
+            var splitOut = new DoubleAnimation
+            {
+                From = MainSplitView.Opacity,
+                To = 0.0,
+                Duration = new Duration(TimeSpan.FromMilliseconds(110)),
+                EasingFunction = outEase
+            };
+            Storyboard.SetTarget(splitOut, MainSplitView);
+            Storyboard.SetTargetProperty(splitOut, "Opacity");
+            sb.Children.Add(splitOut);
+
+            var homeIn = new DoubleAnimation
+            {
+                From = 0.0,
+                To = 1.0,
+                Duration = new Duration(TimeSpan.FromMilliseconds(220)),
+                EasingFunction = outEase
+            };
+            Storyboard.SetTarget(homeIn, HomeOverlayView);
+            Storyboard.SetTargetProperty(homeIn, "Opacity");
+            sb.Children.Add(homeIn);
+
+            var homeDrop = new DoubleAnimation
+            {
+                From = -24.0,
+                To = 0.0,
+                Duration = new Duration(TimeSpan.FromMilliseconds(280)),
+                EasingFunction = inEase
+            };
+            Storyboard.SetTarget(homeDrop, HomeOverlayTransform);
+            Storyboard.SetTargetProperty(homeDrop, "TranslateY");
+            sb.Children.Add(homeDrop);
+
+            sb.Completed += (_, _) =>
+            {
+                if (ViewModel.IsHomeViewOpen && !ViewModel.IsSettingsOpen)
+                {
+                    MainSplitView.Visibility = Visibility.Collapsed;
+                    MainSplitView.Opacity = 0.0;
+                    HomeOverlayView.Opacity = 1.0;
+                    HomeOverlayTransform.TranslateY = 0.0;
+                }
+            };
+        }
+        else
+        {
+            MainSplitView.Visibility = Visibility.Visible;
+            MainSplitView.IsHitTestVisible = true;
+            HomeOverlayView.IsHitTestVisible = false;
+
+            MainSplitView.Opacity = 0.0;
+            MainSplitViewTransform.TranslateX = 0.0;
+            MainSplitViewTransform.TranslateY = -20.0;
+
+            var homeOut = new DoubleAnimation
+            {
+                From = HomeOverlayView.Opacity,
+                To = 0.0,
+                Duration = new Duration(TimeSpan.FromMilliseconds(130)),
+                EasingFunction = outEase
+            };
+            Storyboard.SetTarget(homeOut, HomeOverlayView);
+            Storyboard.SetTargetProperty(homeOut, "Opacity");
+            sb.Children.Add(homeOut);
+
+            var homeDrop = new DoubleAnimation
+            {
+                From = HomeOverlayTransform.TranslateY,
+                To = 20.0,
+                Duration = new Duration(TimeSpan.FromMilliseconds(160)),
+                EasingFunction = outEase
+            };
+            Storyboard.SetTarget(homeDrop, HomeOverlayTransform);
+            Storyboard.SetTargetProperty(homeDrop, "TranslateY");
+            sb.Children.Add(homeDrop);
+
+            var splitIn = new DoubleAnimation
+            {
+                From = 0.0,
+                To = 1.0,
+                Duration = new Duration(TimeSpan.FromMilliseconds(200)),
+                EasingFunction = outEase
+            };
+            Storyboard.SetTarget(splitIn, MainSplitView);
+            Storyboard.SetTargetProperty(splitIn, "Opacity");
+            sb.Children.Add(splitIn);
+
+            var splitDrop = new DoubleAnimation
+            {
+                From = -20.0,
+                To = 0.0,
+                Duration = new Duration(TimeSpan.FromMilliseconds(260)),
+                EasingFunction = inEase
+            };
+            Storyboard.SetTarget(splitDrop, MainSplitViewTransform);
+            Storyboard.SetTargetProperty(splitDrop, "TranslateY");
+            sb.Children.Add(splitDrop);
+
+            sb.Completed += (_, _) =>
+            {
+                if (!ViewModel.IsHomeViewOpen)
+                {
+                    HomeOverlayView.Visibility = Visibility.Collapsed;
+                    HomeOverlayView.Opacity = 0.0;
+                    HomeOverlayTransform.TranslateY = 0.0;
+                    HomeOverlayView.ReleaseThumbnails();
+                    MainSplitView.Opacity = 1.0;
+                    MainSplitViewTransform.TranslateY = 0.0;
+                }
+            };
+        }
+
+        _homeTransitionStoryboard = sb;
+        sb.Begin();
+    }
+
     private void AnimateSettingsTransition(bool opening)
     {
         _settingsTransitionStoryboard?.Stop();
+        _homeTransitionStoryboard?.Stop();
+
+        UIElement bgView = ViewModel.IsHomeViewOpen ? (UIElement)HomeOverlayView : MainSplitView;
+        CompositeTransform bgTransform = ViewModel.IsHomeViewOpen ? HomeOverlayTransform : MainSplitViewTransform;
 
         if (opening)
         {
@@ -2148,10 +2327,11 @@ public sealed partial class MainWindow : Window
             SettingsContentFrame.Visibility = Visibility.Visible;
             SettingsContentFrame.IsHitTestVisible = true;
             MainSplitView.IsHitTestVisible = false;
+            HomeOverlayView.IsHitTestVisible = false;
 
-            MainSplitView.Opacity = 1.0;
-            MainSplitViewTransform.TranslateX = 0.0;
-            MainSplitViewTransform.TranslateY = 0.0;
+            bgView.Opacity = 1.0;
+            bgTransform.TranslateX = 0.0;
+            bgTransform.TranslateY = 0.0;
             SettingsContentFrame.Opacity = 0.0;
             SettingsFrameTransform.TranslateX = 0.0;
             SettingsFrameTransform.TranslateY = -28.0;
@@ -2160,16 +2340,16 @@ public sealed partial class MainWindow : Window
             var outEase = new CubicEase { EasingMode = EasingMode.EaseOut };
             var inEase = new ExponentialEase { Exponent = 5.0, EasingMode = EasingMode.EaseOut };
 
-            var splitOpacityAnim = new DoubleAnimation
+            var bgOpacityAnim = new DoubleAnimation
             {
                 From = 1.0,
                 To = 0.0,
                 Duration = new Duration(TimeSpan.FromMilliseconds(110)),
                 EasingFunction = outEase
             };
-            Storyboard.SetTarget(splitOpacityAnim, MainSplitView);
-            Storyboard.SetTargetProperty(splitOpacityAnim, "Opacity");
-            sb.Children.Add(splitOpacityAnim);
+            Storyboard.SetTarget(bgOpacityAnim, bgView);
+            Storyboard.SetTargetProperty(bgOpacityAnim, "Opacity");
+            sb.Children.Add(bgOpacityAnim);
 
             var settingsOpacityAnim = new DoubleAnimation
             {
@@ -2197,9 +2377,10 @@ public sealed partial class MainWindow : Window
             {
                 if (ViewModel.IsSettingsOpen)
                 {
-                    MainSplitView.Opacity = 0.0;
-                    MainSplitViewTransform.TranslateX = 0.0;
-                    MainSplitViewTransform.TranslateY = 0.0;
+                    bgView.Opacity = 0.0;
+                    bgView.Visibility = Visibility.Collapsed;
+                    bgTransform.TranslateX = 0.0;
+                    bgTransform.TranslateY = 0.0;
                     SettingsContentFrame.Opacity = 1.0;
                     SettingsFrameTransform.TranslateX = 0.0;
                     SettingsFrameTransform.TranslateY = 0.0;
@@ -2211,26 +2392,39 @@ public sealed partial class MainWindow : Window
         }
         else
         {
-            MainSplitView.IsHitTestVisible = true;
+            if (ViewModel.IsHomeViewOpen)
+            {
+                MainSplitView.Visibility = Visibility.Collapsed;
+                MainSplitView.IsHitTestVisible = false;
+                HomeOverlayView.Visibility = Visibility.Visible;
+                HomeOverlayView.IsHitTestVisible = true;
+            }
+            else
+            {
+                HomeOverlayView.Visibility = Visibility.Collapsed;
+                HomeOverlayView.IsHitTestVisible = false;
+                MainSplitView.Visibility = Visibility.Visible;
+                MainSplitView.IsHitTestVisible = true;
+
+                if (MainContentFrame.Content is DocumentView docView)
+                {
+                    docView.OnReturnedFromSettings();
+                }
+
+                if (_activeSidebarPage is WinPDF.Views.Sidebar.ThumbnailsTabPage thumbPage && ViewModel.SidebarTab == SidebarTab.Thumbnails)
+                {
+                    thumbPage.RefreshAfterVisibilityRestored();
+                }
+            }
+
             SettingsContentFrame.IsHitTestVisible = false;
-
-            if (MainContentFrame.Content is DocumentView docView)
-            {
-                docView.OnReturnedFromSettings();
-            }
-
-            if (_activeSidebarPage is WinPDF.Views.Sidebar.ThumbnailsTabPage thumbPage && ViewModel.SidebarTab == SidebarTab.Thumbnails)
-            {
-                thumbPage.RefreshAfterVisibilityRestored();
-            }
-
             SettingsContentFrame.Visibility = Visibility.Visible;
             SettingsContentFrame.Opacity = 1.0;
             SettingsFrameTransform.TranslateX = 0.0;
             SettingsFrameTransform.TranslateY = 0.0;
-            MainSplitView.Opacity = 0.0;
-            MainSplitViewTransform.TranslateX = 0.0;
-            MainSplitViewTransform.TranslateY = -20.0;
+            bgView.Opacity = 0.0;
+            bgTransform.TranslateX = 0.0;
+            bgTransform.TranslateY = -20.0;
 
             var sb = new Storyboard();
             var outEase = new CubicEase { EasingMode = EasingMode.EaseOut };
@@ -2258,27 +2452,27 @@ public sealed partial class MainWindow : Window
             Storyboard.SetTargetProperty(settingsTranslateAnim, "TranslateY");
             sb.Children.Add(settingsTranslateAnim);
 
-            var splitOpacityAnim = new DoubleAnimation
+            var bgOpacityAnim = new DoubleAnimation
             {
                 From = 0.0,
                 To = 1.0,
                 Duration = new Duration(TimeSpan.FromMilliseconds(200)),
                 EasingFunction = outEase
             };
-            Storyboard.SetTarget(splitOpacityAnim, MainSplitView);
-            Storyboard.SetTargetProperty(splitOpacityAnim, "Opacity");
-            sb.Children.Add(splitOpacityAnim);
+            Storyboard.SetTarget(bgOpacityAnim, bgView);
+            Storyboard.SetTargetProperty(bgOpacityAnim, "Opacity");
+            sb.Children.Add(bgOpacityAnim);
 
-            var splitTranslateAnim = new DoubleAnimation
+            var bgTranslateAnim = new DoubleAnimation
             {
                 From = -20.0,
                 To = 0.0,
                 Duration = new Duration(TimeSpan.FromMilliseconds(260)),
                 EasingFunction = inEase
             };
-            Storyboard.SetTarget(splitTranslateAnim, MainSplitViewTransform);
-            Storyboard.SetTargetProperty(splitTranslateAnim, "TranslateY");
-            sb.Children.Add(splitTranslateAnim);
+            Storyboard.SetTarget(bgTranslateAnim, bgTransform);
+            Storyboard.SetTargetProperty(bgTranslateAnim, "TranslateY");
+            sb.Children.Add(bgTranslateAnim);
 
             sb.Completed += (_, _) =>
             {
@@ -2288,9 +2482,9 @@ public sealed partial class MainWindow : Window
                     SettingsContentFrame.Opacity = 0.0;
                     SettingsFrameTransform.TranslateX = 0.0;
                     SettingsFrameTransform.TranslateY = 0.0;
-                    MainSplitView.Opacity = 1.0;
-                    MainSplitViewTransform.TranslateX = 0.0;
-                    MainSplitViewTransform.TranslateY = 0.0;
+                    bgView.Opacity = 1.0;
+                    bgTransform.TranslateX = 0.0;
+                    bgTransform.TranslateY = 0.0;
                 }
             };
 
@@ -2574,8 +2768,10 @@ public sealed partial class MainWindow : Window
         _sidebarToggleStoryboard?.Stop();
         _titleBarCompactStoryboard?.Stop();
         _settingsTransitionStoryboard?.Stop();
+        _homeTransitionStoryboard?.Stop();
         _ellipsisWaveStoryboard?.Stop();
 
+        HomeOverlayView?.ReleaseThumbnails();
         if (MainContentFrame.Content is DocumentView docView)
         {
             docView.PrepareForWindowClose();
@@ -2864,7 +3060,7 @@ public sealed partial class MainWindow : Window
 
             DocumentTabStripContainer.Margin = new Thickness(0);
             DocumentTabStripContainer.CornerRadius = new CornerRadius(8, 0, 0, 0);
-            DocumentTabStripContainer.BorderThickness = new Thickness(1, 1, 0, 1);
+            DocumentTabStripContainer.BorderThickness = new Thickness(0, 1, 0, 1);
             DocumentTabStripContainer.Padding = new Thickness(8, 1, 4, 0);
             DocumentTabStripTransform.TranslateX = paneWidth;
             var tabStripCloseTranslate = new DoubleAnimation
@@ -2909,7 +3105,7 @@ public sealed partial class MainWindow : Window
         DocumentTabStripTransform.TranslateX = 0.0;
         DocumentTabStripContainer.CornerRadius = sidebarOpen ? new CornerRadius(8, 0, 0, 0) : new CornerRadius(0);
         DocumentTabStripContainer.BorderThickness = sidebarOpen ? new Thickness(1, 1, 0, 1) : new Thickness(0, 1, 0, 1);
-        DocumentTabStripContainer.Padding = sidebarOpen ? new Thickness(8, 1, 4, 0) : new Thickness(4, 1, 4, 0);
+        DocumentTabStripContainer.Padding = new Thickness(8, 1, 4, 0);
     }
 
     private void UpdateMainContainerStyle()
@@ -2924,7 +3120,7 @@ public sealed partial class MainWindow : Window
             {
                 DocumentTabStripContainer.CornerRadius = sidebarOpen ? new CornerRadius(8, 0, 0, 0) : new CornerRadius(0);
                 DocumentTabStripContainer.BorderThickness = sidebarOpen ? new Thickness(1, 1, 0, 1) : new Thickness(0, 1, 0, 1);
-                DocumentTabStripContainer.Padding = sidebarOpen ? new Thickness(8, 1, 4, 0) : new Thickness(4, 1, 4, 0);
+                DocumentTabStripContainer.Padding = new Thickness(8, 1, 4, 0);
             }
         }
         else
@@ -2935,7 +3131,7 @@ public sealed partial class MainWindow : Window
             {
                 DocumentTabStripContainer.CornerRadius = new CornerRadius(0);
                 DocumentTabStripContainer.BorderThickness = new Thickness(0, 1, 0, 1);
-                DocumentTabStripContainer.Padding = new Thickness(4, 1, 4, 0);
+                DocumentTabStripContainer.Padding = new Thickness(8, 1, 4, 0);
             }
         }
     }
@@ -3175,6 +3371,14 @@ public sealed partial class MainWindow : Window
             UpdateSidebarLayout();
             UpdateMainContainerStyle();
             AnimateSettingsTransition(ViewModel.IsSettingsOpen);
+            DispatcherQueue.TryEnqueue(UpdateTitleBarNonClientRegions);
+        }
+        else if (e.PropertyName == nameof(ShellViewModel.IsHomeViewOpen))
+        {
+            ApplyTitleBarUndoStateImmediate(ShowTitleBarUndoRedoCluster);
+            ApplyTitleBarRedoStateImmediate(ShowTitleBarUndoRedoCluster);
+            ApplySidebarToggleStateImmediate(collapse: !ViewModel.ShowDocumentChrome || !ViewModel.IsSidebarAllowed);
+            AnimateHomeTransition(ViewModel.IsHomeViewOpen);
             DispatcherQueue.TryEnqueue(UpdateTitleBarNonClientRegions);
         }
         else if (e.PropertyName == nameof(ShellViewModel.SidebarTab))
@@ -3983,14 +4187,46 @@ public sealed partial class MainWindow : Window
         reopenClosedItem.Click += (_, _) => _ = ViewModel.ReopenClosedTabCommand.ExecuteAsync(null);
         flyout.Items.Add(reopenClosedItem);
 
-        flyout.Items.Add(new MenuFlyoutSeparator());
-
-        var recentPlaceholder = new MenuFlyoutItem
+        if (ViewModel.SettingsService.Settings.ShowRecentFiles)
         {
-            Text = ResourceStrings.Get(ResourceKeys.OpenMenuRecentPlaceholder),
-            IsEnabled = false
-        };
-        flyout.Items.Add(recentPlaceholder);
+            IReadOnlyList<string> recentFiles = ViewModel.SettingsService.GetRecentFiles();
+            if (recentFiles.Count > 0)
+            {
+                flyout.Items.Add(new MenuFlyoutSeparator());
+                foreach (string path in recentFiles.Take(10))
+                {
+                    if (string.IsNullOrWhiteSpace(path))
+                    {
+                        continue;
+                    }
+
+                    Models.DocumentLocationKind locKind = Models.RecentDocumentItem.DetectLocationKind(path, out _);
+                    string glyph = locKind switch
+                    {
+                        Models.DocumentLocationKind.OneDrive or
+                        Models.DocumentLocationKind.GoogleDrive or
+                        Models.DocumentLocationKind.Dropbox or
+                        Models.DocumentLocationKind.ICloud => "\uE753",
+                        Models.DocumentLocationKind.Network => "\uE8CE",
+                        _ => "\uE8A5"
+                    };
+
+                    string capturedPath = path;
+                    var recentItem = new MenuFlyoutItem
+                    {
+                        Text = System.IO.Path.GetFileName(capturedPath),
+                        Icon = new FontIcon { Glyph = glyph }
+                    };
+                    ToolTipService.SetToolTip(recentItem, capturedPath);
+                    recentItem.Click += (_, _) =>
+                    {
+                        ViewModel.IsHomeViewOpen = false;
+                        _ = ViewModel.OpenFilePathAsync(capturedPath, default, openInNewTab: ViewModel.HasDocument);
+                    };
+                    flyout.Items.Add(recentItem);
+                }
+            }
+        }
     }
 
     private void OnWindowDragOver(object sender, DragEventArgs e)

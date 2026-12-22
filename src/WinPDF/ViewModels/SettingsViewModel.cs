@@ -215,6 +215,23 @@ public sealed partial class SettingsViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets or sets a value indicating whether recent documents are shown on the Home screen and in the Open dropdown menu.
+    /// </summary>
+    [ObservableProperty]
+    public partial bool ShowRecentFiles { get; set; }
+
+    partial void OnShowRecentFilesChanged(bool value)
+    {
+        if (_isInitializing)
+        {
+            return;
+        }
+
+        _settingsService.Update(s => s.ShowRecentFiles = value);
+        _shellViewModel.OnShowRecentFilesPreferenceChanged(value);
+    }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the last viewed page of each document should be remembered and restored.
     /// </summary>
     [ObservableProperty]
@@ -519,6 +536,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         _defaultViewMode = _settingsService.Settings.DefaultViewMode;
         DefaultZoomIndex = Math.Clamp(_settingsService.Settings.DefaultZoomIndex, 0, 2);
         DefaultOpenBehaviorIndex = _settingsService.Settings.DefaultOpenBehavior == DocumentOpenTarget.NewWindow ? 1 : 0;
+        ShowRecentFiles = _settingsService.Settings.ShowRecentFiles;
         ReopenLastDocument = _settingsService.Settings.ReopenLastDocument;
         RememberDocumentPage = _settingsService.Settings.RememberDocumentPage;
         SaveDocumentViewSettings = _settingsService.Settings.SaveDocumentViewSettings;

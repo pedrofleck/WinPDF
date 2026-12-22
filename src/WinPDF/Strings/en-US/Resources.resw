@@ -524,7 +524,7 @@
   <data name="TabContext_CloseToRight" xml:space="preserve"><value>Close tabs to the right</value></data>
   <data name="TabContext_Duplicate" xml:space="preserve"><value>Duplicate tab</value></data>
   <data name="TabContext_MoveToNewWindow" xml:space="preserve"><value>Move to new window</value></data>
-  <data name="TabContext_ReopenClosed" xml:space="preserve"><value>Reopen closed tab</value></data>
+  <data name="TabContext_ReopenClosed" xml:space="preserve"><value>Reopen last closed</value></data>
   <data name="Tab_AddButtonTooltip" xml:space="preserve"><value>Open PDF in new tab (Ctrl+T)</value></data>
   <data name="Tab_HibernatedTooltipSuffix" xml:space="preserve"><value>(Sleeping to save memory)</value></data>
   <data name="MissingClosedTab_InfoBarTitle" xml:space="preserve"><value>File not found</value></data>
@@ -538,8 +538,27 @@
   <data name="OpenMenu_OpenInNewTab" xml:space="preserve"><value>Open in new tab…</value></data>
   <data name="OpenMenu_OpenInNewWindow" xml:space="preserve"><value>Open in new window…</value></data>
   <data name="OpenMenu_OpenSideBySide" xml:space="preserve"><value>Open side by side…</value></data>
-  <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>Reopen closed tab</value></data>
+  <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>Reopen last closed</value></data>
   <data name="OpenMenu_RecentPlaceholder" xml:space="preserve"><value>Recent documents (coming soon)</value></data>
   <data name="SideBySide_ComingSoonTitle" xml:space="preserve"><value>Side-by-side view</value></data>
   <data name="SideBySide_ComingSoonMessage" xml:space="preserve"><value>Side-by-side split view is planned for a future update.</value></data>
+  <data name="Settings_Viewing_ShowRecentHeader.Text" xml:space="preserve"><value>Show recent documents</value></data>
+  <data name="Settings_Viewing_ShowRecentDescription.Text" xml:space="preserve"><value>Display recently opened PDFs on the Home screen and in the Open dropdown menu</value></data>
+  <data name="Home_Title.Text" xml:space="preserve"><value>Recent documents</value></data>
+  <data name="Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open a PDF file (Ctrl+O)</value></data>
+  <data name="Home_OpenFileButtonText.Text" xml:space="preserve"><value>Open file…</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Close</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Return to open document (Esc)</value></data>
+  <data name="Home_ContextOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="Home_ContextOpenNewWindow" xml:space="preserve"><value>Open in new window</value></data>
+  <data name="Home_ContextOpenLocation" xml:space="preserve"><value>Open file location</value></data>
+  <data name="Home_ContextRemove" xml:space="preserve"><value>Remove from recent</value></data>
+  <data name="Home_LocationLocal" xml:space="preserve"><value>Local folder</value></data>
+  <data name="Home_LocationNetwork" xml:space="preserve"><value>Network location</value></data>
+  <data name="Home_FavoritesTitle.Text" xml:space="preserve"><value>Favorites</value></data>
+  <data name="Home_PinTooltip" xml:space="preserve"><value>Pin to Favorites</value></data>
+  <data name="Home_UnpinTooltip" xml:space="preserve"><value>Unpin from Favorites</value></data>
+  <data name="Home_RemoveRecentTooltip" xml:space="preserve"><value>Remove from recent</value></data>
+  <data name="Home_PinnedLimitTitle" xml:space="preserve"><value>Favorites limit reached</value></data>
+  <data name="Home_PinnedLimitMessage" xml:space="preserve"><value>You can pin up to 10 favorite PDF documents.</value></data>
 </root>
