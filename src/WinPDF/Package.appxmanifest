@@ -7,7 +7,7 @@
     Version must stay 4-part numeric with 0 as the 4th digit (e.g. 0.6.4-beta -> 0.6.4.0);
     tools/Package-Msix.ps1 synchronizes Version automatically from Directory.Build.props.
   -->
-  <Identity Name="Fluentify.WinPDFReader" Publisher="CN=5F17820B-6BBD-44DE-BB19-E4480D7D4192" Version="0.6.4.0" />
+  <Identity Name="Fluentify.WinPDFReader" Publisher="CN=5F17820B-6BBD-44DE-BB19-E4480D7D4192" Version="0.6.5.0" />
   <mp:PhoneIdentity PhoneProductId="00000000-0000-0000-0000-000000000000" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties>
     <DisplayName>WinPDF Reader</DisplayName>
