@@ -1461,17 +1461,6 @@ public sealed partial class ShellViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Shows a non-intrusive notice that side-by-side split view is planned for Phase 5.
-    /// </summary>
-    [RelayCommand]
-    public void OpenSideBySidePlaceholder()
-    {
-        string title = ResourceStrings.Get(ResourceKeys.SideBySideComingSoonTitle);
-        string message = ResourceStrings.Get(ResourceKeys.SideBySideComingSoonMessage);
-        ShowNotification(title, message);
-    }
-
-    /// <summary>
     /// Restores multiple saved tabs from the previous session in order and selects the previously active tab.
     /// </summary>
     /// <param name="tabs">Ordered saved tabs to reopen.</param>

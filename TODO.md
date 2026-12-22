@@ -159,28 +159,23 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
 
 ---
 
-## 📦 Em Desenvolvimento (`v0.7.0-alpha`): Sistema de Abas, Lado a Lado e Integração com Windows
+## 📦 Em Desenvolvimento (`v0.7.0-alpha`): Sistema de Abas e Tela Inicial de Recentes
 > Plano detalhado em [`docs/PLAN-0.7.0.md`](docs/PLAN-0.7.0.md).
 
 - [x] **Fase 1 — Fundação Multi-Documento e Desacoplamento de Singletons (`v0.7.0-alpha`):**
   - Escopo de DI por janela (`WindowSession` + `WindowManager`), desestaticização do `PdfPageCanvas` via `PdfCanvasHost`, e modelo de abas (`DocumentTabItem`, `TabHibernationSnapshot`, `Tabs`, `SelectedTab`, `_closedTabsHistory`) no `ShellViewModel` preservando estado independente por aba (`CurrentPageIndex`, `ZoomFactor`, `ViewMode`, `LastVerticalOffset`, `LastHorizontalOffset`, histórico de busca, barra lateral e pilha de Undo/Redo).
 - [x] **Fase 2 — Barra de Abas Nativa (`TabView`) e Atalhos (`MainWindow.xaml` — `v0.7.0`):**
-  - `TabView` nativo do WinUI 3 integrado ao Mica, visível apenas com > 1 aba, abas de largura igual (`TabWidthMode="Equal"`), indicador de modificação (`•`), indicador de hibernação, fechar com clique do meio, `TabDroppedOutside` (arrastar para nova janela), `Ctrl+T`, `Ctrl+W`/`Ctrl+F4`, `Ctrl+Tab`/`Ctrl+Shift+Tab`, `Ctrl+1..9` e `Ctrl+Shift+T` (reabrir último fechado).
+  - `TabView` nativo do WinUI 3 integrado ao Mica/Acrylic, visível apenas com > 1 aba, abas de largura igual (`TabWidthMode="Equal"`), indicador de modificação (`•`), fechar com clique do meio, `TabDroppedOutside` (arrastar para nova janela), `Ctrl+T`, `Ctrl+W`/`Ctrl+F4`, `Ctrl+Tab`/`Ctrl+Shift+Tab`, `Ctrl+1..9` e `Ctrl+Shift+T` (reabrir último fechado).
 - [x] **Fase 3 — Preferência de Abertura, `SplitButton` Extensível, Restauração de Abas e Single-Instance (`v0.7.0`):**
-  - `DefaultOpenBehavior` (Nova aba por padrão, invertível para Nova janela nas Configurações), `SplitButton` no botão Abrir com opção secundária, **Abrir lado a lado…** (placeholder), **Reabrir aba fechada**, e espaço reservado para **Documentos recentes** (integrado na Fase 4).
+  - `DefaultOpenBehavior` (Nova aba por padrão, invertível para Nova janela nas Configurações), `SplitButton` no botão Abrir com opção secundária, **Reabrir último fechado**, e **lista de documentos recentes** (integrada na Fase 4).
   - Opção renomeada para *"Reabrir último(s) documento(s) ao iniciar"*, persistindo e restaurando todas as abas abertas (`LastOpenedTabs` / `LastOpenedTabIndex`).
   - Redirecionamento single-instance (`Program.cs` + `AppInstance.FindOrRegisterForKey`) para abrir `.pdf` do Explorer em nova aba/janela.
 - [x] **Fase 4 — Tela Inicial com Documentos Recentes (`v0.7.0`):**
-  - Tela inicial responsiva (`HomeView`) sobre Mica com cache JPEG em disco (`RecentThumbnailCacheService`, **0 MB** RAM ociosa e proteção contra download de placeholders OneDrive/nuvem), título + localização com ícone de nuvem/rede, botão fechar (`×` / `Esc`) quando há abas abertas, configuração **Mostrar documentos recentes** (`ShowRecentFiles`) e lista dos últimos 10 recentes no dropdown do `SplitButton` **Abrir arquivo**.
-- [ ] **Fase 5 — Abrir Lado a Lado (Split View Interno) (`v0.7.0`):**
-  - Dois `DocumentView` lado a lado com divisor redimensionável (`SplitterContainer`) na mesma janela, indicador de painel ativo e roteamento de comandos/atalhos.
-- [ ] **Fase 6 — Hibernação Automática de Abas Inativas (`v0.7.0`):**
-  - Hibernar abas limpas em background (fechando `FPDF_DOCUMENT` e limpando `TileCache`/miniaturas, mantendo `TabHibernationSnapshot` de ~2 KB) para economizar RAM sem escrita em SSD, protegendo abas com alterações não salvas.
-- [ ] **Fase 7 — Menu Compartilhar nativo do Windows e Testes (`v0.7.0`):**
-  - Menu **Compartilhar** nativo e expansão do `AutoTestRunner` / `RamBenchmarkRunner` cobrindo múltiplas abas, hibernação e lado a lado com zero vazamento de handles nativos.
-- [ ] **Formulários (AcroForms), Anexos, Marcadores, Auto-Updater e Testes (`v0.7.1+`):**
+  - Tela inicial responsiva (`HomeView`) sobre Mica com cache JPEG em disco (`RecentThumbnailCacheService`, **0 MB** RAM ociosa e proteção contra download de placeholders OneDrive/nuvem), título + localização (pasta imediata com tooltip completo e ícone de nuvem/rede), favoritos fixáveis (até 10 com drag-and-drop animado para mouse e touch), botão fechar (`×` / `Esc`) quando há abas abertas, configuração **Mostrar documentos recentes** (`ShowRecentFiles`) e lista dos últimos 10 recentes no dropdown do `SplitButton` **Abrir arquivo**.
+- [ ] **Verificação, Benchmarks, Menu Compartilhar e Formulários (`v0.7.1+`):**
+  - Expansão do `AutoTestRunner` / `RamBenchmarkRunner` cobrindo múltiplas abas com zero vazamento de handles nativos.
+  - Menu **Compartilhar** nativo do Windows.
   - Exportação de anexos embutidos (`FPDFAttachment_GetFile` em `AttachmentsTabPage.xaml`).
   - Marcadores de usuário persistentes (`%LOCALAPPDATA%\WinPDF\bookmarks.json` em `BookmarksTabPage.xaml`).
   - Preenchimento interativo básico de formulários AcroForms.
   - `UpdateService` via GitHub Releases (para instalações fora da Microsoft Store).
-  - Expansão contínua do `AutoTestRunner.cs` (`tools/Run-AutoTest.ps1`) cobrindo múltiplas abas e novos fluxos com zero vazamento de handles nativos.

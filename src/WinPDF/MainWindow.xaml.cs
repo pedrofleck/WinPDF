@@ -4169,14 +4169,6 @@ public sealed partial class MainWindow : Window
         secondaryItem.Click += (_, _) => _ = ViewModel.OpenFileSecondaryCommand.ExecuteAsync(null);
         flyout.Items.Add(secondaryItem);
 
-        var sideBySideItem = new MenuFlyoutItem
-        {
-            Text = ResourceStrings.Get(ResourceKeys.OpenMenuOpenSideBySide),
-            Icon = new FontIcon { Glyph = "\uF57C" }
-        };
-        sideBySideItem.Click += (_, _) => ViewModel.OpenSideBySidePlaceholder();
-        flyout.Items.Add(sideBySideItem);
-
         var reopenClosedItem = new MenuFlyoutItem
         {
             Text = ResourceStrings.Get(ResourceKeys.OpenMenuReopenClosed),

@@ -537,11 +537,8 @@
   <data name="Settings_Viewing_DefaultOpenNewWindow.Content" xml:space="preserve"><value>New window</value></data>
   <data name="OpenMenu_OpenInNewTab" xml:space="preserve"><value>Open in new tab…</value></data>
   <data name="OpenMenu_OpenInNewWindow" xml:space="preserve"><value>Open in new window…</value></data>
-  <data name="OpenMenu_OpenSideBySide" xml:space="preserve"><value>Open side by side…</value></data>
   <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>Reopen last closed</value></data>
   <data name="OpenMenu_RecentPlaceholder" xml:space="preserve"><value>Recent documents (coming soon)</value></data>
-  <data name="SideBySide_ComingSoonTitle" xml:space="preserve"><value>Side-by-side view</value></data>
-  <data name="SideBySide_ComingSoonMessage" xml:space="preserve"><value>Side-by-side split view is planned for a future update.</value></data>
   <data name="Settings_Viewing_ShowRecentHeader.Text" xml:space="preserve"><value>Show recent documents</value></data>
   <data name="Settings_Viewing_ShowRecentDescription.Text" xml:space="preserve"><value>Display recently opened PDFs on the Home screen and in the Open dropdown menu</value></data>
   <data name="Home_Title.Text" xml:space="preserve"><value>Recent documents</value></data>

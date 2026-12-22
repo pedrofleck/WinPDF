@@ -709,20 +709,11 @@ public static class ResourceKeys
     /// <summary>Dropdown menu item to open PDF file(s) in a new window.</summary>
     public const string OpenMenuOpenInNewWindow = "OpenMenu_OpenInNewWindow";
 
-    /// <summary>Dropdown menu item to open documents side by side.</summary>
-    public const string OpenMenuOpenSideBySide = "OpenMenu_OpenSideBySide";
-
     /// <summary>Dropdown menu item to reopen the last closed tab.</summary>
     public const string OpenMenuReopenClosed = "OpenMenu_ReopenClosed";
 
     /// <summary>Disabled placeholder text in the Open dropdown reserved for recent documents.</summary>
     public const string OpenMenuRecentPlaceholder = "OpenMenu_RecentPlaceholder";
-
-    /// <summary>InfoBar title shown when side-by-side view is requested before Phase 5 lands.</summary>
-    public const string SideBySideComingSoonTitle = "SideBySide_ComingSoonTitle";
-
-    /// <summary>InfoBar message shown when side-by-side view is requested before Phase 5 lands.</summary>
-    public const string SideBySideComingSoonMessage = "SideBySide_ComingSoonMessage";
 
     /// <summary>Home screen context menu item to open a recent document.</summary>
     public const string HomeContextOpen = "Home_ContextOpen";

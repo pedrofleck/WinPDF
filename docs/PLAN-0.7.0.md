@@ -1,6 +1,6 @@
-# Plano de Implementação — WinPDF v0.7.0-alpha (Abas, Lado a Lado e Hibernação)
+# Plano de Implementação — WinPDF v0.7.0-alpha (Abas e Tela Inicial de Recentes)
 
-> **Status:** Fase 4 concluída (`0.7.0-alpha` na branch `dev/0.7.0`); próxima etapa: Fase 5 (Abrir Lado a Lado).
+> **Status:** Escopo `v0.7.0-alpha` concluído (Fases 1–4 na branch `dev/0.7.0`). Abrir Lado a Lado e Hibernação Automática foram descartados após validação prática e benchmark ([`docs/BENCHMARK-HIBERNATION.md`](BENCHMARK-HIBERNATION.md)); verificação/benchmarks automatizados movidos para `v0.7.1`.
 
 ---
 
@@ -30,7 +30,7 @@
 1. **`TabView` nativo do WinUI 3 integrado ao Mica:**
    - **Visível apenas quando houver mais de 1 aba (`Tabs.Count > 1`).** Com 0 ou 1 documento aberto, a barra única de 48 DIPs permanece inalterada.
    - **Abas com largura igual (`TabWidthMode="Equal"`):** diminuem uniformemente conforme o número de abas cresce até um limite mínimo antes de rolar.
-   - Indicador de modificação (`•`), indicador sutil de aba hibernada, fechar com clique do meio, reordenação por drag-and-drop, `TabDroppedOutside` (arrastar aba para fora criando nova janela mantendo edições não salvas) e menu de contexto na aba (*Fechar*, *Fechar outras*, *Mover para nova janela*, *Abrir lado a lado*, *Duplicar aba*).
+   - Indicador de modificação (`•`), indicador sutil de aba hibernada, fechar com clique do meio, reordenação por drag-and-drop, `TabDroppedOutside` (arrastar aba para fora criando nova janela mantendo edições não salvas) e menu de contexto na aba (*Fechar*, *Fechar outras*, *Mover para nova janela*, *Duplicar aba*).
 2. **Atalhos e proteção:**
    - `Ctrl+T` (nova aba), `Ctrl+W` / `Ctrl+F4` (fechar aba), `Ctrl+Tab` / `Ctrl+Shift+Tab` (alternar abas), `Ctrl+1..9`, `Ctrl+Shift+T` (reabrir última aba fechada).
    - Deduplicação ao abrir PDF já aberto na mesma janela (foca a aba existente).
@@ -43,9 +43,8 @@
    - Clique principal executa o modo primário configurado (**Abrir em nova aba** por padrão, ou **Abrir em nova janela** se invertido).
    - Seta dropdown (`▾`) ao lado do botão inclui:
      - Ação secundária de abertura (*Abrir em nova janela* / *Abrir em nova aba*, invertida automaticamente conforme a configuração);
-     - **Abrir lado a lado…** (placeholder com aviso não intrusivo até a Fase 5);
-     - **Reabrir aba fechada** (`Ctrl+Shift+T`);
-     - Separador + espaço reservado para a **lista de documentos recentes** (integrada na Fase 4).
+     - **Reabrir último fechado** (`Ctrl+Shift+T`);
+     - Separador + **lista de documentos recentes** (integrada na Fase 4).
 3. **Reabrir último(s) documento(s) com múltiplas abas (`LastOpenedTabs` / `LastOpenedTabIndex`):**
    - Opção renomeada para incluir plural (*"Reabrir último(s) documento(s) ao iniciar"*), restaurando todas as abas abertas e a aba ativa da sessão anterior.
 4. **Single-Instance (`Program.cs`):**
@@ -56,17 +55,10 @@
 - Cartões exibem miniatura da última página aberta (`RecentThumbnailCacheService` — cache JPEG em disco em `%LOCALAPPDATA%\WinPDF\thumbcache\`, sem baixar placeholders da nuvem e com **0 MB** de RAM ociosa), título em negrito e localização com ícone contextual de nuvem/rede (`OneDrive`, `Google Drive`, `Dropbox`, `iCloud Drive`, UNC/rede).
 - Configuração **Mostrar documentos recentes** (`AppSettings.ShowRecentFiles`) em Configurações e lista dos últimos 10 recentes no dropdown do `SplitButton` **Abrir arquivo** (oculta quando desativada).
 
-### Fase 5 — Abrir Lado a Lado (Opção A: Split View Interno)
-- Split View interno dentro da mesma janela (`PrimaryDocumentView` | `SplitterContainer` redimensionável | `SecondaryDocumentView`).
-- Borda sutil na cor de destaque indica o painel ativo (`ActivePane`), roteando comandos da barra superior, sidebar, pesquisa, atalhos e `Ctrl+S` para o painel em foco.
-- Suporte completo em Tela Cheia (`F11`) e comparação de dois PDFs diferentes ou duas páginas do mesmo PDF.
+### Escopo Descartado (Documentado)
+- **Abrir Lado a Lado interno:** descartado em favor da abertura nativa de múltiplas janelas lado a lado (Snap Layouts do Windows 11).
+- **Hibernação Automática de Abas Inativas:** cancelada após benchmark real ([`docs/BENCHMARK-HIBERNATION.md`](BENCHMARK-HIBERNATION.md)). Como o `TileCache` (32 MB / 64 miniaturas) e o `PdfiumPageCache` (8 páginas) já são globais e o PDFium faz leitura sob demanda, hibernar economizou apenas ~12–20 MB com 10 PDFs variados (e apenas ~1–5 MB em um livro de 153 MB), ao custo de até ~199 ms (quente) / 1,78 s (frio) para reabrir.
 
-### Fase 6 — Hibernação Automática de Abas Inativas (Economia de RAM)
-- **Estratégia híbrida (sem escrita desnecessária em SSD):**
-  - Abas **limpas** (`HasUnsavedChanges == false`) em background além de `MaxWarmTabs` (3–4) ou ociosas há 5 minutos fecham `FPDF_DOCUMENT`, limpam `TileCache`/miniaturas e mantêm apenas `TabHibernationSnapshot` (~2 KB). Economia típica de **20–120 MB** por PDF pesado, com reabertura transparente em ~20–80 ms.
-  - Abas **com alterações não salvas** (`HasUnsavedChanges == true`) são protegidas contra hibernação automática para preservar edições e a pilha de Undo/Redo.
-- O timer de inatividade só roda enquanto houver abas elegíveis em background (**0.0% CPU ocioso**).
-
-### Fase 7 — Verificação e Benchmarks
+### Adiado para `v0.7.1` — Verificação e Benchmarks
 - Build x64/ARM64 sem avisos, `tools/Check-Resources.ps1` para paridade `en-US` / `pt-BR`.
-- Extensão do `AutoTestRunner` / `RamBenchmarkRunner` cobrindo múltiplas abas, hibernação, side-by-side e zero vazamento de handles nativos.
+- Extensão do `AutoTestRunner` / `RamBenchmarkRunner` cobrindo múltiplas abas e zero vazamento de handles nativos.

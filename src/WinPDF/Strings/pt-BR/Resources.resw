@@ -501,11 +501,8 @@
   <data name="Settings_Viewing_DefaultOpenNewWindow.Content" xml:space="preserve"><value>Nova janela</value></data>
   <data name="OpenMenu_OpenInNewTab" xml:space="preserve"><value>Abrir em nova aba…</value></data>
   <data name="OpenMenu_OpenInNewWindow" xml:space="preserve"><value>Abrir em nova janela…</value></data>
-  <data name="OpenMenu_OpenSideBySide" xml:space="preserve"><value>Abrir lado a lado…</value></data>
   <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>Reabrir último fechado</value></data>
   <data name="OpenMenu_RecentPlaceholder" xml:space="preserve"><value>Documentos recentes (em breve)</value></data>
-  <data name="SideBySide_ComingSoonTitle" xml:space="preserve"><value>Visualização lado a lado</value></data>
-  <data name="SideBySide_ComingSoonMessage" xml:space="preserve"><value>A visualização dividida lado a lado está planejada para uma próxima atualização.</value></data>
   <data name="Settings_Viewing_ShowRecentHeader.Text" xml:space="preserve"><value>Mostrar documentos recentes</value></data>
   <data name="Settings_Viewing_ShowRecentDescription.Text" xml:space="preserve"><value>Exibe os PDFs abertos recentemente na tela inicial e no menu de abrir arquivo</value></data>
   <data name="Home_Title.Text" xml:space="preserve"><value>Documentos recentes</value></data>
