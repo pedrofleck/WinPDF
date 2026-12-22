@@ -69,6 +69,11 @@ public sealed partial class DocumentView
         ToggleOrSelectTool(AnnotationTool.Pen);
     }
 
+    private void OnToolLassoSelectClicked(object sender, RoutedEventArgs e)
+    {
+        ToggleOrSelectTool(AnnotationTool.LassoSelect);
+    }
+
     private void OnToolHighlighterClicked(object sender, RoutedEventArgs e)
     {
         if (ViewModel.CurrentDocument is { ActiveSelection: { HasContent: true } sel } doc)
@@ -530,9 +535,17 @@ public sealed partial class DocumentView
     private void SetDefaultAnnotationColor(PdfAnnotationColor color)
     {
         ViewModel.DefaultAnnotationColor = color;
-        if (ViewModel.CurrentDocument is { } doc && !doc.ActiveAnnotationColor.Equals(color))
+        if (ViewModel.CurrentDocument is { } doc)
         {
-            doc.ActiveAnnotationColor = color;
+            if (!doc.ActiveAnnotationColor.Equals(color))
+            {
+                doc.ActiveAnnotationColor = color;
+            }
+
+            if (doc.SelectedAnnotations.Count > 1)
+            {
+                _ = doc.SetSelectedAnnotationsColorAsync(color);
+            }
         }
 
         SyncDefaultColorIndicator();
@@ -981,6 +994,15 @@ public sealed partial class DocumentView
         if (ViewModel.CurrentDocument is { } doc)
         {
             _ = doc.MoveAnnotationAsync(annot.PageIndex, annot.AnnotIndex, deltaPdf.X, deltaPdf.Y);
+        }
+    }
+
+    private void OnCanvasMultiAnnotationsMoved(PdfPageCanvas canvas, int pageIndex, IReadOnlyList<PdfAnnotationInfo> items, Vector2 deltaPdf)
+    {
+        HideAnnotationPopupsImmediate();
+        if (ViewModel.CurrentDocument is { } doc)
+        {
+            _ = doc.MoveSelectedAnnotationsAsync(pageIndex, items, deltaPdf.X, deltaPdf.Y);
         }
     }
 

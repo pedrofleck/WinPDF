@@ -2462,6 +2462,14 @@
                             <AppBarSeparator Margin="4,4,4,4" />
 
                             <ToggleButton
+                                x:Name="ToolLassoSelectButton"
+                                x:Uid="ToolLassoSelectButton"
+                                IsTabStop="False"
+                                Click="OnToolLassoSelectClicked"
+                                IsChecked="{x:Bind converters:UiHelpers.IsLassoSelectTool(ViewModel.ActiveTool), Mode=OneWay}">
+                                <FontIcon FontSize="14" Glyph="&#xEF20;" />
+                            </ToggleButton>
+                            <ToggleButton
                                 x:Uid="ToolPenButton"
                                 Click="OnToolPenClicked"
                                 IsChecked="{x:Bind converters:UiHelpers.IsPenTool(ViewModel.ActiveTool), Mode=OneWay}">

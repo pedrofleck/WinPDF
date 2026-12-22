@@ -204,6 +204,13 @@ public sealed partial class PdfPageCanvas
             return;
         }
 
+        ShellViewModel? activeToolShell = _shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>();
+        if (activeToolShell?.ActiveTool == AnnotationTool.LassoSelect)
+        {
+            SetHierarchyManipulationMode(ManipulationModes.None);
+            return;
+        }
+
         bool usePagedTouchManip;
         if (forceCustomSwipeManip.HasValue)
         {
@@ -211,7 +218,7 @@ public sealed partial class PdfPageCanvas
         }
         else
         {
-            ShellViewModel? shell = _shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>();
+            ShellViewModel? shell = activeToolShell;
             DocumentViewModel? doc = _observedDocument ?? shell?.CurrentDocument;
             usePagedTouchManip = shell?.IsPresentationMode == true ||
                                  (doc is not null && !doc.IsContinuous);

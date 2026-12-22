@@ -268,6 +268,7 @@ public sealed partial class DocumentView : Page
         PdfPageCanvas.TouchShapeDrawStarted += OnCanvasTouchShapeDrawStarted;
         PdfPageCanvas.TouchShapeDrawEnded += OnCanvasTouchShapeDrawEnded;
         PdfPageCanvas.AnnotationMoved += OnCanvasAnnotationMoved;
+        PdfPageCanvas.MultiAnnotationsMoved += OnCanvasMultiAnnotationsMoved;
         PdfPageCanvas.AnnotationResized += OnCanvasAnnotationResized;
         PdfPageCanvas.DirectStylusStrokeCompleted += OnCanvasDirectStylusStrokeCompleted;
         PdfPageCanvas.DirectStylusEraseSegment += OnCanvasDirectStylusEraseSegment;
@@ -342,7 +343,9 @@ public sealed partial class DocumentView : Page
         PdfPageCanvas.TouchShapeDrawEnded -= OnCanvasTouchShapeDrawEnded;
         PdfPageCanvas.TouchShapeDrawEnded += OnCanvasTouchShapeDrawEnded;
         PdfPageCanvas.AnnotationMoved -= OnCanvasAnnotationMoved;
+        PdfPageCanvas.MultiAnnotationsMoved -= OnCanvasMultiAnnotationsMoved;
         PdfPageCanvas.AnnotationMoved += OnCanvasAnnotationMoved;
+        PdfPageCanvas.MultiAnnotationsMoved += OnCanvasMultiAnnotationsMoved;
         PdfPageCanvas.AnnotationResized -= OnCanvasAnnotationResized;
         PdfPageCanvas.AnnotationResized += OnCanvasAnnotationResized;
         PdfPageCanvas.DirectStylusStrokeCompleted += OnCanvasDirectStylusStrokeCompleted;
@@ -485,6 +488,7 @@ public sealed partial class DocumentView : Page
         PdfPageCanvas.TouchShapeDrawStarted -= OnCanvasTouchShapeDrawStarted;
         PdfPageCanvas.TouchShapeDrawEnded -= OnCanvasTouchShapeDrawEnded;
         PdfPageCanvas.AnnotationMoved -= OnCanvasAnnotationMoved;
+        PdfPageCanvas.MultiAnnotationsMoved -= OnCanvasMultiAnnotationsMoved;
         PdfPageCanvas.AnnotationResized -= OnCanvasAnnotationResized;
         PdfPageCanvas.DirectStylusStrokeCompleted -= OnCanvasDirectStylusStrokeCompleted;
         PdfPageCanvas.DirectStylusEraseSegment -= OnCanvasDirectStylusEraseSegment;
@@ -833,6 +837,10 @@ public sealed partial class DocumentView : Page
             SyncTouchInkDrawOverlayVisibility();
             SyncTouchHighlightDrawOverlayVisibility();
             SyncPagedScrollViewerModes();
+            foreach (PdfPageCanvas activeCanvas in _activeCanvases)
+            {
+                activeCanvas.SyncTouchManipulationMode();
+            }
             UpdateTouchAnnotationResizeHandlesLayout();
         }
         else if (e.PropertyName == nameof(ShellViewModel.IsTouchDrawingEnabled))
@@ -3083,6 +3091,13 @@ public sealed partial class DocumentView : Page
                 return;
             }
 
+            if (ViewModel.CurrentDocument is { SelectedAnnotations.Count: > 0 } multiClearDoc)
+            {
+                e.Handled = true;
+                multiClearDoc.ClearMultiSelection();
+                return;
+            }
+
             if (ViewModel.HasTextSelection)
             {
                 e.Handled = true;
@@ -3115,6 +3130,14 @@ public sealed partial class DocumentView : Page
 
         if (ViewModel.CurrentDocument is not { Pages.Count: > 0 } doc)
         {
+            return;
+        }
+
+        if (!isCtrl && !isAlt && e.Key is Windows.System.VirtualKey.Delete or Windows.System.VirtualKey.Back &&
+            doc.SelectedAnnotations.Count > 1)
+        {
+            e.Handled = true;
+            _ = doc.DeleteSelectedAnnotationsAsync();
             return;
         }
 

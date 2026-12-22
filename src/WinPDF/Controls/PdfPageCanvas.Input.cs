@@ -30,7 +30,7 @@ public sealed partial class PdfPageCanvas
             return false;
         }
 
-        return shell.ActiveTool is AnnotationTool.Select or AnnotationTool.Highlighter or AnnotationTool.TextNote or AnnotationTool.InsertText or AnnotationTool.InsertImage or AnnotationTool.Shape;
+        return shell.ActiveTool is AnnotationTool.Select or AnnotationTool.LassoSelect or AnnotationTool.Highlighter or AnnotationTool.TextNote or AnnotationTool.InsertText or AnnotationTool.InsertImage or AnnotationTool.Shape;
     }
 
     private void FocusParentViewerIfNeeded()
@@ -83,6 +83,61 @@ public sealed partial class PdfPageCanvas
 
 
     private bool _isPenManipulationLocked;
+    private bool _isDrawingMarquee;
+    private uint _marqueePointerId;
+    private Point _marqueeStartDip;
+    private Point _marqueeCurrentDip;
+    private bool _isDraggingMultiSelection;
+    private uint _multiDragPointerId;
+    private Point _multiDragStartDip;
+    private Point _multiDragDeltaDip;
+    private int _multiDragPageIndex = -1;
+    private IReadOnlyList<PdfAnnotationInfo>? _multiDragItems;
+
+    /// <summary>
+    /// Raised when a multi-selected group of annotations finishes being dragged to a new offset on a page.
+    /// </summary>
+    public static event Action<PdfPageCanvas, int, IReadOnlyList<PdfAnnotationInfo>, Vector2>? MultiAnnotationsMoved;
+
+    private bool TryGetMultiSelectionBoundsDip(int pageIndex, out Rect boundsDip, out List<PdfAnnotationInfo> pageItems)
+    {
+        boundsDip = Rect.Empty;
+        pageItems = [];
+        if (PageInfo is null || _observedDocument is not { SelectedAnnotations.Count: > 1 } doc)
+        {
+            return false;
+        }
+
+        PageCoordinateTransform transform = PageCoordinateTransform.FromPage(PageInfo, RotationAngle);
+        double minL = double.MaxValue;
+        double minT = double.MaxValue;
+        double maxR = double.MinValue;
+        double maxB = double.MinValue;
+
+        for (int i = 0; i < doc.SelectedAnnotations.Count; i++)
+        {
+            PdfAnnotationInfo item = doc.SelectedAnnotations[i];
+            if (item.PageIndex != pageIndex || item.Bounds.IsEmpty)
+            {
+                continue;
+            }
+
+            pageItems.Add(item);
+            Rect r = transform.ToPageRect(item.Bounds);
+            minL = Math.Min(minL, r.Left);
+            minT = Math.Min(minT, r.Top);
+            maxR = Math.Max(maxR, r.Right);
+            maxB = Math.Max(maxB, r.Bottom);
+        }
+
+        if (pageItems.Count <= 1 || maxR <= minL || maxB <= minT)
+        {
+            return false;
+        }
+
+        boundsDip = new Rect(minL - 4.0, minT - 4.0, (maxR - minL) + 8.0, (maxB - minT) + 8.0);
+        return true;
+    }
     private bool _isDraggingAnnotWithPen;
     private bool _hasAnnotDragUsedBarrelPan;
     private Point _annotDragPressSvDip;
@@ -400,6 +455,59 @@ public sealed partial class PdfPageCanvas
         }
 
         ShellViewModel? activeShell = _shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>();
+        if (activeShell?.ActiveTool == AnnotationTool.LassoSelect)
+        {
+            if (!isTouch && !isPen && !pt.Properties.IsLeftButtonPressed)
+            {
+                return;
+            }
+
+            if (isPen && (pt.Properties.IsRightButtonPressed || pt.Properties.IsBarrelButtonPressed || pt.Properties.IsEraser))
+            {
+                return;
+            }
+
+            SubscribeToActiveDocument();
+            _observedDocument?.ClearSelection();
+            if (isPen)
+            {
+                LockManipulationForPenPress();
+            }
+
+            Point clampedStart = ClampToCanvasDip(pt.Position);
+            if (TryGetMultiSelectionBoundsDip(PageInfo.Index, out Rect groupBoundsDip, out List<PdfAnnotationInfo> groupItems) &&
+                groupBoundsDip.Contains(clampedStart))
+            {
+                _isDraggingMultiSelection = true;
+                _multiDragPointerId = e.Pointer.PointerId;
+                _multiDragStartDip = clampedStart;
+                _multiDragDeltaDip = default;
+                _multiDragPageIndex = PageInfo.Index;
+                _multiDragItems = groupItems;
+                SetCursorShape(InputSystemCursorShape.SizeAll);
+            }
+            else
+            {
+                _isDrawingMarquee = true;
+                _marqueePointerId = e.Pointer.PointerId;
+                _marqueeStartDip = clampedStart;
+                _marqueeCurrentDip = clampedStart;
+                SetCursorShape(InputSystemCursorShape.Cross);
+            }
+
+            try
+            {
+                _ = CapturePointer(e.Pointer);
+            }
+            catch
+            {
+            }
+
+            InvalidateOverlays();
+            e.Handled = true;
+            return;
+        }
+
         if (activeShell?.ActiveTool == AnnotationTool.Shape)
         {
             if (isTouch)
@@ -636,7 +744,7 @@ public sealed partial class PdfPageCanvas
             }
 
             Vector2 pressPdf = ToPdfPoint(pt.Position);
-            double annotTolerancePt = isPenInput ? 8.0 : 4.0;
+            double annotTolerancePt = isPenInput ? 12.0 : 9.0;
             PdfAnnotationInfo? hitMovable = _observedDocument.HitTestAnnotation(PageInfo.Index, pressPdf.X, pressPdf.Y, tolerancePt: annotTolerancePt);
             if (hitMovable is { IsMovable: true })
             {
@@ -937,6 +1045,25 @@ public sealed partial class PdfPageCanvas
             return;
         }
 
+        if (_isDrawingMarquee && e.Pointer.PointerId == _marqueePointerId)
+        {
+            _marqueeCurrentDip = ClampToCanvasDip(e.GetCurrentPoint(this).Position);
+            SetCursorShape(InputSystemCursorShape.Cross);
+            InvalidateOverlays();
+            e.Handled = true;
+            return;
+        }
+
+        if (_isDraggingMultiSelection && e.Pointer.PointerId == _multiDragPointerId)
+        {
+            Point cur = ClampToCanvasDip(e.GetCurrentPoint(this).Position);
+            _multiDragDeltaDip = new Point(cur.X - _multiDragStartDip.X, cur.Y - _multiDragStartDip.Y);
+            SetCursorShape(InputSystemCursorShape.SizeAll);
+            InvalidateOverlays();
+            e.Handled = true;
+            return;
+        }
+
         if (e.Pointer.PointerDeviceType == PointerDeviceType.Touch)
         {
             if (_isDrawingShape && _shapeDrawIsTouch && e.Pointer.PointerId == _shapeTouchPointerId)
@@ -1114,6 +1241,36 @@ public sealed partial class PdfPageCanvas
             }
         }
 
+        ShellViewModel? hoverShell = _shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>();
+        if (hoverShell?.ActiveTool == AnnotationTool.LassoSelect && PageInfo is not null)
+        {
+            if (TryGetMultiSelectionBoundsDip(PageInfo.Index, out Rect groupDip, out _) &&
+                groupDip.Contains(posDip))
+            {
+                SetCursorShape(InputSystemCursorShape.SizeAll);
+            }
+            else
+            {
+                SetCursorShape(InputSystemCursorShape.Cross);
+            }
+
+            return;
+        }
+
+        if (PageInfo is not null &&
+            hoverShell?.ActiveTool == AnnotationTool.Select &&
+            _observedDocument is { } hoverDoc)
+        {
+            Vector2 hoverPdf = ToPdfPoint(posDip);
+            double hoverTolPt = e.Pointer.PointerDeviceType == PointerDeviceType.Pen ? 12.0 : 9.0;
+            if (hoverDoc.HitTestAnnotation(PageInfo.Index, hoverPdf.X, hoverPdf.Y, tolerancePt: hoverTolPt) is { } hoverAnnot &&
+                (hoverAnnot.IsSignatureWidget || hoverAnnot.IsMovable || hoverAnnot.HasComment))
+            {
+                SetCursorShape(InputSystemCursorShape.Hand);
+                return;
+            }
+        }
+
         RequestHoverHitTest(posDip);
     }
 
@@ -1126,6 +1283,88 @@ public sealed partial class PdfPageCanvas
 
         if (TryHandleDirectStylusReleasedOrCanceled(e, commit: true))
         {
+            return;
+        }
+
+        if (_isDrawingMarquee && e.Pointer.PointerId == _marqueePointerId)
+        {
+            Point endDip = ClampToCanvasDip(e.GetCurrentPoint(this).Position);
+            _isDrawingMarquee = false;
+            _marqueePointerId = 0;
+
+            _isReleasingCapture = true;
+            try
+            {
+                ReleasePointerCapture(e.Pointer);
+            }
+            catch
+            {
+            }
+            finally
+            {
+                _isReleasingCapture = false;
+            }
+
+            if (PageInfo is not null && _observedDocument is not null)
+            {
+                double left = Math.Min(_marqueeStartDip.X, endDip.X);
+                double top = Math.Min(_marqueeStartDip.Y, endDip.Y);
+                double width = Math.Abs(endDip.X - _marqueeStartDip.X);
+                double height = Math.Abs(endDip.Y - _marqueeStartDip.Y);
+                if (width < 4.0 && height < 4.0)
+                {
+                    _observedDocument.SetMultiSelection(Array.Empty<PdfAnnotationInfo>());
+                }
+                else
+                {
+                    PageCoordinateTransform transform = PageCoordinateTransform.FromPage(PageInfo, RotationAngle);
+                    PdfRect rectPdf = transform.ToPdfRect(new Rect(left, top, width, height));
+                    IReadOnlyList<PdfAnnotationInfo> matches = _observedDocument.FindAnnotationsInRect(PageInfo.Index, rectPdf);
+                    _observedDocument.SetMultiSelection(matches);
+                }
+            }
+
+            SetCursorShape(InputSystemCursorShape.Cross);
+            InvalidateOverlays();
+            e.Handled = true;
+            return;
+        }
+
+        if (_isDraggingMultiSelection && e.Pointer.PointerId == _multiDragPointerId)
+        {
+            Point endDip = ClampToCanvasDip(e.GetCurrentPoint(this).Position);
+            Point deltaDip = new(endDip.X - _multiDragStartDip.X, endDip.Y - _multiDragStartDip.Y);
+            IReadOnlyList<PdfAnnotationInfo>? items = _multiDragItems;
+            int pageIdx = _multiDragPageIndex;
+            _isDraggingMultiSelection = false;
+            _multiDragPointerId = 0;
+            _multiDragDeltaDip = default;
+            _multiDragItems = null;
+            _multiDragPageIndex = -1;
+
+            _isReleasingCapture = true;
+            try
+            {
+                ReleasePointerCapture(e.Pointer);
+            }
+            catch
+            {
+            }
+            finally
+            {
+                _isReleasingCapture = false;
+            }
+
+            if (PageInfo is not null && items is { Count: > 1 } && (Math.Abs(deltaDip.X) > 1.0 || Math.Abs(deltaDip.Y) > 1.0))
+            {
+                Vector2 startPdf = ToPdfPoint(_multiDragStartDip);
+                Vector2 endPdf = ToPdfPoint(endDip);
+                MultiAnnotationsMoved?.Invoke(this, pageIdx, items, endPdf - startPdf);
+            }
+
+            SetCursorShape(InputSystemCursorShape.Arrow);
+            InvalidateOverlays();
+            e.Handled = true;
             return;
         }
 
@@ -1409,6 +1648,25 @@ public sealed partial class PdfPageCanvas
 
         if (TryHandleDirectStylusReleasedOrCanceled(e, commit: true))
         {
+            return;
+        }
+
+        if (_isDrawingMarquee && e.Pointer.PointerId == _marqueePointerId)
+        {
+            _isDrawingMarquee = false;
+            _marqueePointerId = 0;
+            InvalidateOverlays();
+            return;
+        }
+
+        if (_isDraggingMultiSelection && e.Pointer.PointerId == _multiDragPointerId)
+        {
+            _isDraggingMultiSelection = false;
+            _multiDragPointerId = 0;
+            _multiDragDeltaDip = default;
+            _multiDragItems = null;
+            _multiDragPageIndex = -1;
+            InvalidateOverlays();
             return;
         }
 
@@ -1730,7 +1988,7 @@ public sealed partial class PdfPageCanvas
                 {
                     SetCursorShape(InputSystemCursorShape.Hand);
                 }
-                else if (_observedDocument?.HitTestAnnotation(pageIndex, pdfPt.X, pdfPt.Y, tolerancePt: 4.0) is { } hoverAnnot &&
+                else if (_observedDocument?.HitTestAnnotation(pageIndex, pdfPt.X, pdfPt.Y, tolerancePt: 9.0) is { } hoverAnnot &&
                          (hoverAnnot.IsSignatureWidget ||
                           hoverAnnot.IsMovable ||
                           hoverAnnot.HasComment))

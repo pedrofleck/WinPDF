@@ -16,6 +16,11 @@ public enum AnnotationTool
     Pen,
 
     /// <summary>
+    /// Drag a rectangular marquee box to multi-select shapes and ink annotations inside it.
+    /// </summary>
+    LassoSelect,
+
+    /// <summary>
     /// Semi-transparent highlight strokes or area selection.
     /// </summary>
     Highlighter,

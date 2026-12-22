@@ -521,4 +521,6 @@
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Save and restore the window size and maximized state separately for each PDF</value></data>
   <data name="Settings_Annotations_PenButtonAlwaysEraserHeader.Text" xml:space="preserve"><value>Pen button always acts as eraser</value></data>
   <data name="Settings_Annotations_PenButtonAlwaysEraserDescription.Text" xml:space="preserve"><value>When off, holding the button constrains shapes like Shift and moves the page with a dragged shape.</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Select shapes</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Select shapes</value></data>
 </root>

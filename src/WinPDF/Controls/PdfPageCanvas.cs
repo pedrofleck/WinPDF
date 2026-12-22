@@ -53,6 +53,11 @@ public sealed partial class PdfPageCanvas : Grid
         EndCap = CanvasCapStyle.Round,
         LineJoin = CanvasLineJoin.Round,
     };
+    private static readonly CanvasStrokeStyle s_dashedMarqueeStrokeStyle = new()
+    {
+        CustomDashStyle = [4.0f, 3.0f],
+        DashCap = CanvasCapStyle.Round,
+    };
 
     [ComImport]
     [Guid("905a0fef-bc53-11df-8c49-001e4fc686da")]
@@ -1212,13 +1217,28 @@ public sealed partial class PdfPageCanvas : Grid
         bool hasDraggedAnnotOnPage = draggedAnnot is not null && draggedAnnot.PageIndex == pageIndex;
         PdfAnnotationInfo? resizedAnnot = _isResizingAnnotation ? _resizingAnnotation : null;
         bool hasResizedAnnotOnPage = resizedAnnot is not null && resizedAnnot.PageIndex == pageIndex;
+        IReadOnlyList<PdfAnnotationInfo> multiSelected = doc.SelectedAnnotations;
+        bool hasMultiSelectOnPage = false;
+        if (multiSelected.Count > 1)
+        {
+            for (int i = 0; i < multiSelected.Count; i++)
+            {
+                if (multiSelected[i].PageIndex == pageIndex)
+                {
+                    hasMultiSelectOnPage = true;
+                    break;
+                }
+            }
+        }
 
         if (pageMatches.Count == 0 &&
             !hasSelectionOnPage &&
             !hasSelectedAnnotOnPage &&
+            !hasMultiSelectOnPage &&
             !hasDraggedAnnotOnPage &&
             !hasResizedAnnotOnPage &&
             !_isDrawingShape &&
+            !_isDrawingMarquee &&
             !HasActiveInkOrHoverOverlay)
         {
             return;
@@ -1456,6 +1476,78 @@ public sealed partial class PdfPageCanvas : Grid
         if (HasActiveInkOrHoverOverlay)
         {
             DrawInkAndHoverOverlays(ds, offsetX, offsetY);
+        }
+
+        // 8. Multi-selection group outline and active marquee box
+        if (hasMultiSelectOnPage)
+        {
+            double gDx = (_isDraggingMultiSelection && _multiDragPageIndex == pageIndex) ? _multiDragDeltaDip.X : 0.0;
+            double gDy = (_isDraggingMultiSelection && _multiDragPageIndex == pageIndex) ? _multiDragDeltaDip.Y : 0.0;
+            double minL = double.MaxValue;
+            double minT = double.MaxValue;
+            double maxR = double.MinValue;
+            double maxB = double.MinValue;
+
+            Windows.UI.Color itemStroke = IsNightMode
+                ? Windows.UI.Color.FromArgb(145, 120, 195, 255)
+                : Windows.UI.Color.FromArgb(135, 0, 108, 200);
+            Windows.UI.Color groupFill = IsNightMode
+                ? Windows.UI.Color.FromArgb(30, 120, 195, 255)
+                : Windows.UI.Color.FromArgb(20, 0, 120, 215);
+            Windows.UI.Color groupStroke = IsNightMode
+                ? Windows.UI.Color.FromArgb(235, 120, 195, 255)
+                : Windows.UI.Color.FromArgb(225, 0, 108, 200);
+
+            for (int i = 0; i < multiSelected.Count; i++)
+            {
+                PdfAnnotationInfo item = multiSelected[i];
+                if (item.PageIndex != pageIndex || item.Bounds.IsEmpty)
+                {
+                    continue;
+                }
+
+                Rect itemDip = transform.ToPageRect(item.Bounds);
+                if (itemDip.Width <= 0.1 && itemDip.Height <= 0.1)
+                {
+                    continue;
+                }
+
+                double ix = itemDip.X + offsetX + gDx;
+                double iy = itemDip.Y + offsetY + gDy;
+                ds.DrawRectangle(new Rect(ix, iy, itemDip.Width, itemDip.Height), itemStroke, 1.0f);
+
+                minL = Math.Min(minL, ix);
+                minT = Math.Min(minT, iy);
+                maxR = Math.Max(maxR, ix + itemDip.Width);
+                maxB = Math.Max(maxB, iy + itemDip.Height);
+            }
+
+            if (maxR > minL && maxB > minT)
+            {
+                Rect groupRect = new(minL - 3.0, minT - 3.0, (maxR - minL) + 6.0, (maxB - minT) + 6.0);
+                ds.FillRectangle(groupRect, groupFill);
+                ds.DrawRectangle(groupRect, groupStroke, 1.75f, s_dashedMarqueeStrokeStyle);
+            }
+        }
+
+        if (_isDrawingMarquee)
+        {
+            double left = Math.Min(_marqueeStartDip.X, _marqueeCurrentDip.X) + offsetX;
+            double top = Math.Min(_marqueeStartDip.Y, _marqueeCurrentDip.Y) + offsetY;
+            double width = Math.Abs(_marqueeCurrentDip.X - _marqueeStartDip.X);
+            double height = Math.Abs(_marqueeCurrentDip.Y - _marqueeStartDip.Y);
+            if (width >= 1.0 || height >= 1.0)
+            {
+                Rect marqueeRect = new(left, top, Math.Max(1.0, width), Math.Max(1.0, height));
+                Windows.UI.Color marqueeFill = IsNightMode
+                    ? Windows.UI.Color.FromArgb(46, 120, 195, 255)
+                    : Windows.UI.Color.FromArgb(34, 0, 120, 215);
+                Windows.UI.Color marqueeStroke = IsNightMode
+                    ? Windows.UI.Color.FromArgb(235, 130, 205, 255)
+                    : Windows.UI.Color.FromArgb(225, 0, 108, 200);
+                ds.FillRectangle(marqueeRect, marqueeFill);
+                ds.DrawRectangle(marqueeRect, marqueeStroke, 1.5f, s_dashedMarqueeStrokeStyle);
+            }
         }
     }
 
