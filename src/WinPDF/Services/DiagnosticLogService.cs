@@ -19,7 +19,7 @@ public sealed partial class DiagnosticLogService : IDiagnosticLogService
     private const int MaxLogAgeDays = 14;
     private const int MaxBreadcrumbs = 30;
     private const int MaxReportTailChars = 192 * 1024;           // Cap single exported report tail
-    private const string GitHubIssuesBaseUrl = "https://github.com/pedrofleck/WinPDF/issues/new";
+    private const string GitHubIssuesBaseUrl = "https://github.com/fluentifyapps/WinPDF/issues/new";
 
     private readonly object _syncLock = new();
     private readonly string _sessionId = Guid.NewGuid().ToString("N")[..8];

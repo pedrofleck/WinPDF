@@ -23,7 +23,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// <summary>
     /// Pix key (email) for voluntary project support in Brazil.
     /// </summary>
-    public const string SupportPixKey = "fluentify@outlook.com";
+    public const string SupportPixKey = "fluentifyapps@outlook.com";
 
     private readonly ShellViewModel _shellViewModel;
     private readonly ISettingsService _settingsService;
@@ -758,7 +758,7 @@ public sealed partial class SettingsViewModel : ObservableObject
                 $"### Details / Suggested corrections\n" +
                 $"<!-- Tell us what looks great or which strings need fixing. -->\n");
 
-            Uri issueUri = new($"https://github.com/pedrofleck/WinPDF/issues/new?labels=translation&title={title}&body={body}");
+            Uri issueUri = new($"https://github.com/fluentifyapps/WinPDF/issues/new?labels=translation&title={title}&body={body}");
             _ = await Windows.System.Launcher.LaunchUriAsync(issueUri);
         }
         catch (Exception ex)
