@@ -3856,10 +3856,10 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
 
             item.ClearImage();
         }
-        Thumbnails.Clear();
-        DisplayedRows.Clear();
-        AnnotationsSummary.Clear();
-        Signatures.Clear();
+        SafeClearCollection(Thumbnails);
+        SafeClearCollection(DisplayedRows);
+        SafeClearCollection(AnnotationsSummary);
+        SafeClearCollection(Signatures);
         _annotationsByPage.Clear();
         _annotationUndoStack.Clear();
         _annotationRedoStack.Clear();
@@ -3870,5 +3870,17 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
 
         System.Runtime.GCSettings.LargeObjectHeapCompactionMode = System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce;
         GC.Collect(2, GCCollectionMode.Forced, blocking: false, compacting: true);
+    }
+
+    private static void SafeClearCollection<T>(System.Collections.ObjectModel.ObservableCollection<T> collection)
+    {
+        try
+        {
+            collection.Clear();
+        }
+        catch (System.Runtime.InteropServices.COMException)
+        {
+            // WinUI 3 ItemsRepeater may throw E_FAIL if a Reset notification arrives mid-transition during tab teardown.
+        }
     }
 }

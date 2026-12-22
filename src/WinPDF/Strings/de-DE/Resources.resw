@@ -483,4 +483,43 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Neues Fenster</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Fenstergröße pro Dokument merken</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Fenstergröße und maximierten Zustand für jedes PDF separat speichern und wiederherstellen</value></data>
+  <data name="TabContext_Close" xml:space="preserve"><value>Tab schließen</value></data>
+  <data name="TabContext_CloseOthers" xml:space="preserve"><value>Andere Tabs schließen</value></data>
+  <data name="TabContext_CloseToRight" xml:space="preserve"><value>Tabs rechts davon schließen</value></data>
+  <data name="TabContext_Duplicate" xml:space="preserve"><value>Tab duplizieren</value></data>
+  <data name="TabContext_MoveToNewWindow" xml:space="preserve"><value>In neues Fenster verschieben</value></data>
+  <data name="TabContext_ReopenClosed" xml:space="preserve"><value>Zuletzt geschlossenen Tab erneut öffnen</value></data>
+  <data name="Tab_AddButtonTooltip" xml:space="preserve"><value>PDF in neuem Tab öffnen (Strg+T)</value></data>
+  <data name="Tab_HibernatedTooltipSuffix" xml:space="preserve"><value>(Im Ruhemodus, um Speicher zu sparen)</value></data>
+  <data name="MissingClosedTab_InfoBarTitle" xml:space="preserve"><value>Datei nicht gefunden</value></data>
+  <data name="MissingClosedTab_InfoBarMessageFormat" xml:space="preserve"><value>„{0}“ konnte nicht erneut geöffnet werden, da sie verschoben oder gelöscht wurde.</value></data>
+  <data name="TabAlreadyOpen_InfoBarTitle" xml:space="preserve"><value>Dokument bereits geöffnet</value></data>
+  <data name="TabAlreadyOpen_InfoBarMessageFormat" xml:space="preserve"><value>„{0}“ ist bereits in einem Tab geöffnet.</value></data>
+  <data name="Settings_Viewing_DefaultOpenHeader.Text" xml:space="preserve"><value>Standardverhalten beim Öffnen</value></data>
+  <data name="Settings_Viewing_DefaultOpenDescription.Text" xml:space="preserve"><value>Wählen Sie, ob eine PDF-Datei standardmäßig in einem neuen Tab oder einem neuen Fenster geöffnet wird</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewTab.Content" xml:space="preserve"><value>Neuer Tab</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewWindow.Content" xml:space="preserve"><value>Neues Fenster</value></data>
+  <data name="OpenMenu_OpenInNewTab" xml:space="preserve"><value>In neuem Tab öffnen…</value></data>
+  <data name="OpenMenu_OpenInNewWindow" xml:space="preserve"><value>In neuem Fenster öffnen…</value></data>
+  <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>Zuletzt geschlossenen Tab erneut öffnen</value></data>
+  <data name="OpenMenu_RecentPlaceholder" xml:space="preserve"><value>Zuletzt verwendete Dokumente (demnächst)</value></data>
+  <data name="Settings_Viewing_ShowRecentHeader.Text" xml:space="preserve"><value>Zuletzt verwendete Dokumente anzeigen</value></data>
+  <data name="Settings_Viewing_ShowRecentDescription.Text" xml:space="preserve"><value>Zuletzt geöffnete PDFs auf der Startseite und im Öffnen-Menü anzeigen</value></data>
+  <data name="Home_Title.Text" xml:space="preserve"><value>Zuletzt verwendete Dokumente</value></data>
+  <data name="Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Eine PDF-Datei öffnen (Strg+O)</value></data>
+  <data name="Home_OpenFileButtonText.Text" xml:space="preserve"><value>Datei öffnen…</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Schließen</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zum geöffneten Dokument zurückkehren (Esc)</value></data>
+  <data name="Home_ContextOpen" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="Home_ContextOpenNewWindow" xml:space="preserve"><value>In neuem Fenster öffnen</value></data>
+  <data name="Home_ContextOpenLocation" xml:space="preserve"><value>Dateispeicherort öffnen</value></data>
+  <data name="Home_ContextRemove" xml:space="preserve"><value>Aus Liste entfernen</value></data>
+  <data name="Home_LocationLocal" xml:space="preserve"><value>Lokaler Ordner</value></data>
+  <data name="Home_LocationNetwork" xml:space="preserve"><value>Netzwerkpfad</value></data>
+  <data name="Home_FavoritesTitle.Text" xml:space="preserve"><value>Favoriten</value></data>
+  <data name="Home_PinTooltip" xml:space="preserve"><value>An Favoriten anheften</value></data>
+  <data name="Home_UnpinTooltip" xml:space="preserve"><value>Aus Favoriten lösen</value></data>
+  <data name="Home_RemoveRecentTooltip" xml:space="preserve"><value>Aus Liste entfernen</value></data>
+  <data name="Home_PinnedLimitTitle" xml:space="preserve"><value>Favoritenlimit erreicht</value></data>
+  <data name="Home_PinnedLimitMessage" xml:space="preserve"><value>Sie können bis zu 10 PDF-Dokumente als Favoriten anheften.</value></data>
 </root>

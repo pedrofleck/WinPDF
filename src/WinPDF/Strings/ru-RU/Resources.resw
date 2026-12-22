@@ -483,4 +483,43 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Новое окно</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Запоминать размер окна для документа</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Отдельно сохранять и восстанавливать размер окна и состояние развёрнутости для каждого PDF</value></data>
+  <data name="TabContext_Close" xml:space="preserve"><value>Закрыть вкладку</value></data>
+  <data name="TabContext_CloseOthers" xml:space="preserve"><value>Закрыть другие вкладки</value></data>
+  <data name="TabContext_CloseToRight" xml:space="preserve"><value>Закрыть вкладки справа</value></data>
+  <data name="TabContext_Duplicate" xml:space="preserve"><value>Дублировать вкладку</value></data>
+  <data name="TabContext_MoveToNewWindow" xml:space="preserve"><value>Переместить в новое окно</value></data>
+  <data name="TabContext_ReopenClosed" xml:space="preserve"><value>Открыть последнюю закрытую</value></data>
+  <data name="Tab_AddButtonTooltip" xml:space="preserve"><value>Открыть PDF в новой вкладке (Ctrl+T)</value></data>
+  <data name="Tab_HibernatedTooltipSuffix" xml:space="preserve"><value>(В спящем режиме для экономии памяти)</value></data>
+  <data name="MissingClosedTab_InfoBarTitle" xml:space="preserve"><value>Файл не найден</value></data>
+  <data name="MissingClosedTab_InfoBarMessageFormat" xml:space="preserve"><value>Не удалось повторно открыть «{0}», так как файл перемещён или удалён.</value></data>
+  <data name="TabAlreadyOpen_InfoBarTitle" xml:space="preserve"><value>Документ уже открыт</value></data>
+  <data name="TabAlreadyOpen_InfoBarMessageFormat" xml:space="preserve"><value>«{0}» уже открыт во вкладке.</value></data>
+  <data name="Settings_Viewing_DefaultOpenHeader.Text" xml:space="preserve"><value>Поведение при открытии по умолчанию</value></data>
+  <data name="Settings_Viewing_DefaultOpenDescription.Text" xml:space="preserve"><value>Выберите, открывать ли PDF в новой вкладке или в новом окне</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewTab.Content" xml:space="preserve"><value>Новая вкладка</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewWindow.Content" xml:space="preserve"><value>Новое окно</value></data>
+  <data name="OpenMenu_OpenInNewTab" xml:space="preserve"><value>Открыть в новой вкладке…</value></data>
+  <data name="OpenMenu_OpenInNewWindow" xml:space="preserve"><value>Открыть в новом окне…</value></data>
+  <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>Открыть последнюю закрытую</value></data>
+  <data name="OpenMenu_RecentPlaceholder" xml:space="preserve"><value>Недавние документы (скоро)</value></data>
+  <data name="Settings_Viewing_ShowRecentHeader.Text" xml:space="preserve"><value>Показывать недавние документы</value></data>
+  <data name="Settings_Viewing_ShowRecentDescription.Text" xml:space="preserve"><value>Отображать недавно открытые PDF на главном экране и в меню «Открыть»</value></data>
+  <data name="Home_Title.Text" xml:space="preserve"><value>Недавние документы</value></data>
+  <data name="Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Открыть PDF-файл (Ctrl+O)</value></data>
+  <data name="Home_OpenFileButtonText.Text" xml:space="preserve"><value>Открыть файл…</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Вернуться к открытому документу (Esc)</value></data>
+  <data name="Home_ContextOpen" xml:space="preserve"><value>Открыть</value></data>
+  <data name="Home_ContextOpenNewWindow" xml:space="preserve"><value>Открыть в новом окне</value></data>
+  <data name="Home_ContextOpenLocation" xml:space="preserve"><value>Открыть расположение файла</value></data>
+  <data name="Home_ContextRemove" xml:space="preserve"><value>Удалить из недавних</value></data>
+  <data name="Home_LocationLocal" xml:space="preserve"><value>Локальная папка</value></data>
+  <data name="Home_LocationNetwork" xml:space="preserve"><value>Сетевое расположение</value></data>
+  <data name="Home_FavoritesTitle.Text" xml:space="preserve"><value>Избранное</value></data>
+  <data name="Home_PinTooltip" xml:space="preserve"><value>Закрепить в избранном</value></data>
+  <data name="Home_UnpinTooltip" xml:space="preserve"><value>Открепить из избранного</value></data>
+  <data name="Home_RemoveRecentTooltip" xml:space="preserve"><value>Удалить из недавних</value></data>
+  <data name="Home_PinnedLimitTitle" xml:space="preserve"><value>Достигнут лимит избранного</value></data>
+  <data name="Home_PinnedLimitMessage" xml:space="preserve"><value>Можно закрепить не более 10 избранных PDF-документов.</value></data>
 </root>

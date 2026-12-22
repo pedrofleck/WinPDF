@@ -483,4 +483,43 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>新しいウィンドウ</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>ドキュメントごとにウィンドウ サイズを記憶</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>PDF ごとにウィンドウ サイズと最大化状態を個別に保存・復元します</value></data>
+  <data name="TabContext_Close" xml:space="preserve"><value>タブを閉じる</value></data>
+  <data name="TabContext_CloseOthers" xml:space="preserve"><value>他のタブを閉じる</value></data>
+  <data name="TabContext_CloseToRight" xml:space="preserve"><value>右側のタブを閉じる</value></data>
+  <data name="TabContext_Duplicate" xml:space="preserve"><value>タブを複製</value></data>
+  <data name="TabContext_MoveToNewWindow" xml:space="preserve"><value>新しいウィンドウに移動</value></data>
+  <data name="TabContext_ReopenClosed" xml:space="preserve"><value>最後に閉じたタブを開き直す</value></data>
+  <data name="Tab_AddButtonTooltip" xml:space="preserve"><value>新しいタブで PDF を開く (Ctrl+T)</value></data>
+  <data name="Tab_HibernatedTooltipSuffix" xml:space="preserve"><value>(メモリ節約のためスリープ中)</value></data>
+  <data name="MissingClosedTab_InfoBarTitle" xml:space="preserve"><value>ファイルが見つかりません</value></data>
+  <data name="MissingClosedTab_InfoBarMessageFormat" xml:space="preserve"><value>&quot;{0}&quot; は移動または削除されたため、再度開けませんでした。</value></data>
+  <data name="TabAlreadyOpen_InfoBarTitle" xml:space="preserve"><value>ドキュメントは既に開いています</value></data>
+  <data name="TabAlreadyOpen_InfoBarMessageFormat" xml:space="preserve"><value>&quot;{0}&quot; は既にタブで開いています。</value></data>
+  <data name="Settings_Viewing_DefaultOpenHeader.Text" xml:space="preserve"><value>既定の開き方</value></data>
+  <data name="Settings_Viewing_DefaultOpenDescription.Text" xml:space="preserve"><value>PDF を開くときに新しいタブと新しいウィンドウのどちらを使うか選択します</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewTab.Content" xml:space="preserve"><value>新しいタブ</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewWindow.Content" xml:space="preserve"><value>新しいウィンドウ</value></data>
+  <data name="OpenMenu_OpenInNewTab" xml:space="preserve"><value>新しいタブで開く…</value></data>
+  <data name="OpenMenu_OpenInNewWindow" xml:space="preserve"><value>新しいウィンドウで開く…</value></data>
+  <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>最後に閉じたタブを開き直す</value></data>
+  <data name="OpenMenu_RecentPlaceholder" xml:space="preserve"><value>最近使ったドキュメント (近日公開)</value></data>
+  <data name="Settings_Viewing_ShowRecentHeader.Text" xml:space="preserve"><value>最近使ったドキュメントを表示</value></data>
+  <data name="Settings_Viewing_ShowRecentDescription.Text" xml:space="preserve"><value>最近開いた PDF をホーム画面と「開く」メニューに表示します</value></data>
+  <data name="Home_Title.Text" xml:space="preserve"><value>最近使ったドキュメント</value></data>
+  <data name="Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>PDF ファイルを開く (Ctrl+O)</value></data>
+  <data name="Home_OpenFileButtonText.Text" xml:space="preserve"><value>ファイルを開く…</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>開いているドキュメントに戻る (Esc)</value></data>
+  <data name="Home_ContextOpen" xml:space="preserve"><value>開く</value></data>
+  <data name="Home_ContextOpenNewWindow" xml:space="preserve"><value>新しいウィンドウで開く</value></data>
+  <data name="Home_ContextOpenLocation" xml:space="preserve"><value>ファイルの場所を開く</value></data>
+  <data name="Home_ContextRemove" xml:space="preserve"><value>最近使った項目から削除</value></data>
+  <data name="Home_LocationLocal" xml:space="preserve"><value>ローカル フォルダー</value></data>
+  <data name="Home_LocationNetwork" xml:space="preserve"><value>ネットワークの場所</value></data>
+  <data name="Home_FavoritesTitle.Text" xml:space="preserve"><value>お気に入り</value></data>
+  <data name="Home_PinTooltip" xml:space="preserve"><value>お気に入りにピン留め</value></data>
+  <data name="Home_UnpinTooltip" xml:space="preserve"><value>お気に入りから解除</value></data>
+  <data name="Home_RemoveRecentTooltip" xml:space="preserve"><value>最近使った項目から削除</value></data>
+  <data name="Home_PinnedLimitTitle" xml:space="preserve"><value>お気に入りの上限に達しました</value></data>
+  <data name="Home_PinnedLimitMessage" xml:space="preserve"><value>お気に入りにピン留めできる PDF は最大 10 件です。</value></data>
 </root>

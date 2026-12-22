@@ -1157,7 +1157,16 @@ public sealed partial class PdfPageCanvas : Grid
             return;
         }
 
-        Rect bmpBounds = detailBmp.Bounds;
+        Rect bmpBounds;
+        try
+        {
+            bmpBounds = detailBmp.Bounds;
+        }
+        catch (Exception ex) when (ex is ObjectDisposedException or COMException)
+        {
+            return;
+        }
+
         Rect destRect = new(0, 0, bmpBounds.Width, bmpBounds.Height);
         double currentPixelScale = EffectiveZoom * (XamlRoot?.RasterizationScale ?? 1.0);
         CanvasImageInterpolation detailInterpolation = Math.Abs(_renderedPixelScale - currentPixelScale) < 0.01

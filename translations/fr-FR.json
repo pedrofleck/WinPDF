@@ -1902,6 +1902,162 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "Enregistrer et restaurer séparément la taille et l’état maximisé de la fenêtre pour chaque PDF"
+    },
+    "TabContext_Close": {
+      "en": "Close tab",
+      "value": "Fermer l'onglet"
+    },
+    "TabContext_CloseOthers": {
+      "en": "Close other tabs",
+      "value": "Fermer les autres onglets"
+    },
+    "TabContext_CloseToRight": {
+      "en": "Close tabs to the right",
+      "value": "Fermer les onglets à droite"
+    },
+    "TabContext_Duplicate": {
+      "en": "Duplicate tab",
+      "value": "Dupliquer l'onglet"
+    },
+    "TabContext_MoveToNewWindow": {
+      "en": "Move to new window",
+      "value": "Déplacer vers une nouvelle fenêtre"
+    },
+    "TabContext_ReopenClosed": {
+      "en": "Reopen last closed",
+      "value": "Rouvrir le dernier fermé"
+    },
+    "Tab_AddButtonTooltip": {
+      "en": "Open PDF in new tab (Ctrl+T)",
+      "value": "Ouvrir un PDF dans un nouvel onglet (Ctrl+T)"
+    },
+    "Tab_HibernatedTooltipSuffix": {
+      "en": "(Sleeping to save memory)",
+      "value": "(En veille pour économiser de la mémoire)"
+    },
+    "MissingClosedTab_InfoBarTitle": {
+      "en": "File not found",
+      "value": "Fichier introuvable"
+    },
+    "MissingClosedTab_InfoBarMessageFormat": {
+      "en": "\"{0}\" could not be reopened because it was moved or deleted.",
+      "value": "Impossible de rouvrir « {0} » car il a été déplacé ou supprimé."
+    },
+    "TabAlreadyOpen_InfoBarTitle": {
+      "en": "Document already open",
+      "value": "Document déjà ouvert"
+    },
+    "TabAlreadyOpen_InfoBarMessageFormat": {
+      "en": "\"{0}\" is already open in a tab.",
+      "value": "« {0} » est déjà ouvert dans un onglet."
+    },
+    "Settings_Viewing_DefaultOpenHeader.Text": {
+      "en": "Default open behavior",
+      "value": "Comportement d'ouverture par défaut"
+    },
+    "Settings_Viewing_DefaultOpenDescription.Text": {
+      "en": "Choose whether opening a PDF defaults to a new tab or a new window",
+      "value": "Choisissez si l'ouverture d'un PDF se fait dans un nouvel onglet ou une nouvelle fenêtre"
+    },
+    "Settings_Viewing_DefaultOpenNewTab.Content": {
+      "en": "New tab",
+      "value": "Nouvel onglet"
+    },
+    "Settings_Viewing_DefaultOpenNewWindow.Content": {
+      "en": "New window",
+      "value": "Nouvelle fenêtre"
+    },
+    "OpenMenu_OpenInNewTab": {
+      "en": "Open in new tab…",
+      "value": "Ouvrir dans un nouvel onglet…"
+    },
+    "OpenMenu_OpenInNewWindow": {
+      "en": "Open in new window…",
+      "value": "Ouvrir dans une nouvelle fenêtre…"
+    },
+    "OpenMenu_ReopenClosed": {
+      "en": "Reopen last closed",
+      "value": "Rouvrir le dernier fermé"
+    },
+    "OpenMenu_RecentPlaceholder": {
+      "en": "Recent documents (coming soon)",
+      "value": "Documents récents (bientôt disponible)"
+    },
+    "Settings_Viewing_ShowRecentHeader.Text": {
+      "en": "Show recent documents",
+      "value": "Afficher les documents récents"
+    },
+    "Settings_Viewing_ShowRecentDescription.Text": {
+      "en": "Display recently opened PDFs on the Home screen and in the Open dropdown menu",
+      "value": "Afficher les PDF récemment ouverts sur l'écran d'accueil et dans le menu Ouvrir"
+    },
+    "Home_Title.Text": {
+      "en": "Recent documents",
+      "value": "Documents récents"
+    },
+    "Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "Ouvrir un fichier PDF (Ctrl+O)"
+    },
+    "Home_OpenFileButtonText.Text": {
+      "en": "Open file…",
+      "value": "Ouvrir un fichier…"
+    },
+    "Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "Fermer"
+    },
+    "Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Return to open document (Esc)",
+      "value": "Revenir au document ouvert (Échap)"
+    },
+    "Home_ContextOpen": {
+      "en": "Open",
+      "value": "Ouvrir"
+    },
+    "Home_ContextOpenNewWindow": {
+      "en": "Open in new window",
+      "value": "Ouvrir dans une nouvelle fenêtre"
+    },
+    "Home_ContextOpenLocation": {
+      "en": "Open file location",
+      "value": "Ouvrir l'emplacement du fichier"
+    },
+    "Home_ContextRemove": {
+      "en": "Remove from recent",
+      "value": "Supprimer des récents"
+    },
+    "Home_LocationLocal": {
+      "en": "Local folder",
+      "value": "Dossier local"
+    },
+    "Home_LocationNetwork": {
+      "en": "Network location",
+      "value": "Emplacement réseau"
+    },
+    "Home_FavoritesTitle.Text": {
+      "en": "Favorites",
+      "value": "Favoris"
+    },
+    "Home_PinTooltip": {
+      "en": "Pin to Favorites",
+      "value": "Épingler aux favoris"
+    },
+    "Home_UnpinTooltip": {
+      "en": "Unpin from Favorites",
+      "value": "Désépingler des favoris"
+    },
+    "Home_RemoveRecentTooltip": {
+      "en": "Remove from recent",
+      "value": "Supprimer des récents"
+    },
+    "Home_PinnedLimitTitle": {
+      "en": "Favorites limit reached",
+      "value": "Limite de favoris atteinte"
+    },
+    "Home_PinnedLimitMessage": {
+      "en": "You can pin up to 10 favorite PDF documents.",
+      "value": "Vous pouvez épingler jusqu'à 10 documents PDF favoris."
     }
   }
 }

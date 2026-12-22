@@ -483,4 +483,43 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Nueva ventana</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Recordar tamaño de ventana por documento</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Guardar y restaurar el tamaño y el estado maximizado de la ventana por separado para cada PDF</value></data>
+  <data name="TabContext_Close" xml:space="preserve"><value>Cerrar pestaña</value></data>
+  <data name="TabContext_CloseOthers" xml:space="preserve"><value>Cerrar otras pestañas</value></data>
+  <data name="TabContext_CloseToRight" xml:space="preserve"><value>Cerrar pestañas a la derecha</value></data>
+  <data name="TabContext_Duplicate" xml:space="preserve"><value>Duplicar pestaña</value></data>
+  <data name="TabContext_MoveToNewWindow" xml:space="preserve"><value>Mover a una nueva ventana</value></data>
+  <data name="TabContext_ReopenClosed" xml:space="preserve"><value>Volver a abrir la última cerrada</value></data>
+  <data name="Tab_AddButtonTooltip" xml:space="preserve"><value>Abrir PDF en una pestaña nueva (Ctrl+T)</value></data>
+  <data name="Tab_HibernatedTooltipSuffix" xml:space="preserve"><value>(En suspensión para ahorrar memoria)</value></data>
+  <data name="MissingClosedTab_InfoBarTitle" xml:space="preserve"><value>Archivo no encontrado</value></data>
+  <data name="MissingClosedTab_InfoBarMessageFormat" xml:space="preserve"><value>No se pudo volver a abrir &quot;{0}&quot; porque se ha movido o eliminado.</value></data>
+  <data name="TabAlreadyOpen_InfoBarTitle" xml:space="preserve"><value>Documento ya abierto</value></data>
+  <data name="TabAlreadyOpen_InfoBarMessageFormat" xml:space="preserve"><value>&quot;{0}&quot; ya está abierto en una pestaña.</value></data>
+  <data name="Settings_Viewing_DefaultOpenHeader.Text" xml:space="preserve"><value>Comportamiento predeterminado al abrir</value></data>
+  <data name="Settings_Viewing_DefaultOpenDescription.Text" xml:space="preserve"><value>Elige si al abrir un PDF se abre en una pestaña nueva o en una ventana nueva</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewTab.Content" xml:space="preserve"><value>Pestaña nueva</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewWindow.Content" xml:space="preserve"><value>Ventana nueva</value></data>
+  <data name="OpenMenu_OpenInNewTab" xml:space="preserve"><value>Abrir en una pestaña nueva…</value></data>
+  <data name="OpenMenu_OpenInNewWindow" xml:space="preserve"><value>Abrir en una ventana nueva…</value></data>
+  <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>Volver a abrir la última cerrada</value></data>
+  <data name="OpenMenu_RecentPlaceholder" xml:space="preserve"><value>Documentos recientes (próximamente)</value></data>
+  <data name="Settings_Viewing_ShowRecentHeader.Text" xml:space="preserve"><value>Mostrar documentos recientes</value></data>
+  <data name="Settings_Viewing_ShowRecentDescription.Text" xml:space="preserve"><value>Mostrar los PDF abiertos recientemente en la pantalla de inicio y en el menú Abrir</value></data>
+  <data name="Home_Title.Text" xml:space="preserve"><value>Documentos recientes</value></data>
+  <data name="Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Abrir un archivo PDF (Ctrl+O)</value></data>
+  <data name="Home_OpenFileButtonText.Text" xml:space="preserve"><value>Abrir archivo…</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Volver al documento abierto (Esc)</value></data>
+  <data name="Home_ContextOpen" xml:space="preserve"><value>Abrir</value></data>
+  <data name="Home_ContextOpenNewWindow" xml:space="preserve"><value>Abrir en una nueva ventana</value></data>
+  <data name="Home_ContextOpenLocation" xml:space="preserve"><value>Abrir ubicación del archivo</value></data>
+  <data name="Home_ContextRemove" xml:space="preserve"><value>Quitar de recientes</value></data>
+  <data name="Home_LocationLocal" xml:space="preserve"><value>Carpeta local</value></data>
+  <data name="Home_LocationNetwork" xml:space="preserve"><value>Ubicación de red</value></data>
+  <data name="Home_FavoritesTitle.Text" xml:space="preserve"><value>Favoritos</value></data>
+  <data name="Home_PinTooltip" xml:space="preserve"><value>Anclar a favoritos</value></data>
+  <data name="Home_UnpinTooltip" xml:space="preserve"><value>Desanclar de favoritos</value></data>
+  <data name="Home_RemoveRecentTooltip" xml:space="preserve"><value>Quitar de recientes</value></data>
+  <data name="Home_PinnedLimitTitle" xml:space="preserve"><value>Límite de favoritos alcanzado</value></data>
+  <data name="Home_PinnedLimitMessage" xml:space="preserve"><value>Puedes anclar hasta 10 documentos PDF en favoritos.</value></data>
 </root>

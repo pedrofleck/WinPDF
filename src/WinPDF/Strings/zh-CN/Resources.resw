@@ -483,4 +483,43 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>新建窗口</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>按文档记住窗口大小</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>分别保存和恢复每个 PDF 的窗口大小和最大化状态</value></data>
+  <data name="TabContext_Close" xml:space="preserve"><value>关闭标签页</value></data>
+  <data name="TabContext_CloseOthers" xml:space="preserve"><value>关闭其他标签页</value></data>
+  <data name="TabContext_CloseToRight" xml:space="preserve"><value>关闭右侧标签页</value></data>
+  <data name="TabContext_Duplicate" xml:space="preserve"><value>复制标签页</value></data>
+  <data name="TabContext_MoveToNewWindow" xml:space="preserve"><value>移动到新窗口</value></data>
+  <data name="TabContext_ReopenClosed" xml:space="preserve"><value>重新打开上次关闭的标签页</value></data>
+  <data name="Tab_AddButtonTooltip" xml:space="preserve"><value>在新标签页中打开 PDF (Ctrl+T)</value></data>
+  <data name="Tab_HibernatedTooltipSuffix" xml:space="preserve"><value>(已休眠以节省内存)</value></data>
+  <data name="MissingClosedTab_InfoBarTitle" xml:space="preserve"><value>找不到文件</value></data>
+  <data name="MissingClosedTab_InfoBarMessageFormat" xml:space="preserve"><value>无法重新打开“{0}”，因为它已被移动或删除。</value></data>
+  <data name="TabAlreadyOpen_InfoBarTitle" xml:space="preserve"><value>文档已打开</value></data>
+  <data name="TabAlreadyOpen_InfoBarMessageFormat" xml:space="preserve"><value>“{0}”已在标签页中打开。</value></data>
+  <data name="Settings_Viewing_DefaultOpenHeader.Text" xml:space="preserve"><value>默认打开方式</value></data>
+  <data name="Settings_Viewing_DefaultOpenDescription.Text" xml:space="preserve"><value>选择打开 PDF 时默认使用新标签页还是新窗口</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewTab.Content" xml:space="preserve"><value>新标签页</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewWindow.Content" xml:space="preserve"><value>新窗口</value></data>
+  <data name="OpenMenu_OpenInNewTab" xml:space="preserve"><value>在新标签页中打开…</value></data>
+  <data name="OpenMenu_OpenInNewWindow" xml:space="preserve"><value>在新窗口中打开…</value></data>
+  <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>重新打开上次关闭的标签页</value></data>
+  <data name="OpenMenu_RecentPlaceholder" xml:space="preserve"><value>最近文档（即将推出）</value></data>
+  <data name="Settings_Viewing_ShowRecentHeader.Text" xml:space="preserve"><value>显示最近文档</value></data>
+  <data name="Settings_Viewing_ShowRecentDescription.Text" xml:space="preserve"><value>在主屏幕和“打开”下拉菜单中显示最近打开的 PDF</value></data>
+  <data name="Home_Title.Text" xml:space="preserve"><value>最近文档</value></data>
+  <data name="Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>打开 PDF 文件 (Ctrl+O)</value></data>
+  <data name="Home_OpenFileButtonText.Text" xml:space="preserve"><value>打开文件…</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>关闭</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>返回打开的文档 (Esc)</value></data>
+  <data name="Home_ContextOpen" xml:space="preserve"><value>打开</value></data>
+  <data name="Home_ContextOpenNewWindow" xml:space="preserve"><value>在新窗口中打开</value></data>
+  <data name="Home_ContextOpenLocation" xml:space="preserve"><value>打开文件位置</value></data>
+  <data name="Home_ContextRemove" xml:space="preserve"><value>从最近列表中移除</value></data>
+  <data name="Home_LocationLocal" xml:space="preserve"><value>本地文件夹</value></data>
+  <data name="Home_LocationNetwork" xml:space="preserve"><value>网络位置</value></data>
+  <data name="Home_FavoritesTitle.Text" xml:space="preserve"><value>收藏夹</value></data>
+  <data name="Home_PinTooltip" xml:space="preserve"><value>固定到收藏夹</value></data>
+  <data name="Home_UnpinTooltip" xml:space="preserve"><value>从收藏夹取消固定</value></data>
+  <data name="Home_RemoveRecentTooltip" xml:space="preserve"><value>从最近列表中移除</value></data>
+  <data name="Home_PinnedLimitTitle" xml:space="preserve"><value>收藏夹已达上限</value></data>
+  <data name="Home_PinnedLimitMessage" xml:space="preserve"><value>最多可固定 10 个收藏的 PDF 文档。</value></data>
 </root>

@@ -1902,6 +1902,162 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "Her PDF için pencere boyutunu ve ekranı kaplama durumunu ayrı ayrı kaydet ve geri yükle"
+    },
+    "TabContext_Close": {
+      "en": "Close tab",
+      "value": "Sekmeyi kapat"
+    },
+    "TabContext_CloseOthers": {
+      "en": "Close other tabs",
+      "value": "Diğer sekmeleri kapat"
+    },
+    "TabContext_CloseToRight": {
+      "en": "Close tabs to the right",
+      "value": "Sağdaki sekmeleri kapat"
+    },
+    "TabContext_Duplicate": {
+      "en": "Duplicate tab",
+      "value": "Sekmeyi çoğalt"
+    },
+    "TabContext_MoveToNewWindow": {
+      "en": "Move to new window",
+      "value": "Yeni pencereye taşı"
+    },
+    "TabContext_ReopenClosed": {
+      "en": "Reopen last closed",
+      "value": "Son kapatılanı yeniden aç"
+    },
+    "Tab_AddButtonTooltip": {
+      "en": "Open PDF in new tab (Ctrl+T)",
+      "value": "PDF'yi yeni sekmede aç (Ctrl+T)"
+    },
+    "Tab_HibernatedTooltipSuffix": {
+      "en": "(Sleeping to save memory)",
+      "value": "(Bellek tasarrufu için uyku modunda)"
+    },
+    "MissingClosedTab_InfoBarTitle": {
+      "en": "File not found",
+      "value": "Dosya bulunamadı"
+    },
+    "MissingClosedTab_InfoBarMessageFormat": {
+      "en": "\"{0}\" could not be reopened because it was moved or deleted.",
+      "value": "\"{0}\" taşındığı veya silindiği için yeniden açılamadı."
+    },
+    "TabAlreadyOpen_InfoBarTitle": {
+      "en": "Document already open",
+      "value": "Belge zaten açık"
+    },
+    "TabAlreadyOpen_InfoBarMessageFormat": {
+      "en": "\"{0}\" is already open in a tab.",
+      "value": "\"{0}\" zaten bir sekmede açık."
+    },
+    "Settings_Viewing_DefaultOpenHeader.Text": {
+      "en": "Default open behavior",
+      "value": "Varsayılan açılış davranışı"
+    },
+    "Settings_Viewing_DefaultOpenDescription.Text": {
+      "en": "Choose whether opening a PDF defaults to a new tab or a new window",
+      "value": "Bir PDF'nin varsayılan olarak yeni sekmede mi yoksa yeni pencerede mi açılacağını seçin"
+    },
+    "Settings_Viewing_DefaultOpenNewTab.Content": {
+      "en": "New tab",
+      "value": "Yeni sekme"
+    },
+    "Settings_Viewing_DefaultOpenNewWindow.Content": {
+      "en": "New window",
+      "value": "Yeni pencere"
+    },
+    "OpenMenu_OpenInNewTab": {
+      "en": "Open in new tab…",
+      "value": "Yeni sekmede aç…"
+    },
+    "OpenMenu_OpenInNewWindow": {
+      "en": "Open in new window…",
+      "value": "Yeni pencerede aç…"
+    },
+    "OpenMenu_ReopenClosed": {
+      "en": "Reopen last closed",
+      "value": "Son kapatılanı yeniden aç"
+    },
+    "OpenMenu_RecentPlaceholder": {
+      "en": "Recent documents (coming soon)",
+      "value": "Son belgeler (yakında)"
+    },
+    "Settings_Viewing_ShowRecentHeader.Text": {
+      "en": "Show recent documents",
+      "value": "Son belgeleri göster"
+    },
+    "Settings_Viewing_ShowRecentDescription.Text": {
+      "en": "Display recently opened PDFs on the Home screen and in the Open dropdown menu",
+      "value": "Son açılan PDF'leri ana ekranda ve Aç menüsünde göster"
+    },
+    "Home_Title.Text": {
+      "en": "Recent documents",
+      "value": "Son belgeler"
+    },
+    "Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "Bir PDF dosyası aç (Ctrl+O)"
+    },
+    "Home_OpenFileButtonText.Text": {
+      "en": "Open file…",
+      "value": "Dosya aç…"
+    },
+    "Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "Kapat"
+    },
+    "Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Return to open document (Esc)",
+      "value": "Açık belgeye dön (Esc)"
+    },
+    "Home_ContextOpen": {
+      "en": "Open",
+      "value": "Aç"
+    },
+    "Home_ContextOpenNewWindow": {
+      "en": "Open in new window",
+      "value": "Yeni pencerede aç"
+    },
+    "Home_ContextOpenLocation": {
+      "en": "Open file location",
+      "value": "Dosya konumunu aç"
+    },
+    "Home_ContextRemove": {
+      "en": "Remove from recent",
+      "value": "Son kullanılanlardan kaldır"
+    },
+    "Home_LocationLocal": {
+      "en": "Local folder",
+      "value": "Yerel klasör"
+    },
+    "Home_LocationNetwork": {
+      "en": "Network location",
+      "value": "Ağ konumu"
+    },
+    "Home_FavoritesTitle.Text": {
+      "en": "Favorites",
+      "value": "Favoriler"
+    },
+    "Home_PinTooltip": {
+      "en": "Pin to Favorites",
+      "value": "Favorilere sabitle"
+    },
+    "Home_UnpinTooltip": {
+      "en": "Unpin from Favorites",
+      "value": "Favorilerden kaldır"
+    },
+    "Home_RemoveRecentTooltip": {
+      "en": "Remove from recent",
+      "value": "Son kullanılanlardan kaldır"
+    },
+    "Home_PinnedLimitTitle": {
+      "en": "Favorites limit reached",
+      "value": "Favori sınırına ulaşıldı"
+    },
+    "Home_PinnedLimitMessage": {
+      "en": "You can pin up to 10 favorite PDF documents.",
+      "value": "En fazla 10 favori PDF belgesi sabitleyebilirsiniz."
     }
   }
 }

@@ -1902,6 +1902,162 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "PDF ごとにウィンドウ サイズと最大化状態を個別に保存・復元します"
+    },
+    "TabContext_Close": {
+      "en": "Close tab",
+      "value": "タブを閉じる"
+    },
+    "TabContext_CloseOthers": {
+      "en": "Close other tabs",
+      "value": "他のタブを閉じる"
+    },
+    "TabContext_CloseToRight": {
+      "en": "Close tabs to the right",
+      "value": "右側のタブを閉じる"
+    },
+    "TabContext_Duplicate": {
+      "en": "Duplicate tab",
+      "value": "タブを複製"
+    },
+    "TabContext_MoveToNewWindow": {
+      "en": "Move to new window",
+      "value": "新しいウィンドウに移動"
+    },
+    "TabContext_ReopenClosed": {
+      "en": "Reopen last closed",
+      "value": "最後に閉じたタブを開き直す"
+    },
+    "Tab_AddButtonTooltip": {
+      "en": "Open PDF in new tab (Ctrl+T)",
+      "value": "新しいタブで PDF を開く (Ctrl+T)"
+    },
+    "Tab_HibernatedTooltipSuffix": {
+      "en": "(Sleeping to save memory)",
+      "value": "(メモリ節約のためスリープ中)"
+    },
+    "MissingClosedTab_InfoBarTitle": {
+      "en": "File not found",
+      "value": "ファイルが見つかりません"
+    },
+    "MissingClosedTab_InfoBarMessageFormat": {
+      "en": "\"{0}\" could not be reopened because it was moved or deleted.",
+      "value": "\"{0}\" は移動または削除されたため、再度開けませんでした。"
+    },
+    "TabAlreadyOpen_InfoBarTitle": {
+      "en": "Document already open",
+      "value": "ドキュメントは既に開いています"
+    },
+    "TabAlreadyOpen_InfoBarMessageFormat": {
+      "en": "\"{0}\" is already open in a tab.",
+      "value": "\"{0}\" は既にタブで開いています。"
+    },
+    "Settings_Viewing_DefaultOpenHeader.Text": {
+      "en": "Default open behavior",
+      "value": "既定の開き方"
+    },
+    "Settings_Viewing_DefaultOpenDescription.Text": {
+      "en": "Choose whether opening a PDF defaults to a new tab or a new window",
+      "value": "PDF を開くときに新しいタブと新しいウィンドウのどちらを使うか選択します"
+    },
+    "Settings_Viewing_DefaultOpenNewTab.Content": {
+      "en": "New tab",
+      "value": "新しいタブ"
+    },
+    "Settings_Viewing_DefaultOpenNewWindow.Content": {
+      "en": "New window",
+      "value": "新しいウィンドウ"
+    },
+    "OpenMenu_OpenInNewTab": {
+      "en": "Open in new tab…",
+      "value": "新しいタブで開く…"
+    },
+    "OpenMenu_OpenInNewWindow": {
+      "en": "Open in new window…",
+      "value": "新しいウィンドウで開く…"
+    },
+    "OpenMenu_ReopenClosed": {
+      "en": "Reopen last closed",
+      "value": "最後に閉じたタブを開き直す"
+    },
+    "OpenMenu_RecentPlaceholder": {
+      "en": "Recent documents (coming soon)",
+      "value": "最近使ったドキュメント (近日公開)"
+    },
+    "Settings_Viewing_ShowRecentHeader.Text": {
+      "en": "Show recent documents",
+      "value": "最近使ったドキュメントを表示"
+    },
+    "Settings_Viewing_ShowRecentDescription.Text": {
+      "en": "Display recently opened PDFs on the Home screen and in the Open dropdown menu",
+      "value": "最近開いた PDF をホーム画面と「開く」メニューに表示します"
+    },
+    "Home_Title.Text": {
+      "en": "Recent documents",
+      "value": "最近使ったドキュメント"
+    },
+    "Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "PDF ファイルを開く (Ctrl+O)"
+    },
+    "Home_OpenFileButtonText.Text": {
+      "en": "Open file…",
+      "value": "ファイルを開く…"
+    },
+    "Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "閉じる"
+    },
+    "Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Return to open document (Esc)",
+      "value": "開いているドキュメントに戻る (Esc)"
+    },
+    "Home_ContextOpen": {
+      "en": "Open",
+      "value": "開く"
+    },
+    "Home_ContextOpenNewWindow": {
+      "en": "Open in new window",
+      "value": "新しいウィンドウで開く"
+    },
+    "Home_ContextOpenLocation": {
+      "en": "Open file location",
+      "value": "ファイルの場所を開く"
+    },
+    "Home_ContextRemove": {
+      "en": "Remove from recent",
+      "value": "最近使った項目から削除"
+    },
+    "Home_LocationLocal": {
+      "en": "Local folder",
+      "value": "ローカル フォルダー"
+    },
+    "Home_LocationNetwork": {
+      "en": "Network location",
+      "value": "ネットワークの場所"
+    },
+    "Home_FavoritesTitle.Text": {
+      "en": "Favorites",
+      "value": "お気に入り"
+    },
+    "Home_PinTooltip": {
+      "en": "Pin to Favorites",
+      "value": "お気に入りにピン留め"
+    },
+    "Home_UnpinTooltip": {
+      "en": "Unpin from Favorites",
+      "value": "お気に入りから解除"
+    },
+    "Home_RemoveRecentTooltip": {
+      "en": "Remove from recent",
+      "value": "最近使った項目から削除"
+    },
+    "Home_PinnedLimitTitle": {
+      "en": "Favorites limit reached",
+      "value": "お気に入りの上限に達しました"
+    },
+    "Home_PinnedLimitMessage": {
+      "en": "You can pin up to 10 favorite PDF documents.",
+      "value": "お気に入りにピン留めできる PDF は最大 10 件です。"
     }
   }
 }

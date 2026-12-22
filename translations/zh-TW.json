@@ -1902,6 +1902,162 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "分別儲存並還原每份 PDF 的視窗大小與最大化狀態"
+    },
+    "TabContext_Close": {
+      "en": "Close tab",
+      "value": "關閉索引標籤"
+    },
+    "TabContext_CloseOthers": {
+      "en": "Close other tabs",
+      "value": "關閉其他索引標籤"
+    },
+    "TabContext_CloseToRight": {
+      "en": "Close tabs to the right",
+      "value": "關閉右側索引標籤"
+    },
+    "TabContext_Duplicate": {
+      "en": "Duplicate tab",
+      "value": "複製索引標籤"
+    },
+    "TabContext_MoveToNewWindow": {
+      "en": "Move to new window",
+      "value": "移至新視窗"
+    },
+    "TabContext_ReopenClosed": {
+      "en": "Reopen last closed",
+      "value": "重新開啟上次關閉的項目"
+    },
+    "Tab_AddButtonTooltip": {
+      "en": "Open PDF in new tab (Ctrl+T)",
+      "value": "在新索引標籤中開啟 PDF (Ctrl+T)"
+    },
+    "Tab_HibernatedTooltipSuffix": {
+      "en": "(Sleeping to save memory)",
+      "value": "(已休眠以節省記憶體)"
+    },
+    "MissingClosedTab_InfoBarTitle": {
+      "en": "File not found",
+      "value": "找不到檔案"
+    },
+    "MissingClosedTab_InfoBarMessageFormat": {
+      "en": "\"{0}\" could not be reopened because it was moved or deleted.",
+      "value": "無法重新開啟「{0}」，因為它已被移動或刪除。"
+    },
+    "TabAlreadyOpen_InfoBarTitle": {
+      "en": "Document already open",
+      "value": "文件已開啟"
+    },
+    "TabAlreadyOpen_InfoBarMessageFormat": {
+      "en": "\"{0}\" is already open in a tab.",
+      "value": "「{0}」已在索引標籤中開啟。"
+    },
+    "Settings_Viewing_DefaultOpenHeader.Text": {
+      "en": "Default open behavior",
+      "value": "預設開啟方式"
+    },
+    "Settings_Viewing_DefaultOpenDescription.Text": {
+      "en": "Choose whether opening a PDF defaults to a new tab or a new window",
+      "value": "選擇開啟 PDF 時預設使用新索引標籤或新視窗"
+    },
+    "Settings_Viewing_DefaultOpenNewTab.Content": {
+      "en": "New tab",
+      "value": "新索引標籤"
+    },
+    "Settings_Viewing_DefaultOpenNewWindow.Content": {
+      "en": "New window",
+      "value": "新視窗"
+    },
+    "OpenMenu_OpenInNewTab": {
+      "en": "Open in new tab…",
+      "value": "在新索引標籤中開啟…"
+    },
+    "OpenMenu_OpenInNewWindow": {
+      "en": "Open in new window…",
+      "value": "在新視窗中開啟…"
+    },
+    "OpenMenu_ReopenClosed": {
+      "en": "Reopen last closed",
+      "value": "重新開啟上次關閉的項目"
+    },
+    "OpenMenu_RecentPlaceholder": {
+      "en": "Recent documents (coming soon)",
+      "value": "最近文件（即將推出）"
+    },
+    "Settings_Viewing_ShowRecentHeader.Text": {
+      "en": "Show recent documents",
+      "value": "顯示最近文件"
+    },
+    "Settings_Viewing_ShowRecentDescription.Text": {
+      "en": "Display recently opened PDFs on the Home screen and in the Open dropdown menu",
+      "value": "在主畫面與「開啟」下拉式選單中顯示最近開啟的 PDF"
+    },
+    "Home_Title.Text": {
+      "en": "Recent documents",
+      "value": "最近文件"
+    },
+    "Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "開啟 PDF 檔案 (Ctrl+O)"
+    },
+    "Home_OpenFileButtonText.Text": {
+      "en": "Open file…",
+      "value": "開啟檔案…"
+    },
+    "Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "關閉"
+    },
+    "Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Return to open document (Esc)",
+      "value": "返回開啟的文件 (Esc)"
+    },
+    "Home_ContextOpen": {
+      "en": "Open",
+      "value": "開啟"
+    },
+    "Home_ContextOpenNewWindow": {
+      "en": "Open in new window",
+      "value": "在新視窗中開啟"
+    },
+    "Home_ContextOpenLocation": {
+      "en": "Open file location",
+      "value": "開啟檔案位置"
+    },
+    "Home_ContextRemove": {
+      "en": "Remove from recent",
+      "value": "從最近項目移除"
+    },
+    "Home_LocationLocal": {
+      "en": "Local folder",
+      "value": "本機資料夾"
+    },
+    "Home_LocationNetwork": {
+      "en": "Network location",
+      "value": "網路位置"
+    },
+    "Home_FavoritesTitle.Text": {
+      "en": "Favorites",
+      "value": "我的最愛"
+    },
+    "Home_PinTooltip": {
+      "en": "Pin to Favorites",
+      "value": "釘選到我的最愛"
+    },
+    "Home_UnpinTooltip": {
+      "en": "Unpin from Favorites",
+      "value": "從我的最愛取消釘選"
+    },
+    "Home_RemoveRecentTooltip": {
+      "en": "Remove from recent",
+      "value": "從最近項目移除"
+    },
+    "Home_PinnedLimitTitle": {
+      "en": "Favorites limit reached",
+      "value": "已達我的最愛上限"
+    },
+    "Home_PinnedLimitMessage": {
+      "en": "You can pin up to 10 favorite PDF documents.",
+      "value": "最多可釘選 10 份喜愛的 PDF 文件。"
     }
   }
 }

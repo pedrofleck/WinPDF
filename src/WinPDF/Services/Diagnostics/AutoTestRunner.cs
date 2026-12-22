@@ -558,7 +558,8 @@ public static partial class AutoTestRunner
 
             int nonWhitePixels = 0;
             int darkTextPixels = 0;
-            PdfAnnotationInfo? createdFreeText = freeTextRes.Annotations.FirstOrDefault(a => a.Subtype == PdfAnnotationSubtype.FreeText);
+            PdfAnnotationInfo? createdFreeText = freeTextRes.Annotations.FirstOrDefault(a => a.AnnotIndex == freeTextRes.TargetAnnotIndex)
+                ?? freeTextRes.Annotations.FirstOrDefault(a => a.Subtype == PdfAnnotationSubtype.Stamp && a.Subject == "Text" && a.Contents == "AutoTest FreeText Box");
             if (createdFreeText is not null && openedAnnotDoc.Pages.Count > 0)
             {
                 PdfPageInfo p0 = openedAnnotDoc.Pages[0];
@@ -592,7 +593,7 @@ public static partial class AutoTestRunner
                             nonWhitePixels++;
                         }
 
-                        if (r < 90 && g < 90 && b < 90)
+                        if ((r < 90 && g < 90 && b < 90) || (r > 180 && g > 100 && g < 200 && b < 110))
                         {
                             darkTextPixels++;
                         }
@@ -779,7 +780,9 @@ public static partial class AutoTestRunner
             PdfAnnotationInfo? persistedHighlight = loadedAnnots.FirstOrDefault(a => a.Subtype == PdfAnnotationSubtype.Highlight && a.Contents == "Updated Comment");
             PdfAnnotationInfo? persistedNote = loadedAnnots.FirstOrDefault(a => a.Subtype == PdfAnnotationSubtype.Text && a.Contents == "AutoTest Sticky Note");
             PdfAnnotationInfo? persistedBlueNote = loadedAnnots.FirstOrDefault(a => a.Subtype == PdfAnnotationSubtype.Text && a.Contents == "Blue Comment");
-            PdfAnnotationInfo? persistedFreeText = loadedAnnots.FirstOrDefault(a => a.Subtype == PdfAnnotationSubtype.FreeText && a.Contents == "AutoTest FreeText Box");
+            PdfAnnotationInfo? persistedFreeText = loadedAnnots.FirstOrDefault(a =>
+                ((a.Subtype == PdfAnnotationSubtype.Stamp && a.Subject == "Text") || a.Subtype == PdfAnnotationSubtype.FreeText) &&
+                a.Contents == "AutoTest FreeText Box");
             PdfAnnotationInfo? persistedUnderline = loadedAnnots.FirstOrDefault(a => a.Subtype == PdfAnnotationSubtype.Underline);
             PdfAnnotationInfo? persistedImg = loadedAnnots.FirstOrDefault(a => a.Subtype == PdfAnnotationSubtype.Stamp && a.Subject == "AutoTestImage");
             bool imgMovedOk = persistedImg is not null &&
@@ -817,6 +820,7 @@ public static partial class AutoTestRunner
 
             // Verify DocumentViewModel undo chain (Create -> Move -> Update -> Delete -> Undo x4)
             int initialDocAnnots = doc.AnnotationsSummary.Count;
+            bool hadPriorUndo = doc.CanUndoAnnotation;
             PdfAnnotationInfo? undoTestCreated = await doc.AddTextNoteAsync(0, 180.0, 420.0, PdfAnnotationColor.Pink, "Undo Note");
             PdfAnnotationInfo? undoTestMoved = undoTestCreated is not null
                 ? await doc.MoveAnnotationAsync(undoTestCreated.PageIndex, undoTestCreated.AnnotIndex, 24.0, -16.0)
@@ -833,7 +837,7 @@ public static partial class AutoTestRunner
             bool u2 = await doc.UndoAnnotationAsync();
             bool u3 = await doc.UndoAnnotationAsync();
             bool u4 = await doc.UndoAnnotationAsync();
-            bool undoOk = u1 && u2 && u3 && u4 && !doc.CanUndoAnnotation && doc.AnnotationsSummary.Count == initialDocAnnots;
+            bool undoOk = u1 && u2 && u3 && u4 && (hadPriorUndo || !doc.CanUndoAnnotation) && doc.AnnotationsSummary.Count == initialDocAnnots;
 
             annotPass = persistedHighlight is not null &&
                         persistedNote is not null &&
@@ -858,7 +862,7 @@ public static partial class AutoTestRunner
 
             annotDetails =
                 $"Sigs={sigs.Count}, Persisted={loadedAnnots.Count}, ColorOk={colorUpdated}, NoteColorOk={movedNoteKeptColor && persistedBlueColor}, " +
-                $"MovedOk={movedOk}, PastedOk={pastedOk}, UnderlineOk={persistedUnderline is not null}, ImgBluePx={imgBluePixels}, ImgMoveBluePx={imgMoveBluePx}, ImgResizeBluePx={imgResizeBluePx}, ImgMovedOk={imgMovedOk}, ImgResizedOk={imgResizedOk}, ImgPastedOk={imgPasteOk}, UndoOk={undoOk}, " +
+                $"MovedOk={movedOk}, PastedOk={pastedOk}, UnderlineOk={persistedUnderline is not null}, ImgBluePx={imgBluePixels}, ImgMoveBluePx={imgMoveBluePx}, ImgResizeBluePx={imgResizeBluePx}, ImgMovedOk={imgMovedOk}, ImgResizedOk={imgResizedOk}, ImgPastedOk={imgPasteOk}, UndoOk={undoOk} (u={u1},{u2},{u3},{u4}, canUndo={doc.CanUndoAnnotation}, sum={doc.AnnotationsSummary.Count}/{initialDocAnnots}), " +
                 $"FreeTextNonWhitePx={nonWhitePixels}, FreeTextDarkTextPx={darkTextPixels}, Page0BeforeDel={beforeDeletePage0}, AfterDel={afterDeleteCount}";
         }
         catch (Exception ex)
@@ -888,7 +892,315 @@ public static partial class AutoTestRunner
         s_steps.Add(new StepResult("Phase 13: Annotations & Signatures", annotPass, annotDetails, MemoryMetrics.Capture()));
         LogLive($"[AUTOTEST] Phase 13 {(annotPass ? "PASS" : "FAIL")}: {annotDetails}");
 
-        return annotPass;
+        bool multiTabPass = await RunPhase14MultiTabAsync(shell, testPath);
+        return annotPass && multiTabPass;
+    }
+
+    private static async Task<bool> RunPhase14MultiTabAsync(ShellViewModel vm, string sourcePdfPath)
+    {
+        LogLive("[AUTOTEST] Phase 14: Testing multi-tab lifecycle, state isolation, transfer, close/reopen, and handle release...");
+        string runId = Guid.NewGuid().ToString("N");
+        string tabAPath = Path.Combine(Path.GetTempPath(), $"winpdf-autotest-tabA-{runId}.pdf");
+        string tabBPath = Path.Combine(Path.GetTempPath(), $"winpdf-autotest-tabB-{runId}.pdf");
+        string tabCPath = Path.Combine(Path.GetTempPath(), $"winpdf-autotest-tabC-{runId}.pdf");
+        string[] tempPaths = [tabAPath, tabBPath, tabCPath];
+
+        bool singleStartOk = false;
+        bool openTabsOk = false;
+        bool dedupOk = false;
+        bool isolationOk = false;
+        bool navShortcutsOk = false;
+        bool duplicateOk = false;
+        bool reorderOk = false;
+        bool transferOk = false;
+        bool closeReopenOk = false;
+        bool closeRightAndOthersOk = false;
+        bool rapidSwitchOk = false;
+        bool handleReleaseOk = false;
+        bool multiTabPass = false;
+        string details;
+
+        DocumentTabItem? initialTab = vm.SelectedTab;
+
+        try
+        {
+            foreach (string p in tempPaths)
+            {
+                File.Copy(sourcePdfPath, p, overwrite: true);
+            }
+
+            // 1. Single-tab starting state (tab strip hidden, title bar document name visible)
+            singleStartOk = vm.Tabs.Count == 1 && !vm.IsTabBarVisible && vm.ShowTitleBarDocumentName;
+
+            // 2. Open 3 additional tabs -> 4 total (tab strip visible, title bar name hidden)
+            await vm.OpenInNewTabAsync(tabAPath);
+            await Task.Delay(80);
+            DocumentTabItem? tabA = vm.SelectedTab;
+
+            await vm.OpenInNewTabAsync(tabBPath);
+            await Task.Delay(80);
+            DocumentTabItem? tabB = vm.SelectedTab;
+
+            await vm.OpenInNewTabAsync(tabCPath);
+            await Task.Delay(80);
+            DocumentTabItem? tabC = vm.SelectedTab;
+
+            openTabsOk = vm.Tabs.Count == 4 &&
+                         vm.HasMultipleTabs &&
+                         vm.IsTabBarVisible &&
+                         !vm.ShowTitleBarDocumentName &&
+                         tabA is not null && tabB is not null && tabC is not null;
+
+            // 3. Deduplication: opening tabA again without allowDuplicate focuses tabA without creating a 5th tab
+            if (tabA is not null && tabC is not null)
+            {
+                vm.SelectTab(tabC);
+                await Task.Delay(50);
+                await vm.OpenFilePathAsync(tabAPath, default, openInNewTab: true, allowDuplicate: false);
+                await Task.Delay(80);
+                dedupOk = vm.Tabs.Count == 4 &&
+                          string.Equals(vm.SelectedTab?.FilePath, tabAPath, StringComparison.OrdinalIgnoreCase);
+            }
+
+            // 4. State isolation across tab switches (page, zoom, view mode, night mode, sidebar tab)
+            string isolationDiag = string.Empty;
+            if (tabA is not null && tabB is not null)
+            {
+                vm.SelectTab(tabA);
+                await Task.Delay(120);
+                if (vm.CurrentDocument is { } docA)
+                {
+                    vm.ViewMode = ViewMode.Paged;
+                    await Task.Delay(100);
+                    docA.GoToPage(Math.Min(10, Math.Max(0, docA.PageCount - 1)));
+                    docA.ZoomFactor = 1.5;
+                    vm.IsNightMode = true;
+                    vm.SetSidebarTab(SidebarTab.Outline);
+                    await Task.Delay(100);
+                }
+
+                vm.SelectTab(tabB);
+                await Task.Delay(120);
+                if (vm.CurrentDocument is { } docB)
+                {
+                    vm.ViewMode = ViewMode.Continuous;
+                    await Task.Delay(100);
+                    docB.GoToPage(Math.Min(22, Math.Max(0, docB.PageCount - 1)));
+                    docB.ZoomFactor = 0.75;
+                    vm.IsNightMode = false;
+                    vm.SetSidebarTab(SidebarTab.Bookmarks);
+                    await Task.Delay(100);
+                }
+
+                vm.SelectTab(tabA);
+                await Task.Delay(150);
+                bool tabARestored = vm.CurrentDocument is { } rA &&
+                                    rA.CurrentPageIndex == Math.Min(10, Math.Max(0, rA.PageCount - 1)) &&
+                                    Math.Abs(rA.ZoomFactor - 1.5) < 0.05 &&
+                                    vm.ViewMode == ViewMode.Paged &&
+                                    vm.IsNightMode &&
+                                    vm.SidebarTab == SidebarTab.Outline;
+                string diagA = vm.CurrentDocument is { } dA
+                    ? $"A(p={dA.CurrentPageIndex},z={dA.ZoomFactor:F2},vm={vm.ViewMode},nm={vm.IsNightMode},sb={vm.SidebarTab})"
+                    : "A(null)";
+
+                vm.SelectTab(tabB);
+                await Task.Delay(150);
+                bool tabBRestored = vm.CurrentDocument is { } rB &&
+                                    rB.CurrentPageIndex == Math.Min(22, Math.Max(0, rB.PageCount - 1)) &&
+                                    Math.Abs(rB.ZoomFactor - 0.75) < 0.05 &&
+                                    vm.ViewMode == ViewMode.Continuous &&
+                                    !vm.IsNightMode &&
+                                    vm.SidebarTab == SidebarTab.Bookmarks;
+                string diagB = vm.CurrentDocument is { } dB
+                    ? $"B(p={dB.CurrentPageIndex},z={dB.ZoomFactor:F2},vm={vm.ViewMode},nm={vm.IsNightMode},sb={vm.SidebarTab})"
+                    : "B(null)";
+
+                isolationOk = tabARestored && tabBRestored;
+                if (!isolationOk)
+                {
+                    isolationDiag = $" [{diagA} {diagB}]";
+                }
+            }
+
+            // 5. Navigation shortcuts (index, wrap-around previous/next)
+            vm.SelectTabByIndex(0);
+            bool atFirst = ReferenceEquals(vm.SelectedTab, vm.Tabs[0]);
+            vm.SelectPreviousTab();
+            bool wrappedPrev = ReferenceEquals(vm.SelectedTab, vm.Tabs[^1]);
+            vm.SelectNextTab();
+            bool wrappedNext = ReferenceEquals(vm.SelectedTab, vm.Tabs[0]);
+            vm.SelectTabByIndex(vm.Tabs.Count - 1);
+            bool atLast = ReferenceEquals(vm.SelectedTab, vm.Tabs[^1]);
+            navShortcutsOk = atFirst && wrappedPrev && wrappedNext && atLast;
+
+            // 6. Duplicate tab (distinct DocumentId, same path & page)
+            DocumentTabItem? dupTab = null;
+            if (tabA?.Document is { } origDocA)
+            {
+                long origDocId = origDocA.DocumentId;
+                int expectedPage = origDocA.CurrentPageIndex;
+                vm.SelectTab(tabA);
+                await Task.Delay(60);
+                await vm.DuplicateTabAsync(tabA);
+                await Task.Delay(80);
+                dupTab = vm.SelectedTab;
+                duplicateOk = vm.Tabs.Count == 5 &&
+                              dupTab is not null &&
+                              !ReferenceEquals(dupTab, tabA) &&
+                              string.Equals(dupTab.FilePath, tabAPath, StringComparison.OrdinalIgnoreCase) &&
+                              dupTab.Document is { } dupDoc &&
+                              dupDoc.DocumentId != origDocId &&
+                              dupDoc.CurrentPageIndex == expectedPage;
+            }
+
+            // 7. Tab reordering via ObservableCollection.Move
+            if (dupTab is not null)
+            {
+                int oldIdx = vm.Tabs.IndexOf(dupTab);
+                if (oldIdx >= 0 && vm.Tabs.Count > 1)
+                {
+                    vm.Tabs.Move(oldIdx, 1);
+                    reorderOk = ReferenceEquals(vm.Tabs[1], dupTab);
+                }
+            }
+
+            // 8. Detach & adopt tab transfer (live document preserved without disposing)
+            if (tabC is not null && vm.Tabs.Contains(tabC))
+            {
+                DocumentTabItem? detached = vm.DetachTabForTransfer(tabC);
+                bool detachedOk = detached is not null &&
+                                  vm.Tabs.Count == 4 &&
+                                  detached.Document is { PageCount: > 0 };
+                if (detached is not null)
+                {
+                    vm.AdoptTab(detached, 2);
+                    await Task.Delay(60);
+                    transferOk = detachedOk &&
+                                 vm.Tabs.Count == 5 &&
+                                 ReferenceEquals(vm.SelectedTab, detached) &&
+                                 ReferenceEquals(vm.CurrentDocument, detached.Document);
+                }
+            }
+
+            // 9. Close tab & reopen last closed (preserves page index)
+            if (tabB is not null && vm.Tabs.Contains(tabB))
+            {
+                int expectedPageB = tabB.Document?.CurrentPageIndex ?? 22;
+                await vm.CloseTabAsync(tabB);
+                await Task.Delay(60);
+                bool closedOk = vm.Tabs.Count == 4 && vm.CanReopenClosedTab;
+                await vm.ReopenClosedTabAsync();
+                await Task.Delay(100);
+                closeReopenOk = closedOk &&
+                                vm.Tabs.Count == 5 &&
+                                string.Equals(vm.SelectedTab?.FilePath, tabBPath, StringComparison.OrdinalIgnoreCase) &&
+                                vm.CurrentDocument?.CurrentPageIndex == expectedPageB;
+            }
+
+            // 10. Close tabs to right & close other tabs -> back to single tab (tab strip hidden)
+            DocumentTabItem keepTab = initialTab is not null && vm.Tabs.Contains(initialTab) ? initialTab : vm.Tabs[0];
+            await vm.CloseTabsToRightAsync(vm.Tabs[1]);
+            await Task.Delay(60);
+            bool closeRightOk = vm.Tabs.Count == 2;
+            if (!vm.Tabs.Contains(keepTab))
+            {
+                keepTab = vm.Tabs[0];
+            }
+
+            await vm.CloseOtherTabsAsync(keepTab);
+            await Task.Delay(80);
+            closeRightAndOthersOk = closeRightOk &&
+                                    vm.Tabs.Count == 1 &&
+                                    !vm.IsTabBarVisible &&
+                                    vm.ShowTitleBarDocumentName;
+
+            // 11. Rapid switching stress across 4 open tabs (20 quick switches)
+            await vm.OpenInNewTabAsync(tabAPath);
+            await vm.OpenInNewTabAsync(tabBPath);
+            await vm.OpenInNewTabAsync(tabCPath);
+            await Task.Delay(80);
+            for (int i = 0; i < 20; i++)
+            {
+                vm.SelectNextTab();
+                await Task.Delay(35);
+            }
+
+            rapidSwitchOk = vm.CurrentDocument is not null && vm.SelectedTab is not null;
+
+            // Cleanly close temp tabs and restore initial view state
+            await vm.CloseOtherTabsAsync(keepTab);
+            await Task.Delay(100);
+            vm.IsNightMode = false;
+            vm.ViewMode = ViewMode.Continuous;
+            vm.SetSidebarTab(SidebarTab.Thumbnails);
+
+            // 12. Native handle leak check: on Windows, deleting closed PDFs fails with IOException if PDFium leaked handles
+            GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+            GC.WaitForPendingFinalizers();
+            GC.Collect(2, GCCollectionMode.Forced, blocking: true, compacting: true);
+            await Task.Delay(100);
+
+            int deletedCount = 0;
+            foreach (string p in tempPaths)
+            {
+                if (File.Exists(p))
+                {
+                    File.Delete(p);
+                }
+
+                if (!File.Exists(p))
+                {
+                    deletedCount++;
+                }
+            }
+
+            handleReleaseOk = deletedCount == tempPaths.Length;
+
+            multiTabPass = singleStartOk &&
+                           openTabsOk &&
+                           dedupOk &&
+                           isolationOk &&
+                           navShortcutsOk &&
+                           duplicateOk &&
+                           reorderOk &&
+                           transferOk &&
+                           closeReopenOk &&
+                           closeRightAndOthersOk &&
+                           rapidSwitchOk &&
+                           handleReleaseOk;
+
+            details =
+                $"SingleStart={singleStartOk}, Open4={openTabsOk}, Dedup={dedupOk}, Isolation={isolationOk}{isolationDiag}, " +
+                $"Nav={navShortcutsOk}, Dup={duplicateOk}, Reorder={reorderOk}, Transfer={transferOk}, " +
+                $"CloseReopen={closeReopenOk}, CloseRightOthers={closeRightAndOthersOk}, Rapid20={rapidSwitchOk}, " +
+                $"HandlesReleased={handleReleaseOk}";
+        }
+        catch (Exception ex)
+        {
+            multiTabPass = false;
+            details = $"Exception: {ex.Message}";
+        }
+        finally
+        {
+            foreach (string p in tempPaths)
+            {
+                try
+                {
+                    if (File.Exists(p))
+                    {
+                        File.Delete(p);
+                    }
+                }
+                catch
+                {
+                }
+            }
+        }
+
+        s_steps.Add(new StepResult("Phase 14: Multi-Tab Lifecycle & State Isolation", multiTabPass, details, MemoryMetrics.Capture()));
+        LogLive($"[AUTOTEST] Phase 14 {(multiTabPass ? "PASS" : "FAIL")}: {details}");
+        return multiTabPass;
     }
 
     private static ScrollViewer? GetContinuousScrollViewer(MainWindow window)

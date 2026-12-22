@@ -1902,6 +1902,162 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "Fenstergröße und maximierten Zustand für jedes PDF separat speichern und wiederherstellen"
+    },
+    "TabContext_Close": {
+      "en": "Close tab",
+      "value": "Tab schließen"
+    },
+    "TabContext_CloseOthers": {
+      "en": "Close other tabs",
+      "value": "Andere Tabs schließen"
+    },
+    "TabContext_CloseToRight": {
+      "en": "Close tabs to the right",
+      "value": "Tabs rechts davon schließen"
+    },
+    "TabContext_Duplicate": {
+      "en": "Duplicate tab",
+      "value": "Tab duplizieren"
+    },
+    "TabContext_MoveToNewWindow": {
+      "en": "Move to new window",
+      "value": "In neues Fenster verschieben"
+    },
+    "TabContext_ReopenClosed": {
+      "en": "Reopen last closed",
+      "value": "Zuletzt geschlossenen Tab erneut öffnen"
+    },
+    "Tab_AddButtonTooltip": {
+      "en": "Open PDF in new tab (Ctrl+T)",
+      "value": "PDF in neuem Tab öffnen (Strg+T)"
+    },
+    "Tab_HibernatedTooltipSuffix": {
+      "en": "(Sleeping to save memory)",
+      "value": "(Im Ruhemodus, um Speicher zu sparen)"
+    },
+    "MissingClosedTab_InfoBarTitle": {
+      "en": "File not found",
+      "value": "Datei nicht gefunden"
+    },
+    "MissingClosedTab_InfoBarMessageFormat": {
+      "en": "\"{0}\" could not be reopened because it was moved or deleted.",
+      "value": "„{0}“ konnte nicht erneut geöffnet werden, da sie verschoben oder gelöscht wurde."
+    },
+    "TabAlreadyOpen_InfoBarTitle": {
+      "en": "Document already open",
+      "value": "Dokument bereits geöffnet"
+    },
+    "TabAlreadyOpen_InfoBarMessageFormat": {
+      "en": "\"{0}\" is already open in a tab.",
+      "value": "„{0}“ ist bereits in einem Tab geöffnet."
+    },
+    "Settings_Viewing_DefaultOpenHeader.Text": {
+      "en": "Default open behavior",
+      "value": "Standardverhalten beim Öffnen"
+    },
+    "Settings_Viewing_DefaultOpenDescription.Text": {
+      "en": "Choose whether opening a PDF defaults to a new tab or a new window",
+      "value": "Wählen Sie, ob eine PDF-Datei standardmäßig in einem neuen Tab oder einem neuen Fenster geöffnet wird"
+    },
+    "Settings_Viewing_DefaultOpenNewTab.Content": {
+      "en": "New tab",
+      "value": "Neuer Tab"
+    },
+    "Settings_Viewing_DefaultOpenNewWindow.Content": {
+      "en": "New window",
+      "value": "Neues Fenster"
+    },
+    "OpenMenu_OpenInNewTab": {
+      "en": "Open in new tab…",
+      "value": "In neuem Tab öffnen…"
+    },
+    "OpenMenu_OpenInNewWindow": {
+      "en": "Open in new window…",
+      "value": "In neuem Fenster öffnen…"
+    },
+    "OpenMenu_ReopenClosed": {
+      "en": "Reopen last closed",
+      "value": "Zuletzt geschlossenen Tab erneut öffnen"
+    },
+    "OpenMenu_RecentPlaceholder": {
+      "en": "Recent documents (coming soon)",
+      "value": "Zuletzt verwendete Dokumente (demnächst)"
+    },
+    "Settings_Viewing_ShowRecentHeader.Text": {
+      "en": "Show recent documents",
+      "value": "Zuletzt verwendete Dokumente anzeigen"
+    },
+    "Settings_Viewing_ShowRecentDescription.Text": {
+      "en": "Display recently opened PDFs on the Home screen and in the Open dropdown menu",
+      "value": "Zuletzt geöffnete PDFs auf der Startseite und im Öffnen-Menü anzeigen"
+    },
+    "Home_Title.Text": {
+      "en": "Recent documents",
+      "value": "Zuletzt verwendete Dokumente"
+    },
+    "Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Open a PDF file (Ctrl+O)",
+      "value": "Eine PDF-Datei öffnen (Strg+O)"
+    },
+    "Home_OpenFileButtonText.Text": {
+      "en": "Open file…",
+      "value": "Datei öffnen…"
+    },
+    "Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Close",
+      "value": "Schließen"
+    },
+    "Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Return to open document (Esc)",
+      "value": "Zum geöffneten Dokument zurückkehren (Esc)"
+    },
+    "Home_ContextOpen": {
+      "en": "Open",
+      "value": "Öffnen"
+    },
+    "Home_ContextOpenNewWindow": {
+      "en": "Open in new window",
+      "value": "In neuem Fenster öffnen"
+    },
+    "Home_ContextOpenLocation": {
+      "en": "Open file location",
+      "value": "Dateispeicherort öffnen"
+    },
+    "Home_ContextRemove": {
+      "en": "Remove from recent",
+      "value": "Aus Liste entfernen"
+    },
+    "Home_LocationLocal": {
+      "en": "Local folder",
+      "value": "Lokaler Ordner"
+    },
+    "Home_LocationNetwork": {
+      "en": "Network location",
+      "value": "Netzwerkpfad"
+    },
+    "Home_FavoritesTitle.Text": {
+      "en": "Favorites",
+      "value": "Favoriten"
+    },
+    "Home_PinTooltip": {
+      "en": "Pin to Favorites",
+      "value": "An Favoriten anheften"
+    },
+    "Home_UnpinTooltip": {
+      "en": "Unpin from Favorites",
+      "value": "Aus Favoriten lösen"
+    },
+    "Home_RemoveRecentTooltip": {
+      "en": "Remove from recent",
+      "value": "Aus Liste entfernen"
+    },
+    "Home_PinnedLimitTitle": {
+      "en": "Favorites limit reached",
+      "value": "Favoritenlimit erreicht"
+    },
+    "Home_PinnedLimitMessage": {
+      "en": "You can pin up to 10 favorite PDF documents.",
+      "value": "Sie können bis zu 10 PDF-Dokumente als Favoriten anheften."
     }
   }
 }

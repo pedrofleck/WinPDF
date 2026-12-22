@@ -483,4 +483,43 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Nieuw venster</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Venstergrootte per document onthouden</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Sla de venstergrootte en gemaximaliseerde status voor elk PDF-bestand afzonderlijk op en herstel deze</value></data>
+  <data name="TabContext_Close" xml:space="preserve"><value>Tabblad sluiten</value></data>
+  <data name="TabContext_CloseOthers" xml:space="preserve"><value>Overige tabbladen sluiten</value></data>
+  <data name="TabContext_CloseToRight" xml:space="preserve"><value>Tabbladen rechts sluiten</value></data>
+  <data name="TabContext_Duplicate" xml:space="preserve"><value>Tabblad dupliceren</value></data>
+  <data name="TabContext_MoveToNewWindow" xml:space="preserve"><value>Verplaatsen naar nieuw venster</value></data>
+  <data name="TabContext_ReopenClosed" xml:space="preserve"><value>Laatst gesloten opnieuw openen</value></data>
+  <data name="Tab_AddButtonTooltip" xml:space="preserve"><value>PDF openen in nieuw tabblad (Ctrl+T)</value></data>
+  <data name="Tab_HibernatedTooltipSuffix" xml:space="preserve"><value>(In slaapstand om geheugen te besparen)</value></data>
+  <data name="MissingClosedTab_InfoBarTitle" xml:space="preserve"><value>Bestand niet gevonden</value></data>
+  <data name="MissingClosedTab_InfoBarMessageFormat" xml:space="preserve"><value>&quot;{0}&quot; kan niet opnieuw worden geopend omdat het is verplaatst of verwijderd.</value></data>
+  <data name="TabAlreadyOpen_InfoBarTitle" xml:space="preserve"><value>Document is al geopend</value></data>
+  <data name="TabAlreadyOpen_InfoBarMessageFormat" xml:space="preserve"><value>&quot;{0}&quot; is al geopend in een tabblad.</value></data>
+  <data name="Settings_Viewing_DefaultOpenHeader.Text" xml:space="preserve"><value>Standaard openingsgedrag</value></data>
+  <data name="Settings_Viewing_DefaultOpenDescription.Text" xml:space="preserve"><value>Kies of het openen van een PDF standaard in een nieuw tabblad of een nieuw venster gebeurt</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewTab.Content" xml:space="preserve"><value>Nieuw tabblad</value></data>
+  <data name="Settings_Viewing_DefaultOpenNewWindow.Content" xml:space="preserve"><value>Nieuw venster</value></data>
+  <data name="OpenMenu_OpenInNewTab" xml:space="preserve"><value>Openen in nieuw tabblad…</value></data>
+  <data name="OpenMenu_OpenInNewWindow" xml:space="preserve"><value>Openen in nieuw venster…</value></data>
+  <data name="OpenMenu_ReopenClosed" xml:space="preserve"><value>Laatst gesloten opnieuw openen</value></data>
+  <data name="OpenMenu_RecentPlaceholder" xml:space="preserve"><value>Recente documenten (binnenkort)</value></data>
+  <data name="Settings_Viewing_ShowRecentHeader.Text" xml:space="preserve"><value>Recente documenten weergeven</value></data>
+  <data name="Settings_Viewing_ShowRecentDescription.Text" xml:space="preserve"><value>Recent geopende PDF&apos;s weergeven op het startscherm en in het menu Openen</value></data>
+  <data name="Home_Title.Text" xml:space="preserve"><value>Recente documenten</value></data>
+  <data name="Home_OpenFileButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Een PDF-bestand openen (Ctrl+O)</value></data>
+  <data name="Home_OpenFileButtonText.Text" xml:space="preserve"><value>Bestand openen…</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sluiten</value></data>
+  <data name="Home_CloseButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Terug naar geopend document (Esc)</value></data>
+  <data name="Home_ContextOpen" xml:space="preserve"><value>Openen</value></data>
+  <data name="Home_ContextOpenNewWindow" xml:space="preserve"><value>Openen in nieuw venster</value></data>
+  <data name="Home_ContextOpenLocation" xml:space="preserve"><value>Bestandslocatie openen</value></data>
+  <data name="Home_ContextRemove" xml:space="preserve"><value>Verwijderen uit recent</value></data>
+  <data name="Home_LocationLocal" xml:space="preserve"><value>Lokale map</value></data>
+  <data name="Home_LocationNetwork" xml:space="preserve"><value>Netwerklocatie</value></data>
+  <data name="Home_FavoritesTitle.Text" xml:space="preserve"><value>Favorieten</value></data>
+  <data name="Home_PinTooltip" xml:space="preserve"><value>Vastmaken aan favorieten</value></data>
+  <data name="Home_UnpinTooltip" xml:space="preserve"><value>Losmaken van favorieten</value></data>
+  <data name="Home_RemoveRecentTooltip" xml:space="preserve"><value>Verwijderen uit recent</value></data>
+  <data name="Home_PinnedLimitTitle" xml:space="preserve"><value>Limiet voor favorieten bereikt</value></data>
+  <data name="Home_PinnedLimitMessage" xml:space="preserve"><value>U kunt maximaal 10 favoriete PDF-documenten vastmaken.</value></data>
 </root>
