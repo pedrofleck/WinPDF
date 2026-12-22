@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:mp="http://schemas.microsoft.com/appx/manifest/foundation/windows10/phone" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap rescap mp">
   <!--
     IMPORTANT: Before uploading to Microsoft Partner Center, replace Identity/@Name, Identity/@Publisher,
@@ -10,7 +10,7 @@
   <Identity Name="Fluentify.WinPDFReader" Publisher="CN=5F17820B-6BBD-44DE-BB19-E4480D7D4192" Version="0.6.4.0" />
   <mp:PhoneIdentity PhoneProductId="00000000-0000-0000-0000-000000000000" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
   <Properties>
-    <DisplayName>WinPDF</DisplayName>
+    <DisplayName>WinPDF Reader</DisplayName>
     <PublisherDisplayName>Fluentify</PublisherDisplayName>
     <Logo>Assets\Store\StoreLogo.png</Logo>
   </Properties>

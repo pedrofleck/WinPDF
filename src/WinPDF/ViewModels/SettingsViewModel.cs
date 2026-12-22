@@ -23,7 +23,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     /// <summary>
     /// Pix key (email) for voluntary project support in Brazil.
     /// </summary>
-    public const string SupportPixKey = "fluentify@outlook.com";
+    public const string SupportPixKey = "fluentifyapps@outlook.com";
 
     private readonly ShellViewModel _shellViewModel;
     private readonly ISettingsService _settingsService;
