@@ -87,8 +87,26 @@
                     <TextBlock
                         x:Uid="Home_FavoritesTitle"
                         Style="{StaticResource TitleTextBlockStyle}" />
-                    <ItemsRepeater
-                        x:Name="PinnedDocumentsRepeater"
+                    <Grid>
+                        <Border
+                            x:Name="PinnedDropSlotPlaceholder"
+                            Width="196"
+                            Height="296"
+                            CornerRadius="8"
+                            BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"
+                            BorderThickness="1.5"
+                            Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                            Opacity="0.55"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed">
+                            <Border.RenderTransform>
+                                <TranslateTransform x:Name="PinnedDropSlotTransform" />
+                            </Border.RenderTransform>
+                        </Border>
+                        <ItemsRepeater
+                            x:Name="PinnedDocumentsRepeater"
                         ItemsSource="{x:Bind PinnedItems, Mode=OneWay}"
                         ElementPrepared="OnCardElementPrepared"
                         ElementClearing="OnCardElementClearing">
@@ -244,7 +262,8 @@
                                 </Grid>
                             </DataTemplate>
                         </ItemsRepeater.ItemTemplate>
-                    </ItemsRepeater>
+                        </ItemsRepeater>
+                    </Grid>
                 </StackPanel>
 
                 <!-- Recent documents section -->

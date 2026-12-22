@@ -56,8 +56,9 @@ public sealed partial class HomeView : UserControl
     private RecentDocumentItem? _draggedPinnedItem;
     private Border? _draggedPinnedSurface;
     private Grid? _draggedPinnedGrid;
-    private Border? _highlightedTargetSurface;
+    private int _dragSourceIndex = -1;
     private int _dragTargetIndex = -1;
+    private readonly Dictionary<int, Vector3> _activeMakeWayOffsets = [];
 
     /// <summary>
     /// Gets the observable collection of pinned favorite document cards (up to 10).
@@ -476,6 +477,7 @@ public sealed partial class HomeView : UserControl
         try
         {
             ElementCompositionPreview.GetElementVisual(args.Element).ImplicitAnimations = null;
+            SetElementTranslationImmediate(args.Element, Vector3.Zero);
         }
         catch
         {
@@ -673,7 +675,8 @@ public sealed partial class HomeView : UserControl
         _draggedPinnedItem = item;
         _draggedPinnedSurface = surface;
         _draggedPinnedGrid = grid;
-        _dragTargetIndex = PinnedItems.IndexOf(item);
+        _dragSourceIndex = PinnedItems.IndexOf(item);
+        _dragTargetIndex = _dragSourceIndex;
 
         if (isTouch)
         {
@@ -743,6 +746,12 @@ public sealed partial class HomeView : UserControl
             _draggedPinnedSurface.BorderBrush = accent;
             _draggedPinnedSurface.BorderThickness = new Thickness(2);
         }
+
+        _activeMakeWayOffsets.Clear();
+        (double slotX, double slotY) = GetPinnedSlotOrigin(Math.Max(0, _dragTargetIndex));
+        PinnedDropSlotTransform.X = slotX;
+        PinnedDropSlotTransform.Y = slotY;
+        PinnedDropSlotPlaceholder.Visibility = Visibility.Visible;
     }
 
     private void OnPinnedCardPointerMoved(object sender, PointerRoutedEventArgs e)
@@ -794,9 +803,25 @@ public sealed partial class HomeView : UserControl
         }
 
         int targetIndex = ComputePinnedDropIndex(current);
-        _dragTargetIndex = targetIndex;
-        UpdateTargetCardHighlight(targetIndex);
+        if (targetIndex != _dragTargetIndex)
+        {
+            _dragTargetIndex = targetIndex;
+            UpdateMakeWayAnimations(targetIndex);
+        }
+
         e.Handled = true;
+    }
+
+    private (double X, double Y) GetPinnedSlotOrigin(int slotIndex)
+    {
+        double colSpacing = PinnedGridLayout?.MinColumnSpacing ?? MinColumnSpacingDip;
+        double colStep = CardWidthDip + colSpacing;
+        double rowStep = CardHeightDip + RowSpacingDip;
+        double repeaterWidth = Math.Max(CardWidthDip, PinnedDocumentsRepeater.ActualWidth);
+        int cols = Math.Max(1, (int)Math.Floor((repeaterWidth + colSpacing + 1.0) / colStep));
+
+        int clamped = Math.Max(0, slotIndex);
+        return ((clamped % cols) * colStep, (clamped / cols) * rowStep);
     }
 
     private int ComputePinnedDropIndex(Point ptInRepeater)
@@ -818,35 +843,106 @@ public sealed partial class HomeView : UserControl
         return Math.Clamp((row * cols) + col, 0, count - 1);
     }
 
-    private void UpdateTargetCardHighlight(int targetIndex)
+    private void UpdateMakeWayAnimations(int targetIndex)
     {
-        Border? nextTarget = null;
-        if (targetIndex >= 0 &&
-            targetIndex < PinnedItems.Count &&
-            PinnedDocumentsRepeater.TryGetElement(targetIndex) is Grid targetGrid &&
-            !ReferenceEquals(targetGrid, _draggedPinnedGrid) &&
-            targetGrid.FindName("CardSurface") is Border surface)
-        {
-            nextTarget = surface;
-        }
+        (double slotX, double slotY) = GetPinnedSlotOrigin(targetIndex);
+        PinnedDropSlotTransform.X = slotX;
+        PinnedDropSlotTransform.Y = slotY;
 
-        if (ReferenceEquals(_highlightedTargetSurface, nextTarget))
+        int sourceIndex = _dragSourceIndex;
+        int count = PinnedItems.Count;
+        for (int i = 0; i < count; i++)
         {
-            return;
-        }
+            if (i == sourceIndex)
+            {
+                continue;
+            }
 
-        if (_highlightedTargetSurface is not null)
-        {
-            RestoreCardBorder(_highlightedTargetSurface);
-        }
+            int visualSlot;
+            if (targetIndex > sourceIndex && i > sourceIndex && i <= targetIndex)
+            {
+                visualSlot = i - 1;
+            }
+            else if (targetIndex < sourceIndex && i >= targetIndex && i < sourceIndex)
+            {
+                visualSlot = i + 1;
+            }
+            else
+            {
+                visualSlot = i;
+            }
 
-        _highlightedTargetSurface = nextTarget;
-        if (_highlightedTargetSurface is not null &&
-            TryGetThemeBrush("AccentFillColorDefaultBrush") is Brush accent)
-        {
-            _highlightedTargetSurface.BorderBrush = accent;
-            _highlightedTargetSurface.BorderThickness = new Thickness(2);
+            (double srcX, double srcY) = GetPinnedSlotOrigin(i);
+            (double dstX, double dstY) = GetPinnedSlotOrigin(visualSlot);
+            Vector3 delta = new((float)(dstX - srcX), (float)(dstY - srcY), 0f);
+
+            if (_activeMakeWayOffsets.TryGetValue(i, out Vector3 prev) && prev == delta)
+            {
+                continue;
+            }
+
+            _activeMakeWayOffsets[i] = delta;
+            if (PinnedDocumentsRepeater.TryGetElement(i) is Grid cardGrid)
+            {
+                AnimateElementTranslation(cardGrid, delta, durationMs: 220);
+            }
         }
+    }
+
+    private static void AnimateElementTranslation(UIElement element, Vector3 target, int durationMs = 220)
+    {
+        try
+        {
+            ElementCompositionPreview.SetIsTranslationEnabled(element, true);
+            Visual visual = ElementCompositionPreview.GetElementVisual(element);
+            Compositor compositor = visual.Compositor;
+
+            Vector3KeyFrameAnimation anim = compositor.CreateVector3KeyFrameAnimation();
+            anim.Duration = TimeSpan.FromMilliseconds(durationMs);
+            CubicBezierEasingFunction ease = compositor.CreateCubicBezierEasingFunction(
+                new Vector2(0.16f, 1.0f),
+                new Vector2(0.3f, 1.0f));
+            anim.InsertKeyFrame(1.0f, target, ease);
+            visual.StartAnimation("Translation", anim);
+        }
+        catch
+        {
+        }
+    }
+
+    private static void SetElementTranslationImmediate(UIElement element, Vector3 value)
+    {
+        try
+        {
+            ElementCompositionPreview.SetIsTranslationEnabled(element, true);
+            Visual visual = ElementCompositionPreview.GetElementVisual(element);
+            visual.StopAnimation("Translation");
+            visual.Properties.InsertVector3("Translation", value);
+        }
+        catch
+        {
+        }
+    }
+
+    private void ReattachPinnedImplicitAnimationsLater()
+    {
+        DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
+        {
+            int count = PinnedItems.Count;
+            for (int i = 0; i < count; i++)
+            {
+                if (PinnedDocumentsRepeater.TryGetElement(i) is Grid cardGrid && cardGrid.IsLoaded)
+                {
+                    try
+                    {
+                        AttachOffsetImplicitAnimation(cardGrid);
+                    }
+                    catch
+                    {
+                    }
+                }
+            }
+        });
     }
 
     private void OnPinnedCardPointerReleased(object sender, PointerRoutedEventArgs e)
@@ -860,9 +956,11 @@ public sealed partial class HomeView : UserControl
 
         RecentDocumentItem? item = _draggedPinnedItem;
         Border? surface = _draggedPinnedSurface;
+        Grid? draggedGrid = _draggedPinnedGrid;
         bool wasDragging = _isDraggingPinnedCard;
         bool movedSignificantly = _pinnedDragMovedSignificantly;
         bool wasTouch = _pinnedPressIsTouch;
+        int oldIndex = _dragSourceIndex;
         int targetIndex = _dragTargetIndex;
 
         Point current = e.GetCurrentPoint(PinnedDocumentsRepeater).Position;
@@ -871,33 +969,86 @@ public sealed partial class HomeView : UserControl
         double dist = Math.Sqrt((dx * dx) + (dy * dy));
 
         surface?.ReleasePointerCapture(e.Pointer);
-        AbortPinnedDragState();
+        PinnedDropSlotPlaceholder.Visibility = Visibility.Collapsed;
 
         if (_viewModel is null || item is null)
         {
+            AbortPinnedDragState();
             return;
         }
 
         if (wasDragging)
         {
             e.Handled = true;
-            if (movedSignificantly)
+            if (movedSignificantly && oldIndex >= 0 && targetIndex >= 0 && oldIndex != targetIndex)
             {
-                int oldIndex = PinnedItems.IndexOf(item);
-                if (oldIndex >= 0 && targetIndex >= 0 && oldIndex != targetIndex)
+                (double oldX, double oldY) = GetPinnedSlotOrigin(oldIndex);
+                (double newX, double newY) = GetPinnedSlotOrigin(targetIndex);
+                Vector3 residual = new((float)((oldX + dx) - newX), (float)((oldY + dy) - newY), 0f);
+
+                int count = PinnedItems.Count;
+                for (int i = 0; i < count; i++)
                 {
-                    PinnedItems.Move(oldIndex, targetIndex);
-                    _viewModel.SettingsService.ReorderPinnedFile(item.FilePath, targetIndex);
+                    if (PinnedDocumentsRepeater.TryGetElement(i) is Grid cardGrid)
+                    {
+                        try
+                        {
+                            ElementCompositionPreview.GetElementVisual(cardGrid).ImplicitAnimations = null;
+                        }
+                        catch
+                        {
+                        }
+
+                        SetElementTranslationImmediate(cardGrid, Vector3.Zero);
+                    }
                 }
+
+                ResetDraggedCardVisual(surface, draggedGrid);
+                ClearPinnedDragFields();
+
+                PinnedItems.Move(oldIndex, targetIndex);
+                _viewModel.SettingsService.ReorderPinnedFile(item.FilePath, targetIndex);
+
+                if ((PinnedDocumentsRepeater.TryGetElement(targetIndex) as Grid ?? draggedGrid) is Grid movedGrid)
+                {
+                    SetElementTranslationImmediate(movedGrid, residual);
+                    AnimateElementTranslation(movedGrid, Vector3.Zero, durationMs: 180);
+                }
+
+                ReattachPinnedImplicitAnimationsLater();
             }
-            else if (wasTouch && surface is not null)
+            else
             {
-                ShowCardContextFlyout(surface, item);
+                ResetDraggedCardVisual(surface, draggedGrid);
+                ClearPinnedDragFields();
+
+                if (draggedGrid is not null)
+                {
+                    SetElementTranslationImmediate(draggedGrid, new Vector3((float)dx, (float)dy, 0f));
+                    AnimateElementTranslation(draggedGrid, Vector3.Zero, durationMs: 180);
+                }
+
+                int count = PinnedItems.Count;
+                for (int i = 0; i < count; i++)
+                {
+                    if (i != oldIndex && PinnedDocumentsRepeater.TryGetElement(i) is Grid cardGrid)
+                    {
+                        AnimateElementTranslation(cardGrid, Vector3.Zero, durationMs: 180);
+                    }
+                }
+
+                ReattachPinnedImplicitAnimationsLater();
+
+                if (!movedSignificantly && wasTouch && surface is not null)
+                {
+                    ShowCardContextFlyout(surface, item);
+                }
             }
 
             return;
         }
 
+        AbortPinnedDragState();
         if (dist < TapMoveToleranceDip)
         {
             e.Handled = true;
@@ -921,57 +1072,76 @@ public sealed partial class HomeView : UserControl
         }
     }
 
-    private void AbortPinnedDragState()
+    private void ResetDraggedCardVisual(Border? surface, Grid? grid)
     {
-        _touchDragHoldTimer.Stop();
-
-        if (_highlightedTargetSurface is not null)
+        if (surface is not null)
         {
-            RestoreCardBorder(_highlightedTargetSurface);
-            _highlightedTargetSurface = null;
+            surface.ReleasePointerCaptures();
+            RestoreCardBorder(surface);
+            SetCardSurfaceHoverBackground(surface, hovered: false);
         }
 
-        if (_draggedPinnedSurface is not null)
+        if (grid is not null)
         {
-            _draggedPinnedSurface.ReleasePointerCaptures();
-            RestoreCardBorder(_draggedPinnedSurface);
-            SetCardSurfaceHoverBackground(_draggedPinnedSurface, hovered: false);
-            _draggedPinnedSurface = null;
-        }
-
-        if (_draggedPinnedGrid is not null)
-        {
-            Canvas.SetZIndex(_draggedPinnedGrid, 0);
-            _draggedPinnedGrid.Opacity = 1.0;
-            if (_draggedPinnedGrid.RenderTransform is CompositeTransform transform)
+            Canvas.SetZIndex(grid, 0);
+            grid.Opacity = 1.0;
+            if (grid.RenderTransform is CompositeTransform transform)
             {
                 transform.TranslateX = 0;
                 transform.TranslateY = 0;
                 transform.ScaleX = 1.0;
                 transform.ScaleY = 1.0;
             }
-
-            try
-            {
-                if (_draggedPinnedGrid.IsLoaded)
-                {
-                    AttachOffsetImplicitAnimation(_draggedPinnedGrid);
-                }
-            }
-            catch
-            {
-            }
-
-            _draggedPinnedGrid = null;
         }
+    }
 
+    private void ClearPinnedDragFields()
+    {
+        _activeMakeWayOffsets.Clear();
+        _draggedPinnedSurface = null;
+        _draggedPinnedGrid = null;
         _pinnedPressedPointerId = null;
         _pinnedPressedPointer = null;
         _pinnedPressIsTouch = false;
         _isDraggingPinnedCard = false;
         _pinnedDragMovedSignificantly = false;
         _draggedPinnedItem = null;
+        _dragSourceIndex = -1;
         _dragTargetIndex = -1;
+    }
+
+    private void AbortPinnedDragState()
+    {
+        _touchDragHoldTimer.Stop();
+        PinnedDropSlotPlaceholder.Visibility = Visibility.Collapsed;
+
+        int count = PinnedItems.Count;
+        for (int i = 0; i < count; i++)
+        {
+            if (PinnedDocumentsRepeater.TryGetElement(i) is Grid cardGrid)
+            {
+                SetElementTranslationImmediate(cardGrid, Vector3.Zero);
+            }
+        }
+
+        Grid? draggedGrid = _draggedPinnedGrid;
+        ResetDraggedCardVisual(_draggedPinnedSurface, draggedGrid);
+
+        if (draggedGrid is not null)
+        {
+            try
+            {
+                if (draggedGrid.IsLoaded)
+                {
+                    AttachOffsetImplicitAnimation(draggedGrid);
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        ClearPinnedDragFields();
     }
 
     private void RestoreCardBorder(Border border)
