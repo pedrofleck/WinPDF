@@ -381,6 +381,7 @@ public sealed partial class PdfPageCanvas
 
         PointerPoint pt = e.GetCurrentPoint(this);
         bool isTouch = e.Pointer.PointerDeviceType == PointerDeviceType.Touch;
+        bool isPen = e.Pointer.PointerDeviceType == PointerDeviceType.Pen;
 
         if (isTouch && (_isTouchDraggingAnnotation || _isTouchResizingAnnotation))
         {
@@ -587,10 +588,6 @@ public sealed partial class PdfPageCanvas
             _observedDocument is not null)
         {
             bool isPenInput = e.Pointer.PointerDeviceType == PointerDeviceType.Pen;
-            if (isPenInput)
-            {
-                LockManipulationForPenPress();
-            }
 
             if (_observedDocument.SelectedAnnotation is { IsResizable: true } selectedResizable &&
                 selectedResizable.PageIndex == PageInfo.Index)
@@ -599,6 +596,11 @@ public sealed partial class PdfPageCanvas
                 AnnotationResizeHandle handle = HitTestResizeHandle(selectedResizable, pt.Position, out Rect origRectDip, hitRadiusDip: handleRadiusDip);
                 if (handle != AnnotationResizeHandle.None)
                 {
+                    if (isPenInput)
+                    {
+                        LockManipulationForPenPress();
+                    }
+
                     _resizingAnnotation = selectedResizable;
                     _activeResizeHandle = handle;
                     _isResizingAnnotation = true;
@@ -628,6 +630,11 @@ public sealed partial class PdfPageCanvas
             PdfAnnotationInfo? hitMovable = _observedDocument.HitTestAnnotation(PageInfo.Index, pressPdf.X, pressPdf.Y, tolerancePt: annotTolerancePt);
             if (hitMovable is { IsMovable: true })
             {
+                if (isPenInput)
+                {
+                    LockManipulationForPenPress();
+                }
+
                 _pressedMovableAnnotation = hitMovable;
                 _isDraggingAnnotation = false;
                 _annotationDragDeltaDip = default;
@@ -664,8 +671,14 @@ public sealed partial class PdfPageCanvas
             }
         }
 
-        // Detect Triple-Click (Mouse/Pen only; Touch uses 300ms hold + drag for selection and double-tap/2-finger tap for zoom)
-        if (!isTouch &&
+        bool isPenPrimaryTipPress = isPen &&
+                                    !pt.Properties.IsRightButtonPressed &&
+                                    !pt.Properties.IsBarrelButtonPressed &&
+                                    !pt.Properties.IsEraser;
+        bool useHoldToSelect = isTouch || isPenPrimaryTipPress;
+
+        // Detect Triple-Click (Mouse only; Touch and Pen use 300ms hold + drag for selection)
+        if (!useHoldToSelect &&
             sameSpot &&
             ((now - _lastDoubleTapTick <= MultiClickMaxIntervalMs) ||
              (_clickCount >= 2 && now - _lastClickTick <= MultiClickMaxIntervalMs)))
@@ -696,7 +709,7 @@ public sealed partial class PdfPageCanvas
         _lastClickTick = now;
         _lastClickDipPoint = pt.Position;
 
-        if (isTouch)
+        if (useHoldToSelect)
         {
             Point rootPt = XamlRoot?.Content is { } rootElem
                 ? e.GetCurrentPoint(rootElem).Position
@@ -712,6 +725,7 @@ public sealed partial class PdfPageCanvas
             _touchHoldSessionId = ++_selectionSessionId;
             _touchPointerId = e.Pointer.PointerId;
             _touchPointerRef = e.Pointer;
+            _isTouchHoldPointerTouch = isTouch;
             _touchPressTick = now;
             _touchPressDipPoint = pt.Position;
             _touchCurrentDipPoint = pt.Position;
@@ -737,7 +751,7 @@ public sealed partial class PdfPageCanvas
             bool isTouchPlacementTool = touchTool is AnnotationTool.TextNote or AnnotationTool.InsertText or AnnotationTool.InsertImage;
             if (!isTouchPlacementTool)
             {
-                _touchHoldMovableCandidate = _observedDocument?.HitTestAnnotation(PageInfo.Index, _touchPressPdfPoint.X, _touchPressPdfPoint.Y, tolerancePt: GetTouchAnnotationTolerancePt()) is { IsMovable: true } cand
+                _touchHoldMovableCandidate = isTouch && _observedDocument?.HitTestAnnotation(PageInfo.Index, _touchPressPdfPoint.X, _touchPressPdfPoint.Y, tolerancePt: GetTouchAnnotationTolerancePt()) is { IsMovable: true } cand
                     ? cand
                     : null;
                 _touchHoldTimer.Start();
@@ -748,6 +762,12 @@ public sealed partial class PdfPageCanvas
                 _touchHoldMovableCandidate = null;
             }
 
+            return;
+        }
+
+        if (isPen)
+        {
+            // Secondary pen contacts (barrel/right button or eraser tip) must not fall through to mouse drag selection.
             return;
         }
 
@@ -923,6 +943,21 @@ public sealed partial class PdfPageCanvas
             return;
         }
 
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
+            !_isPointerDown &&
+            e.Pointer.PointerId == _touchPointerId &&
+            (_isTouchWaitingForHold || _isTouchSelecting))
+        {
+            Point penPosDip = e.GetCurrentPoint(this).Position;
+            if (_isTouchSelecting)
+            {
+                e.Handled = true;
+            }
+
+            UpdateTouchSelectionDragPoint(penPosDip);
+            return;
+        }
+
         Point posDip = e.GetCurrentPoint(this).Position;
 
         if ((_shellViewModel ??= App.CurrentApp.Services.GetService<ShellViewModel>())?.ActiveTool == AnnotationTool.Shape)
@@ -1087,6 +1122,51 @@ public sealed partial class PdfPageCanvas
                 {
                     e.Handled = true;
                 }
+            }
+
+            return;
+        }
+
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
+            !_isPointerDown &&
+            e.Pointer.PointerId == _touchPointerId &&
+            (_isTouchWaitingForHold || _isTouchSelecting || _pendingTouchHoldOpenAnnot is not null))
+        {
+            Point penReleaseDip = e.GetCurrentPoint(this).Position;
+            _touchCurrentDipPoint = penReleaseDip;
+
+            if (_pendingTouchHoldOpenAnnot is { } pendingPenAnnot)
+            {
+                _pendingTouchHoldOpenAnnot = null;
+                StopTouchSelectionPolling();
+                e.Handled = true;
+                if (pendingPenAnnot.IsSignatureWidget && _observedDocument?.GetSignatureByIndex(pendingPenAnnot.SignatureIndex) is { } sig)
+                {
+                    SignatureClicked?.Invoke(this, sig, penReleaseDip);
+                }
+                else
+                {
+                    if (_observedDocument is not null)
+                    {
+                        _observedDocument.SelectedAnnotation = pendingPenAnnot;
+                    }
+
+                    AnnotationClicked?.Invoke(this, pendingPenAnnot, penReleaseDip);
+                }
+
+                return;
+            }
+
+            if (_isTouchSelecting)
+            {
+                e.Handled = true;
+                CompleteTouchSelectionSession(penReleaseDip);
+                return;
+            }
+
+            if (HandleTouchQuickRelease(penReleaseDip))
+            {
+                e.Handled = true;
             }
 
             return;
@@ -1262,6 +1342,29 @@ public sealed partial class PdfPageCanvas
             return;
         }
 
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
+            !_isPointerDown &&
+            e.Pointer.PointerId == _touchPointerId &&
+            (_isTouchWaitingForHold || _isTouchSelecting || _pendingTouchHoldOpenAnnot is not null))
+        {
+            if (GetPointerInfo(_touchPointerId, out POINTER_INFO penPi) &&
+                (penPi.pointerFlags & POINTER_FLAG_INCONTACT) != 0 &&
+                (penPi.pointerFlags & POINTER_FLAG_UP) == 0)
+            {
+                if (_isTouchWaitingForHold && !_isTouchSelecting && _pendingTouchHoldOpenAnnot is null)
+                {
+                    _isTouchWaitingForCanceledTap = true;
+                    StartTouchSelectionPolling();
+                }
+
+                return;
+            }
+
+            _pendingTouchHoldOpenAnnot = null;
+            CancelTouchSelectionAndHold();
+            return;
+        }
+
         if (e.Pointer.PointerDeviceType == PointerDeviceType.Touch)
         {
             uint canceledId = e.Pointer.PointerId;
@@ -1395,9 +1498,12 @@ public sealed partial class PdfPageCanvas
             return;
         }
 
-        if (e.Pointer.PointerDeviceType == PointerDeviceType.Touch)
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Touch ||
+            (e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
+             e.Pointer.PointerId == _touchPointerId &&
+             (_isTouchWaitingForHold || _isTouchSelecting || _pendingTouchHoldOpenAnnot is not null)))
         {
-            // Do NOT remove the touch pointer on PointerCaptureLost while the finger is still pressed down
+            // Do NOT remove the touch/pen hold pointer on PointerCaptureLost while still pressed down
             // (XAML Manipulation or ScrollViewer takes capture a few ms after PointerPressed).
             return;
         }
