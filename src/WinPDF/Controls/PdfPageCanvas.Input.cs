@@ -146,8 +146,7 @@ public sealed partial class PdfPageCanvas
     private double _annotDragPressSvOffsetY;
 
     private static bool IsPenBarrelHeld(PointerPoint pt)
-        => pt.Properties.IsBarrelButtonPressed ||
-           WinPDF.Helpers.PenEraserStateResolver.SharedRawHidState.BarrelDown;
+        => WinPDF.Helpers.PenEraserStateResolver.ResolveIsEraser(pt);
 
     private void LockManipulationForPenPress()
     {
@@ -1154,8 +1153,8 @@ public sealed partial class PdfPageCanvas
                     _hasAnnotDragUsedBarrelPan = true;
                     double stepX = svPt.X - _lastAnnotDragSvDip.X;
                     double stepY = svPt.Y - _lastAnnotDragSvDip.Y;
-                    double targetH = Math.Clamp(moveSv.HorizontalOffset - stepX, 0.0, moveSv.ScrollableWidth);
-                    double targetV = Math.Clamp(moveSv.VerticalOffset - stepY, 0.0, moveSv.ScrollableHeight);
+                    double targetH = Math.Clamp(moveSv.HorizontalOffset + stepX, 0.0, moveSv.ScrollableWidth);
+                    double targetV = Math.Clamp(moveSv.VerticalOffset + stepY, 0.0, moveSv.ScrollableHeight);
                     _ = moveSv.ChangeView(targetH, targetV, null, disableAnimation: true);
 
                     double zoom = Math.Max(0.1, moveSv.ZoomFactor);
@@ -1878,6 +1877,7 @@ public sealed partial class PdfPageCanvas
         }
 
         bool isTouch = e.PointerDeviceType == PointerDeviceType.Touch;
+        bool isPen = e.PointerDeviceType == PointerDeviceType.Pen;
         _lastClickTick = now;
         _clickCount = 2;
         _isPointerDown = false;
@@ -1922,6 +1922,10 @@ public sealed partial class PdfPageCanvas
                 {
                     SetCursorShape(InputSystemCursorShape.IBeam);
                     FocusParentViewerIfNeeded();
+                    if (isPen)
+                    {
+                        TouchSelectionCompleted?.Invoke(this, wordSelection);
+                    }
                 }
             }
         }

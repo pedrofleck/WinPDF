@@ -1370,7 +1370,7 @@ public sealed partial class DocumentView : Page
         {
             if (_observedDocument?.ActiveSelection is { HasContent: true })
             {
-                if (_isLastPointerInputTouch || _activeTouchSelectingCanvas is not null || _isDraggingSelectionHandle || _isTouchSelectionHandlesActive)
+                if (UseNonModalAnnotationOverlay || _activeTouchSelectingCanvas is not null || _isDraggingSelectionHandle || _isTouchSelectionHandlesActive)
                 {
                     _isTouchSelectionHandlesActive = true;
                 }
@@ -1492,7 +1492,7 @@ public sealed partial class DocumentView : Page
             RepositionInlineTextEditor();
         }
 
-        if (_isLastPointerInputTouch && !_isProgrammaticPageScroll && CanShowTouchScrollScrubber())
+        if (UseNonModalAnnotationOverlay && !_isProgrammaticPageScroll && CanShowTouchScrollScrubber())
         {
             ShowAndSyncTouchScrollScrubber(resetAutoHideTimer: true);
         }
@@ -2357,6 +2357,7 @@ public sealed partial class DocumentView : Page
 
         _lastProcessedWheelEventArgs = e;
         _isLastPointerInputTouch = false;
+        _isLastPointerInputPen = false;
         if (_isTouchScrollScrubberVisible && !_isDraggingTouchScrollScrubber)
         {
             HideTouchScrollScrubberImmediate();

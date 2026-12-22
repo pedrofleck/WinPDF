@@ -422,6 +422,7 @@ public sealed partial class DocumentView
         if (IsInkOrShapeOverlayActiveForEvent(e.OriginalSource) ||
             _isDraggingSelectionHandle ||
             _isDraggingTouchScrollScrubber ||
+            IsDescendantOfTouchScrubber(e.OriginalSource as DependencyObject) ||
             IsDescendantOfTouchSelectionHandle(e.OriginalSource as DependencyObject) ||
             IsDescendantOfTouchResizeHandle(e.OriginalSource as DependencyObject))
         {
@@ -521,6 +522,16 @@ public sealed partial class DocumentView
                     {
                         penDoc.SelectedAnnotation = null;
                     }
+                }
+
+                if (_isTouchSelectionFlyoutOpen)
+                {
+                    HideTouchSelectionFlyout();
+                }
+
+                if (CanShowTouchScrollScrubber())
+                {
+                    ShowAndSyncTouchScrollScrubber(resetAutoHideTimer: true);
                 }
             }
 
@@ -725,9 +736,10 @@ public sealed partial class DocumentView
 
                 // Only exit touch mode on genuine mouse motion (> 3 DIPs) or button press,
                 // ignoring 0px synthetic cursor hover events fired by Windows touch / popup transitions.
-                if (_isLastPointerInputTouch && (distSq > 9.0 || _isMouseButtonDown))
+                if (UseNonModalAnnotationOverlay && (distSq > 9.0 || _isMouseButtonDown))
                 {
                     _isLastPointerInputTouch = false;
+                    _isLastPointerInputPen = false;
                     UpdateTouchAnnotationResizeHandlesLayout();
                     if (_isTouchScrollScrubberVisible && !_isDraggingTouchScrollScrubber)
                     {
