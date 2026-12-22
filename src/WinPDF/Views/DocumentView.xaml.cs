@@ -2680,9 +2680,39 @@ public sealed partial class DocumentView : Page
         ExitPresentationCloseBtnPill.Opacity = 0.0;
     }
 
+    private void OnExitPresentationZonePointerPressed(object sender, PointerRoutedEventArgs e)
+    {
+        if (!ViewModel.IsPresentationMode)
+        {
+            return;
+        }
+
+        Microsoft.UI.Input.PointerPoint pt = e.GetCurrentPoint(ExitPresentationTopZone);
+        bool isPrimary = e.Pointer.PointerDeviceType is Microsoft.UI.Input.PointerDeviceType.Touch or Microsoft.UI.Input.PointerDeviceType.Pen ||
+                         pt.Properties.IsLeftButtonPressed;
+        if (!isPrimary)
+        {
+            return;
+        }
+
+        e.Handled = true;
+        ViewModel.ExitPresentationCommand.Execute(null);
+    }
+
     private void OnExitPresentationZoneTapped(object sender, TappedRoutedEventArgs e)
     {
+        if (!ViewModel.IsPresentationMode)
+        {
+            return;
+        }
+
+        e.Handled = true;
         ViewModel.ExitPresentationCommand.Execute(null);
+    }
+
+    private void OnExitPresentationZoneDoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
+    {
+        e.Handled = true;
     }
 
     private void OnDocumentPointerMoved(object sender, PointerRoutedEventArgs e)

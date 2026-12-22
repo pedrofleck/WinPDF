@@ -2081,7 +2081,9 @@
                     Translation="0,0,33"
                     PointerEntered="OnExitPresentationZonePointerEntered"
                     PointerExited="OnExitPresentationZonePointerExited"
+                    PointerPressed="OnExitPresentationZonePointerPressed"
                     Tapped="OnExitPresentationZoneTapped"
+                    DoubleTapped="OnExitPresentationZoneDoubleTapped"
                     Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.IsPresentationMode), Mode=OneWay}">
                     <Border
                         x:Name="ExitPresentationCloseBtnPill"
@@ -2091,6 +2093,7 @@
                         Height="32"
                         CornerRadius="0,0,8,8"
                         Opacity="0"
+                        IsHitTestVisible="False"
                         Background="#80181818"
                         BorderBrush="#30FFFFFF"
                         BorderThickness="1,0,1,1">

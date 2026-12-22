@@ -192,6 +192,7 @@ public sealed partial class MainWindow : Window
     private const uint WM_RBUTTONDOWN = 0x0204;
     private const uint WM_MBUTTONDOWN = 0x0207;
     private const uint WM_POINTERDOWN = 0x0246;
+    private const uint WM_NCLBUTTONDBLCLK = 0x00A3;
     private const uint WM_POINTERWHEEL = 0x024E;
     private const uint WM_POINTERHWHEEL = 0x024F;
     private const uint SIZE_RESTORED = 0;
@@ -892,6 +893,12 @@ public sealed partial class MainWindow : Window
 
     private IntPtr WindowSubclassProc(IntPtr hWnd, uint uMsg, UIntPtr wParam, IntPtr lParam, UIntPtr uIdSubclass, UIntPtr dwRefData)
     {
+        if (uMsg == WM_NCLBUTTONDBLCLK && (ViewModel?.IsPresentationMode == true || ViewModel?.IsFullScreen == true))
+        {
+            // Never allow OS titlebar double-click to unmaximize/restore while in Presentation or FullScreen mode.
+            return IntPtr.Zero;
+        }
+
         if (uMsg == WM_WINDOWPOSCHANGING && _isLockingWindowPos && lParam != IntPtr.Zero)
         {
             int targetW = _lockedWindowPosRect.Right - _lockedWindowPosRect.Left;
@@ -2610,7 +2617,21 @@ public sealed partial class MainWindow : Window
             var nonClientInput = InputNonClientPointerSource.GetForWindowId(AppWindow.Id);
             if (!ExtendsContentIntoTitleBar || ViewModel.IsFullScreen || ViewModel.IsPresentationMode || AppTitleBar.Visibility != Visibility.Visible)
             {
-                nonClientInput.ClearRegionRects(NonClientRegionKind.Passthrough);
+                nonClientInput.ClearRegionRects(NonClientRegionKind.Caption);
+                if (ViewModel.IsPresentationMode)
+                {
+                    // Ensure the entire top exit strip routes clicks directly to XAML ExitPresentationTopZone
+                    // instead of being swallowed by Windows as HTCAPTION.
+                    double presScale = xamlRoot.RasterizationScale > 0.01 ? xamlRoot.RasterizationScale : 1.0;
+                    int stripW = Math.Max(1, AppWindow.Size.Width);
+                    int stripH = Math.Max(1, (int)Math.Ceiling(48.0 * presScale));
+                    nonClientInput.SetRegionRects(NonClientRegionKind.Passthrough, [new RectInt32(0, 0, stripW, stripH)]);
+                }
+                else
+                {
+                    nonClientInput.ClearRegionRects(NonClientRegionKind.Passthrough);
+                }
+
                 return;
             }
 
@@ -2817,6 +2838,24 @@ public sealed partial class MainWindow : Window
             }
 
             bool isFullScreen = AppWindow.Presenter.Kind == Microsoft.UI.Windowing.AppWindowPresenterKind.FullScreen;
+            if (!isFullScreen && (!ExtendsContentIntoTitleBar || ViewModel.IsPresentationMode))
+            {
+                // Safety net: if Windows ever exits FullScreen externally, restore custom titlebar state cleanly
+                // so the classic Win32 caption bar can never remain stuck above AppTitleBar.
+                ExtendsContentIntoTitleBar = true;
+                SetTitleBar(AppTitleBar);
+                if (AppWindowTitleBar.IsCustomizationSupported())
+                {
+                    AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
+                    UpdateTitleBarTheme();
+                }
+
+                if (ViewModel.IsPresentationMode)
+                {
+                    ViewModel.IsPresentationMode = false;
+                }
+            }
+
             if (ViewModel.IsFullScreen != isFullScreen)
             {
                 ViewModel.IsFullScreen = isFullScreen;
