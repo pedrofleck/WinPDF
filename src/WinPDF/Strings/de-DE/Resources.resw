@@ -118,8 +118,8 @@
   <data name="Settings_Annotations_TouchHeader.Text" xml:space="preserve"><value>Toucheingabe zum Zeichnen</value></data>
   <data name="Settings_Annotations_TouchDescription.Text" xml:space="preserve"><value>Wenn deaktiviert, verschieben und zoomen Finger, während der Stift zeichnet.</value></data>
   <data name="Settings_About_AppHeader.Text" xml:space="preserve"><value>WinPDF Reader &amp; Annotator</value></data>
-  <data name="Settings_About_Description.Text" xml:space="preserve"><value>Ein nativer, moderner und schlanker PDF-Betrachter für Windows 11.</value></data>
-  <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). Alle Rechte vorbehalten.</value></data>
+  <data name="Settings_About_Description.Text" xml:space="preserve"><value>Ein moderner, schneller und schlanker PDF-Reader für Windows.</value></data>
+  <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Fluentify. Alle Rechte vorbehalten.</value></data>
   <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>GNU General Public License v3.0 (GPLv3)</value></data>
   <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>Hinweise zu Drittanbietersoftware</value></data>
   <data name="Settings_About_MadeWithPrefix.Text" xml:space="preserve"><value>Gemacht mit</value></data>

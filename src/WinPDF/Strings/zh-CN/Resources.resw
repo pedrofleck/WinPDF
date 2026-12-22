@@ -118,8 +118,8 @@
   <data name="Settings_Annotations_TouchHeader.Text" xml:space="preserve"><value>触控绘图</value></data>
   <data name="Settings_Annotations_TouchDescription.Text" xml:space="preserve"><value>关闭时，手指用于平移和缩放，触控笔用于绘图。</value></data>
   <data name="Settings_About_AppHeader.Text" xml:space="preserve"><value>WinPDF Reader &amp; Annotator</value></data>
-  <data name="Settings_About_Description.Text" xml:space="preserve"><value>适用于 Windows 11 的原生、现代、轻量级 PDF 阅读器与批注工具。</value></data>
-  <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Pedro H. F. Fleck (Fluentify). 保留所有权利。</value></data>
+  <data name="Settings_About_Description.Text" xml:space="preserve"><value>适用于 Windows 的现代、快速、轻量级 PDF 阅读器。</value></data>
+  <data name="Settings_About_Copyright.Text" xml:space="preserve"><value>© 2026 Fluentify. 保留所有权利。</value></data>
   <data name="Settings_About_LicenseLink.Content" xml:space="preserve"><value>GNU 通用公共许可证 v3.0 (GPLv3)</value></data>
   <data name="Settings_About_ThirdPartyLink.Content" xml:space="preserve"><value>第三方软件致谢</value></data>
   <data name="Settings_About_MadeWithPrefix.Text" xml:space="preserve"><value>在巴西用</value></data>

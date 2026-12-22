@@ -444,12 +444,12 @@
       "value": "WinPDF Reader & Annotator"
     },
     "Settings_About_Description.Text": {
-      "en": "A modern, lightweight native PDF reader and annotator for Windows 11.",
-      "value": "Un lettore e annotatore PDF nativo, moderno e leggero per Windows 11."
+      "en": "A modern, fast, and lightweight PDF reader for Windows.",
+      "value": "Un lettore PDF moderno, veloce e leggero per Windows."
     },
     "Settings_About_Copyright.Text": {
-      "en": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.",
-      "value": "© 2026 Pedro H. F. Fleck (Fluentify). Tutti i diritti riservati."
+      "en": "© 2026 Fluentify. All rights reserved.",
+      "value": "© 2026 Fluentify. Tutti i diritti riservati."
     },
     "Settings_About_LicenseLink.Content": {
       "en": "GNU General Public License v3.0 (GPLv3)",

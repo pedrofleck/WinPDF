@@ -444,12 +444,12 @@
       "value": "WinPDF Reader & Annotator"
     },
     "Settings_About_Description.Text": {
-      "en": "A modern, lightweight native PDF reader and annotator for Windows 11.",
-      "value": "适用于 Windows 11 的原生、现代、轻量级 PDF 阅读器与批注工具。"
+      "en": "A modern, fast, and lightweight PDF reader for Windows.",
+      "value": "适用于 Windows 的现代、快速、轻量级 PDF 阅读器。"
     },
     "Settings_About_Copyright.Text": {
-      "en": "© 2026 Pedro H. F. Fleck (Fluentify). All rights reserved.",
-      "value": "© 2026 Pedro H. F. Fleck (Fluentify). 保留所有权利。"
+      "en": "© 2026 Fluentify. All rights reserved.",
+      "value": "© 2026 Fluentify. 保留所有权利。"
     },
     "Settings_About_LicenseLink.Content": {
       "en": "GNU General Public License v3.0 (GPLv3)",
