@@ -2,7 +2,7 @@
 
 *Last updated: December 22, 2026*
 
-WinPDF is a free, open-source PDF reader and annotator developed by Fluentify. We respect your privacy and WinPDF doesn't use any internet access whatsoever.
+WinPDF is a free, open-source PDF reader and annotator developed by Fluentify. We respect your privacy — WinPDF works completely offline and does not access the internet on its own.
 
 ## Data Collection
 WinPDF **does not collect, store, transmit, or sell** any personal data, PDF contents, analytics, crash telemetry, or usage statistics.
@@ -26,7 +26,7 @@ If you have any questions about this Privacy Policy, please contact:
 
 *Última atualização: 22 de dezembro de 2026*
 
-O WinPDF é um leitor e anotador de PDF gratuito e de código aberto desenvolvido pela Fluentify. A sua privacidade é um princípio fundamental do aplicativo.
+O WinPDF é um leitor e anotador de PDF gratuito e de código aberto desenvolvido pela Fluentify. Respeitamos a sua privacidade — o WinPDF funciona completamente offline e não acessa a internet por conta própria.
 
 ## Coleta de Dados
 O WinPDF **não coleta, armazena, transmite ou vende** dados pessoais, conteúdo dos seus PDFs, estatísticas de uso, anúncios ou telemetria.
