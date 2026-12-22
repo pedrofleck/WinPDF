@@ -637,11 +637,14 @@ public static class InkStrokeProcessor
 
         List<InkCirclePrimitive> circles = new(pts.Count);
         List<InkQuadPrimitive> quads = new(pts.Count);
-        List<InkTrianglePrimitive> wedges = new(pts.Count);
+
+        float gapTol = 0.05f * MathF.Max(0.1f, unitScale);
+        float gapTolSq = gapTol * gapTol;
 
         float prevR = ComputeHalfWidth(baseWidth, pts[0].Pressure, hasPressureVariation: true);
         Vector2 prevCenter = new(pts[0].X, pts[0].Y);
         circles.Add(new InkCirclePrimitive(prevCenter.X, prevCenter.Y, prevR));
+        bool prevCenterHasCircle = true;
 
         bool hasPrevQuad = false;
         Vector2 prevBL = default;
@@ -662,6 +665,8 @@ public static class InkStrokeProcessor
                     circles.Add(new InkCirclePrimitive(b.X, b.Y, rB));
                     prevCenter = b;
                     prevR = rB;
+                    prevCenterHasCircle = true;
+                    hasPrevQuad = false;
                 }
 
                 continue;
@@ -690,62 +695,34 @@ public static class InkStrokeProcessor
                 quads.Add(new InkQuadPrimitive(aL, aR, bR, bL));
             }
 
-            if (hasPrevQuad)
+            // Emit a full positive-winding joint disc whenever direction turns or pressure slope changes
+            // separate either outer tangent edge between consecutive capsule quads.
+            if (hasPrevQuad && !prevCenterHasCircle)
             {
                 float dot = Vector2.Dot(prevDir, u);
-                if (dot < 0.965f)
+                if (dot < 0.995f ||
+                    Vector2.DistanceSquared(prevBL, aL) > gapTolSq ||
+                    Vector2.DistanceSquared(prevBR, aR) > gapTolSq)
                 {
                     circles.Add(new InkCirclePrimitive(prevCenter.X, prevCenter.Y, prevR));
-                }
-                else
-                {
-                    float crossTurn = (prevDir.X * u.Y) - (prevDir.Y * u.X);
-                    if (crossTurn > 1e-5f)
-                    {
-                        AddPositiveWedge(wedges, prevCenter, prevBR, aR);
-                    }
-                    else if (crossTurn < -1e-5f)
-                    {
-                        AddPositiveWedge(wedges, prevCenter, prevBL, aL);
-                    }
                 }
             }
 
             prevCenter = b;
             prevR = rB;
+            prevCenterHasCircle = false;
             hasPrevQuad = true;
             prevBL = bL;
             prevBR = bR;
             prevDir = u;
         }
 
-        circles.Add(new InkCirclePrimitive(prevCenter.X, prevCenter.Y, prevR));
-        PdfInkSample last = pts[^1];
-        float lastR = ComputeHalfWidth(baseWidth, last.Pressure, hasPressureVariation: true);
-        if (Vector2.DistanceSquared(prevCenter, new Vector2(last.X, last.Y)) > 1e-4f)
+        if (!prevCenterHasCircle)
         {
-            circles.Add(new InkCirclePrimitive(last.X, last.Y, lastR));
+            circles.Add(new InkCirclePrimitive(prevCenter.X, prevCenter.Y, prevR));
         }
 
-        return new InkVariableWidthGeometry(circles, quads, wedges);
-    }
-
-    private static void AddPositiveWedge(List<InkTrianglePrimitive> wedges, Vector2 v0, Vector2 v1, Vector2 v2)
-    {
-        float area2 = Cross(v0, v1, v2);
-        if (MathF.Abs(area2) <= 1e-5f)
-        {
-            return;
-        }
-
-        if (area2 > 0f)
-        {
-            wedges.Add(new InkTrianglePrimitive(v0, v1, v2));
-        }
-        else
-        {
-            wedges.Add(new InkTrianglePrimitive(v0, v2, v1));
-        }
+        return new InkVariableWidthGeometry(circles, quads, []);
     }
 
     /// <summary>
