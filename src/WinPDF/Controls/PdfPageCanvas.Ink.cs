@@ -431,13 +431,15 @@ public sealed partial class PdfPageCanvas
 
     private bool IsDirectStylusAsPenActive(out ShellViewModel? shell)
     {
+        // When "Pen button always acts as eraser" is enabled, intercept barrel/eraser contacts in non-ink tools
+        // (Pen and Eraser tools are already handled directly by TouchInkDrawOverlay).
         shell = ResolveShellViewModel();
         return shell is not null &&
                !IsSwipePreview &&
                PageInfo is not null &&
                !shell.IsPresentationMode &&
-               shell.ActiveTool == AnnotationTool.Select &&
-               shell.IsStylusAsPenEnabled;
+               shell.IsPenButtonAlwaysEraserEnabled &&
+               shell.ActiveTool is not (AnnotationTool.Pen or AnnotationTool.Eraser);
     }
 
     private bool TryHandleDirectStylusPressed(PointerRoutedEventArgs e)
@@ -457,11 +459,17 @@ public sealed partial class PdfPageCanvas
 
         PointerPoint pt = e.GetCurrentPoint(this);
         bool isEraser = PenEraserStateResolver.ResolveIsEraser(pt);
+        if (!isEraser)
+        {
+            ClearPenHoverCursor();
+            return false;
+        }
+
         if (!pt.IsInContact)
         {
             UpdatePenHoverCursor(
                 pt.Position,
-                isEraser,
+                isEraser: true,
                 shell.StrokeThicknessPt,
                 doc.ActiveAnnotationColor,
                 shell.ActiveEraserMode,
@@ -481,34 +489,19 @@ public sealed partial class PdfPageCanvas
         {
         }
 
-        if (isEraser)
-        {
-            _isDirectStylusErasing = true;
-            _isDirectStylusDrawing = false;
-            _directStylusEraseSessionId = ++s_nextDirectStylusEraseSessionId;
-            _directStylusLastEraseDip = pt.Position;
-            _hasDirectStylusLastEraseDip = true;
-            UpdatePenHoverCursor(
-                pt.Position,
-                isEraser: true,
-                shell.StrokeThicknessPt,
-                doc.ActiveAnnotationColor,
-                shell.ActiveEraserMode,
-                doc.ZoomFactor);
-            ResolveCanvasHost()?.RaiseDirectStylusEraseSegment(this, pt.Position, pt.Position, _directStylusEraseSessionId);
-        }
-        else
-        {
-            _isDirectStylusDrawing = true;
-            _isDirectStylusErasing = false;
-            _hasDirectStylusLastEraseDip = false;
-            BeginExternalInkStroke(
-                pt.Position,
-                pt.Properties.Pressure,
-                hasPressureVariation: true,
-                doc.ActiveAnnotationColor,
-                (float)shell.StrokeThicknessPt);
-        }
+        _isDirectStylusErasing = true;
+        _isDirectStylusDrawing = false;
+        _directStylusEraseSessionId = ++s_nextDirectStylusEraseSessionId;
+        _directStylusLastEraseDip = pt.Position;
+        _hasDirectStylusLastEraseDip = true;
+        UpdatePenHoverCursor(
+            pt.Position,
+            isEraser: true,
+            shell.StrokeThicknessPt,
+            doc.ActiveAnnotationColor,
+            shell.ActiveEraserMode,
+            doc.ZoomFactor);
+        ResolveCanvasHost()?.RaiseDirectStylusEraseSegment(this, pt.Position, pt.Position, _directStylusEraseSessionId);
 
         e.Handled = true;
         return true;
@@ -616,9 +609,15 @@ public sealed partial class PdfPageCanvas
         if (!pt.IsInContact)
         {
             bool isEraser = PenEraserStateResolver.ResolveIsEraser(pt);
+            if (!isEraser)
+            {
+                ClearPenHoverCursor();
+                return false;
+            }
+
             UpdatePenHoverCursor(
                 pt.Position,
-                isEraser,
+                isEraser: true,
                 shell.StrokeThicknessPt,
                 doc.ActiveAnnotationColor,
                 shell.ActiveEraserMode,

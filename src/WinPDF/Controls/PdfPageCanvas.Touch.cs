@@ -94,6 +94,7 @@ public sealed partial class PdfPageCanvas
     private bool _hasTouchMovedAnnotation;
     private bool _isTouchWaitingForCanceledTap;
     private Point _lastTouchAnnotDragCanvasDip;
+    private bool _isTouchHoldPointerTouch = true;
     private PdfAnnotationInfo? _pendingTouchHoldOpenAnnot;
     private PdfAnnotationInfo? _touchHoldMovableCandidate;
 
@@ -141,6 +142,13 @@ public sealed partial class PdfPageCanvas
             return;
         }
 
+        ShellViewModel? activeToolShell = ResolveShellViewModel();
+        if (activeToolShell?.ActiveTool == AnnotationTool.LassoSelect)
+        {
+            SetHierarchyManipulationMode(ManipulationModes.None);
+            return;
+        }
+
         bool usePagedTouchManip;
         if (forceCustomSwipeManip.HasValue)
         {
@@ -148,7 +156,7 @@ public sealed partial class PdfPageCanvas
         }
         else
         {
-            ShellViewModel? shell = ResolveShellViewModel();
+            ShellViewModel? shell = activeToolShell;
             DocumentViewModel? doc = _observedDocument ?? shell?.CurrentDocument;
             usePagedTouchManip = shell?.IsPresentationMode == true ||
                                  (doc is not null && !doc.IsContinuous);
@@ -552,7 +560,7 @@ public sealed partial class PdfPageCanvas
         InvalidateOverlays();
     }
 
-    internal void CompleteExternalTouchShapeDraw(Point? finalInCanvasDip, bool commitIfValid = true)
+    internal void CompleteExternalTouchShapeDraw(Point? finalInCanvasDip, bool commitIfValid = true, bool forceConstrain = false)
     {
         if (!_isDrawingShape || !_shapeDrawIsTouch)
         {
@@ -564,7 +572,7 @@ public sealed partial class PdfPageCanvas
             _shapeDrawRawEndDip = ClampToCanvasDip(finalPt);
         }
 
-        Point finalEndDip = ConstrainShapeEndPointDip(_shapeDrawKind, _shapeDrawStartDip, _shapeDrawRawEndDip, IsShiftKeyDown());
+        Point finalEndDip = ConstrainShapeEndPointDip(_shapeDrawKind, _shapeDrawStartDip, _shapeDrawRawEndDip, IsShiftKeyDown() || forceConstrain);
         PdfAnnotationShapeKind commitKind = _shapeDrawKind;
         Point commitStart = _shapeDrawStartDip;
 
@@ -581,7 +589,7 @@ public sealed partial class PdfPageCanvas
         }
     }
 
-    internal void UpdateTouchShapeDrawPoint(Point posInCanvasDip)
+    internal void UpdateTouchShapeDrawPoint(Point posInCanvasDip, bool forceConstrain = false)
     {
         if (!_isDrawingShape || !_shapeDrawIsTouch || _isUnloaded || PageInfo is null)
         {
@@ -589,7 +597,7 @@ public sealed partial class PdfPageCanvas
         }
 
         _shapeDrawRawEndDip = ClampToCanvasDip(posInCanvasDip);
-        _shapeDrawEndDip = ConstrainShapeEndPointDip(_shapeDrawKind, _shapeDrawStartDip, _shapeDrawRawEndDip, IsShiftKeyDown());
+        _shapeDrawEndDip = ConstrainShapeEndPointDip(_shapeDrawKind, _shapeDrawStartDip, _shapeDrawRawEndDip, IsShiftKeyDown() || forceConstrain);
         InvalidateOverlays();
     }
 
@@ -830,7 +838,8 @@ public sealed partial class PdfPageCanvas
         Vector2 pdfPt = _touchPressPdfPoint;
 
         // Priority 1: Hold on a corner handle of an already-selected resizable annotation (e.g., inserted Image) -> touch resize
-        if (_observedDocument?.SelectedAnnotation is { IsResizable: true } selResizable &&
+        if (_isTouchHoldPointerTouch &&
+            _observedDocument?.SelectedAnnotation is { IsResizable: true } selResizable &&
             selResizable.PageIndex == pageIndex)
         {
             AnnotationResizeHandle handle = HitTestResizeHandle(selResizable, _touchPressDipPoint, out Rect origRectDip, hitRadiusDip: 22.0);
@@ -842,8 +851,10 @@ public sealed partial class PdfPageCanvas
         }
 
         // Priority 2: Hold on ANY movable annotation (Comment, TextBox, Image, Shape, Ink) -> select & touch drag-to-move
-        PdfAnnotationInfo? hitMovable = _touchHoldMovableCandidate ??
-            (_observedDocument?.HitTestAnnotation(pageIndex, pdfPt.X, pdfPt.Y, tolerancePt: GetTouchAnnotationTolerancePt()) is { IsMovable: true } m ? m : null);
+        PdfAnnotationInfo? hitMovable = _isTouchHoldPointerTouch
+            ? (_touchHoldMovableCandidate ??
+               (_observedDocument?.HitTestAnnotation(pageIndex, pdfPt.X, pdfPt.Y, tolerancePt: GetTouchAnnotationTolerancePt()) is { IsMovable: true } m ? m : null))
+            : null;
         _touchHoldMovableCandidate = null;
         if (hitMovable is not null)
         {
@@ -900,7 +911,7 @@ public sealed partial class PdfPageCanvas
                 PageInfo.Index,
                 _touchPressPdfPoint.X,
                 _touchPressPdfPoint.Y,
-                tolerancePt: GetTouchAnnotationTolerancePt());
+                tolerancePt: _isTouchHoldPointerTouch ? GetTouchAnnotationTolerancePt() : 6.0);
             if (hitAnnot is not null)
             {
                 // Defer opening the modal annotation flyout until the finger lifts so touch-up never immediately light-dismisses it.
@@ -1775,7 +1786,7 @@ public sealed partial class PdfPageCanvas
                 PageInfo.Index,
                 _touchPressPdfPoint.X,
                 _touchPressPdfPoint.Y,
-                tolerancePt: GetTouchAnnotationTolerancePt());
+                tolerancePt: _isTouchHoldPointerTouch ? GetTouchAnnotationTolerancePt() : 6.0);
             if (hitAnnot is not null)
             {
                 if (hitAnnot.IsSignatureWidget && tappedDoc.GetSignatureByIndex(hitAnnot.SignatureIndex) is { } sig)
@@ -1808,6 +1819,19 @@ public sealed partial class PdfPageCanvas
 
             // Record clean touch tap location on page so Cut/Copy + Paste (Ctrl+V) anchors right where the user touched.
             ResolveCanvasHost()?.RaiseMouseClickedOnPage(this, _touchPressPdfPoint);
+        }
+
+        if (!_isTouchHoldPointerTouch)
+        {
+            // For stylus/pen, keep quick single-tap selection clearing without triggering touch double-tap zoom,
+            // so double-tap word selection remains intact.
+            _observedDocument?.ClearSelection();
+            if (_observedDocument is not null)
+            {
+                _observedDocument.SelectedAnnotation = null;
+            }
+            ResolveCanvasHost()?.RaiseTouchSelectionDismissRequested();
+            return false;
         }
 
         Point curRootPt = new(_touchPressRootDipPoint.X + tdx, _touchPressRootDipPoint.Y + tdy);

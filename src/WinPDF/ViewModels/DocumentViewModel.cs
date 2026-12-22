@@ -1041,6 +1041,8 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
     /// </summary>
     public bool HasAnnotationsOrSignatures => HasAnyAnnotations || Signatures.Count > 0;
 
+    private bool _isUpdatingMultiSelection;
+
     /// <summary>
     /// Gets or sets the currently focused annotation (drawn with a subtle accent focus outline on its page).
     /// </summary>
@@ -1049,6 +1051,11 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
 
     partial void OnSelectedAnnotationChanged(PdfAnnotationInfo? oldValue, PdfAnnotationInfo? newValue)
     {
+        if (!_isUpdatingMultiSelection && newValue is not null && SelectedAnnotations.Count > 0)
+        {
+            ClearMultiSelection();
+        }
+
         if (oldValue is not null)
         {
             PageOverlaysInvalidated?.Invoke(oldValue.PageIndex);
@@ -1057,6 +1064,224 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
         if (newValue is not null && newValue.PageIndex != oldValue?.PageIndex)
         {
             PageOverlaysInvalidated?.Invoke(newValue.PageIndex);
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the currently multi-selected annotations (populated by the box-select tool when 2+ shapes are selected).
+    /// </summary>
+    [ObservableProperty]
+    public partial IReadOnlyList<PdfAnnotationInfo> SelectedAnnotations { get; set; } = Array.Empty<PdfAnnotationInfo>();
+
+    partial void OnSelectedAnnotationsChanged(IReadOnlyList<PdfAnnotationInfo> oldValue, IReadOnlyList<PdfAnnotationInfo> newValue)
+    {
+        HashSet<int> pages = new();
+        if (oldValue is not null)
+        {
+            for (int i = 0; i < oldValue.Count; i++)
+            {
+                pages.Add(oldValue[i].PageIndex);
+            }
+        }
+
+        if (newValue is not null)
+        {
+            for (int i = 0; i < newValue.Count; i++)
+            {
+                pages.Add(newValue[i].PageIndex);
+            }
+        }
+
+        foreach (int p in pages)
+        {
+            PageOverlaysInvalidated?.Invoke(p);
+        }
+    }
+
+    /// <summary>
+    /// Updates the active annotation selection from a marquee box selection:
+    /// 0 items clears selection, 1 item activates single-selection, and 2+ items activates multi-selection.
+    /// </summary>
+    /// <param name="items">Matched annotations on the target page.</param>
+    public void SetMultiSelection(IReadOnlyList<PdfAnnotationInfo> items)
+    {
+        _isUpdatingMultiSelection = true;
+        try
+        {
+            if (items is null || items.Count == 0)
+            {
+                SelectedAnnotations = Array.Empty<PdfAnnotationInfo>();
+                SelectedAnnotation = null;
+            }
+            else if (items.Count == 1)
+            {
+                SelectedAnnotations = Array.Empty<PdfAnnotationInfo>();
+                SelectedAnnotation = items[0];
+            }
+            else
+            {
+                SelectedAnnotation = null;
+                SelectedAnnotations = items;
+            }
+        }
+        finally
+        {
+            _isUpdatingMultiSelection = false;
+        }
+    }
+
+    /// <summary>
+    /// Clears any active multi-selection group.
+    /// </summary>
+    public void ClearMultiSelection()
+    {
+        if (SelectedAnnotations.Count > 0)
+        {
+            SelectedAnnotations = Array.Empty<PdfAnnotationInfo>();
+        }
+    }
+
+    /// <summary>
+    /// Finds all movable/selectable shape, ink, and object annotations on <paramref name="pageIndex"/>
+    /// contained within <paramref name="rectPdf"/> (with a small forgiveness padding).
+    /// </summary>
+    /// <param name="pageIndex">Zero-based page index.</param>
+    /// <param name="rectPdf">Selection rectangle in PDF user space (points).</param>
+    /// <returns>All matching annotations on the page.</returns>
+    public IReadOnlyList<PdfAnnotationInfo> FindAnnotationsInRect(int pageIndex, PdfRect rectPdf)
+    {
+        if (!_annotationsByPage.TryGetValue(pageIndex, out List<PdfAnnotationInfo>? list) || list.Count == 0)
+        {
+            return Array.Empty<PdfAnnotationInfo>();
+        }
+
+        const float pad = 2.0f;
+        float minX = Math.Min(rectPdf.Left, rectPdf.Right) - pad;
+        float maxX = Math.Max(rectPdf.Left, rectPdf.Right) + pad;
+        float minY = Math.Min(rectPdf.Bottom, rectPdf.Top) - pad;
+        float maxY = Math.Max(rectPdf.Bottom, rectPdf.Top) + pad;
+
+        List<PdfAnnotationInfo> matches = new();
+        for (int i = 0; i < list.Count; i++)
+        {
+            PdfAnnotationInfo candidate = list[i];
+            if (candidate.IsSignatureWidget || candidate.IsTextMarkup)
+            {
+                continue;
+            }
+
+            PdfRect b = candidate.Bounds;
+            if (b.Left >= minX && b.Right <= maxX && b.Bottom >= minY && b.Top <= maxY)
+            {
+                matches.Add(candidate);
+            }
+        }
+
+        return matches;
+    }
+
+    /// <summary>
+    /// Moves all specified annotations on <paramref name="pageIndex"/> by <c>(deltaPdfX, deltaPdfY)</c>.
+    /// </summary>
+    public async Task MoveSelectedAnnotationsAsync(
+        int pageIndex,
+        IReadOnlyList<PdfAnnotationInfo> items,
+        double deltaPdfX,
+        double deltaPdfY)
+    {
+        if (_isDisposed || items is null || items.Count == 0)
+        {
+            return;
+        }
+
+        List<PdfAnnotationInfo> updatedItems = new(items.Count);
+        _isUpdatingMultiSelection = true;
+        try
+        {
+            for (int i = 0; i < items.Count; i++)
+            {
+                PdfAnnotationInfo item = items[i];
+                if (!item.IsMovable || item.PageIndex != pageIndex)
+                {
+                    updatedItems.Add(item);
+                    continue;
+                }
+
+                PdfAnnotationInfo? updated = await MoveAnnotationAsync(item.PageIndex, item.AnnotIndex, deltaPdfX, deltaPdfY);
+                if (updated is not null)
+                {
+                    updatedItems.Add(updated);
+                }
+            }
+
+            SelectedAnnotation = null;
+            SelectedAnnotations = updatedItems;
+        }
+        finally
+        {
+            _isUpdatingMultiSelection = false;
+        }
+    }
+
+    /// <summary>
+    /// Deletes all currently multi-selected annotations (sorted by descending <c>AnnotIndex</c> per page).
+    /// </summary>
+    public async Task DeleteSelectedAnnotationsAsync()
+    {
+        if (_isDisposed || SelectedAnnotations.Count == 0)
+        {
+            return;
+        }
+
+        List<PdfAnnotationInfo> toDelete = SelectedAnnotations
+            .OrderByDescending(a => a.PageIndex)
+            .ThenByDescending(a => a.AnnotIndex)
+            .ToList();
+        ClearMultiSelection();
+
+        for (int i = 0; i < toDelete.Count; i++)
+        {
+            await DeleteAnnotationAsync(toDelete[i].PageIndex, toDelete[i].AnnotIndex);
+        }
+    }
+
+    /// <summary>
+    /// Updates the color of all color-editable annotations in <see cref="SelectedAnnotations"/>.
+    /// </summary>
+    public async Task SetSelectedAnnotationsColorAsync(PdfAnnotationColor color)
+    {
+        if (_isDisposed || SelectedAnnotations.Count == 0)
+        {
+            return;
+        }
+
+        List<PdfAnnotationInfo> current = SelectedAnnotations.ToList();
+        List<PdfAnnotationInfo> updatedItems = new(current.Count);
+        _isUpdatingMultiSelection = true;
+        try
+        {
+            for (int i = 0; i < current.Count; i++)
+            {
+                PdfAnnotationInfo item = current[i];
+                if (!item.SupportsColorChange)
+                {
+                    updatedItems.Add(item);
+                    continue;
+                }
+
+                PdfAnnotationInfo? updated = await UpdateAnnotationAsync(item.PageIndex, item.AnnotIndex, item.Contents, newColor: color);
+                if (updated is not null)
+                {
+                    updatedItems.Add(updated);
+                }
+            }
+
+            SelectedAnnotation = null;
+            SelectedAnnotations = updatedItems;
+        }
+        finally
+        {
+            _isUpdatingMultiSelection = false;
         }
     }
 
@@ -1124,10 +1349,20 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
         int bestPriority = int.MinValue;
         double bestArea = double.MaxValue;
 
+        PdfAnnotationInfo? selected = SelectedAnnotation;
+
         for (int i = 0; i < list.Count; i++)
         {
             PdfAnnotationInfo candidate = list[i];
-            if (!candidate.ContainsPoint(pdfX, pdfY, tolerancePt))
+            bool isSelected = selected is not null &&
+                              selected.PageIndex == candidate.PageIndex &&
+                              selected.AnnotIndex == candidate.AnnotIndex;
+            // Once a shape is selected, allow dragging from anywhere inside its bounding box;
+            // otherwise require hitting the painted geometry (+ tolerance margin).
+            bool hit = isSelected
+                ? candidate.ContainsPoint(pdfX, pdfY, tolerancePt)
+                : candidate.ContainsPointOnGeometry(pdfX, pdfY, tolerancePt);
+            if (!hit)
             {
                 continue;
             }

@@ -260,7 +260,7 @@ public sealed partial class ShellViewModel : ObservableObject
 
     /// <summary>
     /// Gets or sets a value indicating whether a pen/stylus digitizer is present on this device.
-    /// Controls visibility of the <c>StylusAsPenToggle</c> toolbar button.
+    /// Used to choose the default state of <see cref="IsTouchDrawingEnabled"/> when not explicitly overridden.
     /// </summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasTouchOrPenDigitizer))]
@@ -272,16 +272,16 @@ public sealed partial class ShellViewModel : ObservableObject
     public bool HasTouchOrPenDigitizer => HasTouchDigitizer || HasPenDigitizer;
 
     /// <summary>
-    /// Gets or sets a value indicating whether a stylus/pen draws ink directly in reading (<see cref="AnnotationTool.Select"/>) mode.
+    /// Gets or sets a value indicating whether the stylus barrel/side button always acts as an eraser regardless of the active tool.
     /// </summary>
     [ObservableProperty]
-    public partial bool IsStylusAsPenEnabled { get; set; }
+    public partial bool IsPenButtonAlwaysEraserEnabled { get; set; }
 
-    partial void OnIsStylusAsPenEnabledChanged(bool value)
+    partial void OnIsPenButtonAlwaysEraserEnabledChanged(bool value)
     {
         if (!_isInitializingSettings)
         {
-            _settingsService.Update(s => s.StylusAsPen = value);
+            _settingsService.Update(s => s.PenButtonAlwaysEraser = value);
         }
     }
 
@@ -348,6 +348,8 @@ public sealed partial class ShellViewModel : ObservableObject
         SyncAutoSaveTimer(restartIfRunning: true);
     }
 
+    private bool _isAutoAdjustingTouchDrawing;
+
     /// <summary>
     /// Marks that a touch digitizer has been detected dynamically.
     /// </summary>
@@ -356,6 +358,18 @@ public sealed partial class ShellViewModel : ObservableObject
         if (!HasTouchDigitizer)
         {
             HasTouchDigitizer = true;
+            if (_settingsService.Settings.DefaultTouchDrawing is null && !HasPenDigitizer && !IsTouchDrawingEnabled)
+            {
+                _isAutoAdjustingTouchDrawing = true;
+                try
+                {
+                    IsTouchDrawingEnabled = true;
+                }
+                finally
+                {
+                    _isAutoAdjustingTouchDrawing = false;
+                }
+            }
         }
     }
 
@@ -367,6 +381,18 @@ public sealed partial class ShellViewModel : ObservableObject
         if (!HasPenDigitizer)
         {
             HasPenDigitizer = true;
+            if (_settingsService.Settings.DefaultTouchDrawing is null && IsTouchDrawingEnabled)
+            {
+                _isAutoAdjustingTouchDrawing = true;
+                try
+                {
+                    IsTouchDrawingEnabled = false;
+                }
+                finally
+                {
+                    _isAutoAdjustingTouchDrawing = false;
+                }
+            }
         }
     }
 
@@ -412,7 +438,7 @@ public sealed partial class ShellViewModel : ObservableObject
 
     partial void OnIsTouchDrawingEnabledChanged(bool value)
     {
-        if (!_isInitializingSettings)
+        if (!_isInitializingSettings && !_isAutoAdjustingTouchDrawing)
         {
             _settingsService.Update(s => s.DefaultTouchDrawing = value);
         }
@@ -858,13 +884,14 @@ public sealed partial class ShellViewModel : ObservableObject
         _isInitializingSettings = true;
         CurrentTheme = _settingsService.Settings.Theme;
         ViewMode = _settingsService.Settings.DefaultViewMode;
-        IsTouchDrawingEnabled = _settingsService.Settings.DefaultTouchDrawing;
-        IsStylusAsPenEnabled = _settingsService.Settings.StylusAsPen;
+        HasTouchDigitizer = DetectTouchDigitizer();
+        HasPenDigitizer = DetectPenDigitizer();
+        IsTouchDrawingEnabled = _settingsService.Settings.DefaultTouchDrawing
+            ?? (HasTouchDigitizer && !HasPenDigitizer);
+        IsPenButtonAlwaysEraserEnabled = _settingsService.Settings.PenButtonAlwaysEraser;
         InkStrokeGroupingTimeoutMs = Math.Clamp(_settingsService.Settings.InkStrokeGroupingTimeoutMs, 0, 5000);
         AutoSaveEnabled = _settingsService.Settings.AutoSaveEnabled;
         AutoSaveIntervalSeconds = Math.Clamp(_settingsService.Settings.AutoSaveIntervalSeconds, 5, 3600);
-        HasTouchDigitizer = DetectTouchDigitizer();
-        HasPenDigitizer = DetectPenDigitizer();
         ActiveShapeKind = Enum.IsDefined(_settingsService.Settings.LastUsedShape)
             ? _settingsService.Settings.LastUsedShape
             : PdfAnnotationShapeKind.Line;

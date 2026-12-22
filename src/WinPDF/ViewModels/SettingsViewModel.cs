@@ -387,6 +387,27 @@ public sealed partial class SettingsViewModel : ObservableObject
     public bool HasTouchDigitizer => _shellViewModel.HasTouchDigitizer;
 
     /// <summary>
+    /// Gets a value indicating whether a pen/stylus digitizer is present on this device.
+    /// </summary>
+    public bool HasPenDigitizer => _shellViewModel.HasPenDigitizer;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the stylus barrel/side button always acts as an eraser regardless of active tool.
+    /// </summary>
+    public bool PenButtonAlwaysEraser
+    {
+        get => _shellViewModel.IsPenButtonAlwaysEraserEnabled;
+        set
+        {
+            if (_shellViewModel.IsPenButtonAlwaysEraserEnabled != value)
+            {
+                _shellViewModel.IsPenButtonAlwaysEraserEnabled = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    /// <summary>
     /// Gets or sets a value indicating whether touch drawing is active by default.
     /// </summary>
     public bool DefaultTouchDrawing
@@ -562,6 +583,14 @@ public sealed partial class SettingsViewModel : ObservableObject
             else if (e.PropertyName == nameof(ShellViewModel.HasTouchDigitizer))
             {
                 OnPropertyChanged(nameof(HasTouchDigitizer));
+            }
+            else if (e.PropertyName == nameof(ShellViewModel.HasPenDigitizer))
+            {
+                OnPropertyChanged(nameof(HasPenDigitizer));
+            }
+            else if (e.PropertyName == nameof(ShellViewModel.IsPenButtonAlwaysEraserEnabled))
+            {
+                OnPropertyChanged(nameof(PenButtonAlwaysEraser));
             }
             else if (e.PropertyName == nameof(ShellViewModel.AutoSaveEnabled))
             {

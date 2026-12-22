@@ -288,6 +288,7 @@ public sealed partial class DocumentView : Page
         _canvasHost.TouchShapeDrawStarted += OnCanvasTouchShapeDrawStarted;
         _canvasHost.TouchShapeDrawEnded += OnCanvasTouchShapeDrawEnded;
         _canvasHost.AnnotationMoved += OnCanvasAnnotationMoved;
+        _canvasHost.MultiAnnotationsMoved += OnCanvasMultiAnnotationsMoved;
         _canvasHost.AnnotationResized += OnCanvasAnnotationResized;
         _canvasHost.DirectStylusStrokeCompleted += OnCanvasDirectStylusStrokeCompleted;
         _canvasHost.DirectStylusEraseSegment += OnCanvasDirectStylusEraseSegment;
@@ -367,6 +368,8 @@ public sealed partial class DocumentView : Page
         _canvasHost.TouchShapeDrawEnded += OnCanvasTouchShapeDrawEnded;
         _canvasHost.AnnotationMoved -= OnCanvasAnnotationMoved;
         _canvasHost.AnnotationMoved += OnCanvasAnnotationMoved;
+        _canvasHost.MultiAnnotationsMoved -= OnCanvasMultiAnnotationsMoved;
+        _canvasHost.MultiAnnotationsMoved += OnCanvasMultiAnnotationsMoved;
         _canvasHost.AnnotationResized -= OnCanvasAnnotationResized;
         _canvasHost.AnnotationResized += OnCanvasAnnotationResized;
         _canvasHost.DirectStylusStrokeCompleted -= OnCanvasDirectStylusStrokeCompleted;
@@ -572,6 +575,7 @@ public sealed partial class DocumentView : Page
         _canvasHost.TouchShapeDrawStarted -= OnCanvasTouchShapeDrawStarted;
         _canvasHost.TouchShapeDrawEnded -= OnCanvasTouchShapeDrawEnded;
         _canvasHost.AnnotationMoved -= OnCanvasAnnotationMoved;
+        _canvasHost.MultiAnnotationsMoved -= OnCanvasMultiAnnotationsMoved;
         _canvasHost.AnnotationResized -= OnCanvasAnnotationResized;
         _canvasHost.DirectStylusStrokeCompleted -= OnCanvasDirectStylusStrokeCompleted;
         _canvasHost.DirectStylusEraseSegment -= OnCanvasDirectStylusEraseSegment;
@@ -968,6 +972,10 @@ public sealed partial class DocumentView : Page
             SyncTouchInkDrawOverlayVisibility();
             SyncTouchHighlightDrawOverlayVisibility();
             SyncPagedScrollViewerModes();
+            foreach (PdfPageCanvas activeCanvas in _activeCanvases)
+            {
+                activeCanvas.SyncTouchManipulationMode();
+            }
             UpdateTouchAnnotationResizeHandlesLayout();
         }
         else if (e.PropertyName == nameof(ShellViewModel.IsTouchDrawingEnabled))
@@ -1497,7 +1505,7 @@ public sealed partial class DocumentView : Page
         {
             if (_observedDocument?.ActiveSelection is { HasContent: true })
             {
-                if (_isLastPointerInputTouch || _activeTouchSelectingCanvas is not null || _isDraggingSelectionHandle || _isTouchSelectionHandlesActive)
+                if (UseNonModalAnnotationOverlay || _activeTouchSelectingCanvas is not null || _isDraggingSelectionHandle || _isTouchSelectionHandlesActive)
                 {
                     _isTouchSelectionHandlesActive = true;
                 }
@@ -1619,7 +1627,7 @@ public sealed partial class DocumentView : Page
             RepositionInlineTextEditor();
         }
 
-        if (_isLastPointerInputTouch && !_isProgrammaticPageScroll && CanShowTouchScrollScrubber())
+        if (UseNonModalAnnotationOverlay && !_isProgrammaticPageScroll && CanShowTouchScrollScrubber())
         {
             ShowAndSyncTouchScrollScrubber(resetAutoHideTimer: true);
         }
@@ -2484,6 +2492,7 @@ public sealed partial class DocumentView : Page
 
         _lastProcessedWheelEventArgs = e;
         _isLastPointerInputTouch = false;
+        _isLastPointerInputPen = false;
         if (_isTouchScrollScrubberVisible && !_isDraggingTouchScrollScrubber)
         {
             HideTouchScrollScrubberImmediate();
@@ -2806,9 +2815,39 @@ public sealed partial class DocumentView : Page
         ExitPresentationCloseBtnPill.Opacity = 0.0;
     }
 
+    private void OnExitPresentationZonePointerPressed(object sender, PointerRoutedEventArgs e)
+    {
+        if (!ViewModel.IsPresentationMode)
+        {
+            return;
+        }
+
+        Microsoft.UI.Input.PointerPoint pt = e.GetCurrentPoint(ExitPresentationTopZone);
+        bool isPrimary = e.Pointer.PointerDeviceType is Microsoft.UI.Input.PointerDeviceType.Touch or Microsoft.UI.Input.PointerDeviceType.Pen ||
+                         pt.Properties.IsLeftButtonPressed;
+        if (!isPrimary)
+        {
+            return;
+        }
+
+        e.Handled = true;
+        ViewModel.ExitPresentationCommand.Execute(null);
+    }
+
     private void OnExitPresentationZoneTapped(object sender, TappedRoutedEventArgs e)
     {
+        if (!ViewModel.IsPresentationMode)
+        {
+            return;
+        }
+
+        e.Handled = true;
         ViewModel.ExitPresentationCommand.Execute(null);
+    }
+
+    private void OnExitPresentationZoneDoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
+    {
+        e.Handled = true;
     }
 
     private void OnDocumentPointerMoved(object sender, PointerRoutedEventArgs e)
@@ -3218,6 +3257,13 @@ public sealed partial class DocumentView : Page
                 return;
             }
 
+            if (ViewModel.CurrentDocument is { SelectedAnnotations.Count: > 0 } multiClearDoc)
+            {
+                e.Handled = true;
+                multiClearDoc.ClearMultiSelection();
+                return;
+            }
+
             if (ViewModel.HasTextSelection)
             {
                 e.Handled = true;
@@ -3250,6 +3296,14 @@ public sealed partial class DocumentView : Page
 
         if (ViewModel.CurrentDocument is not { Pages.Count: > 0 } doc)
         {
+            return;
+        }
+
+        if (!isCtrl && !isAlt && e.Key is Windows.System.VirtualKey.Delete or Windows.System.VirtualKey.Back &&
+            doc.SelectedAnnotations.Count > 1)
+        {
+            e.Handled = true;
+            _ = doc.DeleteSelectedAnnotationsAsync();
             return;
         }
 

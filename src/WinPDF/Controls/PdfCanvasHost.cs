@@ -108,6 +108,9 @@ public sealed class PdfCanvasHost
     /// <summary>Event raised when the user finishes dragging a movable annotation to a new location on the page.</summary>
     public event Action<PdfPageCanvas, PdfAnnotationInfo, Vector2>? AnnotationMoved;
 
+    /// <summary>Event raised when the user finishes dragging a multi-selected group of annotations on a page.</summary>
+    public event Action<PdfPageCanvas, int, IReadOnlyList<PdfAnnotationInfo>, Vector2>? MultiAnnotationsMoved;
+
     /// <summary>Event raised when the user finishes resizing a resizable annotation via a corner handle.</summary>
     public event Action<PdfPageCanvas, PdfAnnotationInfo, PdfRect>? AnnotationResized;
 
@@ -171,6 +174,8 @@ public sealed class PdfCanvasHost
         => PlaceTextBoxRequested?.Invoke(canvas, pdfPt, pt);
     internal void RaiseAnnotationMoved(PdfPageCanvas canvas, PdfAnnotationInfo annot, Vector2 delta)
         => AnnotationMoved?.Invoke(canvas, annot, delta);
+    internal void RaiseMultiAnnotationsMoved(PdfPageCanvas canvas, int pageIndex, IReadOnlyList<PdfAnnotationInfo> items, Vector2 delta)
+        => MultiAnnotationsMoved?.Invoke(canvas, pageIndex, items, delta);
     internal void RaiseAnnotationResized(PdfPageCanvas canvas, PdfAnnotationInfo annot, PdfRect rect)
         => AnnotationResized?.Invoke(canvas, annot, rect);
     internal void RaiseMouseClickedOnPage(PdfPageCanvas canvas, Vector2 pdfPt)

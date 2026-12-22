@@ -558,4 +558,8 @@
   <data name="Home_RemoveRecentTooltip" xml:space="preserve"><value>Remove from recent</value></data>
   <data name="Home_PinnedLimitTitle" xml:space="preserve"><value>Favorites limit reached</value></data>
   <data name="Home_PinnedLimitMessage" xml:space="preserve"><value>You can pin up to 10 favorite PDF documents.</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserHeader.Text" xml:space="preserve"><value>Pen button always acts as eraser</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserDescription.Text" xml:space="preserve"><value>When off, holding the button constrains shapes like Shift and moves the page with a dragged shape.</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Select shapes</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Select shapes</value></data>
 </root>

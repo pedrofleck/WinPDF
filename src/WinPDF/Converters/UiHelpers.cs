@@ -80,6 +80,9 @@ public static class UiHelpers
     /// <summary>Checks if the active tool matches Pen.</summary>
     public static bool IsPenTool(AnnotationTool tool) => tool == AnnotationTool.Pen;
 
+    /// <summary>Checks if the active tool matches LassoSelect.</summary>
+    public static bool IsLassoSelectTool(AnnotationTool tool) => tool == AnnotationTool.LassoSelect;
+
     /// <summary>Checks if the active tool matches Highlighter.</summary>
     public static bool IsHighlighterTool(AnnotationTool tool) => tool == AnnotationTool.Highlighter;
 

@@ -522,4 +522,8 @@
   <data name="Home_RemoveRecentTooltip" xml:space="preserve"><value>Remover dos recentes</value></data>
   <data name="Home_PinnedLimitTitle" xml:space="preserve"><value>Limite de favoritos atingido</value></data>
   <data name="Home_PinnedLimitMessage" xml:space="preserve"><value>Você pode fixar no máximo 10 documentos PDF nos favoritos.</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserHeader.Text" xml:space="preserve"><value>Botão da caneta sempre como borracha</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserDescription.Text" xml:space="preserve"><value>Quando desativado, segurar o botão alinha formas como o Shift e move a página junto ao arrastar uma forma.</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Selecionar formas</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Selecionar formas</value></data>
 </root>

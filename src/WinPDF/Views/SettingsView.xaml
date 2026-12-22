@@ -434,6 +434,39 @@
                         </Grid>
                     </Border>
 
+                    <!-- Card: Pen side button always acts as eraser (visible only when a pen digitizer is detected) -->
+                    <Border
+                        Padding="16"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="4"
+                        Visibility="{x:Bind converters:UiHelpers.VisibleIf(ViewModel.HasPenDigitizer), Mode=OneWay}">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                            <FontIcon
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontSize="20"
+                                Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                                Glyph="&#xE75C;" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                                <TextBlock
+                                    x:Uid="Settings_Annotations_PenButtonAlwaysEraserHeader"
+                                    Style="{StaticResource BodyTextBlockStyle}"
+                                    TextWrapping="Wrap" />
+                                <TextBlock
+                                    x:Uid="Settings_Annotations_PenButtonAlwaysEraserDescription"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Style="{StaticResource CaptionTextBlockStyle}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ToggleSwitch
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                IsOn="{x:Bind ViewModel.PenButtonAlwaysEraser, Mode=TwoWay}" />
+                        </Grid>
+                    </Border>
+
                     <!-- Card: Consecutive pen stroke grouping time -->
                     <Border
                         Padding="16"

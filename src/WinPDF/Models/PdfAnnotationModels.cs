@@ -386,6 +386,201 @@ public sealed record PdfAnnotationInfo(
 
         return Bounds.Contains(pdfX, pdfY, tolerancePt);
     }
+
+    /// <summary>
+    /// Determines whether the specified PDF user-space point hits this annotation's painted geometry
+    /// (stroke polyline, hollow shape perimeter, filled interior, or captured vector paths) within
+    /// <paramref name="tolerancePt"/> rather than the entire empty bounding box.
+    /// </summary>
+    /// <param name="pdfX">X coordinate in PDF points.</param>
+    /// <param name="pdfY">Y coordinate in PDF points.</param>
+    /// <param name="tolerancePt">Minimum hit-test tolerance in PDF points around the painted region.</param>
+    /// <returns><see langword="true"/> when the point hits the painted geometry within tolerance.</returns>
+    public bool ContainsPointOnGeometry(double pdfX, double pdfY, double tolerancePt = 6.0)
+    {
+        if (IsSignatureWidget || IsTextMarkup || IsTextBox || Subtype is PdfAnnotationSubtype.Text or PdfAnnotationSubtype.Stamp)
+        {
+            return ContainsPoint(pdfX, pdfY, tolerancePt);
+        }
+
+        if (Subtype is not (PdfAnnotationSubtype.Ink or PdfAnnotationSubtype.Line or PdfAnnotationSubtype.Square or PdfAnnotationSubtype.Circle))
+        {
+            return ContainsPoint(pdfX, pdfY, tolerancePt);
+        }
+
+        double effectiveTol = Math.Max(10.0, tolerancePt) + Math.Max(1.0, BorderWidthPt * 0.5);
+        if (!Bounds.Contains(pdfX, pdfY, effectiveTol))
+        {
+            return false;
+        }
+
+        double tolSq = effectiveTol * effectiveTol;
+
+        // 1. Stroke/polyline annotations (Ink, Line, Arrow).
+        if (Strokes is { Count: > 0 } strokes)
+        {
+            for (int s = 0; s < strokes.Count; s++)
+            {
+                IReadOnlyList<System.Numerics.Vector2> pts = strokes[s];
+                if (pts.Count == 0)
+                {
+                    continue;
+                }
+
+                if (pts.Count == 1)
+                {
+                    double dx = pdfX - pts[0].X;
+                    double dy = pdfY - pts[0].Y;
+                    if ((dx * dx) + (dy * dy) <= tolSq)
+                    {
+                        return true;
+                    }
+
+                    continue;
+                }
+
+                for (int i = 0; i < pts.Count - 1; i++)
+                {
+                    if (DistanceToSegmentSquared(pdfX, pdfY, pts[i].X, pts[i].Y, pts[i + 1].X, pts[i + 1].Y) <= tolSq)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        // 2. Square (Rectangle): filled interior vs hollow 4-edge perimeter.
+        if (Subtype == PdfAnnotationSubtype.Square)
+        {
+            if (InteriorColor is not null || Bounds.Width <= 32f || Bounds.Height <= 32f)
+            {
+                return Bounds.Contains(pdfX, pdfY, effectiveTol);
+            }
+
+            double l = Bounds.Left;
+            double r = Bounds.Right;
+            double b = Bounds.Bottom;
+            double t = Bounds.Top;
+            return DistanceToSegmentSquared(pdfX, pdfY, l, b, r, b) <= tolSq ||
+                   DistanceToSegmentSquared(pdfX, pdfY, r, b, r, t) <= tolSq ||
+                   DistanceToSegmentSquared(pdfX, pdfY, r, t, l, t) <= tolSq ||
+                   DistanceToSegmentSquared(pdfX, pdfY, l, t, l, b) <= tolSq;
+        }
+
+        // 3. Circle (Ellipse): filled interior vs hollow perimeter.
+        if (Subtype == PdfAnnotationSubtype.Circle)
+        {
+            double cx = (Bounds.Left + Bounds.Right) * 0.5;
+            double cy = (Bounds.Bottom + Bounds.Top) * 0.5;
+            double rx = Bounds.Width * 0.5;
+            double ry = Bounds.Height * 0.5;
+
+            if (InteriorColor is not null || Bounds.Width <= 32f || Bounds.Height <= 32f)
+            {
+                double nx = (pdfX - cx) / Math.Max(1.0, rx + effectiveTol);
+                double ny = (pdfY - cy) / Math.Max(1.0, ry + effectiveTol);
+                return (nx * nx) + (ny * ny) <= 1.0;
+            }
+
+            const int segs = 32;
+            double prevX = cx + rx;
+            double prevY = cy;
+            for (int i = 1; i <= segs; i++)
+            {
+                double angle = (Math.Tau * i) / segs;
+                double nextX = cx + (Math.Cos(angle) * rx);
+                double nextY = cy + (Math.Sin(angle) * ry);
+                if (DistanceToSegmentSquared(pdfX, pdfY, prevX, prevY, nextX, nextY) <= tolSq)
+                {
+                    return true;
+                }
+
+                prevX = nextX;
+                prevY = nextY;
+            }
+
+            return false;
+        }
+
+        // 4. External vector shapes with captured /AP paths but no /InkList.
+        if (CapturedPaths is { Count: > 0 } paths)
+        {
+            for (int p = 0; p < paths.Count; p++)
+            {
+                IReadOnlyList<PdfCapturedPathSegment> segs = paths[p].Segments;
+                if (segs.Count == 0)
+                {
+                    continue;
+                }
+
+                double startX = segs[0].X;
+                double startY = segs[0].Y;
+                double curX = startX;
+                double curY = startY;
+                bool hasStart = true;
+
+                for (int i = 1; i < segs.Count; i++)
+                {
+                    PdfCapturedPathSegment seg = segs[i];
+                    if (seg.Type == 2) // MoveTo
+                    {
+                        startX = seg.X;
+                        startY = seg.Y;
+                        curX = seg.X;
+                        curY = seg.Y;
+                        hasStart = true;
+                        continue;
+                    }
+
+                    if (DistanceToSegmentSquared(pdfX, pdfY, curX, curY, seg.X, seg.Y) <= tolSq)
+                    {
+                        return true;
+                    }
+
+                    curX = seg.X;
+                    curY = seg.Y;
+
+                    if (seg.IsClosed && hasStart &&
+                        DistanceToSegmentSquared(pdfX, pdfY, curX, curY, startX, startY) <= tolSq)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        return Bounds.Contains(pdfX, pdfY, tolerancePt);
+    }
+
+    private static double DistanceToSegmentSquared(
+        double px,
+        double py,
+        double ax,
+        double ay,
+        double bx,
+        double by)
+    {
+        double abx = bx - ax;
+        double aby = by - ay;
+        double lenSq = (abx * abx) + (aby * aby);
+        if (lenSq <= 1e-8)
+        {
+            double dx0 = px - ax;
+            double dy0 = py - ay;
+            return (dx0 * dx0) + (dy0 * dy0);
+        }
+
+        double t = Math.Clamp((((px - ax) * abx) + ((py - ay) * aby)) / lenSq, 0.0, 1.0);
+        double projX = ax + (t * abx);
+        double projY = ay + (t * aby);
+        double dx = px - projX;
+        double dy = py - projY;
+        return (dx * dx) + (dy * dy);
+    }
 }
 
 /// <summary>

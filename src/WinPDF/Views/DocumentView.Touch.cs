@@ -82,6 +82,12 @@ public sealed partial class DocumentView
     private bool _isReleasingHighlightOverlayCapture;
     private readonly Dictionary<uint, Point> _shapeOverlayTouchPointers = new();
     private bool _isShapeOverlayTouchDrawing;
+    private bool _isShapeOverlayPenErasing;
+    private PdfPageCanvas? _shapeOverlayEraseCanvas;
+    private Point _shapeOverlayLastEraseDip;
+    private bool _hasShapeOverlayLastEraseDip;
+    private long _shapeOverlayEraseSessionId;
+    private static long s_nextShapeOverlayEraseSessionId;
     private uint _shapeOverlayDrawPointerId;
     private PdfPageCanvas? _shapeOverlayDrawCanvas;
     private PdfPageCanvas? _shapeOverlayMouseCanvas;
@@ -558,8 +564,31 @@ public sealed partial class DocumentView
         {
             ViewModel.NotifyPenDetected();
             _isLastPointerInputTouch = false;
+            _isLastPointerInputPen = true;
             ProtectedCursor = s_shapeOverlayCrossCursor;
-            if (pt.Properties.IsRightButtonPressed || pt.Properties.IsBarrelButtonPressed)
+
+            if (!pt.IsInContact)
+            {
+                if (ViewModel.IsPenButtonAlwaysEraserEnabled &&
+                    PenEraserStateResolver.ResolveIsEraser(pt) &&
+                    TryFindRealizedCanvasAtOverlayPoint(pt.Position, out PdfPageCanvas? hoverEraseCanvas, out Point hoverEraseLocalPt) &&
+                    hoverEraseCanvas is not null &&
+                    ViewModel.CurrentDocument is { } hoverEraseDoc)
+                {
+                    hoverEraseCanvas.UpdatePenHoverCursor(
+                        hoverEraseLocalPt,
+                        isEraser: true,
+                        ViewModel.StrokeThicknessPt,
+                        hoverEraseDoc.ActiveAnnotationColor,
+                        ViewModel.ActiveEraserMode,
+                        hoverEraseDoc.ZoomFactor);
+                }
+
+                e.Handled = true;
+                return;
+            }
+
+            if (ViewModel.IsPenButtonAlwaysEraserEnabled && PenEraserStateResolver.ResolveIsEraser(pt))
             {
                 if (_isShapeOverlayPenDrawing && _shapeOverlayDrawCanvas is not null)
                 {
@@ -567,6 +596,35 @@ public sealed partial class DocumentView
                     _isShapeOverlayPenDrawing = false;
                     _shapeOverlayDrawPointerId = 0;
                     _shapeOverlayDrawCanvas = null;
+                }
+
+                HideAnnotationPopupsImmediate();
+                if (TryFindRealizedCanvasAtOverlayPoint(pt.Position, out PdfPageCanvas? eraseCanvas, out Point eraseLocalPt) &&
+                    eraseCanvas is not null &&
+                    ViewModel.CurrentDocument is { } eraseDoc)
+                {
+                    try
+                    {
+                        _ = TouchShapeDrawOverlay.CapturePointer(e.Pointer);
+                    }
+                    catch
+                    {
+                    }
+
+                    _isShapeOverlayPenErasing = true;
+                    _shapeOverlayDrawPointerId = e.Pointer.PointerId;
+                    _shapeOverlayEraseCanvas = eraseCanvas;
+                    _shapeOverlayEraseSessionId = ++s_nextShapeOverlayEraseSessionId;
+                    _shapeOverlayLastEraseDip = eraseLocalPt;
+                    _hasShapeOverlayLastEraseDip = true;
+                    eraseCanvas.UpdatePenHoverCursor(
+                        eraseLocalPt,
+                        isEraser: true,
+                        ViewModel.StrokeThicknessPt,
+                        eraseDoc.ActiveAnnotationColor,
+                        ViewModel.ActiveEraserMode,
+                        eraseDoc.ZoomFactor);
+                    OnCanvasDirectStylusEraseSegment(eraseCanvas, eraseLocalPt, eraseLocalPt, _shapeOverlayEraseSessionId);
                 }
 
                 e.Handled = true;
@@ -697,14 +755,45 @@ public sealed partial class DocumentView
         }
 
         if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
+            _isShapeOverlayPenErasing &&
+            e.Pointer.PointerId == _shapeOverlayDrawPointerId &&
+            _shapeOverlayEraseCanvas is { } penEraseCanvas &&
+            ViewModel.CurrentDocument is { } penEraseDoc)
+        {
+            try
+            {
+                Point ptInCanvas = TouchShapeDrawOverlay.TransformToVisual(penEraseCanvas).TransformPoint(pt.Position);
+                Point prev = _hasShapeOverlayLastEraseDip ? _shapeOverlayLastEraseDip : ptInCanvas;
+                OnCanvasDirectStylusEraseSegment(penEraseCanvas, prev, ptInCanvas, _shapeOverlayEraseSessionId);
+                _shapeOverlayLastEraseDip = ptInCanvas;
+                _hasShapeOverlayLastEraseDip = true;
+                penEraseCanvas.UpdatePenHoverCursor(
+                    ptInCanvas,
+                    isEraser: true,
+                    ViewModel.StrokeThicknessPt,
+                    penEraseDoc.ActiveAnnotationColor,
+                    ViewModel.ActiveEraserMode,
+                    penEraseDoc.ZoomFactor);
+            }
+            catch
+            {
+            }
+
+            e.Handled = true;
+            return;
+        }
+
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
             _isShapeOverlayPenDrawing &&
             e.Pointer.PointerId == _shapeOverlayDrawPointerId &&
             _shapeOverlayDrawCanvas is { } penShapeCanvas)
         {
+            bool barrelConstrain = !ViewModel.IsPenButtonAlwaysEraserEnabled &&
+                                   PenEraserStateResolver.ResolveIsEraser(pt);
             try
             {
                 Point ptInCanvas = TouchShapeDrawOverlay.TransformToVisual(penShapeCanvas).TransformPoint(pt.Position);
-                penShapeCanvas.UpdateTouchShapeDrawPoint(ptInCanvas);
+                penShapeCanvas.UpdateTouchShapeDrawPoint(ptInCanvas, forceConstrain: barrelConstrain);
             }
             catch
             {
@@ -782,6 +871,30 @@ public sealed partial class DocumentView
             e.Handled = true;
         }
         else if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
+                 _isShapeOverlayPenErasing &&
+                 e.Pointer.PointerId == _shapeOverlayDrawPointerId)
+        {
+            _isReleasingShapeOverlayCapture = true;
+            try
+            {
+                TouchShapeDrawOverlay.ReleasePointerCapture(e.Pointer);
+            }
+            catch
+            {
+            }
+            finally
+            {
+                _isReleasingShapeOverlayCapture = false;
+            }
+
+            _shapeOverlayEraseCanvas?.ClearPenHoverCursor();
+            _isShapeOverlayPenErasing = false;
+            _shapeOverlayDrawPointerId = 0;
+            _shapeOverlayEraseCanvas = null;
+            _hasShapeOverlayLastEraseDip = false;
+            e.Handled = true;
+        }
+        else if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
                  _isShapeOverlayPenDrawing &&
                  e.Pointer.PointerId == _shapeOverlayDrawPointerId)
         {
@@ -798,6 +911,8 @@ public sealed partial class DocumentView
                 _isReleasingShapeOverlayCapture = false;
             }
 
+            bool barrelConstrain = !ViewModel.IsPenButtonAlwaysEraserEnabled &&
+                                   PenEraserStateResolver.ResolveIsEraser(e.GetCurrentPoint(TouchShapeDrawOverlay));
             PdfPageCanvas? canvas = _shapeOverlayDrawCanvas;
             _isShapeOverlayPenDrawing = false;
             _shapeOverlayDrawPointerId = 0;
@@ -808,11 +923,11 @@ public sealed partial class DocumentView
                 try
                 {
                     Point ptInCanvas = e.GetCurrentPoint(canvas).Position;
-                    canvas.CompleteExternalTouchShapeDraw(ptInCanvas, commitIfValid: true);
+                    canvas.CompleteExternalTouchShapeDraw(ptInCanvas, commitIfValid: true, forceConstrain: barrelConstrain);
                 }
                 catch
                 {
-                    canvas.CompleteExternalTouchShapeDraw(null, commitIfValid: true);
+                    canvas.CompleteExternalTouchShapeDraw(null, commitIfValid: true, forceConstrain: barrelConstrain);
                 }
             }
 
@@ -824,6 +939,18 @@ public sealed partial class DocumentView
     {
         if (_isReleasingShapeOverlayCapture)
         {
+            return;
+        }
+
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
+            _isShapeOverlayPenErasing &&
+            e.Pointer.PointerId == _shapeOverlayDrawPointerId)
+        {
+            _shapeOverlayEraseCanvas?.ClearPenHoverCursor();
+            _isShapeOverlayPenErasing = false;
+            _shapeOverlayDrawPointerId = 0;
+            _shapeOverlayEraseCanvas = null;
+            _hasShapeOverlayLastEraseDip = false;
             return;
         }
 
@@ -865,6 +992,18 @@ public sealed partial class DocumentView
     {
         if (_isReleasingShapeOverlayCapture)
         {
+            return;
+        }
+
+        if (e.Pointer.PointerDeviceType == PointerDeviceType.Pen &&
+            _isShapeOverlayPenErasing &&
+            e.Pointer.PointerId == _shapeOverlayDrawPointerId)
+        {
+            _shapeOverlayEraseCanvas?.ClearPenHoverCursor();
+            _isShapeOverlayPenErasing = false;
+            _shapeOverlayDrawPointerId = 0;
+            _shapeOverlayEraseCanvas = null;
+            _hasShapeOverlayLastEraseDip = false;
             return;
         }
 
@@ -2190,6 +2329,13 @@ public sealed partial class DocumentView
             return;
         }
 
+        if (e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen &&
+            ViewModel?.IsPenButtonAlwaysEraserEnabled == true &&
+            PenEraserStateResolver.ResolveIsEraser(e.GetCurrentPoint(ScrollViewerContentRoot)))
+        {
+            return;
+        }
+
         Point ptInCanvas = e.GetCurrentPoint(canvas).Position;
         if (!canvas.BeginExternalTouchAnnotationMove(selAnnot, ptInCanvas, out Rect origRectDip))
         {
@@ -2206,6 +2352,14 @@ public sealed partial class DocumentView
         _touchDragAnnotPointerId = e.Pointer.PointerId;
         _touchMoveLastRootPos = e.GetCurrentPoint(ScrollViewerContentRoot).Position;
         _hasTouchMoveHandleMoved = false;
+
+        if (ContinuousScrollViewer is not null && ContinuousScrollViewer.ZoomFactor > 0.05)
+        {
+            SetInteractiveViewportState(
+                ContinuousScrollViewer.ZoomFactor,
+                ContinuousScrollViewer.HorizontalOffset,
+                ContinuousScrollViewer.VerticalOffset);
+        }
 
         LockScrollViewerForTouchAnnotationDrag();
         try
@@ -2232,7 +2386,20 @@ public sealed partial class DocumentView
         e.Handled = true;
         try
         {
-            _touchMoveLastRootPos = e.GetCurrentPoint(ScrollViewerContentRoot).Position;
+            PointerPoint rootPtrPt = e.GetCurrentPoint(ScrollViewerContentRoot);
+            Point curRootPos = rootPtrPt.Position;
+            double stepX = curRootPos.X - _touchMoveLastRootPos.X;
+            double stepY = curRootPos.Y - _touchMoveLastRootPos.Y;
+            _touchMoveLastRootPos = curRootPos;
+
+            if (e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen &&
+                ViewModel?.IsPenButtonAlwaysEraserEnabled != true &&
+                PenEraserStateResolver.ResolveIsEraser(rootPtrPt) &&
+                (Math.Abs(stepX) > 0.25 || Math.Abs(stepY) > 0.25))
+            {
+                PanPagedScrollViewerBy(-stepX, -stepY);
+            }
+
             Point ptInCanvas = e.GetCurrentPoint(canvas).Position;
             Rect previewDip = canvas.UpdateExternalTouchAnnotationMove(ptInCanvas, out bool hasMoved);
             if (hasMoved)
@@ -2722,7 +2889,7 @@ public sealed partial class DocumentView
 
     private bool CanShowTouchScrollScrubber()
     {
-        if (!_isLastPointerInputTouch ||
+        if (!UseNonModalAnnotationOverlay ||
             ViewModel?.IsPresentationMode == true ||
             ViewModel?.CurrentDocument is not { IsContinuous: true, Pages.Count: > 0 } ||
             ContinuousScrollViewer is null)
@@ -2872,7 +3039,8 @@ public sealed partial class DocumentView
         }
 
         e.Handled = true;
-        _isLastPointerInputTouch = true;
+        _isLastPointerInputTouch = e.Pointer.PointerDeviceType == PointerDeviceType.Touch;
+        _isLastPointerInputPen = e.Pointer.PointerDeviceType == PointerDeviceType.Pen;
         _isDraggingTouchScrollScrubber = true;
         _canvasHost.IsTouchScrubberDragging = true;
         _touchScrollScrubberPointerId = e.Pointer.PointerId;
@@ -2932,7 +3100,8 @@ public sealed partial class DocumentView
         }
 
         e.Handled = true;
-        _isLastPointerInputTouch = true;
+        _isLastPointerInputTouch = e.Pointer.PointerDeviceType == PointerDeviceType.Touch;
+        _isLastPointerInputPen = e.Pointer.PointerDeviceType == PointerDeviceType.Pen;
         double fingerY = e.GetCurrentPoint(ScrollViewerContentRoot).Position.Y;
         double viewerH = ScrollViewerContentRoot.ActualHeight > 0
             ? ScrollViewerContentRoot.ActualHeight
@@ -3098,6 +3267,7 @@ public sealed partial class DocumentView
 
         e.Handled = true;
         _isLastPointerInputTouch = e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Touch;
+        _isLastPointerInputPen = e.Pointer.PointerDeviceType == Microsoft.UI.Input.PointerDeviceType.Pen;
         _isTouchSelectionHandlesActive = true;
         _isDraggingSelectionHandle = true;
         _isDraggingStartSelectionHandle = isStartHandle;
