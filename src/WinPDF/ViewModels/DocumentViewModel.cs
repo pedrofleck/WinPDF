@@ -1195,6 +1195,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
         }
 
         List<PdfAnnotationInfo> updatedItems = new(items.Count);
+        List<AnnotationUndoEntry> undoEntries = new(items.Count);
         _isUpdatingMultiSelection = true;
         try
         {
@@ -1207,11 +1208,30 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
                     continue;
                 }
 
-                PdfAnnotationInfo? updated = await MoveAnnotationAsync(item.PageIndex, item.AnnotIndex, deltaPdfX, deltaPdfY);
+                PdfAnnotationInfo? before = FindExactAnnotation(item.PageIndex, item.AnnotIndex);
+                PdfAnnotationInfo? updated = await MoveAnnotationAsync(item.PageIndex, item.AnnotIndex, deltaPdfX, deltaPdfY, recordUndo: false);
                 if (updated is not null)
                 {
                     updatedItems.Add(updated);
+                    if (before is not null)
+                    {
+                        double actualDx = updated.Bounds.Left - before.Bounds.Left;
+                        double actualDy = updated.Bounds.Bottom - before.Bounds.Bottom;
+                        if (Math.Abs(actualDx) > 0.05 || Math.Abs(actualDy) > 0.05)
+                        {
+                            undoEntries.Add(new UndoMovedAnnotationEntry(updated.PageIndex, updated.AnnotIndex, actualDx, actualDy));
+                        }
+                    }
                 }
+            }
+
+            if (undoEntries.Count == 1)
+            {
+                PushUndoEntry(undoEntries[0]);
+            }
+            else if (undoEntries.Count > 1)
+            {
+                PushUndoEntry(new UndoBatchEntry(undoEntries));
             }
 
             SelectedAnnotation = null;
@@ -1239,9 +1259,41 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
             .ToList();
         ClearMultiSelection();
 
+        List<PdfAnnotationInfo> snapshots = new(toDelete.Count);
         for (int i = 0; i < toDelete.Count; i++)
         {
-            await DeleteAnnotationAsync(toDelete[i].PageIndex, toDelete[i].AnnotIndex);
+            PdfAnnotationInfo? before = FindExactAnnotation(toDelete[i].PageIndex, toDelete[i].AnnotIndex);
+            if (before is { Subtype: PdfAnnotationSubtype.Stamp, IsTextBox: false, CapturedImage: null })
+            {
+                PdfCapturedImage? captured = await CaptureStampImageAsync(before.PageIndex, before.AnnotIndex);
+                if (_isDisposed)
+                {
+                    return;
+                }
+
+                if (captured is not null)
+                {
+                    before = before with { CapturedImage = captured };
+                }
+            }
+
+            if (before is not null)
+            {
+                snapshots.Add(before);
+            }
+
+            await DeleteAnnotationAsync(toDelete[i].PageIndex, toDelete[i].AnnotIndex, recordUndo: false);
+            AdjustUndoEntriesForDeletion(toDelete[i].PageIndex, toDelete[i].AnnotIndex);
+        }
+
+        if (snapshots.Count == 1)
+        {
+            PushUndoEntry(new UndoDeletedAnnotationEntry(snapshots[0]));
+        }
+        else if (snapshots.Count > 1)
+        {
+            snapshots.Reverse();
+            PushUndoEntry(new UndoDeletedAnnotationsEntry(snapshots));
         }
     }
 
@@ -1257,6 +1309,7 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
 
         List<PdfAnnotationInfo> current = SelectedAnnotations.ToList();
         List<PdfAnnotationInfo> updatedItems = new(current.Count);
+        List<AnnotationUndoEntry> undoEntries = new(current.Count);
         _isUpdatingMultiSelection = true;
         try
         {
@@ -1269,11 +1322,30 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
                     continue;
                 }
 
-                PdfAnnotationInfo? updated = await UpdateAnnotationAsync(item.PageIndex, item.AnnotIndex, item.Contents, newColor: color);
+                PdfAnnotationInfo? before = FindExactAnnotation(item.PageIndex, item.AnnotIndex);
+                PdfAnnotationInfo? updated = await UpdateAnnotationAsync(item.PageIndex, item.AnnotIndex, item.Contents, newColor: color, recordUndo: false);
                 if (updated is not null)
                 {
                     updatedItems.Add(updated);
+                    if (before is not null && !before.Color.Equals(updated.Color))
+                    {
+                        undoEntries.Add(new UndoUpdatedAnnotationEntry(
+                            updated.PageIndex,
+                            updated.AnnotIndex,
+                            before.Contents,
+                            before.Color,
+                            before.TextStyle));
+                    }
                 }
+            }
+
+            if (undoEntries.Count == 1)
+            {
+                PushUndoEntry(undoEntries[0]);
+            }
+            else if (undoEntries.Count > 1)
+            {
+                PushUndoEntry(new UndoBatchEntry(undoEntries));
             }
 
             SelectedAnnotation = null;
@@ -2590,6 +2662,26 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
 
                 return true;
 
+            case UndoBatchEntry batch:
+            {
+                List<AnnotationUndoEntry> oppositeItems = new(batch.Entries.Count);
+                bool anyApplied = false;
+                for (int i = batch.Entries.Count - 1; i >= 0; i--)
+                {
+                    if (await ExecuteHistoryEntryAsync(batch.Entries[i], oppositeItems))
+                    {
+                        anyApplied = true;
+                    }
+                }
+
+                if (anyApplied && oppositeItems.Count > 0 && !_isDisposed)
+                {
+                    PushOppositeEntry(oppositeStack, new UndoBatchEntry(oppositeItems));
+                }
+
+                return anyApplied;
+            }
+
             case UndoRotationEntry rotationEntry:
             {
                 int currentRot = Rotation;
@@ -2920,6 +3012,27 @@ public sealed partial class DocumentViewModel : ObservableObject, IDisposable
 
         public override void OnAnnotationDeleted(int pageIndex, int removedAnnotIndex) => Location.OnDeleted(pageIndex, removedAnnotIndex);
         public override void OnAnnotationRestored(int pageIndex, int originalAnnotIndex, int restoredAnnotIndex) => Location.OnRestored(pageIndex, originalAnnotIndex, restoredAnnotIndex);
+    }
+
+    private sealed class UndoBatchEntry(List<AnnotationUndoEntry> entries) : AnnotationUndoEntry
+    {
+        public List<AnnotationUndoEntry> Entries { get; } = entries;
+
+        public override void OnAnnotationDeleted(int pageIndex, int removedAnnotIndex)
+        {
+            for (int i = 0; i < Entries.Count; i++)
+            {
+                Entries[i].OnAnnotationDeleted(pageIndex, removedAnnotIndex);
+            }
+        }
+
+        public override void OnAnnotationRestored(int pageIndex, int originalAnnotIndex, int restoredAnnotIndex)
+        {
+            for (int i = 0; i < Entries.Count; i++)
+            {
+                Entries[i].OnAnnotationRestored(pageIndex, originalAnnotIndex, restoredAnnotIndex);
+            }
+        }
     }
 
     private sealed class UndoRotationEntry(int previousRotation, bool previousHasUnsavedChanges) : AnnotationUndoEntry

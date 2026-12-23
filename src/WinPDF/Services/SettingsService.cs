@@ -109,6 +109,59 @@ public sealed class SettingsService : ISettingsService
                     loaded.PenButtonAlwaysEraser = penBtnEl.GetBoolean();
                 }
 
+                if (TryGetPropertyIgnoreCase(root, "inkStrokeGroupingTimeoutMs", out JsonElement inkTimeoutEl) &&
+                    inkTimeoutEl.ValueKind == JsonValueKind.Number && inkTimeoutEl.TryGetInt32(out int inkTimeoutMs))
+                {
+                    loaded.InkStrokeGroupingTimeoutMs = Math.Clamp(inkTimeoutMs, 0, 5000);
+                }
+
+                if (TryGetPropertyIgnoreCase(root, "autoSaveEnabled", out JsonElement autoSaveEl) &&
+                    (autoSaveEl.ValueKind == JsonValueKind.True || autoSaveEl.ValueKind == JsonValueKind.False))
+                {
+                    loaded.AutoSaveEnabled = autoSaveEl.GetBoolean();
+                }
+
+                if (TryGetPropertyIgnoreCase(root, "autoSaveIntervalSeconds", out JsonElement autoSaveIntEl) &&
+                    autoSaveIntEl.ValueKind == JsonValueKind.Number && autoSaveIntEl.TryGetInt32(out int autoSaveSec))
+                {
+                    loaded.AutoSaveIntervalSeconds = Math.Clamp(autoSaveSec, 5, 3600);
+                }
+
+                if (TryGetPropertyIgnoreCase(root, "lastUsedShape", out JsonElement shapeEl))
+                {
+                    if (shapeEl.ValueKind == JsonValueKind.String &&
+                        Enum.TryParse<PdfAnnotationShapeKind>(shapeEl.GetString(), ignoreCase: true, out var parsedShape))
+                    {
+                        loaded.LastUsedShape = parsedShape;
+                    }
+                    else if (shapeEl.ValueKind == JsonValueKind.Number && shapeEl.TryGetInt32(out int shapeInt) &&
+                             Enum.IsDefined(typeof(PdfAnnotationShapeKind), shapeInt))
+                    {
+                        loaded.LastUsedShape = (PdfAnnotationShapeKind)shapeInt;
+                    }
+                }
+
+                if (TryGetPropertyIgnoreCase(root, "lastUsedEraserMode", out JsonElement eraserEl))
+                {
+                    if (eraserEl.ValueKind == JsonValueKind.String &&
+                        Enum.TryParse<PdfEraserMode>(eraserEl.GetString(), ignoreCase: true, out var parsedEraser))
+                    {
+                        loaded.LastUsedEraserMode = parsedEraser;
+                    }
+                    else if (eraserEl.ValueKind == JsonValueKind.Number && eraserEl.TryGetInt32(out int eraserInt) &&
+                             Enum.IsDefined(typeof(PdfEraserMode), eraserInt))
+                    {
+                        loaded.LastUsedEraserMode = (PdfEraserMode)eraserInt;
+                    }
+                }
+
+                if (TryGetPropertyIgnoreCase(root, "defaultStrokeWidthPt", out JsonElement strokeWidthEl) &&
+                    strokeWidthEl.ValueKind == JsonValueKind.Number && strokeWidthEl.TryGetDouble(out double strokeW) &&
+                    double.IsFinite(strokeW))
+                {
+                    loaded.DefaultStrokeWidthPt = Math.Clamp(strokeW, 1.0, 12.0);
+                }
+
                 if (TryGetPropertyIgnoreCase(root, "reopenLastDocument", out JsonElement reopenEl) &&
                     (reopenEl.ValueKind == JsonValueKind.True || reopenEl.ValueKind == JsonValueKind.False))
                 {
@@ -404,6 +457,12 @@ public sealed class SettingsService : ISettingsService
                     writer.WriteBoolean("defaultTouchDrawingOverride", Settings.DefaultTouchDrawing.Value);
                 }
                 writer.WriteBoolean("penButtonAlwaysEraser", Settings.PenButtonAlwaysEraser);
+                writer.WriteNumber("inkStrokeGroupingTimeoutMs", Math.Clamp(Settings.InkStrokeGroupingTimeoutMs, 0, 5000));
+                writer.WriteBoolean("autoSaveEnabled", Settings.AutoSaveEnabled);
+                writer.WriteNumber("autoSaveIntervalSeconds", Math.Clamp(Settings.AutoSaveIntervalSeconds, 5, 3600));
+                writer.WriteString("lastUsedShape", Settings.LastUsedShape.ToString());
+                writer.WriteString("lastUsedEraserMode", Settings.LastUsedEraserMode.ToString());
+                writer.WriteNumber("defaultStrokeWidthPt", Math.Round(Math.Clamp(Settings.DefaultStrokeWidthPt, 1.0, 12.0), 2));
                 writer.WriteBoolean("reopenLastDocument", Settings.ReopenLastDocument);
                 if (!string.IsNullOrWhiteSpace(Settings.LastOpenedFilePath))
                 {
@@ -416,6 +475,7 @@ public sealed class SettingsService : ISettingsService
 
                 writer.WriteNumber("lastOpenedPageIndex", Math.Max(0, Settings.LastOpenedPageIndex));
                 writer.WriteBoolean("isSidebarOpen", Settings.IsSidebarOpen);
+                writer.WriteNumber("sidebarWidth", Math.Round(Math.Clamp(Settings.SidebarWidth, 220.0, 480.0), 1));
                 writer.WriteString("appLanguage", Settings.AppLanguage ?? string.Empty);
                 writer.WriteBoolean("enableAiBetaTranslations", Settings.EnableAiBetaTranslations);
                 writer.WriteBoolean("rememberDocumentPage", Settings.RememberDocumentPage);
@@ -449,6 +509,12 @@ public sealed class SettingsService : ISettingsService
                         writer.WriteBoolean("defaultTouchDrawingOverride", Settings.DefaultTouchDrawing.Value);
                     }
                     writer.WriteBoolean("penButtonAlwaysEraser", Settings.PenButtonAlwaysEraser);
+                    writer.WriteNumber("inkStrokeGroupingTimeoutMs", Math.Clamp(Settings.InkStrokeGroupingTimeoutMs, 0, 5000));
+                    writer.WriteBoolean("autoSaveEnabled", Settings.AutoSaveEnabled);
+                    writer.WriteNumber("autoSaveIntervalSeconds", Math.Clamp(Settings.AutoSaveIntervalSeconds, 5, 3600));
+                    writer.WriteString("lastUsedShape", Settings.LastUsedShape.ToString());
+                    writer.WriteString("lastUsedEraserMode", Settings.LastUsedEraserMode.ToString());
+                    writer.WriteNumber("defaultStrokeWidthPt", Math.Round(Math.Clamp(Settings.DefaultStrokeWidthPt, 1.0, 12.0), 2));
                     writer.WriteBoolean("reopenLastDocument", Settings.ReopenLastDocument);
                     if (!string.IsNullOrWhiteSpace(Settings.LastOpenedFilePath))
                     {

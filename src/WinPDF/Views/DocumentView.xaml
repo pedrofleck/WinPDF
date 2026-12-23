@@ -2056,8 +2056,6 @@
                         IsOpen="False"
                         IsIconVisible="False"
                         IsClosable="True"
-                        Title="Full screen"
-                        Message="Press Esc to exit full screen"
                         Background="Transparent"
                         BorderThickness="0"
                         CloseButtonClick="OnFullScreenInfoBarCloseButtonClick">
@@ -2138,8 +2136,6 @@
                             IsOpen="{x:Bind ViewModel.IsAnnotationNoticeOpen, Mode=TwoWay}"
                             IsIconVisible="True"
                             IsClosable="True"
-                            Title="Annotations"
-                            Message="This feature has not been implemented yet."
                             Background="Transparent"
                             BorderThickness="0"
                             CloseButtonClick="OnAnnotationNoticeCloseButtonClick">

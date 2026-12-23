@@ -464,16 +464,28 @@ public sealed partial class SettingsView : Page
 
     private async void OnLicenseLinkClick(object sender, RoutedEventArgs e)
     {
-        string title = ResourceStrings.Get(ResourceKeys.DialogLicenseTitle);
-        string body = ReadBundledTextFile("LICENSE.txt");
-        await ShowLegalNoticeDialogAsync(title, body);
+        try
+        {
+            string title = ResourceStrings.Get(ResourceKeys.DialogLicenseTitle);
+            string body = ReadBundledTextFile("LICENSE.txt");
+            await ShowLegalNoticeDialogAsync(title, body);
+        }
+        catch
+        {
+        }
     }
 
     private async void OnThirdPartyNoticesLinkClick(object sender, RoutedEventArgs e)
     {
-        string title = ResourceStrings.Get(ResourceKeys.DialogThirdPartyTitle);
-        string body = ReadBundledTextFile("THIRD-PARTY-NOTICES.txt");
-        await ShowLegalNoticeDialogAsync(title, body);
+        try
+        {
+            string title = ResourceStrings.Get(ResourceKeys.DialogThirdPartyTitle);
+            string body = ReadBundledTextFile("THIRD-PARTY-NOTICES.txt");
+            await ShowLegalNoticeDialogAsync(title, body);
+        }
+        catch
+        {
+        }
     }
 
     private static string ReadBundledTextFile(string fileName)

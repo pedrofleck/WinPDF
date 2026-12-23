@@ -1054,7 +1054,13 @@ public sealed partial class DocumentView
         }
 
         HideAnnotationPopupsImmediate();
-        await doc.AddImageAnnotationAsync(pageInfo.Index, pdfPt.X, pdfPt.Y, pending);
+        try
+        {
+            await doc.AddImageAnnotationAsync(pageInfo.Index, pdfPt.X, pdfPt.Y, pending);
+        }
+        catch
+        {
+        }
     }
 
     private void OnCanvasPlaceTextBoxRequested(PdfPageCanvas canvas, Vector2 pdfPt, Point canvasDipPt)
@@ -2031,35 +2037,41 @@ public sealed partial class DocumentView
 
         AnnotationEditorFlyout?.Hide();
 
-        switch (mode)
+        try
         {
-            case AnnotationEditorMode.CreateNote:
-                await doc.AddTextNoteAsync(pageIndex, pdfPt.X, pdfPt.Y, color, contents);
-                break;
+            switch (mode)
+            {
+                case AnnotationEditorMode.CreateNote:
+                    await doc.AddTextNoteAsync(pageIndex, pdfPt.X, pdfPt.Y, color, contents);
+                    break;
 
-            case AnnotationEditorMode.CreateFreeText:
-                if (!string.IsNullOrWhiteSpace(contents))
-                {
-                    await doc.AddFreeTextAsync(pageIndex, pdfPt.X, pdfPt.Y, color, contents);
-                }
+                case AnnotationEditorMode.CreateFreeText:
+                    if (!string.IsNullOrWhiteSpace(contents))
+                    {
+                        await doc.AddFreeTextAsync(pageIndex, pdfPt.X, pdfPt.Y, color, contents);
+                    }
 
-                break;
+                    break;
 
-            case AnnotationEditorMode.CreateMarkupWithComment:
-                if (pendingSel is { HasContent: true })
-                {
-                    await doc.AddMarkupForSelectionAsync(pendingSel, markupSubtype, color, contents);
-                }
+                case AnnotationEditorMode.CreateMarkupWithComment:
+                    if (pendingSel is { HasContent: true })
+                    {
+                        await doc.AddMarkupForSelectionAsync(pendingSel, markupSubtype, color, contents);
+                    }
 
-                break;
+                    break;
 
-            case AnnotationEditorMode.EditExisting:
-                if (pageIndex >= 0 && annotIndex >= 0)
-                {
-                    await doc.UpdateAnnotationAsync(pageIndex, annotIndex, contents, canEditColor ? color : null);
-                }
+                case AnnotationEditorMode.EditExisting:
+                    if (pageIndex >= 0 && annotIndex >= 0)
+                    {
+                        await doc.UpdateAnnotationAsync(pageIndex, annotIndex, contents, canEditColor ? color : null);
+                    }
 
-                break;
+                    break;
+            }
+        }
+        catch
+        {
         }
 
         ReturnFocusToViewer();
@@ -2074,7 +2086,13 @@ public sealed partial class DocumentView
 
         if (doc is not null && pageIndex >= 0 && annotIndex >= 0)
         {
-            await doc.DeleteAnnotationAsync(pageIndex, annotIndex);
+            try
+            {
+                await doc.DeleteAnnotationAsync(pageIndex, annotIndex);
+            }
+            catch
+            {
+            }
         }
 
         ReturnFocusToViewer();

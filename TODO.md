@@ -154,8 +154,17 @@ Checklist de melhorias de usabilidade, ergonomia visual (Fluent 2 / Grid de 4px)
   - Card discreto Fluent 2 na coluna Sobre com botão monocromático do **Ko-fi** (`https://ko-fi.com/fluentify`) e botão **Apoiar via Pix** exibido exclusivamente quando a região/localidade do sistema for Brasil (`fluentify@outlook.com` com diálogo de cópia rápida).
 - [x] **Geração do `.msixbundle` para Microsoft Store (`v0.6.4.0`):**
   - Gerado `artifacts/msix/WinPDF-0.6.4.0.msixbundle` (`x64` + `ARM64` Release sem assinatura via `tools/Package-Msix.ps1 -ForStore`).
-- [ ] **Validação no WACK e Publicação Beta na Microsoft Store:**
-  - Validar pacote localmente no Windows App Certification Kit (WACK) e enviar `0.6.4.0` no Partner Center com visibilidade por link direto.
+- [x] **Validação no WACK e Publicação Beta na Microsoft Store (`0.6.4.0`):**
+  - Pacote `0.6.4.0` validado no Windows App Certification Kit (WACK).
+- [x] **Estabilização da Caneta, Seleção de Formas e Apresentação (`v0.6.5-beta`):**
+  - Corrigido crash `Math.Clamp` em `GetVisibleRectInPageDips` ao dar zoom e rolar até a borda da página.
+  - Corrigidas falhas (*patchy*) na caneta grossa com variação de pressão (`BuildVariableWidthGeometry`).
+  - Seleção de texto com caneta agora exige segurar (~320 ms), com suporte completo às alças de seleção, barra flutuante e scrubber vertical da barra de rolagem.
+  - Novo toggle *Botão da caneta sempre como borracha* (somente quando há caneta); quando desativado, alinha formas como `Shift` e arrasta a forma junto com o documento.
+  - Removido o botão de caneta direta; *Desenhar com toque* agora inicia ativado somente em telas touch sem caneta (chave legada `defaultTouchDrawing` ignorada e removida).
+  - Seleção precisa de formas pela geometria pintada (+ área mínima ampliada e cursor de mão instantâneo) e nova ferramenta de seleção múltipla em área (`AnnotationTool.LassoSelect`, ícone `&#xEF20;`, com Undo/Redo agrupado).
+  - Corrigida faixa superior de saída no modo Apresentação (`F5`) e bloqueado `WM_NCLBUTTONDBLCLK` para impedir desmaximizar em tela cheia.
+  - Traduções Beta atualizadas em todos os 14 idiomas (`Check-Resources.ps1`: 15/15 OK), persistência completa no `SettingsService.cs`, proteção `try/catch` em handlers `async void`, remoção de fallbacks hardcoded em XAML e metadados `<Company>`/`<Copyright>` atualizados para `Fluentify`.
 
 ---
 

@@ -18,8 +18,8 @@
     <AnalysisLevel>latest</AnalysisLevel>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
 
-    <Company>WinPDF Contributors</Company>
+    <Company>Fluentify</Company>
     <Product>WinPDF</Product>
-    <Copyright>Copyright © WinPDF Contributors</Copyright>
+    <Copyright>Copyright © Fluentify</Copyright>
   </PropertyGroup>
 </Project>
