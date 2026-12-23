@@ -483,4 +483,8 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>新建窗口</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>按文档记住窗口大小</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>分别保存和恢复每个 PDF 的窗口大小和最大化状态</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserHeader.Text" xml:space="preserve"><value>笔侧键始终用作橡皮擦</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserDescription.Text" xml:space="preserve"><value>关闭时，按住侧键可像 Shift 键一样对齐形状，并在拖动形状时同步移动页面。</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>选择形状</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>选择形状</value></data>
 </root>

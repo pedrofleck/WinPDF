@@ -1902,6 +1902,22 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "分別儲存並還原每份 PDF 的視窗大小與最大化狀態"
+    },
+    "Settings_Annotations_PenButtonAlwaysEraserHeader.Text": {
+      "en": "Pen button always acts as eraser",
+      "value": "筆側鍵一律作為橡皮擦使用"
+    },
+    "Settings_Annotations_PenButtonAlwaysEraserDescription.Text": {
+      "en": "When off, holding the button constrains shapes like Shift and moves the page with a dragged shape.",
+      "value": "關閉時，按住側鍵可像 Shift 鍵一樣對齊形狀，並在拖曳形狀時同步移動頁面。"
+    },
+    "ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Select shapes",
+      "value": "選取形狀"
+    },
+    "ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Select shapes",
+      "value": "選取形狀"
     }
   }
 }

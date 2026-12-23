@@ -483,4 +483,8 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>新增視窗</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>依文件記住視窗大小</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>分別儲存並還原每份 PDF 的視窗大小與最大化狀態</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserHeader.Text" xml:space="preserve"><value>筆側鍵一律作為橡皮擦使用</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserDescription.Text" xml:space="preserve"><value>關閉時，按住側鍵可像 Shift 鍵一樣對齊形狀，並在拖曳形狀時同步移動頁面。</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>選取形狀</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>選取形狀</value></data>
 </root>

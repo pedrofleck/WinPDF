@@ -1902,6 +1902,22 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "각 PDF의 창 크기와 최대화 상태를 별도로 저장하고 복원"
+    },
+    "Settings_Annotations_PenButtonAlwaysEraserHeader.Text": {
+      "en": "Pen button always acts as eraser",
+      "value": "펜 버튼을 항상 지우개로 사용"
+    },
+    "Settings_Annotations_PenButtonAlwaysEraserDescription.Text": {
+      "en": "When off, holding the button constrains shapes like Shift and moves the page with a dragged shape.",
+      "value": "끄면 버튼을 누른 상태에서 Shift 키처럼 도형을 정렬하고 도형을 끌 때 페이지도 함께 이동합니다."
+    },
+    "ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Select shapes",
+      "value": "도형 선택"
+    },
+    "ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Select shapes",
+      "value": "도형 선택"
     }
   }
 }

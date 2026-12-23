@@ -1902,6 +1902,22 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "Osobno zapisuj i przywracaj rozmiar oraz stan maksymalizacji okna dla każdego pliku PDF"
+    },
+    "Settings_Annotations_PenButtonAlwaysEraserHeader.Text": {
+      "en": "Pen button always acts as eraser",
+      "value": "Przycisk pióra zawsze działa jako gumka"
+    },
+    "Settings_Annotations_PenButtonAlwaysEraserDescription.Text": {
+      "en": "When off, holding the button constrains shapes like Shift and moves the page with a dragged shape.",
+      "value": "Po wyłączeniu przytrzymanie przycisku wyrównuje kształty jak Shift i przesuwa stronę razem z przeciąganym kształtem."
+    },
+    "ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Select shapes",
+      "value": "Zaznacz kształty"
+    },
+    "ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Select shapes",
+      "value": "Zaznacz kształty"
     }
   }
 }

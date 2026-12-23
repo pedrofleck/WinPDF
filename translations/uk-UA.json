@@ -1902,6 +1902,22 @@
     "Settings_Viewing_RememberWindowSizeDescription.Text": {
       "en": "Save and restore the window size and maximized state separately for each PDF",
       "value": "Окремо зберігати та відновлювати розмір і стан розгорнутості вікна для кожного PDF"
+    },
+    "Settings_Annotations_PenButtonAlwaysEraserHeader.Text": {
+      "en": "Pen button always acts as eraser",
+      "value": "Кнопка пера завжди працює як гумка"
+    },
+    "Settings_Annotations_PenButtonAlwaysEraserDescription.Text": {
+      "en": "When off, holding the button constrains shapes like Shift and moves the page with a dragged shape.",
+      "value": "Якщо вимкнено, утримання кнопки вирівнює фігури як Shift і переміщує сторінку разом із перетягуваною фігурою."
+    },
+    "ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {
+      "en": "Select shapes",
+      "value": "Вибрати фігури"
+    },
+    "ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "en": "Select shapes",
+      "value": "Вибрати фігури"
     }
   }
 }

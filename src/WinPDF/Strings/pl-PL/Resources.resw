@@ -483,4 +483,8 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Nowe okno</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Zapamiętaj rozmiar okna dla każdego dokumentu</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Osobno zapisuj i przywracaj rozmiar oraz stan maksymalizacji okna dla każdego pliku PDF</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserHeader.Text" xml:space="preserve"><value>Przycisk pióra zawsze działa jako gumka</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserDescription.Text" xml:space="preserve"><value>Po wyłączeniu przytrzymanie przycisku wyrównuje kształty jak Shift i przesuwa stronę razem z przeciąganym kształtem.</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Zaznacz kształty</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zaznacz kształty</value></data>
 </root>

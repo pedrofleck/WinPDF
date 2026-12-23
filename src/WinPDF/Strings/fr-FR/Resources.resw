@@ -483,4 +483,8 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Nouvelle fenêtre</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Mémoriser la taille de fenêtre par document</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Enregistrer et restaurer séparément la taille et l’état maximisé de la fenêtre pour chaque PDF</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserHeader.Text" xml:space="preserve"><value>Le bouton du stylet agit toujours comme gomme</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserDescription.Text" xml:space="preserve"><value>Lorsque désactivé, maintenir le bouton contraint les formes comme Maj et déplace la page avec une forme glissée.</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sélectionner des formes</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sélectionner des formes</value></data>
 </root>

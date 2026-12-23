@@ -483,4 +483,8 @@
   <data name="JumpList_NewWindowTask" xml:space="preserve"><value>Nieuw venster</value></data>
   <data name="Settings_Viewing_RememberWindowSizeHeader.Text" xml:space="preserve"><value>Venstergrootte per document onthouden</value></data>
   <data name="Settings_Viewing_RememberWindowSizeDescription.Text" xml:space="preserve"><value>Sla de venstergrootte en gemaximaliseerde status voor elk PDF-bestand afzonderlijk op en herstel deze</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserHeader.Text" xml:space="preserve"><value>Penknop werkt altijd als gum</value></data>
+  <data name="Settings_Annotations_PenButtonAlwaysEraserDescription.Text" xml:space="preserve"><value>Indien uitgeschakeld lijnt ingedrukt houden vormen uit zoals Shift en beweegt de pagina mee met een gesleepte vorm.</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Vormen selecteren</value></data>
+  <data name="ToolLassoSelectButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Vormen selecteren</value></data>
 </root>
